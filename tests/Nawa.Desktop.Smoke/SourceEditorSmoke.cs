@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -29,11 +30,11 @@ public static class SourceEditorSmoke
             tabs.SelectedIndex = 0; ribbon.SelectedIndex = 0; await flush();
             var source = view.GetVisualDescendants().OfType<TextBox>().First(control => control.Name == "NawaSourceEditor");
             var target = original.IndexOf("Native review", StringComparison.Ordinal); source.SelectionStart = target; source.SelectionEnd = target + "Native review".Length;
-            ClickRibbon("Bold"); await flush();
+            await ClickRibbon("Bold");
             check(vm.Content == original.Insert(target + "Native review".Length, "**").Insert(target, "**"), "The native Markdown ribbon wraps the real source selection without replacing surrounding content");
-            ClickRibbon("Undo source"); await flush(); check(vm.Content == original, "Source ribbon insertions use the native TextBox undo history");
-            ClickRibbon("Redo source"); await flush(); check(vm.Content.Contains("**Native review**", StringComparison.Ordinal), "Source ribbon edits can be redone");
-            ClickRibbon("Undo source"); await flush();
+            await ClickRibbon("Undo source"); check(vm.Content == original, "Source ribbon insertions use the native TextBox undo history");
+            await ClickRibbon("Redo source"); check(vm.Content.Contains("**Native review**", StringComparison.Ordinal), "Source ribbon edits can be redone");
+            await ClickRibbon("Undo source");
             tabs.SelectedIndex = 3; await flush();
             check(vm.Content == original && !vm.HasStagedDrafts, "Switching to Formatted preserves all Markdown source exactly");
             check(view.GetVisualDescendants().OfType<TextBox>().Any(control => control.Name == "NawaSourceReadOnly" && control.IsVisible), "Math, Mermaid and code cannot be erased by simple formatted editing");
@@ -82,7 +83,11 @@ public static class SourceEditorSmoke
             check(!vm.HasStagedDrafts && vm.Content == applied, "Discard formatted edits retains the prior source");
             await CheckMarkdownLinksAsync(vm, view, tabs, ribbon, window, output, check, flush);
 
-            void ClickRibbon(string label) => ribbon.GetVisualDescendants().OfType<Button>().First(button => button.Content?.ToString() == label).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            async Task ClickRibbon(string label)
+            {
+                PointerClick(await RevealRibbonButtonAsync(ribbon, label, flush)); await flush();
+                HideRibbonFlyouts(ribbon); await flush();
+            }
         }
         finally
         {
@@ -101,9 +106,7 @@ public static class SourceEditorSmoke
         vm.Content = "# Unsaved link graph\n\n[Target](linked-target.md)\n\n[Unresolved](missing-target.md)\n";
         check(!File.ReadAllText(vm.Path).Contains("linked-target", StringComparison.Ordinal), "Markdown graph fixture exists only in the unsaved editor source");
         ribbon.SelectedIndex = 2; await flush();
-        var graphButton = ribbon.GetVisualDescendants().OfType<Button>().Single(button => button.Content?.ToString() == "Graph");
-        graphButton.BringIntoView(); await flush(); PointerClick(graphButton);
-        await flush();
+        PointerClick(await RevealRibbonButtonAsync(ribbon, "Graph", flush)); await flush(); HideRibbonFlyouts(ribbon); await flush();
         var links = view.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "NawaMarkdownLinks");
         var modes = links.GetVisualDescendants().OfType<TabControl>().Single(control => control.Name == "NawaMarkdownLinkModes");
         for (var attempt = 0; attempt < 100 && !links.GetVisualDescendants().OfType<MarkdownPresenter>().Any(item => item.Text?.Contains("Linked target", StringComparison.Ordinal) == true); attempt++) await flush();
@@ -118,8 +121,7 @@ public static class SourceEditorSmoke
         check(links.GetVisualDescendants().OfType<Button>().Any(button => button.Content?.ToString() == "linked-target.md"), "Outgoing links use the current unsaved Markdown source");
         modes.SelectedIndex = 3; await flush();
         check(links.GetVisualDescendants().OfType<TextBlock>().Any(label => label.Text == "missing-target.md"), "Unresolved local Markdown targets remain visible");
-        var backlinksButton = ribbon.GetVisualDescendants().OfType<Button>().Single(button => button.Content?.ToString() == "Backlinks");
-        backlinksButton.BringIntoView(); await flush(); PointerClick(backlinksButton); await flush();
+        PointerClick(await RevealRibbonButtonAsync(ribbon, "Backlinks", flush)); await flush(); HideRibbonFlyouts(ribbon); await flush();
         check(modes.SelectedIndex == 1, "The native Backlinks ribbon button selects incoming links");
         var incoming = links.GetVisualDescendants().OfType<Button>().Single(button => button.Content?.ToString() == "incoming-reference.md");
         incoming.BringIntoView(); await flush(); PointerClick(incoming);
@@ -127,12 +129,42 @@ public static class SourceEditorSmoke
         check(window.GetVisualDescendants().OfType<TextBox>().Any(box => box.Name == "NawaSourceEditor" && box.Text?.Contains("# Incoming reference", StringComparison.Ordinal) == true), "A backlink opens its real referenced Markdown document");
         await vm.OpenRelatedDocumentAsync(vm.Path); await flush();
 
-        void PointerClick(Control control)
+    }
+
+    private static async Task<Button> RevealRibbonButtonAsync(TabControl ribbon, string label, Func<Task> flush)
+    {
+        HideRibbonFlyouts(ribbon); await flush();
+        Button Find() => AllRibbonControls(ribbon).OfType<Button>().Single(button => AutomationProperties.GetName(button) == label || button.Content?.ToString() == label);
+        var button = Find();
+        if (!button.IsEffectivelyVisible || button.Bounds.Width <= 0)
         {
-            if (!control.IsEffectivelyVisible || !control.IsEffectivelyEnabled || control.Bounds.Width <= 0 || control.Bounds.Height <= 0) throw new InvalidOperationException("Unavailable Markdown links control: " + control.Name);
-            var point = control.TranslatePoint(new Avalonia.Point(Math.Min(70, control.Bounds.Width / 2), control.Bounds.Height / 2), window) ?? throw new InvalidOperationException("Detached Markdown links control");
-            window.MouseMove(point); window.MouseDown(point, MouseButton.Left); window.MouseUp(point, MouseButton.Left);
+            var group = button.GetVisualAncestors().OfType<Panel>().FirstOrDefault(panel => panel.Children.OfType<Button>().Any(item => item.Classes.Contains("ribbon-group-menu") && item.IsEffectivelyVisible));
+            var compact = group?.Children.OfType<Button>().Single(item => item.Classes.Contains("ribbon-group-menu")) ?? throw new InvalidOperationException("No reachable source ribbon group for " + label);
+            PointerClick(compact); await flush(); button = Find();
         }
+        button.BringIntoView(); await flush(); return button;
+    }
+
+    private static IEnumerable<Control> AllRibbonControls(Control root)
+    {
+        var pending = new Queue<Control>(); pending.Enqueue(root); var seen = new HashSet<Control>();
+        while (pending.TryDequeue(out var current))
+            foreach (var control in current.GetVisualDescendants().OfType<Control>().Prepend(current))
+            {
+                if (!seen.Add(control)) continue; yield return control;
+                if (control is Button { Flyout: Flyout { Content: Control popup } }) pending.Enqueue(popup);
+            }
+    }
+
+    private static void HideRibbonFlyouts(Control root)
+    { foreach (var button in AllRibbonControls(root).OfType<Button>().ToArray()) button.Flyout?.Hide(); }
+
+    private static void PointerClick(Control control)
+    {
+        if (!control.IsEffectivelyVisible || !control.IsEffectivelyEnabled || control.Bounds.Width <= 0 || control.Bounds.Height <= 0) throw new InvalidOperationException("Unavailable Markdown control: " + control.Name);
+        var top = TopLevel.GetTopLevel(control) ?? throw new InvalidOperationException("Detached Markdown control: " + control.Name);
+        var point = control.TranslatePoint(new Point(Math.Min(70, control.Bounds.Width / 2), control.Bounds.Height / 2), top) ?? throw new InvalidOperationException("Unarranged Markdown control: " + control.Name);
+        top.MouseMove(point); top.MouseDown(point, MouseButton.Left); top.MouseUp(point, MouseButton.Left);
     }
 
     private static void Click(SourceDocumentView view, string name)

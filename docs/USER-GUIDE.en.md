@@ -197,6 +197,7 @@ The native main window provides the following application shortcuts. Controls ke
 | Ctrl+S | Save the selected document |
 | Ctrl+, | Open Settings in the main content panel |
 | F1 | Open User Guide |
+| Ctrl+F1 | Collapse or expand the current editor ribbon |
 | Enter or Ctrl+Enter in the composer | Send the current message |
 | Shift+Enter in the composer | Insert a new line |
 | Esc in the composer | Stop the current conversation’s running task |
@@ -586,6 +587,8 @@ Use the separate search field to find items in the current location. Clear the q
 
 The Details table shows individual source checkboxes, Name, Index status, Analysis readiness, Modified, Type and Size. Index and Analysis reflect actual index/dataset checks; hover for warnings. Name/date/type/size headings sort the rows. Single-click a supported file to open its editor and File chat; double-click a folder to navigate. Ctrl/Shift-click selects for file operations. Checkboxes only choose sources for the next workspace message and do not open files. Large icons also retains source selection. Optional file Details/Preview remains separate from the right chat sidebar.
 
+The small square checkboxes select chat sources, with a larger click target around each square. File selection for rename/copy/move remains separate. The Index column uses the same **library** status glyph as Knowledge and retains warning indicators; hover to read the actual status. On Windows, file-type icons come from the operating system's file associations and load in the background. A paper/type-badge icon appears while loading or when an association is unavailable, and is also used on other platforms.
+
 An item's context menu contains its available actions, including open, open location, favorites, copying its path, and file operations. **Open file location** uses the operating system. Favorites is Nawa's saved collection. Nawa chat attachment selection is separate from the row selected for a file operation. Audio/video files open in an appropriate external application; supported raster images also have a native read-only viewer.
 
 <a id="file-ops-section-2"></a>
@@ -736,7 +739,9 @@ Under **Combine datasets**, select compatible reviewed datasets for a union, or 
 
 ## Word documents
 
-Nawa opens Word documents in a native, paginated editor. Type directly on the page, select text, and use the **Home**, **Insert**, **Design**, **Layout**, **References**, **Mailings**, **Review**, **View** and **Table** tabs above it. The arrow at the right collapses or expands the ribbon groups. The document toolbar contains Save, Save as, Undo, Redo, Print, Convert and File chat. All edits stay in the document session until saved.
+Nawa opens Word documents in a native, paginated editor. Type directly on the page and use the **Home**, **Insert**, **Draw**, **Design**, **Layout**, **References**, **Mailings**, **Review**, **View** and contextual **Table** tabs. The Office-style ribbon has one row of tabs and compact labeled command groups. At narrow widths, a group opens from its labeled dropdown; tab headers scroll instead of wrapping. Use the ribbon arrow or **Ctrl+F1** to collapse or expand the command band. All edits stay in the document session until saved.
+
+The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print** around the document title. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Convert and File chat also have direct controls when space permits; Print and Convert remain available in File at narrow widths.
 
 <a id="docs-section-1"></a>
 
@@ -748,15 +753,15 @@ Open DOCX, DOCM, DOTX, or DOTM from Files or Ctrl+O. Create a document through *
 
 ### Write and format
 
-Place the caret on the page and type. Select text before applying font family, size, bold, italic, underline, strikethrough, subscript or superscript. **Text color / highlight** accepts a hex color. The style selector offers Normal, Title, Heading 1–6 and Quote; a missing built-in style is created when applied. Home also provides bullets, numbering, indentation, alignment and paragraph spacing. Use Cut, Copy and Paste, or your platform's clipboard shortcuts. Text pasted from another application is accepted as plain text; copying within the editor can retain its local rich selection.
+Place the caret on the page and type. Select text before applying font family, size, bold, italic, underline, strikethrough, subscript or superscript. **Text color** and **Highlight** open swatch palettes with a custom hex-color field. The style gallery previews Normal and headings; **More styles** includes Title, Heading 1–6, Quote and available document styles; a missing built-in style is created when applied. Home also provides bullets, numbering, indentation, alignment and paragraph spacing. Use Cut, Copy and Paste, or your platform's clipboard shortcuts. Text pasted from another application is accepted as plain text; copying within the editor can retain its local rich selection.
 
-**Undo typing** and **Redo typing** undo local editor changes. The document-level Undo and Redo controls operate on applied session revisions. Saving or starting File chat first captures the current editor content; you do not need to retype a draft into another panel.
+**Review → History → Undo typing / Redo typing** undo local editor changes. The document-level Undo and Redo controls operate on applied session revisions. Saving or starting File chat first captures the current editor content; you do not need to retype a draft into another panel.
 
 <a id="docs-section-3"></a>
 
 ### Insert content
 
-In **Insert**, choose Table and enter its row and column count, or choose Picture and select a local image. Images are bounded to 16 MB and 40 million pixels. GIF, WebP, TIFF, and other accepted raster images are normalized when necessary for Word compatibility. Link accepts HTTP, HTTPS, or email addresses. Page break, Page number, Header, and Footer are in the same tab; Header and Footer open a text field and an Apply action.
+In **Insert**, choose Table and select a size from the grid palette or enter its row and column count, or choose Picture and select a local image. Images are bounded to 16 MB and 40 million pixels. GIF, WebP, TIFF, and other accepted raster images are normalized when necessary for Word compatibility. Link accepts HTTP, HTTPS, or email addresses. Page break, Page number, Header, and Footer are in the same tab; Header and Footer open a text field and an Apply action.
 
 Select a table cell before using **Table** to insert or delete rows and columns, merge or split cells, fit the contents, or repeat header rows. A command that needs a selection reports that requirement instead of modifying an unrelated object.
 
@@ -772,7 +777,7 @@ In **Sources / citation**, add a source tag, type, author, title, year, publishe
 
 ### Page layout and output
 
-**Layout** controls portrait/landscape, A4/Letter paper, normal/narrow margins, two-column layout, zoom, and Fit page. Export PDF writes a separate paginated PDF using the native document renderer. **Print** or Ctrl+P prepares the current document snapshot, then opens the platform print workflow. On Windows this uses the native print dialog; Linux/macOS use the available CUPS printers. Canceling a print dialog submits no job.
+**Layout** contains dropdowns for portrait/landscape, A4/Letter paper, normal/narrow margins and one/two columns. Zoom and page-fit controls are in **View**. Export PDF writes a separate paginated PDF using the native document renderer. **Print** or Ctrl+P prepares the current document snapshot, then opens the platform print workflow. On Windows this uses the native print dialog; Linux/macOS use the available CUPS printers. Canceling a print dialog submits no job.
 
 The installed fonts affect wrapping and page breaks. Missing fonts use available fallbacks. Check a PDF before sharing when the source contains complex layouts, floating objects, embedded Office content, or specialized typography; this editor is not a guarantee of identical Microsoft Word layout.
 
@@ -802,7 +807,7 @@ Lists are bounded to 16 MB and 10,000 records. Ordinary MERGEFIELD fields and su
 
 ### Find, replace, and review
 
-In **Review**, enter Find and optional Replace with text, then select Find next, Replace, or Replace all. Track changes toggles tracked editing. Accept change/Reject change act on the selected change; Accept all/Reject all resolve the document's changes. Signed or protected documents may open read-only. Nawa does not run embedded VBA macros. Macro-enabled packages require a compatible destination when macro data is present; changing a filename extension is not a safe conversion.
+In **Home → Editing** or **Review → Editing**, open **Find** or **Replace**, enter the search and optional replacement text, then choose Find next, Replace or Replace all. Track changes toggles tracked editing. Accept change/Reject change act on the selected change; Accept all/Reject all resolve the document's changes. Signed or protected documents may open read-only. Nawa does not run embedded VBA macros. Macro-enabled packages require a compatible destination when macro data is present; changing a filename extension is not a safe conversion.
 
 **Review → Comments** lists comments and replies. Select text to add a comment, choose a thread to reply, edit its text, resolve/reopen it or delete it. The operations participate in native Undo and survive save/reopen. Existing tables of contents, figures, field instructions, structured controls and tracked paragraphs are retained by the supported Word bridge; accepting/rejecting changes updates the current model.
 
@@ -810,7 +815,7 @@ In **Review**, enter Find and optional Replace with text, then select Find next,
 
 ### Ask about a selection
 
-Select text and choose **Ask about selection** beside File chat. Expand the captured-selection summary to inspect what will be sent. Selection mode sends that captured content and your current question, with document-wide context, prior conversation and tools excluded. A PDF selection can instead provide text or a bounded image region to a vision-capable model.
+Select text and choose **File → Ask about selection**. Expand the captured-selection summary to inspect what will be sent. Selection mode sends that captured content and your current question, with document-wide context, prior conversation and tools excluded. A PDF selection can instead provide text or a bounded image region to a vision-capable model.
 
 For Word, **Replace selection with this response** applies the chosen answer to the captured range through the native editor and its Undo history. If you edit the document or the session revision changes, capture the selection again before sending or replacing. This prevents a response from silently replacing a different passage. Ordinary File chat remains available for reviewed whole-document work.
 
@@ -862,7 +867,9 @@ Turn off Track changes before drawing. A page containing only a table needs a bo
 
 ## Spreadsheets
 
-Nawa's spreadsheet editor is a native C# grid with formula calculation, formatting, data tools, charts and pivot tables. Its native ribbon groups commands under **Home**, **Insert**, **Page Layout**, **Formulas**, **Data** and **View**. Home contains clipboard, formatting and cell tools; View contains worksheet management, zoom and freezing. The formula bar and cell address stay above the grid; worksheet tabs stay below it. The ribbon can be collapsed, and its active tab is retained while the grid updates.
+Nawa's spreadsheet editor is a native C# grid with formula calculation, formatting, data tools, charts and pivot tables. Its Office-style ribbon groups commands under **Home**, **Insert**, **Page Layout**, **Formulas**, **Data** and **View**. Home contains clipboard, formatting and cell tools; View contains worksheet management, zoom and freezing. The formula bar and cell address stay above the grid; worksheet tabs stay below it. Compact labeled groups open as dropdowns when space is limited, and the single tab row scrolls horizontally. Use the ribbon arrow or **Ctrl+F1** to collapse or expand the command band. The active tab is retained while the grid updates.
+
+The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print** around the document title. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Convert and File chat also have direct controls when space permits; Print and Convert remain available in File at narrow widths.
 
 <a id="sheets-section-1"></a>
 
@@ -964,7 +971,9 @@ Calculation is bounded to one million stored cells, cell-edit batches to 10,000 
 
 ## Presentations
 
-The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. The document toolbar handles Save, Save as, Undo, Redo, Print, Convert and File chat. Its collapsible native ribbon groups actions under **Home**, **Insert**, **Draw**, **Design**, **Transitions**, **Animations**, **Slide Show**, **Review** and **View**. Home manages slides and selected objects; Insert includes the DrawingML shape gallery, tables, pictures, charts and media. Review opens presentation-wide replacement and speaker notes. View exports a current PDF or the selected slide as PNG, checking document/draft freshness before writing.
+The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. Its Office-style ribbon groups actions under **Home**, **Insert**, **Draw**, **Design**, **Transitions**, **Animations**, **Slide Show**, **Review** and **View**. Home manages slides and selected objects; Insert includes the DrawingML shape gallery, tables, pictures, charts and media. Review opens presentation-wide replacement and speaker notes. View exports a current PDF or the selected slide as PNG, checking document/draft freshness before writing. The compact command groups open as labeled dropdowns when space is limited; tab headers stay on one scrolling row. Collapse or expand the command band with the arrow or **Ctrl+F1**.
+
+The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print** around the document title. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Convert and File chat also have direct controls when space permits; Print and Convert remain available in File at narrow widths.
 
 <a id="slides-section-1"></a>
 
@@ -1152,6 +1161,8 @@ Files and results are limited to 64 MB; merge, page-count, image and OCR budgets
 
 Nawa edits the actual Markdown text and renders it with a native .NET preview. Headings, lists, tables, links, code highlighting, supported Mermaid diagrams, SVG images and mathematical notation are rendered without a browser page or JavaScript runtime.
 
+Choose **Source**, **Preview**, **Split** or **Formatted** from **View → Document mode** in the ribbon. Home also provides Source, Preview and Split. These are mode buttons inside the compact ribbon; there is no second mode-tab row. Narrow groups open as dropdowns, and **Ctrl+F1** collapses or expands the command band. Save/Undo/Redo/Print stay in quick access; **File** contains Save as and the other document actions. Formatted mode retains its explicit Apply/Discard step.
+
 <a id="markdown-section-1"></a>
 
 ### Open, create and save
@@ -1259,6 +1270,8 @@ Scanning is bounded to 400 Markdown files, 10,000 directory entries, 16 MiB of t
 ## HTML: source, confined preview and PDF
 
 Nawa edits the actual source of `.html` and `.htm` files. Source editing is native C#. The optional live HTML preview uses the operating system web component, with document scripts and remote requests disabled by default.
+
+Choose **Source**, **Preview**, **Split** or **Formatted** from **View → Document mode** in the ribbon. Home also provides Source, Preview and Split. These are mode buttons inside the compact ribbon; there is no second mode-tab row. Narrow groups open as dropdowns, and **Ctrl+F1** collapses or expands the command band. Save/Undo/Redo/Print stay in quick access; **File** contains Save as and the other document actions. Formatted mode retains its explicit Apply/Discard step.
 
 <a id="html-section-1"></a>
 

@@ -4,6 +4,8 @@ using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -39,17 +41,32 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
     private long editingBaseRevision;
     private FormattedDraft? formattedDraft;
     private MarkdownLinksView? linksView;
+    private string? selectedPreviewLink;
+    private Button? openPreviewLink;
 
     public SourceDocumentView(DocumentTabViewModel model)
     {
         vm = model;
+        // The ribbon owns view commands. The content selector deliberately has no second
+        // row of large tab headings underneath it.
+        tabs.Template = new FuncControlTemplate<TabControl>((control, scope) =>
+        {
+            // There is no ItemsPresenter/header generator in this template. Bind the
+            // selected TabItem directly instead of TabControl.SelectedContent, whose
+            // default presenter bookkeeping depends on generated header containers.
+            var presenter = new ContentPresenter { Name = "NawaSourceModeContent", HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
+            scope.Register(presenter.Name, presenter);
+            presenter.Bind(ContentPresenter.ContentProperty, new Binding("SelectedItem.Content") { Source = control });
+            return presenter;
+        });
         tabs.Items.Add(new TabItem { Header = L("Source", "ソース", "المصدر"), Content = Source() });
         tabs.Items.Add(new TabItem { Header = L("Preview", "プレビュー", "معاينة"), Content = new ContentControl() });
         tabs.Items.Add(new TabItem { Header = L("Split", "分割", "تقسيم"), Content = new ContentControl() });
         tabs.Items.Add(new TabItem { Header = L("Formatted", "書式付き", "منسّق"), Content = new ContentControl() });
         if (vm.Kind == "markdown") tabs.Items.Add(new TabItem { Header = L("Links", "リンク", "الروابط"), Name = "NawaSourceLinksTab", Content = new ContentControl() });
         tabs.SelectionChanged += (_, args) => { if (args.Source == tabs) ActivateTab(); };
-        var root = new Grid { RowDefinitions = new("Auto,*") }; root.Children.Add(SourceRibbon()); Grid.SetRow(tabs, 1); root.Children.Add(tabs); Content = root;
+        tabs.SelectedIndex = 0;
+        var root = new Grid { RowDefinitions = new("Auto,*"), MinWidth = 0, MinHeight = 0 }; root.Children.Add(SourceRibbon()); Grid.SetRow(tabs, 1); root.Children.Add(tabs); Content = root;
         AttachedToVisualTree += (_, _) =>
         {
             if (disposed) return;
@@ -63,13 +80,15 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
     private string L(string en, string ja, string ar) => vm.Text.Language switch { "ja" => ja, "ar" => ar, _ => en };
     private TextBox Source(bool readOnly = false)
     {
-        var box = new TextBox { Name = readOnly ? "NawaSourceReadOnly" : "NawaSourceEditor", AcceptsReturn = true, AcceptsTab = true, IsReadOnly = readOnly || !vm.CanSave, TextWrapping = TextWrapping.NoWrap, FontFamily = FontFamily.Parse("Cascadia Code,Consolas,DejaVu Sans Mono,monospace"), FontSize = 14 };
+        // Ribbon commands and their flyouts take focus while operating on this range.
+        var box = new TextBox { Name = readOnly ? "NawaSourceReadOnly" : "NawaSourceEditor", AcceptsReturn = true, AcceptsTab = true, ClearSelectionOnLostFocus = false, IsReadOnly = readOnly || !vm.CanSave, TextWrapping = TextWrapping.NoWrap, FontFamily = FontFamily.Parse("Cascadia Code,Consolas,DejaVu Sans Mono,monospace"), FontSize = 14 };
         box.Bind(TextBox.TextProperty, new Binding(nameof(vm.Content)) { Source = vm, Mode = readOnly ? BindingMode.OneWay : BindingMode.TwoWay });
         if (!readOnly) sourceEditors.Add(box);
         return box;
     }
     private void ActivateTab()
     {
+        RefreshSourceModeButtons();
         if (tabs.SelectedItem is not TabItem { Content: ContentControl host }) return;
         if (host.Content is null)
         {
@@ -87,30 +106,23 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
     }
     private Control Preview()
     {
-        var root = new Grid { RowDefinitions = new("Auto,Auto,*") };
-        var remoteCheck = new CheckBox { Content = L("Load remote content", "外部コンテンツを読み込む", "تحميل المحتوى البعيد"), IsChecked = remote };
-        remoteControls.Add(remoteCheck); remoteCheck.IsCheckedChanged += (_, _) => ChangeOptions(remoteCheck.IsChecked == true, scripts);
-        var actions = NativeUi.Wrap(remoteCheck);
-        var description = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new(6, 4, 6, 8), FontSize = 12 };
-        description.Classes.Add("muted"); Grid.SetRow(description, 1); root.Children.Add(description);
+        var root = new Grid { MinWidth = 0, MinHeight = 0 };
         if (vm.Kind == "markdown")
         {
             var preview = new MarkdownPresenter { FollowLinkCommand = vm.OpenLink, DocumentBaseUri = DocumentUri(), AllowRemoteImages = remote };
             markdownPreviews.Add(preview); preview.Bind(MarkdownPresenter.TextProperty, new Binding(nameof(vm.Content)) { Source = vm });
-            var scroll = new ScrollViewer { Content = preview, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled }; Grid.SetRow(scroll, 2); root.Children.Add(scroll);
-            description.Text = L("PDF preserves the native preview with selectable text and vector drawing. Diagrams, math and embedded images retain their displayed appearance.", "PDF はネイティブの表示を選択可能な文字とベクター描画で保持します。図、数式、埋め込み画像も表示どおりに出力します。", "يحفظ PDF المعاينة الأصلية بنص قابل للتحديد ورسومات متجهة، وتحتفظ المخططات والمعادلات والصور المضمنة بمظهرها المعروض.");
+            var scroll = new ScrollViewer { Content = preview, Padding = new(18, 12), VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled }; root.Children.Add(scroll);
         }
         else
         {
-            description.Text = L("Scripts and remote requests are off by default. Local assets must stay inside this file’s folder; preview size is limited to 2 MB with assets.", "スクリプトと外部通信は初期状態では無効です。ローカル素材はこのファイルのフォルダー内に限定され、素材込みのプレビュー上限は 2 MB です。", "تكون النصوص البرمجية والطلبات البعيدة معطّلة افتراضيًا. يجب أن تبقى الأصول المحلية داخل مجلد الملف؛ وحدّ المعاينة مع الأصول هو 2 ميجابايت.");
-            var scriptCheck = new CheckBox { Content = L("Run document scripts", "文書のスクリプトを実行", "تشغيل نصوص المستند البرمجية"), IsChecked = scripts };
-            scriptControls.Add(scriptCheck); actions.Children.Add(scriptCheck); scriptCheck.IsCheckedChanged += (_, _) => ChangeOptions(remote, scriptCheck.IsChecked == true);
             var frame = new Grid(); var web = new NativeWebView(); var error = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new(20), IsVisible = false };
             var state = new WebPreview(web, error); webViews.Add(state);
-            string? pendingLink = null;
-            var openLink = Button(L("Open selected link", "選択したリンクを開く", "فتح الرابط المحدد"), () => { if (pendingLink is not null && vm.OpenLink.CanExecute(pendingLink)) vm.OpenLink.Execute(pendingLink); return Task.CompletedTask; });
-            openLink.IsEnabled = false; actions.Children.Add(openLink);
-            void SelectLink(Uri? url) { if (url?.Scheme is not ("http" or "https" or "mailto")) return; pendingLink = url.ToString(); openLink.IsEnabled = true; ToolTip.SetTip(openLink, pendingLink); }
+            void SelectLink(Uri? url)
+            {
+                if (url?.Scheme is not ("http" or "https" or "mailto")) return;
+                selectedPreviewLink = url.ToString();
+                if (openPreviewLink is not null) { openPreviewLink.IsEnabled = true; ToolTip.SetTip(openPreviewLink, selectedPreviewLink); }
+            }
             web.NavigationStarted += (_, args) =>
             {
                 var url = args.Request;
@@ -128,10 +140,9 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
                 { error.Text = L("HTML preview needs the operating system web component (WebView2 on Windows, WebKitGTK on Linux). ", "HTML プレビューには OS の Web コンポーネント（Windows は WebView2、Linux は WebKitGTK）が必要です。", "تحتاج معاينة HTML إلى مكوّن الويب للنظام (WebView2 على Windows وWebKitGTK على Linux). ") + info.UnavailableReason; web.IsVisible = false; error.IsVisible = true; }
             };
             web.AttachedToVisualTree += (_, _) => Dispatcher.UIThread.Post(() => { if (!disposed && !exporting && TopLevel.GetTopLevel(web) is not null) NavigateCurrent(state); }, DispatcherPriority.Background);
-            frame.Children.Add(web); frame.Children.Add(error); Grid.SetRow(frame, 2); root.Children.Add(frame);
+            frame.Children.Add(web); frame.Children.Add(error); root.Children.Add(frame);
         }
-        actions.Children.Add(Button(L("Export PDF", "PDF に出力", "تصدير PDF"), ExportPdfAsync));
-        root.Children.Add(actions); return root;
+        return root;
     }
 
     private async Task ExportPdfAsync()

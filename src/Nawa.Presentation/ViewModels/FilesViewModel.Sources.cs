@@ -121,13 +121,14 @@ public sealed class FileSourceState(FileItem item, Nawa.Presentation.Localizatio
     public bool IsIncluded { get => _included; set { if (Set(ref _included, value)) selected(this, value); } }
     public string SearchStatus => _search;
     public string AnalysisStatus => _analysis;
-    public string SearchIcon => _search is "changed" or "failed" or "unavailable" || _searchDetail.Length > 0 ? "warning" : _search == "indexed" ? "library" : "search";
+    public string SearchIcon => _search == "indexed" ? "library" : _search is "changed" or "failed" or "unavailable" or "needs-refresh" || _searchDetail.Length > 0 ? "warning" : _search == "indexing" ? "history" : "search";
+    public bool HasIndexAdvisory => _search == "indexed" && _searchDetail.Length > 0;
     public string SearchLabel => item.IsDirectory ? "" : Label(_search);
     public string AnalysisLabel => item.IsDirectory || !CanAnalyze ? "—" : Label(_analysis);
     public string SearchDetail => SearchLabel + (_searchDetail.Length > 0 ? "\n" + _searchDetail : "");
     public string AnalysisDetail => AnalysisLabel + (_analysisDetail.Length > 0 ? "\n" + _analysisDetail : "");
     public void UpdateIncluded(bool value) => Set(ref _included, value, nameof(IsIncluded));
-    public void SetSearch(string state, string detail) { _search = state; _searchDetail = detail; Raise(nameof(SearchStatus)); Raise(nameof(SearchIcon)); RefreshLabels(); }
+    public void SetSearch(string state, string detail) { _search = state; _searchDetail = detail; Raise(nameof(SearchStatus)); Raise(nameof(SearchIcon)); Raise(nameof(HasIndexAdvisory)); RefreshLabels(); }
     public void SetAnalysis(string state, string detail) { _analysis = state; _analysisDetail = detail; Raise(nameof(AnalysisStatus)); RefreshLabels(); }
     public void RefreshLabels() { Raise(nameof(SearchLabel)); Raise(nameof(AnalysisLabel)); Raise(nameof(SearchDetail)); Raise(nameof(AnalysisDetail)); }
     private string Label(string status) => text[status switch

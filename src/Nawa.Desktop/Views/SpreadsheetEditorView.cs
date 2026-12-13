@@ -30,7 +30,7 @@ public sealed class SpreadsheetEditorView : UserControl, IPdfDocumentEditor
         AttachedToVisualTree += (_, _) => { if (attached) return; attached = true; vm.PropertyChanged += Changed; vm.Text.Changed += Queue; Queue(); };
         DetachedFromVisualTree += (_, _) => { attached = false; vm.PropertyChanged -= Changed; vm.Text.Changed -= Queue; };
     }
-    private void Changed(object? sender, PropertyChangedEventArgs args) { if (args.PropertyName is nameof(DocumentTabViewModel.Structure) or nameof(DocumentTabViewModel.SelectedWorksheet)) Queue(); }
+    private void Changed(object? sender, PropertyChangedEventArgs args) { if (args.PropertyName is nameof(DocumentTabViewModel.Structure) or nameof(DocumentTabViewModel.SelectedWorksheet) or nameof(DocumentTabViewModel.CanSave)) Queue(); }
     private void Queue()
     {
         if (queued) return; queued = true;
@@ -98,7 +98,7 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
         var formulaBar = new Grid { ColumnDefinitions = new("Auto,Auto,*,Auto"), ColumnSpacing = 7 };
         formulaBar.Children.Add(address); var fx = Label("ƒx"); Grid.SetColumn(fx, 1); formulaBar.Children.Add(fx); Grid.SetColumn(formula, 2); formulaBar.Children.Add(formula);
         var apply = Action(L("Apply", "適用", "تطبيق"), Commit); Grid.SetColumn(apply, 3); formulaBar.Children.Add(apply); Grid.SetRow(formulaBar, 1); layout.Children.Add(formulaBar);
-        var viewport = new Grid { RowDefinitions = new("*,Auto"), ColumnDefinitions = new("*,Auto"), ClipToBounds = true };
+        var viewport = new Grid { Name = "NawaSheetCanvasViewport", RowDefinitions = new("*,Auto"), ColumnDefinitions = new("*,Auto"), ClipToBounds = true, FlowDirection = FlowDirection.LeftToRight };
         var vertical = new ScrollBar { Orientation = Orientation.Vertical, Minimum = 1, Maximum = 1048576, SmallChange = 3, LargeChange = 24, Value = state.FirstRow, Width = 14 };
         var horizontal = new ScrollBar { Orientation = Orientation.Horizontal, Minimum = 1, Maximum = 16384, SmallChange = 1, LargeChange = 10, Value = state.FirstColumn, Height = 14 };
         vertical.ValueChanged += (_, _) => { state.FirstRow = (int)vertical.Value; grid.InvalidateVisual(); };
@@ -120,30 +120,13 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
     private Button Menu(string title, Func<Control> content)
     {
         var button = new Button { Content = title, MinHeight = 30, Padding = new(9, 5) }; button.Classes.Add("quiet"); AutomationProperties.SetName(button, title);
+        button.Classes.Add("ribbon-dropdown");
         button.Click += (_, _) => { var panel = new ScrollViewer { Content = content(), MaxHeight = 600, MaxWidth = 560, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled }; button.Flyout = new Flyout { Content = panel, Placement = PlacementMode.Bottom }; button.Flyout.ShowAt(button); }; return button;
     }
     private async Task Guard(Func<Task> action) { try { await action(); } catch (Exception error) { vm.ReportError(error); } }
     private async Task Commit() { if (vm.HasLocalDraft) await vm.ApplyDraftsAsync(); }
-    private async Task Run(string operation, JsonObject args) { args["sheetId"] ??= selected.Id; await Commit(); await vm.ExecuteAsync(operation, args); }
+    private async Task Run(string operation, JsonObject args) { if (formula.IsReadOnly || !vm.CanSave || vm.IsClosing) throw new InvalidOperationException(vm.Text["readOnly"]); args["sheetId"] ??= selected.Id; await Commit(); await vm.ExecuteAsync(operation, args); }
     private Task Format(JsonObject format) => Run("format_cells", new() { ["range"] = grid.Selection, ["format"] = format });
-    private Control Toolbar()
-    {
-        var bold = Action("B", () => Format(new() { ["bold"] = !Flag(grid.CellStyle, "bold") })); bold.FontWeight = FontWeight.Bold; ToolTip.SetTip(bold, L("Bold · Ctrl+B", "太字 · Ctrl+B", "عريض · Ctrl+B"));
-        var italic = Action("I", () => Format(new() { ["italic"] = !Flag(grid.CellStyle, "italic") })); italic.FontStyle = FontStyle.Italic; ToolTip.SetTip(italic, L("Italic · Ctrl+I", "斜体 · Ctrl+I", "مائل · Ctrl+I"));
-        var formats = new ComboBox { ItemsSource = new[] { L("General", "標準", "عام"), L("Number", "数値", "رقم"), L("Currency", "通貨", "عملة"), L("Percentage", "パーセント", "نسبة مئوية"), L("Date", "日付", "تاريخ"), L("Text", "文字列", "نص") }, SelectedIndex = 0, Width = 125, MinHeight = 30 };
-        formats.SelectionChanged += async (_, _) => { if (formats.SelectedIndex >= 0) await Guard(() => Format(new() { ["numberFormat"] = new[] { "General", "#,##0.00", "$#,##0.00", "0.00%", "yyyy-mm-dd", "@" }[formats.SelectedIndex] })); };
-        return NativeRibbon.Create("NawaSheetsRibbon", L("Collapse / expand ribbon", "リボンを折りたたむ／展開", "طي الشريط أو توسيعه"), RibbonStates.GetOrCreateValue(vm),
-            NativeRibbon.Tab(L("Home", "ホーム", "الصفحة الرئيسية"),
-                NativeRibbon.Group(L("Clipboard", "クリップボード", "الحافظة"), ViewAction(L("Copy", "コピー", "نسخ"), () => Clipboard(Key.C)), Action(L("Cut", "切り取り", "قص"), () => Clipboard(Key.X)), Action(L("Paste", "貼り付け", "لصق"), () => Clipboard(Key.V))),
-                NativeRibbon.Group(L("Font and number", "フォントと表示形式", "الخط والأرقام"), bold, italic, formats, Menu(L("Format cells", "セルの書式設定", "تنسيق الخلايا"), FormatMenu)),
-                NativeRibbon.Group(L("Alignment", "配置", "المحاذاة"), Action(L("Left", "左揃え", "يسار"), () => Format(new() { ["horizontalAlignment"] = "left" })), Action(L("Center", "中央揃え", "وسط"), () => Format(new() { ["horizontalAlignment"] = "center" })), Action(L("Right", "右揃え", "يمين"), () => Format(new() { ["horizontalAlignment"] = "right" })), Action(L("Wrap text", "折り返す", "التفاف النص"), () => Format(new() { ["wrapText"] = !Flag(grid.CellStyle, "wrapText") }))),
-                NativeRibbon.Group(L("Cells", "セル", "الخلايا"), Menu(L("Insert / delete / resize", "挿入／削除／サイズ", "إدراج وحذف وحجم"), SheetMenu), Action(L("Clear contents", "内容をクリア", "مسح المحتوى"), () => Run("clear_cells", new() { ["range"] = grid.Selection })))),
-            NativeRibbon.Tab(L("Insert", "挿入", "إدراج"), NativeRibbon.Group(L("Tables and illustrations", "表と図", "الجداول والرسومات"), Menu(L("Insert", "挿入", "إدراج"), InsertMenu), Menu(L("Chart", "グラフ", "مخطط"), ChartMenu), Menu(L("Pivot table", "ピボットテーブル", "جدول محوري"), PivotMenu))),
-            NativeRibbon.Tab(L("Page Layout", "ページレイアウト", "تخطيط الصفحة"), NativeRibbon.Group(L("Page setup", "ページ設定", "إعداد الصفحة"), Menu(L("Paper / margins / print area", "用紙／余白／印刷範囲", "الورق والهوامش ومنطقة الطباعة"), PageLayoutMenu), ViewAction(L("Export PDF", "PDF を出力", "تصدير PDF"), ExportPdf))),
-            NativeRibbon.Tab(L("Formulas", "数式", "صيغ"), NativeRibbon.Group(L("Calculation", "計算", "الحساب"), Action(L("Recalculate workbook", "ブックを再計算", "إعادة حساب المصنف"), () => Run("recalculate", new())), Menu(L("Array formulas", "配列数式", "صيغ المصفوفة"), ArrayFormulaMenu)), NativeRibbon.Group(L("Defined names and auditing", "名前と検証", "الأسماء والتدقيق"), Menu(L("Named ranges", "名前付き範囲", "نطاقات مسماة"), NamedRangeMenu), Menu(L("Trace precedents / dependents", "参照元／参照先を追跡", "تتبع السوابق والتوابع"), TraceMenu))),
-            NativeRibbon.Tab(L("Data", "データ", "بيانات"), NativeRibbon.Group(L("Sort and filter", "並べ替えとフィルター", "الفرز والتصفية"), Menu(L("Sort / filter", "並べ替え／フィルター", "فرز وتصفية"), DataMenu)), NativeRibbon.Group(L("Data tools", "データツール", "أدوات البيانات"), Menu(L("Clean and transform", "整理と変換", "تنظيف وتحويل"), ExtraDataTools), Menu(L("Validation", "入力規則", "التحقق"), ValidationMenu), Menu(L("Goal Seek", "ゴールシーク", "البحث عن الهدف"), GoalSeekMenu))),
-            NativeRibbon.Tab(L("View", "表示", "عرض"), NativeRibbon.Group(L("Window and zoom", "ウィンドウとズーム", "النافذة والتكبير"), Menu(L("Zoom / freeze panes", "ズーム／枠の固定", "تكبير وتثبيت الأجزاء"), ViewMenu)), NativeRibbon.Group(L("Worksheet", "ワークシート", "ورقة العمل"), Menu(L("Manage sheets", "シートを管理", "إدارة الأوراق"), SheetMenu))));
-    }
     private Control FormatMenu()
     {
         var font = new TextBox { Text = S(grid.CellStyle, "fontFamily", "Calibri"), Width = 180 };
@@ -278,6 +261,7 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
     private void SelectionChanged()
     {
         updatingFormula = true; address.Text = grid.Selection; formula.Text = grid.Raw(grid.Address); editOriginal = formula.Text ?? ""; updatingFormula = false;
+        RefreshRibbonSelection();
         var values = grid.CellsInSelection().ToArray();
         var numbers = values.Select(cell => double.TryParse(cell.IsChanged ? cell.Text : cell.Data["value"]?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var n) ? n : double.NaN).Where(double.IsFinite).ToArray();
         status.Text = grid.CalculationError ?? (L("Count", "個数", "العدد") + ": " + values.Count(v => v.Text.Length > 0) + (numbers.Length > 0 ? "  ·  " + L("Sum", "合計", "المجموع") + ": " + numbers.Sum().ToString("G10", CultureInfo.CurrentCulture) + "  ·  " + L("Average", "平均", "المتوسط") + ": " + numbers.Average().ToString("G10", CultureInfo.CurrentCulture) : ""));

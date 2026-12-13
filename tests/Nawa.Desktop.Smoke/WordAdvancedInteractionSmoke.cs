@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
@@ -42,8 +43,8 @@ public static class WordAdvancedInteractionSmoke
         check(staleDraft, "Undo does not revive an obsolete captured Word draft token");
 
         SelectTab("Review"); await flush();
-        var comments = Button(view, "Comments"); comments.Flyout!.ShowAt(comments); await flush();
-        var commentPanel = (Control)((Flyout)comments.Flyout).Content!;
+        var comments = await OpenRibbonMenu("Comments");
+        var commentPanel = (Control)((Flyout)comments.Flyout!).Content!;
         var commentText = commentPanel.GetVisualDescendants().OfType<TextBox>().Single(box => box.AcceptsReturn && box.MaxLength == 64_000); commentText.Text = "Native comment 日本語 العربية";
         Click(Button(commentPanel, "Add to selection")); await flush();
         Console.WriteLine("WORD COMMENT DIAGNOSTIC count=" + host.Document.Comments.Count + " dirty=" + vm.HasLocalDraft + " input=" + commentText.Text + " error=" + (window.DataContext as ShellViewModel)?.Error + " stored=" + string.Join(" | ", host.Document.Comments.Values.Select(NativeWordEditingActions.CommentText)));
@@ -52,8 +53,8 @@ public static class WordAdvancedInteractionSmoke
         check(host.Document.Comments.Count == 0, "A comment created through the native dialog is undoable");
 
         SelectTab("Insert"); await flush();
-        var equations = Button(view, "Equation"); equations.Flyout!.ShowAt(equations); await flush();
-        Click(Button((Control)((Flyout)equations.Flyout).Content!, "Insert equation")); await flush();
+        var equations = await OpenRibbonMenu("Equation");
+        Click(Button((Control)((Flyout)equations.Flyout!).Content!, "Insert equation")); await flush();
         var equationWindow = window.OwnedWindows.First(owned => owned.Title == "Equation editor");
         var builder = equationWindow.GetVisualDescendants().OfType<NativeEquationEditor>().First();
         Click(builder.GetVisualDescendants().OfType<Button>().First(button => button.Name == "AddFractionButton")); await flush();
@@ -63,8 +64,8 @@ public static class WordAdvancedInteractionSmoke
         editor.Focus(); Press(Key.Z, RawInputModifiers.Control, PhysicalKey.Z); await flush();
         check(NativeWordEditingActions.Equations(host.Document).Count == 0, "Applying an equation remains one native undo operation");
 
-        var controls = Button(view, "Content controls"); controls.Flyout!.ShowAt(controls); await flush();
-        var panel = (Control)((Flyout)controls.Flyout).Content!;
+        var controls = await OpenRibbonMenu("Content controls");
+        var panel = (Control)((Flyout)controls.Flyout!).Content!;
         var choices = panel.GetVisualDescendants().OfType<ComboBox>().ToArray(); choices[1].SelectedIndex = 1;
         panel.GetVisualDescendants().OfType<TextBox>().First(box => box.PlaceholderText == "Title").Text = "Native checkbox 日本語";
         panel.GetVisualDescendants().OfType<TextBox>().First(box => box.PlaceholderText == "Initial text / selected value").Text = "Approved";
@@ -76,15 +77,52 @@ public static class WordAdvancedInteractionSmoke
         var reopened = NativeWordDocumentCodec.Load(await vm.ReadBytesAsync());
         check(NativeWordEditingActions.ContentControls(reopened).Single().DataType == ContentControlDataType.CheckBox, "The actual DOCX file reopens with the newly authored content control");
         SelectTab("Mailings"); await flush();
-        check(new[] { "Choose recipients", "Review recipients", "Insert merge field", "Preview records", "Merge to one DOCX", "One DOCX per record" }.All(label => Button(view, label).IsVisible), "The Word Mailings tab exposes the recipient, preview and real output workflows together");
+        foreach (var label in new[] { "Choose recipients", "Review recipients", "Insert merge field", "Preview records", "Merge to one DOCX", "One DOCX per record" })
+            check((await RevealRibbonButton(label)).IsEffectivelyVisible, "The Word Mailings ribbon exposes its actual action through the adaptive group: " + label);
+        HideFlyouts(view); await flush();
         using (var bitmap = new RenderTargetBitmap(new PixelSize((int)window.Bounds.Width, (int)window.Bounds.Height), new Vector(96, 96)))
         { bitmap.Render(window); await using var saved = File.Create(Path.Combine(output, "word-native-mailings.png")); bitmap.Save(saved, PngBitmapEncoderOptions.Default); }
         SelectTab("Home"); await flush();
 
-        void SelectTab(string title) => tabs.SelectedItem = tabs.Items.OfType<TabItem>().First(item => item.Header?.ToString() == title);
+        async Task<Button> RevealRibbonButton(string label)
+        {
+            // Dismiss the prior group before opening another: native light-dismiss
+            // consumes the first outside click instead of activating its target.
+            HideFlyouts(view); await flush();
+            var button = Button(view, label);
+            if (button.IsEffectivelyVisible && button.Bounds.Width > 0) return button;
+            var group = button.GetVisualAncestors().OfType<Panel>().FirstOrDefault(parent => parent.Children.OfType<Button>().Any(item => item.Classes.Contains("ribbon-group-menu") && item.IsEffectivelyVisible));
+            var compact = group?.Children.OfType<Button>().Single(item => item.Classes.Contains("ribbon-group-menu")) ?? throw new InvalidOperationException("No reachable adaptive Word group for " + label);
+            PointerClick(compact); await flush(); return Button(view, label);
+        }
+        async Task<Button> OpenRibbonMenu(string label)
+        {
+            var button = await RevealRibbonButton(label); PointerClick(button); await flush();
+            if (button.Flyout?.IsOpen != true) throw new InvalidOperationException("Native Word menu did not open: " + label);
+            return button;
+        }
+        static void PointerClick(Control control)
+        {
+            var top = TopLevel.GetTopLevel(control) ?? throw new InvalidOperationException("Detached Word action.");
+            if (!control.IsEffectivelyVisible || !control.IsEffectivelyEnabled || control.Bounds.Width <= 0 || control.Bounds.Height <= 0) throw new InvalidOperationException("Unavailable Word pointer action: " + AutomationProperties.GetName(control));
+            var point = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), top) ?? throw new InvalidOperationException("Unarranged Word action.");
+            top.MouseDown(point, MouseButton.Left); top.MouseUp(point, MouseButton.Left);
+        }
+        void SelectTab(string title) { HideFlyouts(view); tabs.SelectedItem = tabs.Items.OfType<TabItem>().First(item => item.Header?.ToString() == title); }
         void Press(Key key, RawInputModifiers modifiers, PhysicalKey physical) { window.KeyPress(key, modifiers, physical, null); window.KeyRelease(key, modifiers, physical, null); }
     }
-    private static Button Button(Control root, string label) => root.GetVisualDescendants().OfType<Button>().First(button => button.Content?.ToString() == label);
+    private static IEnumerable<Control> AllControls(Control root)
+    {
+        var pending = new Queue<Control>(); pending.Enqueue(root); var seen = new HashSet<Control>();
+        while (pending.TryDequeue(out var current))
+            foreach (var control in current.GetVisualDescendants().OfType<Control>().Prepend(current))
+            {
+                if (!seen.Add(control)) continue; yield return control;
+                if (control is Button { Flyout: Flyout { Content: Control popup } }) pending.Enqueue(popup);
+            }
+    }
+    private static Button Button(Control root, string label) => AllControls(root).OfType<Button>().First(button => AutomationProperties.GetName(button) == label || button.Content?.ToString() == label);
+    private static void HideFlyouts(Control root) { foreach (var button in AllControls(root).OfType<Button>().ToArray()) button.Flyout?.Hide(); }
     private static void Click(Button button)
     { if (!button.IsEnabled || !button.IsVisible) throw new InvalidOperationException("Native Word action is unavailable: " + button.Content); button.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent)); }
 }

@@ -9,8 +9,8 @@ The target is the current tabbed Windows 11 arrangement, with the address/search
 | Area | Content and behavior |
 | --- | --- |
 | Title and tabs | Nawa identity, folder/document tabs, New tab, and the native window controls. Folder tabs retain separate navigation state. Document tabs continue to represent actual editable sessions. |
-| Address and search | Back, Forward, Up, Refresh, a breadcrumb/address control, and a separate search field. Breadcrumb ancestors navigate to real folders. Editing the address accepts an absolute local folder path. |
-| Command bar | New, Cut, Copy, Paste, Rename, Copy as path, Delete, Sort, View, and See more. Available commands follow the active page and selected file; unsupported actions are disabled or omitted. |
+| Address and search | Back, Forward, Up, Refresh, a breadcrumb/address control, and a separate search field. Breadcrumb ancestors navigate to real folders. Editing the address accepts an absolute local folder path. This row is hidden while a native document editor is active. |
+| Command bar | New, Cut, Copy, Paste, Rename, Copy as path, Delete, Sort, View, and See more. Available commands follow the active page and selected file. Native document tabs replace this row with their own quick-access strip and ribbon. |
 | Navigation pane | Home, This PC, familiar folders, registered workspace folders, and Nawa's tools. Collapse changes it to a thin icon rail with tooltips; the preference and expanded width are saved. |
 | Content | The file browser, active native document editor, General Agent, Settings, or selected Nawa tool. Switching pages preserves editor sessions and conversation drafts. |
 | Right chat sidebar | Workspace chat beside the browser and File chat beside its editor. Drag the divider to resize it; the width is saved. Hide/Show chat keeps the conversation and source choices. |
@@ -18,7 +18,7 @@ The target is the current tabbed Windows 11 arrangement, with the address/search
 | History | A panel beside navigation that spans the full content height. Rows show a conversation title, a type icon and an ellipsis menu. Metadata is in the tooltip and Details menu. |
 | Status bar | Item count, file-operation selection, next-message source count, and view controls. |
 
-Files have a central browser. Format-specific ribbon controls remain inside each editor; the shared command bar handles file operations. General Agent uses the main content area, while workspace and file conversations use the same conversation component in the right sidebar. Each opened directory, including a subfolder or an unpinned directory, has its own draft and conversation context. Opening a historical folder conversation preserves its saved working directory until you navigate to another folder.
+Files have a central browser. A native document tab has a single 32-pixel quick-access/title strip with Save, Undo, Redo, Print, conversion and chat controls; Print and conversion remain in the File menu when narrow widths hide their shortcut icons. **File** leads the ribbon beside **Home**, and contains New, Open, Save, Save as, Print, Convert/export, chat, format-support and Close actions. The format-specific ribbon has one horizontal tab row and a fixed command band. Secondary groups become compact menus at narrow widths, and remaining horizontal overflow stays scrollable. Ctrl+F1, a tab double-click or the collapse button hides the command band; a collapsed tab can reveal its commands temporarily or be pinned open. Non-ribbon formats keep File in their quick-access strip. General Agent uses the main content area, while workspace and file conversations use the same conversation component in the right sidebar. Each opened directory, including a subfolder or an unpinned directory, has its own draft and conversation context. Opening a historical folder conversation preserves its saved working directory until you navigate to another folder.
 
 ## Folder locations and tabs
 
@@ -33,6 +33,8 @@ Document tabs still use the existing editable sessions. Their modified indicator
 ## File list, sorting, and preview
 
 The **Details** table has an individual source checkbox plus Name, Index, Analysis, Date modified, Type, and Size columns. Search readiness comes from the knowledge service's current source/hash and index configuration checks. Analysis readiness comes from the reviewed dataset catalog and source fingerprint checks. A file extension only identifies supported analytical import formats; it does not make a file ready. Hover a status for extraction warnings or failure details. Select **Index selected sources**, **Review table data**, or **Refresh source status** for the relevant operation.
+
+Details rows use 16-pixel file icons and compact 14-pixel source-checkbox artwork inside a 24-pixel pointer target. A focused source checkbox also responds to Space. Indexed files use the same library glyph as **Knowledge** in the main navigation; an extraction advisory retains that library glyph with a small warning marker and a detailed tooltip. Pending, changed and failed states remain distinct.
 
 A single click opens a supported file in its editor with its independent File chat context. Double-click or Enter opens a folder. Ctrl/Shift-click or the context menu selects an item for file operations without opening it. Source checkboxes only add/remove files for the opened folder conversation's next message; they do not open the file or change the file-operation selection. Source choices survive opening an editor and clear only after the corresponding message is accepted. Empty folders and unsuccessful searches have explicit empty states.
 
@@ -76,12 +78,15 @@ File commands act on the file browser when it owns the context. Text editors and
 | Alt+P / Alt+Shift+P | Toggle the combined Details/Preview pane |
 | Ctrl+, | Open Settings in the main content panel |
 | F1 | Open User guide |
+| Ctrl+S / Ctrl+Shift+S | Save / Save as for the active document |
+| Ctrl+F1 | Collapse or expand the active document ribbon |
+| Space on a source checkbox | Include or remove that file from the next folder-chat message |
 
 Document-specific commands, such as Ctrl+S for Save, remain attached to their existing document workflow.
 
 ## Native style and supported languages
 
-The shell uses native Avalonia grids, controls, popups, focus behavior, and scrolling. It uses compact command buttons, named navigation rows, neutral surfaces, thin separators, restrained corner radii, and focused file selection. Light and dark theme resources define the same layout. New icons are locally authored vector geometry; the build does not depend on extracting Windows shell artwork or downloading Microsoft's icon fonts.
+The shell uses native Avalonia grids, controls, popups, focus behavior, and scrolling. It uses compact command buttons, named navigation rows, neutral surfaces, thin separators, restrained corner radii, and focused file selection. Light and dark theme resources define the same layout. Navigation and command icons use locally authored vector geometry. File-list icons, document tabs and file-history rows request the registered Windows shell file-type icon on Windows, with bounded background COM requests and shared cached results. Requests use file attributes rather than opening documents or extracting thumbnails. The immediate cross-platform fallback is an authored paper/type glyph; the native icon replaces it when available. Knowledge index status deliberately uses the existing sidebar library glyph.
 
 On Windows, the font preference is the installed Segoe UI family, including Segoe UI Variable where available. Japanese/Arabic fallback families and the bundled Inter fallback keep other hosts usable. Office document font selection and drawing are separate from this UI choice. The UI remains subject to operating-system DPI and font availability.
 
@@ -113,7 +118,10 @@ Settings is a cached main-panel page. Section changes and navigation retain ever
 | `src/Nawa.Desktop/Controls/ChatResponsePresenter.cs` and `ChatHtmlPreviewPolicy.cs` | Shared Markdown/static HTML response rendering and inert preview policy |
 | `src/Nawa.Presentation/Localization/ExplorerCopy.cs` | English/Japanese/Arabic Explorer vocabulary |
 | `src/Nawa.Desktop/Themes/ExplorerTheme.axaml` | Light/dark Explorer shell resources and styles |
-| `src/Nawa.Desktop/Controls/ExplorerIcon.cs` | Native vector icons authored for the shell |
+| `src/Nawa.Desktop/Controls/ExplorerIcon.cs` | Native vector icons authored for navigation and status |
+| `src/Nawa.Desktop/Controls/ExplorerFileIcon.cs` and `ExplorerSelectionBox.cs` | Windows association icons with bounded fallback, and compact accessible source checkboxes |
+| `src/Nawa.Desktop/Views/DocumentChrome.cs` and `NativeRibbon.cs` | Shared document quick access, File menu, compact ribbon groups and adaptive/collapsed state |
+| `src/Nawa.Desktop/Themes/OfficeRibbonTheme.axaml` | Shared light/dark native ribbon controls, selection state and overflow styling |
 | `src/Nawa.Desktop/Hosting/NawaUiFonts.cs` | Windows font preference and non-Windows fallback |
 
 The shell and document controls remain native. Copilot SDK execution, MXC protection, indexing, connection and approval services are composed behind the presentation layer. Observed checks and target-platform gates belong in [Validation](VALIDATION.md); the native web component and Windows-specific behavior require verification on their target hosts.

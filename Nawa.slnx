@@ -5,6 +5,7 @@
     <Project Path="src/Nawa.ProEdit.Rendering.Skia/Nawa.ProEdit.Rendering.Skia.csproj" />
     <Project Path="src/Nawa.ProEdit.Layout/Nawa.ProEdit.Layout.csproj" />
     <Project Path="src/Nawa.ProEdit.Editing/Nawa.ProEdit.Editing.csproj" />
+    <Project Path="src/Nawa.ProEdit.Word.Editor/Nawa.ProEdit.Word.Editor.csproj" />
     <Project Path="src/Nawa.Presentation/Nawa.Presentation.csproj" />
     <Project Path="src/Nawa.Platform/Nawa.Platform.csproj" />
     <Project Path="src/Nawa.Licensing/Nawa.Licensing.csproj" />

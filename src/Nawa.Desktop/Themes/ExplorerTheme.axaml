@@ -183,7 +183,7 @@
   </Style>
   <Style Selector="Border.explorer-column-header"><Setter Property="Background" Value="{DynamicResource ExplorerHeader}"/><Setter Property="BorderBrush" Value="{DynamicResource ExplorerSeparator}"/><Setter Property="BorderThickness" Value="0,0,0,1"/></Style>
   <Style Selector="ListBox.explorer-file-list"><Setter Property="Background" Value="{DynamicResource ExplorerContent}"/><Setter Property="BorderThickness" Value="0"/></Style>
-  <Style Selector="ListBox.explorer-file-list ListBoxItem"><Setter Property="Padding" Value="8,3"/><Setter Property="MinHeight" Value="30"/><Setter Property="CornerRadius" Value="3"/><Setter Property="FontSize" Value="13"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="ListBox.explorer-file-list ListBoxItem"><Setter Property="Padding" Value="8,1"/><Setter Property="MinHeight" Value="30"/><Setter Property="CornerRadius" Value="3"/><Setter Property="FontSize" Value="13"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
   <Style Selector="ListBox.explorer-file-list ListBoxItem:pointerover"><Setter Property="Background" Value="{DynamicResource ExplorerHover}"/></Style>
   <Style Selector="ListBox.explorer-file-list ListBoxItem:selected"><Setter Property="Background" Value="{DynamicResource ExplorerSelection}"/></Style>
   <Style Selector="ListBox.explorer-file-list ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource ExplorerHover}"/></Style>

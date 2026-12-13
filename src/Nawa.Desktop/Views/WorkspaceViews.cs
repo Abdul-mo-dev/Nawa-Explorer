@@ -145,7 +145,7 @@ public sealed class HistoryView : UserControl
             var title = new TextBlock { Text = item.Title, FontSize = 13, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
             var iconKind = item.Mode == "workspace" ? "folder" : item.Mode == "file" ? Nawa.Core.Workspace.WorkspaceService.Kind(item.FilePath) : "chat";
             var label = new Grid { ColumnDefinitions = new("22,*"), ColumnSpacing = 8 };
-            label.Children.Add(ExplorerIcon.Create(iconKind, 18)); Grid.SetColumn(title, 1); label.Children.Add(title);
+            label.Children.Add(item.Mode == "file" ? ExplorerFileIcon.Create(item.FilePath, iconKind, false, 18) : ExplorerIcon.Create(iconKind, 18)); Grid.SetColumn(title, 1); label.Children.Add(title);
             var row = new Grid { ColumnDefinitions = new("*,Auto"), MinHeight = 40, ColumnSpacing = 3 };
             var open = new Button { Content = label, Command = vm.Open, CommandParameter = item, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new(8, 8) };
             open.Classes.Add("tree-row"); ToolTip.SetTip(open, vm.Details(item)); row.Children.Add(open);

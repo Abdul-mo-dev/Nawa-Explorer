@@ -32,8 +32,16 @@ public static class Program
         HeadlessUnitTestSession? session = null;
         try
         {
+            SmokeBootstrap.OverlayPopups = !args.Contains("--native-popups", StringComparer.Ordinal);
             session = HeadlessUnitTestSession.StartNew(typeof(SmokeBootstrap));
-            await session.Dispatch<bool>(async () => { if (args.Contains("--word-ink", StringComparer.Ordinal)) { phase = "native Word ink"; await WordInkSmoke.RunFocusedAsync(output, Check, Flush); } else await RunAsync(output); return true; }, timeout.Token).ConfigureAwait(false);
+            await session.Dispatch<bool>(async () =>
+            {
+                if (args.Contains("--office-ribbon", StringComparer.Ordinal)) { phase = "native Office ribbon"; await OfficeRibbonSmoke.RunAsync(output, Check, Flush); }
+                else if (args.Contains("--office-controls", StringComparer.Ordinal)) { phase = "native Office controls"; await OfficeRibbonSmoke.RunAsync(output, Check, Flush, captureMatrix: false); }
+                else if (args.Contains("--word-ink", StringComparer.Ordinal)) { phase = "native Word ink"; await WordInkSmoke.RunFocusedAsync(output, Check, Flush); }
+                else await RunAsync(output);
+                return true;
+            }, timeout.Token).ConfigureAwait(false);
             if (checks == 0) throw new InvalidOperationException("No native checks executed.");
             Console.WriteLine($"PASS: {checks} native integration checks. Captures: {output}"); return 0;
         }
@@ -146,6 +154,8 @@ public static class Program
             var wordRead = await runtime.InvokeAsync("documents.extract", new() { ["path"] = word.Path });
             Check(wordRead?.ToJsonString().Contains("Edited from C#") == true, "DOCX native save and extraction"); Capture(window, output, "04-word");
 
+            await WordRibbonInteractionSmoke.RunAsync(word, window, Check, Flush);
+            await RibbonPopupKeyboardSmoke.RunAsync(word, window, Check, Flush);
             await WordRtlInteractionSmoke.CheckAsync(window, output, Check, Flush);
             await WordAdvancedInteractionSmoke.CheckAsync(word, window, output, Check, Flush);
             await WordInkSmoke.CheckAsync(word, window, output, Check, Flush);
@@ -163,6 +173,7 @@ public static class Program
             Check(workbook.SelectedWorksheet!.Cells.Any(value => value.Id == "A1" && value.Text == "123.5"), "Native grid save retains numeric cell");
             Check(window.GetVisualDescendants().OfType<Control>().Any(control => control.Name == "NawaSpreadsheetGrid" && control.Bounds.Width > 200 && control.Bounds.Height > 100), "Native virtual spreadsheet grid has a usable viewport"); Capture(window, output, "05-sheets");
 
+            await SheetSlideRibbonSmoke.SheetsAsync(workbook, window, Check, Flush);
             await SpreadsheetSlideInteractionSmoke.SheetsAsync(workbook, window, output, Check, Flush);
 
             phase = "native slide editing";
@@ -171,6 +182,8 @@ public static class Program
             Check(slides.Structure["slides"] is JsonArray { Count: 2 }, "Native slide append updates outline");
             slides.Elements.Last().Text = "Updated native slide text"; await slides.SaveAsync(); await Flush(); Capture(window, output, "06-slides");
 
+            await SheetSlideRibbonSmoke.SlidesAsync(slides, window, Check, Flush);
+            await SheetSlideRibbonSmoke.SlideWorkspaceAsync(slides, window, Check, Flush);
             await SpreadsheetSlideInteractionSmoke.SlidesAsync(slides, window, output, Check, Flush);
 
             phase = "native PDF rendering";
@@ -224,7 +237,14 @@ public sealed class SmokeApplication : Application
 }
 public static class SmokeBootstrap
 {
-    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<SmokeApplication>().UseSkia().WithNawaUiFonts().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+    public static bool OverlayPopups { get; set; } = true;
+    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<SmokeApplication>().UseSkia().WithNawaUiFonts().UseHeadless(new AvaloniaHeadlessPlatformOptions
+    {
+        UseHeadlessDrawing = false,
+        OverlayPopups = OverlayPopups,
+        // Desktop popup windows share the physical pointer with their owner.
+        UseSharedMouseDevice = OverlayPopups ? null : true
+    });
 }
 internal sealed class MemorySecrets : ISecretStore
 {

@@ -26,7 +26,7 @@ public sealed partial class WordEditorView
     private readonly NumericUpDown mergeLast = new() { Minimum = 1, Maximum = 10_000, Value = 1, Width = 90, ShowButtonSpinner = false };
     private bool mergeBusy;
 
-    private Control Mailings()
+    private Control[] Mailings()
     {
         var workspace = MergeWorkspaces.GetOrCreateValue(vm); mergeRecipients = workspace.Recipients;
         if (mergeRecipients is { } existing)
@@ -38,18 +38,23 @@ public sealed partial class WordEditorView
         mergeFields.SelectionChanged += (_, _) => workspace.Field = mergeFields.SelectedItem as string;
         mergeFirst.ValueChanged += (_, _) => workspace.First = (int)(mergeFirst.Value ?? 1);
         mergeLast.ValueChanged += (_, _) => workspace.Last = (int)(mergeLast.Value ?? 1);
-        return NativeUi.Stack(NativeUi.Wrap(
-        Action(L("Choose recipients", "宛先を選択", "اختيار المستلمين"), LoadRecipients),
-        Action(L("Review recipients", "宛先を確認", "مراجعة المستلمين"), ReviewRecipients), mergeFields,
-        Action(L("Insert merge field", "差し込みフィールド", "إدراج حقل دمج"), async () =>
-        {
-            if (mergeFields.SelectedItem is not string name) throw new InvalidOperationException(L("Choose a recipient field first.", "宛先のフィールドを選択してください。", "اختر حقل المستلم أولًا."));
-            await Execute(EditorMailingsCommandIds.WriteInsert.InsertMergeField, name);
-        }),
-        Action(L("Preview records", "差し込み結果を表示", "معاينة السجلات"), PreviewMerge)),
-        NativeUi.Wrap(new TextBlock { Text = L("Records", "対象レコード", "السجلات"), VerticalAlignment = VerticalAlignment.Center }, mergeFirst, new TextBlock { Text = "–", VerticalAlignment = VerticalAlignment.Center }, mergeLast,
-            Action(L("Merge to one DOCX", "1 つの DOCX に差し込み", "دمج في مستند DOCX واحد"), () => ExportMerge(false)),
-            Action(L("One DOCX per record", "レコードごとに DOCX", "مستند DOCX لكل سجل"), () => ExportMerge(true))), mergeStatus);
+        mergeFields.MinWidth = 0; NativeRibbon.Field(mergeFields, 150); NativeRibbon.Field(mergeFirst, 58); NativeRibbon.Field(mergeLast, 58);
+        mergeStatus.FontSize = 10.5; mergeStatus.MaxWidth = 170; mergeStatus.TextWrapping = TextWrapping.NoWrap; mergeStatus.TextTrimming = TextTrimming.CharacterEllipsis;
+        ToolTip.SetTip(mergeStatus, mergeStatus.Text);
+        wordRibbonRefreshers.Add(_ => { mergeFields.IsEnabled = mergeFirst.IsEnabled = mergeLast.IsEnabled = loaded && !loading && !mergeBusy && vm.CanSave && mergeRecipients is not null; });
+        return [
+            NativeRibbon.Section(L("Recipients", "宛先", "المستلمون"), "recipients", WordLarge(Action(L("Choose recipients", "宛先を選択", "اختيار المستلمين"), LoadRecipients), "recipients"),
+                NativeRibbon.Column(WordSmall(Action(L("Review recipients", "宛先を確認", "مراجعة المستلمين"), ReviewRecipients), "settings", available: () => mergeRecipients is not null), mergeStatus)),
+            NativeRibbon.Section(L("Write & insert", "文書とフィールド", "الكتابة والإدراج"), "mail-merge", NativeRibbon.Column(mergeFields,
+                WordSmall(Action(L("Insert merge field", "差し込みフィールド", "إدراج حقل دمج"), async () =>
+                {
+                    if (mergeFields.SelectedItem is not string name) throw new InvalidOperationException(L("Choose a recipient field first.", "宛先のフィールドを選択してください。", "اختر حقل المستلم أولًا."));
+                    await Execute(EditorMailingsCommandIds.WriteInsert.InsertMergeField, name);
+                }), "mail-merge", available: () => mergeRecipients is not null))),
+            NativeRibbon.Section(L("Preview results", "結果のプレビュー", "معاينة النتائج"), "preview", WordLarge(Action(L("Preview records", "差し込み結果を表示", "معاينة السجلات"), PreviewMerge), "preview", available: () => mergeRecipients is not null),
+                NativeRibbon.Column(new TextBlock { Text = L("Records", "対象レコード", "السجلات"), FontSize = 11 }, NativeRibbon.Row(mergeFirst, new TextBlock { Text = "–", VerticalAlignment = VerticalAlignment.Center }, mergeLast))),
+            NativeRibbon.Section(L("Finish & merge", "完了と差し込み", "الإنهاء والدمج"), "mail-merge", WordLarge(Action(L("Merge to one DOCX", "1 つの DOCX に差し込み", "دمج في مستند DOCX واحد"), () => ExportMerge(false)), "mail-merge", available: () => mergeRecipients is not null),
+                WordLarge(Action(L("One DOCX per record", "レコードごとに DOCX", "مستند DOCX لكل سجل"), () => ExportMerge(true)), "export", available: () => mergeRecipients is not null))];
     }
 
     private async Task LoadRecipients()
@@ -82,6 +87,7 @@ public sealed partial class WordEditorView
         mergeRecipients = table; var workspace = MergeWorkspaces.GetOrCreateValue(vm); workspace.Recipients = table; workspace.Name = files[0].Name; mergeFields.ItemsSource = table.Columns; mergeFields.SelectedIndex = 0;
         mergeFirst.Maximum = mergeLast.Maximum = table.Records.Count; mergeFirst.Value = 1; mergeLast.Value = table.Records.Count;
         mergeStatus.Text = files[0].Name + " · " + table.Records.Count + " " + L("records", "レコード", "سجلًا") + " · " + table.Columns.Length + " " + L("fields", "フィールド", "حقلًا") + (table.Warnings.Length == 0 ? "" : "\n" + string.Join("\n", table.Warnings));
+        ToolTip.SetTip(mergeStatus, mergeStatus.Text); RefreshWordRibbon();
     }
     private WordRecipientTable SelectedRecipients()
     {
@@ -148,8 +154,8 @@ public sealed partial class WordEditorView
     private async Task ExportMerge(bool separate)
     {
         if (!loaded || mergeBusy) return; var recipients = SelectedRecipients(); var revision = vm.Revision; var generation = vm.DraftGeneration; var template = Capture();
-        mergeBusy = true; editor.IsEnabled = false;
+        mergeBusy = true; editor.IsEnabled = false; RefreshWordRibbon();
         try { await vm.ExportMailMergeAsync(template, recipients.ToJson()["records"]!.AsArray(), separate, revision, generation, editorLifetime.Token); }
-        finally { mergeBusy = false; editor.IsEnabled = loaded; }
+        finally { mergeBusy = false; editor.IsEnabled = loaded; RefreshWordRibbon(); }
     }
 }

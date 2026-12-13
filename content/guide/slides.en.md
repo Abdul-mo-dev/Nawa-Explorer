@@ -1,6 +1,8 @@
 # Presentations
 
-The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. The document toolbar handles Save, Save as, Undo, Redo, Print, Convert and File chat. Its collapsible native ribbon groups actions under **Home**, **Insert**, **Draw**, **Design**, **Transitions**, **Animations**, **Slide Show**, **Review** and **View**. Home manages slides and selected objects; Insert includes the DrawingML shape gallery, tables, pictures, charts and media. Review opens presentation-wide replacement and speaker notes. View exports a current PDF or the selected slide as PNG, checking document/draft freshness before writing.
+The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. Its Office-style ribbon groups actions under **Home**, **Insert**, **Draw**, **Design**, **Transitions**, **Animations**, **Slide Show**, **Review** and **View**. Home manages slides and selected objects; Insert includes the DrawingML shape gallery, tables, pictures, charts and media. Review opens presentation-wide replacement and speaker notes. View exports a current PDF or the selected slide as PNG, checking document/draft freshness before writing. The compact command groups open as labeled dropdowns when space is limited; tab headers stay on one scrolling row. Collapse or expand the command band with the arrow or **Ctrl+F1**.
+
+The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print** around the document title. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Convert and File chat also have direct controls when space permits; Print and Convert remain available in File at narrow widths.
 
 ## Open and arrange slides
 

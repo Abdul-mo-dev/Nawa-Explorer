@@ -3295,6 +3295,174 @@
           "sha256": "48110afe9992177cc593c820a8f75887c9e37306d586ac1341bfe3f055b6300f"
         }
       ]
+    },
+    {
+      "name": "Retained ProEdit Word controller source",
+      "version": "0.1.0 / 3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+      "packages": [],
+      "projects": [
+        "Nawa.ProEdit.Word.Editor",
+        "ProEdit.Word.Editor"
+      ],
+      "sources": [
+        "https://github.com/wieslawsoltes/ProEdit/tree/3cc576fe8f33eb60866a341f4f10cf8cd754332e"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorClipboardServiceAdapter.cs",
+          "sha256": "1e390031aaa5c5e8ab60f5c2d31f25df2309632fc97563b59204e9a1061b35b1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorCommandRouterAdapter.cs",
+          "sha256": "460725ff92ff57b2917e1cfa05ae3503ebf82d72a22b1e16e0035c6caa47da14"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorDesignCommandMap.cs",
+          "sha256": "b57960a7431d9458e113c730f710d4735c848a9cfaa7339d35d1c2213f41f5ae"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorDrawCommandMap.cs",
+          "sha256": "938e0c35e50c304b4243591fdb061e92f16891d7a58212f002f443496160b002"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorFindReplaceService.cs",
+          "sha256": "bad0b9993f51804707140bc6d365f51631169e7c48494da4afb99414483a99e4"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorFindReplaceServiceAdapter.cs",
+          "sha256": "942e0bfa59b875178c2551d2b5de388203bacd68eb67ea36be5b71322f275a91"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorFontServiceAdapter.cs",
+          "sha256": "61c69550a18535c47fdefeac583a42b1f569a676365bf6fddff3cdb1e9d8d753"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorFormatPainter.cs",
+          "sha256": "47bdc273f300ba1baa08ab0e1e2a10b8895538e70d71524b0b3f2ae90d143fca"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorFormattingStateAdapter.cs",
+          "sha256": "74f3e6d34b400effd6c0213b88c2a0f557289d95e9aeee51c5377dcec5d332a7"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorHomeCommandMap.cs",
+          "sha256": "6822214d3a92df15ee10ec33399460a23fc1fcd595860e174e62c33fbfe03ddc"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorHomeServiceRegistry.cs",
+          "sha256": "99dfeb50c47dc5391c4adb32825a00180bafd2807ee0199f05665045cf428700"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorInsertCommandMap.cs",
+          "sha256": "bcadc9655fd771112949dd16c5c8e1a9547189d9d771a8e6b4f0b2de8f6fd784"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorLayoutCommandMap.cs",
+          "sha256": "34449673c406e7e429ef48f52812849ea0bf294a45c3093c3c4c1e59e1684bad"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorMailingsCommandMap.cs",
+          "sha256": "f6dba0d7a5f0c649aefdb7ecca4c41fcb66c792e7981a3c9ca7df70cc3640d8e"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorParagraphApplier.cs",
+          "sha256": "0b88f825bbba99223d693bb665954220800e31d96fab1133609b1a1a3f126e0e"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorParagraphServiceAdapter.cs",
+          "sha256": "47073910aa2608f15932fad4316d3a421069b1cda6ee75290cf496641e3731aa"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorPayloadCommand.cs",
+          "sha256": "718a02a310037cd4c2bbf992c24aa6b7bd3ccf76a35e9b9e495856b93d0bbd73"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorReferencesCommandMap.cs",
+          "sha256": "a80b554dac647e25be04914b0b44cc8dedb2c0fa5b1fb77d2c36c3d53c59bc02"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorReviewCommandMap.cs",
+          "sha256": "5aa8114b5d01d49f60562f133abab9b4cc028568285a9b093f1697d696d0c29b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorRevisionHelper.cs",
+          "sha256": "7959cb920e5ee98f47dec817e8a53b079c6ea5de8dba413a5abb1060dd637f5c"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorSelectionStateAdapter.cs",
+          "sha256": "6a067263848ff5aebbc648f5777a1801290addceba112f75a44d3408f43365c9"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorSelectionTextServiceAdapter.cs",
+          "sha256": "9c99c7afbf4040003a2251482243179b19d56f9fa5a730977b3c42d4e8e80bf2"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorStyleServiceAdapter.cs",
+          "sha256": "56ee38d875f2715ecdab31cce4bfb0a34b7c86beeb464187f6a0305e8d020b63"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorTableCommandMap.cs",
+          "sha256": "899fb07149841fec8da4bd6281d39b5b97112d4b2fefe21360fad6ef40376ba2"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorTableSelectionSnapshotProvider.cs",
+          "sha256": "9a620f3bd1f26159a630b3258a3e851d998aa453308d130aa20e50d75dfb5cdd"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorTableStyleServiceAdapter.cs",
+          "sha256": "697ee51d72610f562e35c13313f68e74d3524ed1b42802bae163485a1bfc5d06"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorTextClipboard.cs",
+          "sha256": "8a16e0cbc5365ab6a984732509c587bc7726ecff4d8eb98d89ffee65b98474cc"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorTextFormattingApplier.cs",
+          "sha256": "43acd6a849441cc613b0f762aad5c10c5be34c51338ec0fbd97bdff33f4191f2"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorTextTransformApplier.cs",
+          "sha256": "c05919970d389dda8840e15bb6d7948a06bb3225185cd2ed1d613ca06e7c9efe"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorUndoRedoServiceAdapter.cs",
+          "sha256": "fa8bc24111c2e9525818de709ff1b47e96bde80e75d01b92854f12b85618d5c1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorValueAccumulators.cs",
+          "sha256": "3787cf47261f06c711406bff4474af9286b3a7e7c5dc79975c4a66b89b5dde5e"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/EditorViewCommandMap.cs",
+          "sha256": "4a0c5cacecd74de9f04debccc197ef78598fc68f6fb64503c4ab99bce8308b1c"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/Editing/WordVbaHost.cs",
+          "sha256": "5f789695f11ced8f71af545c895d423f56c91c99ea5f18f151ec7d801961ce82"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/EditorController.cs",
+          "sha256": "235db68e8f5f2668bc6c9c6d7c08cfd51b8ee5f10a6a898fb70b8fedb4d44ffb"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/LegacyEditorSessionFactory.cs",
+          "sha256": "2bbdf80fbdeea7b4dcee9f8a97ff12e7d5294a2d0dcb1de64ebfb3018ee3be9a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Word.Editor/upstream-source.json",
+          "sha256": "b48c2af15cce213e29756758ce1ce4650639c502d039ec82b75d8eb80422569a"
+        }
+      ],
+      "files": [
+        {
+          "path": "ProEdit-MIT.txt",
+          "sha256": "17797a1c3f504e8a5ed4f4b80fea05f824f9210221b60c644186af80cd0fded5"
+        },
+        {
+          "path": "ProEdit-Word-Editor-source.json",
+          "sha256": "b48c2af15cce213e29756758ce1ce4650639c502d039ec82b75d8eb80422569a"
+        }
+      ]
     }
   ]
 }

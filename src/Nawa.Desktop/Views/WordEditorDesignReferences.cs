@@ -11,11 +11,12 @@ public sealed partial class WordEditorView
 {
     private Button WordMenu(string label, Func<Control> content)
     {
-        var button = new Button { Content = label };
-        button.Click += (_, _) =>
+        var flyout = new Flyout { Placement = PlacementMode.Bottom };
+        var button = new Button { Content = label, Flyout = flyout };
+        flyout.Opening += (_, _) =>
         {
             if (!loaded) return;
-            try { button.Flyout = new Flyout { Content = new ScrollViewer { Content = content(), MaxHeight = 560, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, Placement = PlacementMode.Bottom }; button.Flyout.ShowAt(button); }
+            try { flyout.Content = new ScrollViewer { Content = content(), MaxHeight = 560, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }; }
             catch (Exception error) { vm.ReportError(error); }
         };
         return button;
@@ -26,7 +27,17 @@ public sealed partial class WordEditorView
         var heading = new TextBox { Text = OfficeThemePresets.All[0].HeadingFont, Width = 240 }; var bodyFont = new TextBox { Text = OfficeThemePresets.All[0].BodyFont, Width = 240 }; var eastAsia = new TextBox { Text = "Yu Gothic", Width = 240 };
         OfficeThemePreset Selected() => OfficeThemePresets.All[Math.Clamp(themes.SelectedIndex, 0, OfficeThemePresets.All.Count - 1)];
         themes.SelectionChanged += (_, _) => { var theme = Selected(); heading.Text = theme.HeadingFont; bodyFont.Text = theme.BodyFont; eastAsia.Text = theme.EastAsianFont; };
-        return NativeUi.Stack(new TextBlock { Text = L("Theme preset", "テーマのプリセット", "إعداد النسق") }, themes,
+        var gallery = new UniformGrid { Columns = 2 };
+        foreach (var preset in OfficeThemePresets.All)
+        {
+            var swatches = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 2 };
+            foreach (var color in preset.Colors.Where(color => color.Key.StartsWith("accent", StringComparison.Ordinal)).Select(color => color.Value))
+                swatches.Children.Add(new Border { Width = 16, Height = 12, Background = Brush.Parse("#" + color) });
+            var tile = Action(preset.Name, () => NativeAction(() => NativeWordAuthoring.ApplyTheme(editor.DocumentHost, preset.Id)));
+            tile.Content = NativeUi.Stack(new TextBlock { Text = preset.Name, FontSize = 16, FontFamily = new FontFamily(preset.HeadingFont) }, swatches);
+            tile.Margin = new Avalonia.Thickness(3); tile.Classes.Add("ribbon-gallery-item"); ToolTip.SetTip(tile, preset.Name); gallery.Children.Add(tile);
+        }
+        return NativeUi.Stack(gallery, new TextBlock { Text = L("Theme preset", "テーマのプリセット", "إعداد النسق") }, themes,
             NativeUi.Row(Action(L("Apply theme", "テーマを適用", "تطبيق النسق"), () => NativeAction(() => NativeWordAuthoring.ApplyTheme(editor.DocumentHost, Selected().Id))),
                 Action(L("Colors only", "配色のみ", "الألوان فقط"), () => NativeAction(() => NativeWordAuthoring.ApplyTheme(editor.DocumentHost, Selected().Id, fonts: false)))),
             new TextBlock { Text = L("Heading font", "見出しのフォント", "خط العناوين") }, heading, new TextBlock { Text = L("Body font", "本文のフォント", "خط النص") }, bodyFont,

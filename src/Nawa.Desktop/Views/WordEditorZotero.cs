@@ -49,7 +49,7 @@ public sealed partial class WordEditorView
             }, Action(L("Cancel Zotero operation", "Zotero の操作をキャンセル", "إلغاء إجراء Zotero"), () => { stop.Cancel(); return Task.CompletedTask; }))
         };
         TrackWordWindow(progress); progress.Closed += (_, _) => stop.Cancel();
-        mergeBusy = true; editor.IsEnabled = false;
+        mergeBusy = true; editor.IsEnabled = false; RefreshWordRibbon();
         try
         {
             using var transaction = new NativeWordZotero(editor.DocumentHost, () => loaded && vm.Revision == revision && vm.DraftGeneration == generation, stop.Token);
@@ -68,7 +68,7 @@ public sealed partial class WordEditorView
         { status.Text = L("Zotero operation cancelled. No Zotero changes were applied.", "Zotero の操作をキャンセルしました。変更は適用されていません。", "أُلغي إجراء Zotero. لم تُطبَّق تغييرات Zotero."); }
         catch (System.Net.Sockets.SocketException error)
         { throw new InvalidOperationException(L("Nawa could not connect to Zotero on this computer. Open Zotero and try again.", "このコンピューターの Zotero に接続できませんでした。Zotero を開いて再試行してください。", "تعذر الاتصال بـ Zotero على هذا الجهاز. افتح Zotero وحاول مجددًا."), error); }
-        finally { activeZotero = null; progress.Close(); mergeBusy = false; editor.IsEnabled = loaded; }
+        finally { activeZotero = null; progress.Close(); mergeBusy = false; editor.IsEnabled = loaded; RefreshWordRibbon(); }
     }
 
     private async Task<int> ZoteroAlertAsync(Window owner, string message, int buttons, CancellationToken cancellationToken)

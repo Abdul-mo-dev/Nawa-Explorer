@@ -592,25 +592,6 @@
           "ProEdit.Vba": "0.1.0"
         }
       },
-      "ProEdit.Word.Editor": {
-        "type": "Transitive",
-        "resolved": "0.1.0",
-        "contentHash": "A1KV0zyiXeSOCS4G+/Bkx1q3jUrrusjSrD+3AB8h8MHEQjDONk/WxIQSgoGrx8d70CYO8v9aWOiRDDVGnd8tLw==",
-        "dependencies": {
-          "DocumentFormat.OpenXml": "3.4.1",
-          "OpenMcdf": "3.1.0",
-          "ProEdit.Documents": "0.1.0",
-          "ProEdit.Editing": "0.1.0",
-          "ProEdit.Html": "0.1.0",
-          "ProEdit.Layout": "0.1.0",
-          "ProEdit.Macros": "0.1.0",
-          "ProEdit.Markdown": "0.1.0",
-          "ProEdit.OpenXml": "0.1.0",
-          "ProEdit.Primitives": "0.1.0",
-          "ProEdit.Vba.Runtime": "0.1.0",
-          "WeCantSpell.Hunspell": "7.0.1"
-        }
-      },
       "RBush.Signed": {
         "type": "Transitive",
         "resolved": "4.0.0",
@@ -925,6 +906,7 @@
           "ProEdit.Layout": "[0.1.0, )",
           "ProEdit.OpenXml": "[0.1.0, 0.1.0]",
           "ProEdit.Rendering.Skia": "[0.1.0, )",
+          "ProEdit.Word.Editor": "[0.1.0, )",
           "SkiaSharp": "[3.119.4, 3.119.4]",
           "SkiaSharp.HarfBuzz": "[3.119.4, 3.119.4]",
           "System.Security.Cryptography.Pkcs": "[10.0.16, 10.0.16]",
@@ -982,6 +964,22 @@
           "SkiaSharp.HarfBuzz": "[3.119.4, 3.119.4]",
           "SkiaSharp.NativeAssets.Linux.NoDependencies": "[3.119.4, 3.119.4]",
           "Svg.Skia": "[4.3.0, 4.3.0]"
+        }
+      },
+      "ProEdit.Word.Editor": {
+        "type": "Project",
+        "dependencies": {
+          "DocumentFormat.OpenXml": "[3.5.1, 3.5.1]",
+          "OpenMcdf": "[3.4.0, 3.4.0]",
+          "ProEdit.Documents": "[0.1.0, 0.1.0]",
+          "ProEdit.Editing": "[0.1.0, )",
+          "ProEdit.Html": "[0.1.0, 0.1.0]",
+          "ProEdit.Layout": "[0.1.0, )",
+          "ProEdit.Macros": "[0.1.0, 0.1.0]",
+          "ProEdit.Markdown": "[0.1.0, 0.1.0]",
+          "ProEdit.OpenXml": "[0.1.0, 0.1.0]",
+          "ProEdit.Primitives": "[0.1.0, 0.1.0]",
+          "ProEdit.Vba.Runtime": "[0.1.0, 0.1.0]"
         }
       }
     }

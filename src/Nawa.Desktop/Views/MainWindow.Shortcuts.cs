@@ -37,10 +37,10 @@ public sealed partial class MainWindow
                 return;
             }
             if (ctrl && e.Key == Key.Tab) { e.Handled = true; await CycleTabAsync(shift ? -1 : 1); return; }
-            if (ctrl && e.Key == Key.S && _vm.IsDocumentPage) { e.Handled = true; await _vm.SaveDocument.ExecuteAsync(); return; }
+            if (ctrl && e.Key == Key.S && _vm.IsDocumentPage) { e.Handled = true; if (shift && _vm.SelectedDocument is { } saving) await saving.SaveAs.ExecuteAsync(); else await _vm.SaveDocument.ExecuteAsync(); return; }
             if (ctrl && e.Key == Key.O) { e.Handled = true; await _vm.OpenFile.ExecuteAsync(); return; }
             if (ctrl && e.Key == Key.OemComma) { e.Handled = true; await _vm.OpenSettings.ExecuteAsync(); return; }
-            if (e.Key == Key.F1) { e.Handled = true; await _vm.NavigateAsync("guide"); return; }
+            if (e.Key == Key.F1 && !ctrl && !alt && !e.KeyModifiers.HasFlag(KeyModifiers.Meta)) { e.Handled = true; await _vm.NavigateAsync("guide"); return; }
             if (e.Key == Key.Escape)
             {
                 if (_editingAddress) { EndAddressEditing(); FocusFileContents(); e.Handled = true; }

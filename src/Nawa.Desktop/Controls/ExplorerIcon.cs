@@ -53,6 +53,7 @@ public static class ExplorerIcon
             "open" => "M3 20V5h7l3 3h8M3 20l4-10h15l-4 10Z",
             "folder-plus" => "M3 6V4h6l3 3h9v13H3ZM12 10v7M8.5 13.5h7",
             "check" => "m4 12 5 5L20 6",
+            "warning" => "m12 3 10 18H2ZM12 9v5M12 17h.01",
             "pin" => "M9 3h6v4l3 5v2H6v-2l3-5ZM12 14v8",
             "info" => "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20ZM12 11v6M12 7h.01",
             "link" or "connections" => "M9 15l6-6M8 12l-2 2a4 4 0 0 0 6 6l2-2M10 6l2-2a4 4 0 0 1 6 6l-2 2",

@@ -50,6 +50,7 @@ public static partial class SupplementalNotices
             ("Nawa.ProEdit.Rendering.Skia", "src/Nawa.ProEdit.Rendering.Skia", false),
             ("Nawa.ProEdit.Layout", "src/Nawa.ProEdit.Layout", true),
             ("Nawa.ProEdit.Editing", "src/Nawa.ProEdit.Editing", true),
+            ("Nawa.ProEdit.Word.Editor", "src/Nawa.ProEdit.Word.Editor", true),
             ("Nawa.Presentation", "src/Nawa.Desktop/Controls/Equation", false) })
         {
             if (!report.ProjectReferences.Any(x => x.Split('/')[0] == name || x.Split('/')[0] == name.Replace("Nawa.", "", StringComparison.Ordinal))) continue;

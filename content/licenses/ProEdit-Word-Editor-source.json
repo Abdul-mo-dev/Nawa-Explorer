@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/wieslawsoltes/ProEdit",
+  "commit": "3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+  "version": "0.1.0",
+  "changes": [
+    "Keep viewport-only layout reflow as a non-content invalidation without advancing DirtyVersion; restore the content handler before notifying observers so nested real edits remain versioned. The Selection notification is retained for binary/API compatibility with existing native consumers."
+  ],
+  "files": [
+    {
+      "path": "Editing/EditorClipboardServiceAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorClipboardServiceAdapter.cs",
+      "upstreamSha256": "1e390031aaa5c5e8ab60f5c2d31f25df2309632fc97563b59204e9a1061b35b1",
+      "sha256": "1e390031aaa5c5e8ab60f5c2d31f25df2309632fc97563b59204e9a1061b35b1"
+    },
+    {
+      "path": "Editing/EditorCommandRouterAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorCommandRouterAdapter.cs",
+      "upstreamSha256": "460725ff92ff57b2917e1cfa05ae3503ebf82d72a22b1e16e0035c6caa47da14",
+      "sha256": "460725ff92ff57b2917e1cfa05ae3503ebf82d72a22b1e16e0035c6caa47da14"
+    },
+    {
+      "path": "Editing/EditorDesignCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorDesignCommandMap.cs",
+      "upstreamSha256": "b57960a7431d9458e113c730f710d4735c848a9cfaa7339d35d1c2213f41f5ae",
+      "sha256": "b57960a7431d9458e113c730f710d4735c848a9cfaa7339d35d1c2213f41f5ae"
+    },
+    {
+      "path": "Editing/EditorDrawCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorDrawCommandMap.cs",
+      "upstreamSha256": "938e0c35e50c304b4243591fdb061e92f16891d7a58212f002f443496160b002",
+      "sha256": "938e0c35e50c304b4243591fdb061e92f16891d7a58212f002f443496160b002"
+    },
+    {
+      "path": "Editing/EditorFindReplaceService.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorFindReplaceService.cs",
+      "upstreamSha256": "bad0b9993f51804707140bc6d365f51631169e7c48494da4afb99414483a99e4",
+      "sha256": "bad0b9993f51804707140bc6d365f51631169e7c48494da4afb99414483a99e4"
+    },
+    {
+      "path": "Editing/EditorFindReplaceServiceAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorFindReplaceServiceAdapter.cs",
+      "upstreamSha256": "942e0bfa59b875178c2551d2b5de388203bacd68eb67ea36be5b71322f275a91",
+      "sha256": "942e0bfa59b875178c2551d2b5de388203bacd68eb67ea36be5b71322f275a91"
+    },
+    {
+      "path": "Editing/EditorFontServiceAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorFontServiceAdapter.cs",
+      "upstreamSha256": "61c69550a18535c47fdefeac583a42b1f569a676365bf6fddff3cdb1e9d8d753",
+      "sha256": "61c69550a18535c47fdefeac583a42b1f569a676365bf6fddff3cdb1e9d8d753"
+    },
+    {
+      "path": "Editing/EditorFormatPainter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorFormatPainter.cs",
+      "upstreamSha256": "47bdc273f300ba1baa08ab0e1e2a10b8895538e70d71524b0b3f2ae90d143fca",
+      "sha256": "47bdc273f300ba1baa08ab0e1e2a10b8895538e70d71524b0b3f2ae90d143fca"
+    },
+    {
+      "path": "Editing/EditorFormattingStateAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorFormattingStateAdapter.cs",
+      "upstreamSha256": "74f3e6d34b400effd6c0213b88c2a0f557289d95e9aeee51c5377dcec5d332a7",
+      "sha256": "74f3e6d34b400effd6c0213b88c2a0f557289d95e9aeee51c5377dcec5d332a7"
+    },
+    {
+      "path": "Editing/EditorHomeCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorHomeCommandMap.cs",
+      "upstreamSha256": "6822214d3a92df15ee10ec33399460a23fc1fcd595860e174e62c33fbfe03ddc",
+      "sha256": "6822214d3a92df15ee10ec33399460a23fc1fcd595860e174e62c33fbfe03ddc"
+    },
+    {
+      "path": "Editing/EditorHomeServiceRegistry.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorHomeServiceRegistry.cs",
+      "upstreamSha256": "99dfeb50c47dc5391c4adb32825a00180bafd2807ee0199f05665045cf428700",
+      "sha256": "99dfeb50c47dc5391c4adb32825a00180bafd2807ee0199f05665045cf428700"
+    },
+    {
+      "path": "Editing/EditorInsertCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorInsertCommandMap.cs",
+      "upstreamSha256": "bcadc9655fd771112949dd16c5c8e1a9547189d9d771a8e6b4f0b2de8f6fd784",
+      "sha256": "bcadc9655fd771112949dd16c5c8e1a9547189d9d771a8e6b4f0b2de8f6fd784"
+    },
+    {
+      "path": "Editing/EditorLayoutCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorLayoutCommandMap.cs",
+      "upstreamSha256": "34449673c406e7e429ef48f52812849ea0bf294a45c3093c3c4c1e59e1684bad",
+      "sha256": "34449673c406e7e429ef48f52812849ea0bf294a45c3093c3c4c1e59e1684bad"
+    },
+    {
+      "path": "Editing/EditorMailingsCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorMailingsCommandMap.cs",
+      "upstreamSha256": "f6dba0d7a5f0c649aefdb7ecca4c41fcb66c792e7981a3c9ca7df70cc3640d8e",
+      "sha256": "f6dba0d7a5f0c649aefdb7ecca4c41fcb66c792e7981a3c9ca7df70cc3640d8e"
+    },
+    {
+      "path": "Editing/EditorParagraphApplier.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorParagraphApplier.cs",
+      "upstreamSha256": "0b88f825bbba99223d693bb665954220800e31d96fab1133609b1a1a3f126e0e",
+      "sha256": "0b88f825bbba99223d693bb665954220800e31d96fab1133609b1a1a3f126e0e"
+    },
+    {
+      "path": "Editing/EditorParagraphServiceAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorParagraphServiceAdapter.cs",
+      "upstreamSha256": "47073910aa2608f15932fad4316d3a421069b1cda6ee75290cf496641e3731aa",
+      "sha256": "47073910aa2608f15932fad4316d3a421069b1cda6ee75290cf496641e3731aa"
+    },
+    {
+      "path": "Editing/EditorPayloadCommand.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorPayloadCommand.cs",
+      "upstreamSha256": "718a02a310037cd4c2bbf992c24aa6b7bd3ccf76a35e9b9e495856b93d0bbd73",
+      "sha256": "718a02a310037cd4c2bbf992c24aa6b7bd3ccf76a35e9b9e495856b93d0bbd73"
+    },
+    {
+      "path": "Editing/EditorReferencesCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorReferencesCommandMap.cs",
+      "upstreamSha256": "a80b554dac647e25be04914b0b44cc8dedb2c0fa5b1fb77d2c36c3d53c59bc02",
+      "sha256": "a80b554dac647e25be04914b0b44cc8dedb2c0fa5b1fb77d2c36c3d53c59bc02"
+    },
+    {
+      "path": "Editing/EditorReviewCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorReviewCommandMap.cs",
+      "upstreamSha256": "5aa8114b5d01d49f60562f133abab9b4cc028568285a9b093f1697d696d0c29b",
+      "sha256": "5aa8114b5d01d49f60562f133abab9b4cc028568285a9b093f1697d696d0c29b"
+    },
+    {
+      "path": "Editing/EditorRevisionHelper.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorRevisionHelper.cs",
+      "upstreamSha256": "7959cb920e5ee98f47dec817e8a53b079c6ea5de8dba413a5abb1060dd637f5c",
+      "sha256": "7959cb920e5ee98f47dec817e8a53b079c6ea5de8dba413a5abb1060dd637f5c"
+    },
+    {
+      "path": "Editing/EditorSelectionStateAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorSelectionStateAdapter.cs",
+      "upstreamSha256": "6a067263848ff5aebbc648f5777a1801290addceba112f75a44d3408f43365c9",
+      "sha256": "6a067263848ff5aebbc648f5777a1801290addceba112f75a44d3408f43365c9"
+    },
+    {
+      "path": "Editing/EditorSelectionTextServiceAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorSelectionTextServiceAdapter.cs",
+      "upstreamSha256": "9c99c7afbf4040003a2251482243179b19d56f9fa5a730977b3c42d4e8e80bf2",
+      "sha256": "9c99c7afbf4040003a2251482243179b19d56f9fa5a730977b3c42d4e8e80bf2"
+    },
+    {
+      "path": "Editing/EditorStyleServiceAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorStyleServiceAdapter.cs",
+      "upstreamSha256": "56ee38d875f2715ecdab31cce4bfb0a34b7c86beeb464187f6a0305e8d020b63",
+      "sha256": "56ee38d875f2715ecdab31cce4bfb0a34b7c86beeb464187f6a0305e8d020b63"
+    },
+    {
+      "path": "Editing/EditorTableCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorTableCommandMap.cs",
+      "upstreamSha256": "899fb07149841fec8da4bd6281d39b5b97112d4b2fefe21360fad6ef40376ba2",
+      "sha256": "899fb07149841fec8da4bd6281d39b5b97112d4b2fefe21360fad6ef40376ba2"
+    },
+    {
+      "path": "Editing/EditorTableSelectionSnapshotProvider.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorTableSelectionSnapshotProvider.cs",
+      "upstreamSha256": "9a620f3bd1f26159a630b3258a3e851d998aa453308d130aa20e50d75dfb5cdd",
+      "sha256": "9a620f3bd1f26159a630b3258a3e851d998aa453308d130aa20e50d75dfb5cdd"
+    },
+    {
+      "path": "Editing/EditorTableStyleServiceAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorTableStyleServiceAdapter.cs",
+      "upstreamSha256": "697ee51d72610f562e35c13313f68e74d3524ed1b42802bae163485a1bfc5d06",
+      "sha256": "697ee51d72610f562e35c13313f68e74d3524ed1b42802bae163485a1bfc5d06"
+    },
+    {
+      "path": "Editing/EditorTextClipboard.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorTextClipboard.cs",
+      "upstreamSha256": "8a16e0cbc5365ab6a984732509c587bc7726ecff4d8eb98d89ffee65b98474cc",
+      "sha256": "8a16e0cbc5365ab6a984732509c587bc7726ecff4d8eb98d89ffee65b98474cc"
+    },
+    {
+      "path": "Editing/EditorTextFormattingApplier.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorTextFormattingApplier.cs",
+      "upstreamSha256": "43acd6a849441cc613b0f762aad5c10c5be34c51338ec0fbd97bdff33f4191f2",
+      "sha256": "43acd6a849441cc613b0f762aad5c10c5be34c51338ec0fbd97bdff33f4191f2"
+    },
+    {
+      "path": "Editing/EditorTextTransformApplier.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorTextTransformApplier.cs",
+      "upstreamSha256": "c05919970d389dda8840e15bb6d7948a06bb3225185cd2ed1d613ca06e7c9efe",
+      "sha256": "c05919970d389dda8840e15bb6d7948a06bb3225185cd2ed1d613ca06e7c9efe"
+    },
+    {
+      "path": "Editing/EditorUndoRedoServiceAdapter.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorUndoRedoServiceAdapter.cs",
+      "upstreamSha256": "fa8bc24111c2e9525818de709ff1b47e96bde80e75d01b92854f12b85618d5c1",
+      "sha256": "fa8bc24111c2e9525818de709ff1b47e96bde80e75d01b92854f12b85618d5c1"
+    },
+    {
+      "path": "Editing/EditorValueAccumulators.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorValueAccumulators.cs",
+      "upstreamSha256": "3787cf47261f06c711406bff4474af9286b3a7e7c5dc79975c4a66b89b5dde5e",
+      "sha256": "3787cf47261f06c711406bff4474af9286b3a7e7c5dc79975c4a66b89b5dde5e"
+    },
+    {
+      "path": "Editing/EditorViewCommandMap.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/EditorViewCommandMap.cs",
+      "upstreamSha256": "4a0c5cacecd74de9f04debccc197ef78598fc68f6fb64503c4ab99bce8308b1c",
+      "sha256": "4a0c5cacecd74de9f04debccc197ef78598fc68f6fb64503c4ab99bce8308b1c"
+    },
+    {
+      "path": "Editing/WordVbaHost.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/Editing/WordVbaHost.cs",
+      "upstreamSha256": "5f789695f11ced8f71af545c895d423f56c91c99ea5f18f151ec7d801961ce82",
+      "sha256": "5f789695f11ced8f71af545c895d423f56c91c99ea5f18f151ec7d801961ce82"
+    },
+    {
+      "path": "EditorController.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/EditorController.cs",
+      "upstreamSha256": "414639f52c3474ad1ae0e77d27888ad17d1538417dae548617dfeb03352a4d0b",
+      "sha256": "235db68e8f5f2668bc6c9c6d7c08cfd51b8ee5f10a6a898fb70b8fedb4d44ffb"
+    },
+    {
+      "path": "LegacyEditorSessionFactory.cs",
+      "upstreamPath": "src/ProEdit.Word.Editor/LegacyEditorSessionFactory.cs",
+      "upstreamSha256": "2bbdf80fbdeea7b4dcee9f8a97ff12e7d5294a2d0dcb1de64ebfb3018ee3be9a",
+      "sha256": "2bbdf80fbdeea7b4dcee9f8a97ff12e7d5294a2d0dcb1de64ebfb3018ee3be9a"
+    }
+  ]
+}

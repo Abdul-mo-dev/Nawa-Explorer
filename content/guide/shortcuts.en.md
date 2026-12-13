@@ -9,6 +9,7 @@ The native main window provides the following application shortcuts. Controls ke
 | Ctrl+S | Save the selected document |
 | Ctrl+, | Open Settings in the main content panel |
 | F1 | Open User Guide |
+| Ctrl+F1 | Collapse or expand the current editor ribbon |
 | Enter or Ctrl+Enter in the composer | Send the current message |
 | Shift+Enter in the composer | Insert a new line |
 | Esc in the composer | Stop the current conversation’s running task |

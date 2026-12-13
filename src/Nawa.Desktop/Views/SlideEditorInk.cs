@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Input;
@@ -23,10 +24,22 @@ public sealed partial class SlideEditorView
     private long strokeRevision, strokeGeneration;
     private IPointer? inkPointer;
     private bool drawingInk;
-    private TabItem InkRibbon() => NativeRibbon.Tab(L("Draw", "描画", "رسم"),
-        NativeRibbon.Group(L("Tools", "ツール", "الأدوات"), InkTool("select", L("Select", "選択", "تحديد")), InkTool("pen", L("Pen", "ペン", "قلم")), InkTool("highlighter", L("Highlighter", "蛍光ペン", "قلم تمييز")), InkTool("eraser", L("Stroke eraser", "線を消す", "ممحاة الخط"))),
-        NativeRibbon.Group(L("Stroke color and width (pt)", "線の色と太さ（pt）", "لون الخط وعرضه (نقطة)"), inkColor, inkWidth, inkStatus),
-        NativeRibbon.Group(L("Ink", "インク", "الحبر"), Action(L("Clear slide ink", "スライドのインクを消去", "مسح حبر الشريحة"), async () => { CancelInk(); await Run("erase_ink", new() { ["all"] = true }); })));
+    private TabItem InkRibbon()
+    {
+        NativeRibbon.Field(inkColor, 100); NativeRibbon.Field(inkWidth, 78);
+        AutomationProperties.SetName(inkColor, L("Ink color", "インクの色", "لون الحبر")); AutomationProperties.SetName(inkWidth, L("Ink width in points", "インクの太さ（pt）", "عرض الحبر بالنقاط"));
+        ToolTip.SetTip(inkColor, L("Ink color · RGB", "インクの色 · RGB", "لون الحبر · RGB")); ToolTip.SetTip(inkWidth, L("Width in points", "太さ（pt）", "العرض بالنقاط"));
+        TrackRibbon(inkColor, () => vm.CanSave); TrackRibbon(inkWidth, () => vm.CanSave); inkStatus.FontSize = 11;
+        var swatches = new[] { "#2563EB", "#111111", "#C00000", "#00B050", "#FFF100" }.Select(color =>
+        {
+            var button = Action(color, () => { inkColor.Text = color; return Task.CompletedTask; }); button.Width = 32; button.Height = 26; button.MinHeight = 26; button.Padding = new(4); button.Classes.Add("ribbon-gallery-item");
+            button.Content = new Border { Width = 22, Height = 5, CornerRadius = new(2), Background = Brush.Parse(color) }; ToolTip.SetTip(button, color); return (Control)button;
+        }).ToArray();
+        return NativeRibbon.Tab(L("Draw", "描画", "رسم"),
+            NativeRibbon.Section(L("Tools", "ツール", "الأدوات"), "pen", NativeRibbon.Large(InkTool("select", L("Select", "選択", "تحديد")), "select"), NativeRibbon.Large(InkTool("pen", L("Pen", "ペン", "قلم")), "pen"), NativeRibbon.Large(InkTool("highlighter", L("Highlighter", "蛍光ペン", "قلم تمييز")), "highlighter"), NativeRibbon.Large(InkTool("eraser", L("Stroke eraser", "線を消す", "ممحاة الخط")), "eraser")),
+            NativeRibbon.Section(L("Color & width (pt)", "色と太さ（pt）", "اللون والعرض (نقطة)"), "font-color", NativeRibbon.Column(NativeRibbon.Row(inkColor, inkWidth), NativeRibbon.Row(swatches)), inkStatus),
+            NativeRibbon.Section(L("Ink", "インク", "الحبر"), "clear", BigAction(L("Clear slide ink", "スライドのインクを消去", "مسح حبر الشريحة"), "clear", async () => { CancelInk(); await Run("erase_ink", new() { ["all"] = true }); })));
+    }
     private Button InkTool(string tool, string label)
     {
         var button = Action(label, () =>
@@ -36,8 +49,9 @@ public sealed partial class SlideEditorView
             else if (tool == "pen") { inkColor.Text = "#2563EB"; inkWidth.Value = 2; }
             inkStatus.Text = label; surface.Cursor = new Cursor(tool == "select" ? StandardCursorType.Arrow : StandardCursorType.Cross);
             if (tool != "select") { selectedShape = ""; UpdateSelection(); UpdateInspector(); }
+            RefreshRibbonSelection();
             return Task.CompletedTask;
-        }, tool != "select"); button.Name = "NawaSlideInk_" + tool; return button;
+        }, tool != "select"); button.Name = "NawaSlideInk_" + tool; return Checked(TrackRibbon(button, () => tool == "select" || vm.CanSave && Current is not null), () => inkTool == tool);
     }
     private Point InkPoint(PointerEventArgs args)
     { var point = args.GetPosition(surface); return new(Math.Clamp(point.X, 0, slideWidth), Math.Clamp(point.Y, 0, slideHeight)); }

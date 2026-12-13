@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Text.Json.Nodes;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
@@ -24,7 +25,8 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private readonly SlideRenderer renderer = new();
     private readonly ListBox slideList = new() { Width = 160 };
     private readonly ContentControl inspector = new();
-    private readonly Canvas surface = new() { Name = "NawaSlideCanvas", Focusable = true, Background = Brushes.Transparent };
+    private readonly Expander formatPane = new() { Name = "NawaSlideFormatPane", IsExpanded = true, HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch };
+    private readonly Canvas surface = new() { Name = "NawaSlideCanvas", Focusable = true, Background = Brushes.Transparent, FlowDirection = FlowDirection.LeftToRight };
     private readonly Image picture = new() { Stretch = Stretch.Fill, IsHitTestVisible = false };
     private readonly Border selection = new() { BorderBrush = Brush.Parse("#E06446"), BorderThickness = new(2), Background = Brushes.Transparent, IsHitTestVisible = false, IsVisible = false };
     private Bitmap? bitmap;
@@ -41,15 +43,38 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     public SlideEditorView(DocumentTabViewModel model)
     {
         vm = model; surface.Children.Add(picture); surface.Children.Add(selection); surface.Children.Add(inkPreview);
-        var root = new Grid { RowDefinitions = new("Auto,*,Auto"), ColumnDefinitions = new("160,*,230") };
+        var root = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), ColumnDefinitions = new("160,*,230") };
         var toolbar = Toolbar(); Grid.SetColumnSpan(toolbar, 3); root.Children.Add(toolbar);
         Grid.SetRow(slideList, 1); root.Children.Add(slideList);
-        var canvasHost = new Viewbox { Child = surface, Stretch = Stretch.Uniform, Margin = new(20), HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center };
+        // Slide pixels, object bounds and ink points share document coordinates;
+        // shell RTL changes chrome only, never the authored slide or hit testing.
+        var canvasHost = new Viewbox { Name = "NawaSlideCanvasViewport", Child = surface, Stretch = Stretch.Uniform, Margin = new(20), HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight };
         Grid.SetRow(canvasHost, 1); Grid.SetColumn(canvasHost, 1); root.Children.Add(canvasHost);
-        var properties = new ScrollViewer { Content = inspector, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new(8) }; Grid.SetRow(properties, 1); Grid.SetColumn(properties, 2); root.Children.Add(properties);
+        var properties = new ScrollViewer { Name = "NawaSlideInspectorScroll", Content = inspector, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Margin = new(8) };
+        formatPane.Header = L("Format object", "オブジェクトの書式", "تنسيق العنصر"); formatPane.Content = properties; AutomationProperties.SetName(formatPane, formatPane.Header?.ToString());
+        Grid.SetRow(formatPane, 1); Grid.SetColumn(formatPane, 2); root.Children.Add(formatPane);
         var notes = new Expander { Header = L("Speaker notes", "発表者ノート", "ملاحظات المتحدث"), HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new(6) };
         notesBox.IsReadOnly = !vm.CanSave;
-        notes.Content = notesBox; Grid.SetRow(notes, 2); Grid.SetColumnSpan(notes, 3); root.Children.Add(notes); Content = root;
+        notes.Content = notesBox; Grid.SetRow(notes, 3); Grid.SetColumnSpan(notes, 3); root.Children.Add(notes); Content = root;
+        var compactWorkspace = false; var compactPaneExpanded = false; var widePaneExpanded = true; var changingLayout = false;
+        void ArrangeWorkspace()
+        {
+            var compact = Bounds.Width is > 0 and < 820;
+            if (compactWorkspace != compact)
+            {
+                changingLayout = true; compactWorkspace = compact; formatPane.IsExpanded = compact ? compactPaneExpanded : widePaneExpanded; changingLayout = false;
+            }
+            var outlineWidth = compact ? (Bounds.Width < 520 ? 96 : 104) : 160;
+            slideList.Width = outlineWidth; root.ColumnDefinitions[0].Width = new(outlineWidth); root.ColumnDefinitions[2].Width = new(compact ? 0 : 230);
+            Grid.SetRow(formatPane, compact ? 2 : 1); Grid.SetColumn(formatPane, compact ? 0 : 2); Grid.SetColumnSpan(formatPane, compact ? 3 : 1);
+            // The same inspector controls move below the canvas. They stay reachable
+            // without consuming the entire slide area when file chat is also open.
+            properties.MaxHeight = compact ? Math.Clamp(Math.Max(0, Bounds.Height - 194) * .35, 48, 200) : double.PositiveInfinity;
+            formatPane.MaxHeight = compact ? properties.MaxHeight + 64 : double.PositiveInfinity;
+            canvasHost.Margin = new(compact ? Bounds.Width < 520 ? 2 : 8 : 20);
+        }
+        formatPane.PropertyChanged += (_, change) => { if (change.Property == Expander.IsExpandedProperty && !changingLayout) { if (compactWorkspace) compactPaneExpanded = formatPane.IsExpanded; else widePaneExpanded = formatPane.IsExpanded; } };
+        SizeChanged += (_, _) => ArrangeWorkspace(); AttachedToVisualTree += (_, _) => ArrangeWorkspace();
         slideList.SelectionChanged += (_, _) => { if (!updating && slideList.SelectedItem is JsonObject slide) { CancelInk(); selectedSlide = slide.Text("id"); selectedShape = ""; Render(); UpdateInspector(); UpdateNotes(); } };
         notesBox.TextChanged += (_, _) => { if (!updating && Current is not null) vm.StageOperation("slides.notes." + selectedSlide, "set_slide_notes", new() { ["slideId"] = selectedSlide, ["text"] = notesBox.Text ?? "" }); };
         AttachedToVisualTree += async (_, _) => { if (attached) return; attached = true; vm.PropertyChanged += Changed; vm.Text.Changed += LanguageChanged; await Reload(); UpdateNotes(); };
@@ -65,6 +90,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     {
         if (args.PropertyName == nameof(DocumentTabViewModel.Structure)) { CancelInk(); await Reload(); UpdateNotes(); }
         else if (args.PropertyName == nameof(DocumentTabViewModel.DraftGeneration)) Render();
+        else if (args.PropertyName == nameof(DocumentTabViewModel.CanSave)) { RefreshRibbonSelection(); UpdateInspector(); notesBox.IsReadOnly = !vm.CanSave; }
     }
     private void UpdateNotes() { updating = true; notesBox.Text = vm.PendingOperation("slides.notes." + selectedSlide)?.Text("text") ?? Current?.Text("notes") ?? ""; updating = false; }
     private void LanguageChanged() { UpdateInspector(); }
@@ -101,6 +127,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     }
     private void UpdateSelection()
     {
+        RefreshRibbonSelection();
         selection.IsVisible = Shape is { } && Shape.Bool("editable"); if (!selection.IsVisible || Shape is not { } shape) return;
         SetSelection(new Rect(shape.Number("x") * 96, shape.Number("y") * 96, shape.Number("width", 4) * 96, shape.Number("height", 1) * 96));
     }
@@ -109,16 +136,20 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private Button Action(string text, Func<Task> action, bool mutating = true)
     {
         var button = new Button { Content = text, Padding = new(9, 5), MinHeight = 30, IsEnabled = !mutating || vm.CanSave };
+        AutomationProperties.SetName(button, text);
         button.Click += async (_, _) => await Guard(action); return button;
     }
     private Button Menu(string text, Func<Control> create)
     {
         var button = new Button { Content = text, Padding = new(9, 5), MinHeight = 30 };
+        button.Classes.Add("ribbon-dropdown");
+        AutomationProperties.SetName(button, text);
         button.Click += (_, _) => { try { button.Flyout = new Flyout { Content = new ScrollViewer { Content = create(), MaxHeight = 560, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, Placement = PlacementMode.Bottom }; button.Flyout.ShowAt(button); } catch (Exception error) { vm.ReportError(error); } }; return button;
     }
     private async Task Guard(Func<Task> action) { try { await action(); } catch (Exception error) { vm.ReportError(error); } }
     private async Task Run(string operation, JsonObject args)
     {
+        if (!vm.CanSave || vm.IsClosing) throw new InvalidOperationException(vm.Text["readOnly"]);
         args["slideId"] ??= selectedSlide;
         if (vm.HasLocalDraft) await vm.ApplyDraftsAsync();
         await vm.ExecuteAsync(operation, args);
@@ -171,7 +202,8 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         }
         if (vm.Elements.FirstOrDefault(e => e.ParentId == selectedSlide && e.Id == selectedShape) is { } element)
         {
-            textEditor = new TextBox { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 130, IsReadOnly = !vm.CanSave };
+            textEditor = new TextBox { Name = "NawaSlideObjectText", AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 130, IsReadOnly = !vm.CanSave, ClearSelectionOnLostFocus = false };
+            AutomationProperties.SetName(textEditor, L("Object text", "オブジェクトのテキスト", "نص العنصر"));
             textEditor.Bind(TextBox.TextProperty, new Binding("Text") { Source = element, Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged }); panel.Children.Add(textEditor);
         }
         NumericUpDown Number(double value) => new() { Value = (decimal)value, Minimum = -100, Maximum = 100, Increment = .1m, FormatString = "0.##", Width = 92, ShowButtonSpinner = false };
@@ -193,7 +225,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         var point = args.GetPosition(surface); var shape = Current["shapes"].Objects().Reverse().FirstOrDefault(s => s.Bool("editable") && new Rect(s.Number("x") * 96, s.Number("y") * 96, s.Number("width", 4) * 96, s.Number("height", 1) * 96).Contains(point));
         selectedShape = shape.Text("id"); UpdateSelection(); UpdateInspector();
         if (shape is null) return;
-        if (args.ClickCount == 2 && textEditor is not null) { textEditor.Focus(); textEditor.SelectAll(); return; }
+        if (args.ClickCount == 2 && textEditor is not null) { FocusShapeText(true); return; }
         if (!vm.CanSave) return;
         surface.Focus(); dragBounds = new Rect(shape.Number("x") * 96, shape.Number("y") * 96, shape.Number("width", 4) * 96, shape.Number("height", 1) * 96); resizing = point.X > dragBounds.Right - 18 && point.Y > dragBounds.Bottom - 18;
         dragStart = point; args.Pointer.Capture(surface); args.Handled = true;
@@ -212,6 +244,11 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         dragStart = null; args.Pointer.Capture(null); var delta = args.GetPosition(surface) - start;
         if (Math.Abs(delta.X) + Math.Abs(delta.Y) < 3) return;
         await Guard(() => Run("set_shape_bounds", new() { ["shapeId"] = selectedShape, ["x"] = Canvas.GetLeft(selection) / 96, ["y"] = Canvas.GetTop(selection) / 96, ["width"] = selection.Width / 96, ["height"] = selection.Height / 96 }));
+    }
+    private void FocusShapeText(bool selectAll = false)
+    {
+        if (textEditor is null) return; formatPane.IsExpanded = true;
+        Dispatcher.UIThread.Post(() => { if (textEditor is { } editor) { editor.Focus(); if (selectAll) editor.SelectAll(); } }, DispatcherPriority.Input);
     }
     private async Task InsertPicture()
     {

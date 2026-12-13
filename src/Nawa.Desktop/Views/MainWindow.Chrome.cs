@@ -115,7 +115,10 @@ public sealed partial class MainWindow
         var label = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, FontSize = 13 };
         label.Bind(TextBlock.TextProperty, new Binding(title) { Source = model });
         var content = new Grid { ColumnDefinitions = new("20,*"), ColumnSpacing = 6, Margin = new(0, 0, 24, 0) };
-        content.Children.Add(ExplorerIcon.Create(icon)); Grid.SetColumn(label, 1); content.Children.Add(label);
+        var fileIcon = model is DocumentTabViewModel document
+            ? ExplorerFileIcon.Create(string.IsNullOrWhiteSpace(document.Path) ? "NawaDocument." + (document.Kind switch { "docs" => "docx", "sheets" => "xlsx", "slides" => "pptx", "markdown" => "md", "html" => "html", "pdf" => "pdf", "image" => "png", "email" => "eml", "audio" => "wav", "video" => "mp4", _ => "txt" }) : document.Path, document.Kind, false)
+            : ExplorerIcon.Create(icon);
+        content.Children.Add(fileIcon); Grid.SetColumn(label, 1); content.Children.Add(label);
         var button = new Button { Content = content, Command = select, CommandParameter = parameter, HorizontalContentAlignment = HorizontalAlignment.Stretch };
         button.Classes.Add("explorer-tab"); button.Classes.Set("active", active); button.Bind(AutomationProperties.NameProperty, new Binding(title) { Source = model });
         Grid.SetColumnSpan(button, 2); container.Children.Add(button);

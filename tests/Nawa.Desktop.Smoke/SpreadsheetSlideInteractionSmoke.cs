@@ -92,6 +92,6 @@ public static class SpreadsheetSlideInteractionSmoke
         using (var frame = show.CaptureRenderedFrame() ?? throw new InvalidOperationException("No native slideshow frame.")) frame.Save(Path.Combine(output, "slides-native-timeline.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
         show.Close(); await flush(); await SlideInkSmoke.RunAsync(vm, window, output, check, flush); await vm.SaveAsync();
     }
-    private static Button Button(Control root, string text) => root.GetVisualDescendants().OfType<Button>().First(b => b.Content?.ToString() == text);
+    private static Button Button(Control root, string text) => root.GetVisualDescendants().OfType<Button>().First(b => AutomationProperties.GetName(b) == text || b.Content?.ToString() == text);
     private static void Click(Button button) { if (!button.IsEnabled || !button.IsVisible) throw new InvalidOperationException("The native action is not available: " + button.Content); button.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent)); }
 }

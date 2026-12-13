@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "DocumentFormat.OpenXml": {
+        "type": "Direct",
+        "requested": "[3.5.1, 3.5.1]",
+        "resolved": "3.5.1",
+        "contentHash": "zxdOf5VVCe/uNklbRhj8dVBzQGj3DoqkUuqOp9cAZVuN8mNYDjof1lvSQA2OQNr8Ptc9d7pbA7Azq/ReaI3FpA==",
+        "dependencies": {
+          "DocumentFormat.OpenXml.Framework": "3.5.1"
+        }
+      },
+      "OpenMcdf": {
+        "type": "Direct",
+        "requested": "[3.4.0, 3.4.0]",
+        "resolved": "3.4.0",
+        "contentHash": "HO/oY3oEUJw1DEcjSxR/dMEhYbJ/psUH1mZ0OFDhqrDaZg/kEPc4Go1U7eRjYgEgsEqujYueE+0+A67VlttemQ=="
+      },
+      "ProEdit.Documents": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "QVaa/PTPUfJgWHLcUL8biB6MQ3WGKO75gRBpjNjvPbQwF1hEBBDtb+4BqmCF0+nNaKCFu915Oqn+fJz6RcTuiw==",
+        "dependencies": {
+          "ProEdit.Primitives": "0.1.0"
+        }
+      },
+      "ProEdit.Html": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "3Ied6Ebhqhwoku5fYx2IQB5GO1JZNZF6Uhbj0/LkcKWjJBjhtm+IMMLY8LOv9VvDwfwWlydSsbN2WSYiBKhBhQ==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Editing": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "ProEdit.Macros": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "8SeW5EyfG66Lglp77bviYChksXNw5zpDf30ZskVfJpoa+icXdE5sfJ4KMEafa2IQl8PgMYB8jAex0RrZ6Ryatg==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Editing": "0.1.0",
+          "ProEdit.Vba": "0.1.0",
+          "ProEdit.Vba.Runtime": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "ProEdit.Markdown": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "uBq8lMCaGGchYJg54yGzT+3caaYiSDKDCBBrUAVrvIbi8LYx/CsNAKBGzi2w0cyekMAiKFOuJ/zVH1HNKtY1zw==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Editing": "0.1.0",
+          "ProEdit.Html": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "ProEdit.OpenXml": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "GdIea6A7By14nTYQxpl6KxAfUJdeesbzf+i0ktl8xT+qnmDbHe1sU6eqWz+O4e37C92Q4R/mu+jrqSlM09dUWA==",
+        "dependencies": {
+          "DocumentFormat.OpenXml": "3.4.1",
+          "OpenMcdf": "3.1.0",
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Documents.Rtf": "0.1.0",
+          "ProEdit.Macros": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "ProEdit.Primitives": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "WqeN36gQNaeu9qVD3t7pa32GI7p3zf07jKxfXj13+kjkLx3gAQi/Qv9StXKYw/73Lxfoz6SLD0+aoJwukDnkQQ=="
+      },
+      "ProEdit.Vba.Runtime": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "qFLJ25r1biQ2fO0Jp2PUiFM7qslhFMIky3awly6F85gNcELZ+p/DOGaY5U0P7NZz68X2dqDXN2anj8pQl1kpng==",
+        "dependencies": {
+          "ProEdit.Vba": "0.1.0"
+        }
+      },
+      "DocumentFormat.OpenXml.Framework": {
+        "type": "Transitive",
+        "resolved": "3.5.1",
+        "contentHash": "U5txtc3ORno73xQx9Lf2gWzfaSZnZwKHfLkTAslhlew9lxe5XbUiCt0dY1fHeAf8yRqszUAe5i/+xLC9R/Xfsw==",
+        "dependencies": {
+          "System.IO.Packaging": "10.0.2"
+        }
+      },
+      "ProEdit.Documents.Rtf": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "5goa3ixITZEjccv8jsWWQI+l2d0IYi2aMNVmPK4Iq1XkZFv6c28kcvw0R7igmAz+UhuxYqFZJdk+h0QlldhJyA==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0"
+        }
+      },
+      "ProEdit.Vba": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "OVHBgXJ/iXXe81y4PIhGA466bduSrHUr8Bd8JhvqOEwHc47LoFeLjUhaVO3iEI//4fpXZyDF/Me2rd89vnFxHg=="
+      },
+      "System.IO.Packaging": {
+        "type": "Transitive",
+        "resolved": "10.0.2",
+        "contentHash": "JTpM4z0wpoIHHDvlCU27HsXo+zVnpWib94HXQpzzr+jc/P9NYf4w353AK4MXyGq/grm1mbLi7eXsOsDU8sGmNg=="
+      },
+      "WeCantSpell.Hunspell": {
+        "type": "Transitive",
+        "resolved": "7.0.1",
+        "contentHash": "Ha0x66QWA+IPj2kJYoweA8MSnB1tymBW6kAIS6Kkj/U3SlMLCBPjDlUXzrrY1zJAxVItrGpFIXjkl3eEIYIE9A=="
+      },
+      "ProEdit.Editing": {
+        "type": "Project",
+        "dependencies": {
+          "ProEdit.Documents": "[0.1.0, 0.1.0]",
+          "ProEdit.Documents.Rtf": "[0.1.0, 0.1.0]",
+          "ProEdit.Layout": "[0.1.0, )",
+          "ProEdit.Primitives": "[0.1.0, 0.1.0]",
+          "WeCantSpell.Hunspell": "[7.0.1, 7.0.1]"
+        }
+      },
+      "ProEdit.Layout": {
+        "type": "Project",
+        "dependencies": {
+          "ProEdit.Documents": "[0.1.0, 0.1.0]",
+          "ProEdit.Primitives": "[0.1.0, 0.1.0]"
+        }
+      }
+    },
+    "net10.0/win-x64": {}
+  }
+}

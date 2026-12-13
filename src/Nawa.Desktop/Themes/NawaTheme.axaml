@@ -116,4 +116,5 @@
   <Style Selector="Border.file-filter"><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="8"/></Style>
   <Style Selector="Border.file-footer"><Setter Property="Background" Value="{DynamicResource NawaRail}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaSubtleBorder}"/><Setter Property="BorderThickness" Value="0,1,0,0"/></Style>
   <StyleInclude Source="avares://Nawa/Themes/ExplorerTheme.axaml"/>
+  <StyleInclude Source="avares://Nawa/Themes/OfficeRibbonTheme.axaml"/>
 </Styles>

@@ -2,6 +2,8 @@
 
 Nawa edits the actual Markdown text and renders it with a native .NET preview. Headings, lists, tables, links, code highlighting, supported Mermaid diagrams, SVG images and mathematical notation are rendered without a browser page or JavaScript runtime.
 
+Choose **Source**, **Preview**, **Split** or **Formatted** from **View → Document mode** in the ribbon. Home also provides Source, Preview and Split. These are mode buttons inside the compact ribbon; there is no second mode-tab row. Narrow groups open as dropdowns, and **Ctrl+F1** collapses or expands the command band. Save/Undo/Redo/Print stay in quick access; **File** contains Save as and the other document actions. Formatted mode retains its explicit Apply/Discard step.
+
 ## Open, create and save
 
 Open a `.md` or `.markdown` file from **Files**, or create a Markdown file with **New document**. It opens in a document tab. **Save** writes the current source; **Save as** creates another Markdown file. Changing a filename extension is not a format conversion.

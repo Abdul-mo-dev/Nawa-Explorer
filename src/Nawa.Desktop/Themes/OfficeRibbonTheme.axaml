@@ -1,0 +1,114 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Scoped to ribbon commands: settings, chat and document typography retain
+       their own sizing. Compact Office controls should never inherit the shell
+       button padding or Fluent's large navigation tab headers. -->
+  <Style Selector="TabControl.office-ribbon">
+    <Setter Property="Background" Value="{DynamicResource NawaSurface}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
+  </Style>
+  <Style Selector="TabItem.office-ribbon-tab">
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Foreground" Value="{DynamicResource NawaText}"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0,0,0,2"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="RibbonTabBorder" Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}"
+                            ContentTemplate="{TemplateBinding HeaderTemplate}"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="TabItem.office-ribbon-tab:pointerover">
+    <Setter Property="Background" Value="{DynamicResource NawaHover}"/>
+  </Style>
+  <Style Selector="TabItem.office-ribbon-tab:selected">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource NawaAccent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NawaAccent}"/>
+  </Style>
+  <Style Selector="Button.ribbon-file">
+    <Setter Property="Background" Value="#185ABD"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="Button.ribbon-file-sheets"><Setter Property="Background" Value="#107C41"/></Style>
+  <Style Selector="Button.ribbon-file-slides"><Setter Property="Background" Value="#C43E1C"/></Style>
+  <Style Selector="Button.ribbon-file-pdf"><Setter Property="Background" Value="#A92D2B"/></Style>
+  <Style Selector="Button.ribbon-file:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#124C9B"/>
+    <Setter Property="Foreground" Value="White"/>
+  </Style>
+  <Style Selector="Button.ribbon-file-sheets:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#0C6333"/></Style>
+  <Style Selector="Button.ribbon-file-slides:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#A53417"/></Style>
+  <Style Selector="Button.ribbon-file-pdf:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#8F2523"/></Style>
+  <Style Selector="Button.office-command">
+    <Setter Property="CornerRadius" Value="3"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource NawaText}"/>
+    <Setter Property="FontSize" Value="11"/>
+  </Style>
+  <Style Selector="Button.office-command:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NawaSoftAccent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NawaAccent}"/>
+  </Style>
+  <Style Selector="Button.office-command:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.office-command.ribbon-checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NawaSoftAccent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NawaAccent}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector="Button.office-command:disabled">
+    <Setter Property="Opacity" Value="0.4"/>
+  </Style>
+  <Style Selector="Button.office-command:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="ComboBox.ribbon-field, TextBox.ribbon-field, NumericUpDown.ribbon-field">
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="MinHeight" Value="26"/>
+    <Setter Property="Height" Value="26"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="Padding" Value="5,1"/>
+    <Setter Property="Background" Value="{DynamicResource NawaSurface}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/>
+  </Style>
+  <Style Selector="NumericUpDown.ribbon-field /template/ TextBox">
+    <Setter Property="MinHeight" Value="24"/>
+    <Setter Property="Height" Value="24"/>
+    <Setter Property="Padding" Value="4,0"/>
+    <Setter Property="FontSize" Value="11"/>
+  </Style>
+  <Style Selector="Button.ribbon-gallery-item">
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="Padding" Value="4"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/>
+    <Setter Property="Background" Value="{DynamicResource NawaSurface}"/>
+  </Style>
+  <Style Selector="Button.ribbon-gallery-item:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.ribbon-gallery-item.ribbon-checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NawaSoftAccent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource NawaAccent}"/>
+  </Style>
+  <Style Selector="Border.ribbon-group-popup">
+    <Setter Property="Background" Value="{DynamicResource NawaSurface}"/>
+  </Style>
+  <Style Selector="TabControl.office-ribbon ScrollViewer /template/ ScrollBar:horizontal">
+    <Setter Property="Height" Value="6"/>
+    <Setter Property="MinHeight" Value="6"/>
+    <Setter Property="MaxHeight" Value="6"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="ClipToBounds" Value="True"/>
+  </Style>
+</Styles>

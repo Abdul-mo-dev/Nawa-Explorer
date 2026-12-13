@@ -10,6 +10,8 @@ Use the separate search field to find items in the current location. Clear the q
 
 The Details table shows individual source checkboxes, Name, Index status, Analysis readiness, Modified, Type and Size. Index and Analysis reflect actual index/dataset checks; hover for warnings. Name/date/type/size headings sort the rows. Single-click a supported file to open its editor and File chat; double-click a folder to navigate. Ctrl/Shift-click selects for file operations. Checkboxes only choose sources for the next workspace message and do not open files. Large icons also retains source selection. Optional file Details/Preview remains separate from the right chat sidebar.
 
+The small square checkboxes select chat sources, with a larger click target around each square. File selection for rename/copy/move remains separate. The Index column uses the same **library** status glyph as Knowledge and retains warning indicators; hover to read the actual status. On Windows, file-type icons come from the operating system's file associations and load in the background. A paper/type-badge icon appears while loading or when an association is unavailable, and is also used on other platforms.
+
 An item's context menu contains its available actions, including open, open location, favorites, copying its path, and file operations. **Open file location** uses the operating system. Favorites is Nawa's saved collection. Nawa chat attachment selection is separate from the row selected for a file operation. Audio/video files open in an appropriate external application; supported raster images also have a native read-only viewer.
 
 ## Create, transfer, rename, and delete

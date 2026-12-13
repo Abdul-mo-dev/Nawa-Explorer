@@ -161,7 +161,7 @@ public sealed class WorkspaceSidebarTests
         fixture.Api.KnowledgeSources.Add(new JsonObject { ["workspaceId"] = "root", ["path"] = table.Path, ["status"] = "indexed", ["sourceHash"] = "snapshot", ["metadata"] = new JsonObject { ["warnings"] = new JsonArray("One image could not be extracted") } });
         fixture.Api.AnalyticsSources.Add(new JsonObject { ["path"] = table.Path, ["name"] = "data", ["status"] = "changed", ["rows"] = 5 });
         await fixture.Shell.Files.RefreshSourceStatusAsync();
-        Assert.Equal("indexed", state.SearchStatus); Assert.Contains("image", state.SearchDetail); Assert.Equal("warning", state.SearchIcon);
+        Assert.Equal("indexed", state.SearchStatus); Assert.Contains("image", state.SearchDetail); Assert.Equal("library", state.SearchIcon); Assert.True(state.HasIndexAdvisory);
         Assert.Equal("changed", state.AnalysisStatus);
         fixture.Api.BeforeCall = (method, _) => method == "knowledge.status" ? Task.FromException(new IOException("Index unavailable")) : Task.CompletedTask;
         await fixture.Shell.Files.RefreshSourceStatusAsync();

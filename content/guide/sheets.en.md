@@ -1,6 +1,8 @@
 # Spreadsheets
 
-Nawa's spreadsheet editor is a native C# grid with formula calculation, formatting, data tools, charts and pivot tables. Its native ribbon groups commands under **Home**, **Insert**, **Page Layout**, **Formulas**, **Data** and **View**. Home contains clipboard, formatting and cell tools; View contains worksheet management, zoom and freezing. The formula bar and cell address stay above the grid; worksheet tabs stay below it. The ribbon can be collapsed, and its active tab is retained while the grid updates.
+Nawa's spreadsheet editor is a native C# grid with formula calculation, formatting, data tools, charts and pivot tables. Its Office-style ribbon groups commands under **Home**, **Insert**, **Page Layout**, **Formulas**, **Data** and **View**. Home contains clipboard, formatting and cell tools; View contains worksheet management, zoom and freezing. The formula bar and cell address stay above the grid; worksheet tabs stay below it. Compact labeled groups open as dropdowns when space is limited, and the single tab row scrolls horizontally. Use the ribbon arrow or **Ctrl+F1** to collapse or expand the command band. The active tab is retained while the grid updates.
+
+The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print** around the document title. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Convert and File chat also have direct controls when space permits; Print and Convert remain available in File at narrow widths.
 
 ## Open, create and save
 

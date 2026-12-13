@@ -22,16 +22,21 @@ namespace Nawa.Desktop.Views;
 public sealed partial class DocumentView : UserControl, IDisposable
 {
     private readonly DocumentTabViewModel vm;
-    private readonly ContentControl body = new();
+    private readonly ShellViewModel shell;
+    private readonly ContentControl body = new() { Name = "NawaDocumentBody", MinWidth = 0, MinHeight = 0, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
+    private readonly ContentControl chrome = new() { Name = "NawaDocumentChrome", Height = 32, HorizontalContentAlignment = HorizontalAlignment.Stretch };
     private bool subscribed, rebuildQueued;
     private Control? persistentEditor;
     private string? persistentKind;
+    private string presentationLanguage;
 
-    public DocumentView(DocumentTabViewModel model)
+    public DocumentView(DocumentTabViewModel model, ShellViewModel owner)
     {
-        vm = model; DataContext = vm;
+        vm = model; shell = owner; presentationLanguage = vm.Text.Language; DataContext = vm; Name = "NawaDocumentView"; MinWidth = 0; MinHeight = 0;
+        var layout = new Grid { RowDefinitions = new("32,*"), MinWidth = 0, MinHeight = 0 };
+        chrome.Content = CreateDocumentChrome(); layout.Children.Add(chrome); Grid.SetRow(body, 1); layout.Children.Add(body); Content = layout;
         Bind(IsEnabledProperty, new Binding("IsClosing") { Source = vm, Converter = NativeUi.Invert });
-        AttachedToVisualTree += (_, _) => { Subscribe(); Rebuild(); };
+        AttachedToVisualTree += (_, _) => { Subscribe(); if (presentationLanguage != vm.Text.Language) LanguageChanged(); else Rebuild(); };
         DetachedFromVisualTree += (_, _) => { Unsubscribe(); };
         Rebuild();
         KeyDown += async (_, args) => { if (args.Key == Key.P && (args.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Meta)) != 0) { args.Handled = true; await PrintAsync(); } };
@@ -49,13 +54,14 @@ public sealed partial class DocumentView : UserControl, IDisposable
     }
     private void LanguageChanged()
     {
+        presentationLanguage = vm.Text.Language;
         body.Content = null;
         if (persistentEditor is IDisposable disposable) disposable.Dispose();
-        persistentEditor = null; QueueRebuild();
+        persistentEditor = null; chrome.Content = CreateDocumentChrome(); QueueRebuild();
     }
     private void Changed(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(DocumentTabViewModel.Structure) or nameof(DocumentTabViewModel.SelectedWorksheet)) QueueRebuild();
+        if (e.PropertyName is nameof(DocumentTabViewModel.Structure) or nameof(DocumentTabViewModel.SelectedWorksheet) or nameof(DocumentTabViewModel.Kind)) QueueRebuild();
     }
     private void QueueRebuild()
     {
@@ -65,37 +71,12 @@ public sealed partial class DocumentView : UserControl, IDisposable
     }
     private void Rebuild()
     {
-        if (body.Parent is Panel previous) previous.Children.Remove(body);
-        var grid = new Grid { RowDefinitions = new("Auto,*") };
-        var toolbar = new Grid { ColumnDefinitions = new("*,Auto"), Margin = new(12, 5) };
-        var actions = NativeUi.Row(
-            NativeUi.Action(vm.Text, "saveAs", vm.SaveAs, css: "quiet"),
-            NativeUi.IconButton(vm.Text, "undo", "undo", vm.Undo),
-            NativeUi.IconButton(vm.Text, "redo", "redo", vm.Redo));
-        actions.Spacing = 3;
-        var print = new Button { Content = NativeUi.Icon("print", 16), Width = 32, Height = 32, Padding = new(6) };
-        print.Classes.Add("quiet"); AutomationProperties.SetName(print, vm.Text["print"]); ToolTip.SetTip(print, vm.Text["print"] + " · Ctrl+P");
-        print.Click += async (_, _) => await PrintAsync(); actions.Children.Add(print);
-        if (vm.Kind is "docs" or "sheets" or "slides" or "pdf" or "markdown" or "html") actions.Children.Add(ConversionMenu());
-        toolbar.Children.Add(actions);
-        var supportTitle = L("Format support", "対応する機能", "دعم التنسيق");
-        var support = new Button { Content = NativeUi.Icon("info", 17), Width = 32, Height = 32, MinHeight = 32, Padding = new(6) };
-        support.Classes.Add("quiet"); AutomationProperties.SetName(support, supportTitle); ToolTip.SetTip(support, supportTitle);
-        var details = NativeUi.Stack(Label(supportTitle), Label(CapabilitySummary()));
-        details.MaxWidth = 420;
-        foreach (var warning in vm.Warnings.Concat(vm.Limitations).Distinct()) details.Children.Add(Label(warning));
-        support.Flyout = new Flyout { Content = NativeUi.Scroll(details), Placement = PlacementMode.Bottom };
-        var context = NativeUi.Row(support, NativeUi.Action(vm.Text, "fileChat", vm.OpenFileChat, css: "quiet", icon: "chat"));
-        if (vm.Kind is "docs" or "pdf")
+        if (persistentKind != vm.Kind)
         {
-            var askSelection = new Button { Content = L("Ask about selection", "選択範囲について質問", "اسأل عن التحديد"), Command = vm.OpenSelectionChat, Padding = new(8, 4) };
-            askSelection.Classes.Add("quiet"); context.Children.Add(askSelection);
+            body.Content = null;
+            if (persistentEditor is IDisposable previousEditor) previousEditor.Dispose();
+            persistentEditor = null; persistentKind = vm.Kind; chrome.Content = CreateDocumentChrome();
         }
-        if (!vm.CanSave) { var readOnly = Label(L("Read only", "読み取り専用", "للقراءة فقط")); readOnly.Classes.Add("muted"); context.Children.Insert(0, readOnly); }
-        Grid.SetColumn(context, 1); toolbar.Children.Add(context);
-        var chrome = new Border { Child = toolbar }; chrome.Classes.Add("toolbar"); grid.Children.Add(chrome);
-        body.Margin = new(14, 12); Grid.SetRow(body, 1); grid.Children.Add(body); Content = grid;
-        if (persistentKind != vm.Kind) { if (persistentEditor is IDisposable previousEditor) previousEditor.Dispose(); persistentEditor = null; persistentKind = vm.Kind; }
         body.Content = vm.Kind switch
         {
             "markdown" or "html" => persistentEditor ??= new SourceDocumentView(vm),

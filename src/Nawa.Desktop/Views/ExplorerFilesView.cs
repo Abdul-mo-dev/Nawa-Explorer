@@ -135,7 +135,7 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
         {
             _list.Margin = new(0); _list.MinWidth = 680;
             var table = new Grid { RowDefinitions = new("34,*"), MinWidth = 680, Margin = new(12, 0, 12, 0) };
-            var headers = new Grid { ColumnDefinitions = new("30,3*,84,90,130,100,70"), Margin = new(10, 0, 22, 0) };
+            var headers = new Grid { ColumnDefinitions = new("26,3*,84,90,130,100,70"), Margin = new(10, 0, 22, 0) };
             headers.Classes.Add("explorer-column-header");
             var sourcesHeader = ExplorerIcon.Create("check", 14); ToolTip.SetTip(sourcesHeader, _vm.Text["sourcesHint"]); headers.Children.Add(sourcesHeader);
             var columns = new[] { "name", "searchReadiness", "analysisReadiness", "modified", "type", "size" };
@@ -169,11 +169,11 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
     }
     private Control CreateRow(FileItem item)
     {
-        var grid = new Grid { ColumnDefinitions = new("30,3*,84,90,130,100,70"), Height = 34, Margin = new(4, 0, 2, 0) };
+        var grid = new Grid { Name = "NawaExplorerFileRow", ColumnDefinitions = new("26,3*,84,90,130,100,70"), Height = 28, Margin = new(4, 0, 2, 0) };
         var state = _vm.SourceFor(item);
         if (!item.IsDirectory) grid.Children.Add(SourceCheckbox(state));
-        var name = new Grid { ColumnDefinitions = new("22,*,18"), ColumnSpacing = 5 };
-        name.Children.Add(ExplorerIcon.Create(item.Kind == "drive" ? "drive" : item.IsDirectory ? "folder" : item.Kind, 18));
+        var name = new Grid { ColumnDefinitions = new("20,*,18"), ColumnSpacing = 5 };
+        name.Children.Add(ExplorerFileIcon.Create(item.Path, item.Kind, item.IsDirectory, 16));
         var label = Identifier(item.Name); Grid.SetColumn(label, 1); name.Children.Add(label);
         if (item.Starred) { var star = ExplorerIcon.Create("star", 12); Grid.SetColumn(star, 2); name.Children.Add(star); }
         Grid.SetColumn(name, 1); grid.Children.Add(name);
@@ -186,7 +186,7 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
     }
     private CheckBox SourceCheckbox(FileSourceState state)
     {
-        var check = new CheckBox { Name = "NawaFileSourceCheck", DataContext = state, MinWidth = 22, MinHeight = 28, Padding = new(0), VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
+        var check = new ExplorerSelectionBox { Name = "NawaFileSourceCheck", DataContext = state };
         check.Classes.Add("file-source-check"); check.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(FileSourceState.IsIncluded)) { Mode = BindingMode.TwoWay });
         AutomationProperties.SetName(check, _vm.Text["includeFileInNextMessage"] + " · " + Path.GetFileName(state.Path)); ToolTip.SetTip(check, _vm.Text["includeFileInNextMessage"]);
         check.AddHandler(PointerPressedEvent, (_, e) => e.Handled = true, RoutingStrategies.Bubble);
@@ -201,7 +201,13 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
             var icon = new ContentControl { VerticalAlignment = VerticalAlignment.Center };
             if (analysis) icon.Content = ExplorerIcon.Create("chart", 13);
             else icon.Bind(ContentControl.ContentProperty, new Binding(nameof(FileSourceState.SearchIcon)) { Converter = new Avalonia.Data.Converters.FuncValueConverter<string, Control>(value => ExplorerIcon.Create(value ?? "search", 13)) });
-            panel.Children.Add(icon);
+            if (analysis) panel.Children.Add(icon);
+            else
+            {
+                var iconLayer = new Grid(); iconLayer.Children.Add(icon);
+                var advisory = ExplorerIcon.Create("warning", 7); advisory.Name = "NawaIndexAdvisory"; advisory.HorizontalAlignment = HorizontalAlignment.Right; advisory.VerticalAlignment = VerticalAlignment.Bottom;
+                advisory.Bind(IsVisibleProperty, new Binding(nameof(FileSourceState.HasIndexAdvisory))); iconLayer.Children.Add(advisory); panel.Children.Add(iconLayer);
+            }
             var text = Text("", true); text.FontSize = 11; text.Bind(TextBlock.TextProperty, new Binding(analysis ? nameof(FileSourceState.AnalysisLabel) : nameof(FileSourceState.SearchLabel))); Grid.SetColumn(text, 1); panel.Children.Add(text);
             panel.Bind(ToolTip.TipProperty, new Binding(analysis ? nameof(FileSourceState.AnalysisDetail) : nameof(FileSourceState.SearchDetail)));
         }
@@ -209,7 +215,7 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
     }
     private Control CreateTile(FileItem item)
     {
-        var icon = ExplorerIcon.Create(item.Kind == "drive" ? "drive" : item.IsDirectory ? "folder" : item.Kind, 56);
+        var icon = ExplorerFileIcon.Create(item.Path, item.Kind, item.IsDirectory, 48);
         var name = Identifier(item.Name); name.TextWrapping = TextWrapping.Wrap; name.TextAlignment = TextAlignment.Center; name.MaxHeight = 38;
         var panel = new StackPanel { Width = 128, Spacing = 6, Margin = new(5), HorizontalAlignment = HorizontalAlignment.Center };
         var top = new Grid(); icon.HorizontalAlignment = HorizontalAlignment.Center; top.Children.Add(icon);
@@ -285,7 +291,7 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
         var heading = new Grid { ColumnDefinitions = new("*,Auto") }; var title = Copy("details"); title.FontSize = 17; title.FontWeight = FontWeight.SemiBold; heading.Children.Add(title);
         var close = new Button { Content = ExplorerIcon.Create("close", 12), Command = _vm.ToggleDetails, Width = 28, Height = 28, Padding = new(6) }; close.Classes.Add("explorer-icon-button"); AutomationProperties.SetName(close, _vm.Text["close"]); Grid.SetColumn(close, 1); heading.Children.Add(close); _detailsBody.Children.Add(heading);
         if (_vm.SelectedEntry is not { } item) { _detailsBody.Children.Add(Copy("selectForDetails", true)); return; }
-        var preview = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center, MinHeight = 132, MaxHeight = 240, Content = ExplorerIcon.Create(item.IsDirectory ? "folder" : item.Kind, 72) };
+        var preview = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center, MinHeight = 132, MaxHeight = 240, Content = ExplorerFileIcon.Create(item.Path, item.Kind, item.IsDirectory, 64) };
         _detailsBody.Children.Add(preview);
         var name = Identifier(item.Name); name.FontSize = 16; name.FontWeight = FontWeight.SemiBold; name.TextWrapping = TextWrapping.Wrap; _detailsBody.Children.Add(name);
         AddDetail("type", _vm.FileType(item)); if (!item.IsDirectory) AddDetail("size", item.SizeLabel, true);

@@ -22,6 +22,8 @@ public sealed partial class MainWindow : Window
     private readonly ShellViewModel _vm;
     private readonly Dictionary<object, Control> _pages = [];
     private readonly Grid _body;
+    private readonly Grid _root;
+    private readonly Control _addressRow, _commandRow;
     private readonly Border _navigation, _historyPanel;
     private readonly GridSplitter _splitter, _chatSplitter;
     private readonly ContentControl _chatSidebar;
@@ -43,10 +45,10 @@ public sealed partial class MainWindow : Window
         ExtendClientAreaTitleBarHeightHint = 40;
         TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.None];
         this.Bind(TransparencyBackgroundFallbackProperty, new DynamicResourceExtension("ExplorerChrome"));
-        var root = new Grid { Name = "NawaExplorerShell", RowDefinitions = new("40,48,48,Auto,*,24") };
+        var root = _root = new Grid { Name = "NawaExplorerShell", RowDefinitions = new("40,48,48,Auto,*,24") };
         root.Children.Add(CreateExplorerTitleBar());
-        var address = CreateExplorerAddressRow(); Grid.SetRow(address, 1); root.Children.Add(address);
-        var commands = CreateExplorerCommandBar(); Grid.SetRow(commands, 2); root.Children.Add(commands);
+        _addressRow = CreateExplorerAddressRow(); Grid.SetRow(_addressRow, 1); root.Children.Add(_addressRow);
+        _commandRow = CreateExplorerCommandBar(); Grid.SetRow(_commandRow, 2); root.Children.Add(_commandRow);
         var error = new Border { Padding = new(12, 6), Child = ErrorBanner() }; error.Classes.Add("error"); NativeUi.Visible(error, "HasError"); Grid.SetRow(error, 3); root.Children.Add(error);
         _body = new Grid { ColumnDefinitions = new("230,1,*"), ClipToBounds = true };
         _navigationWidth = vm.NavigationWidth;
@@ -114,7 +116,7 @@ public sealed partial class MainWindow : Window
             AnalyticsViewModel analytics => new AnalyticsView(analytics),
             MediaViewModel media => new MediaView(media),
             GuideViewModel guide => new GuideView(guide),
-            DocumentTabViewModel document => new DocumentView(document),
+            DocumentTabViewModel document => new DocumentView(document, _vm),
             SettingsViewModel settings => new SettingsView(settings, _vm.CloseSettings),
             _ => new Border()
         };
@@ -138,6 +140,11 @@ public sealed partial class MainWindow : Window
     private void LanguageChanged() { ApplyAppearance(); RebuildNavigation(); RebuildTabs(); UpdateChrome(); }
     private void UpdateShellLayout()
     {
+        // Folder address/search and file-operation commands belong to the file browser.
+        // An editor has a single compact File/quick-access strip directly above its ribbon.
+        _addressRow.IsVisible = _commandRow.IsVisible = !_vm.IsDocumentPage;
+        _root.RowDefinitions[1].Height = new GridLength(_vm.IsDocumentPage ? 0 : 48);
+        _root.RowDefinitions[2].Height = new GridLength(_vm.IsDocumentPage ? 0 : 48);
         var collapsed = _vm.IsNavigationCollapsed;
         var navigationWidth = collapsed ? 52 : Math.Min(_navigationWidth, Bounds.Width > 0 && Bounds.Width < 950 ? 200 : 360);
         _body.ColumnDefinitions[0].MinWidth = collapsed ? 52 : 180;

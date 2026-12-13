@@ -73,8 +73,15 @@ public static class ExplorerShellSmoke
         var documentsBeforeSelection = shell.Documents.Count;
         var row = FileRow(window, notes);
         var sourceCheck = row.GetVisualDescendants().OfType<CheckBox>().Single(box => box.Name == "NawaFileSourceCheck");
+        var operationSelection = shell.Files.SelectedEntry;
         Click(window, sourceCheck); await flush();
         check(shell.IsFilesPage && shell.Documents.Count == documentsBeforeSelection && shell.WorkspaceChatForCurrentFolder().Attachments.Contains(notes), "Source checkbox remains usable without opening or selecting a file for operations");
+        var checkboxGlyph = sourceCheck.GetVisualDescendants().OfType<Border>().Single(control => control.Name == "NawaSourceCheckGlyph");
+        var fileIcon = row.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "NawaExplorerFileIcon");
+        check(checkboxGlyph.Bounds.Size == new Size(14, 14) && sourceCheck.Bounds.Size == new Size(24, 24) && fileIcon.Bounds.Size == new Size(16, 16), "Details rows use 14-pixel source artwork, accessible 24-pixel targets and 16-pixel file-type icons");
+        sourceCheck.Focus(); Press(window, Key.Space, physical: PhysicalKey.Space); await flush();
+        check(!shell.WorkspaceChatForCurrentFolder().Attachments.Contains(notes) && shell.IsFilesPage && shell.Documents.Count == documentsBeforeSelection && ReferenceEquals(operationSelection, shell.Files.SelectedEntry), "Space toggles the focused source checkbox without opening the file or changing the file-operation selection");
+        Press(window, Key.Space, physical: PhysicalKey.Space); await flush();
         foreach (var file in shell.Files.Entries.Where(item => !item.IsDirectory)) shell.Files.SourceFor(file).IsIncluded = true;
         window.Width = 1366; window.Height = 768; await flush();
         check(Named(window, "NawaChatSources").Bounds.Height <= 91 && RectInWindow(Named(window, "NawaChatComposer"), window).Bottom <= window.Bounds.Height - 24,

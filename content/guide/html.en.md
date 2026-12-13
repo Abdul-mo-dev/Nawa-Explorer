@@ -2,6 +2,8 @@
 
 Nawa edits the actual source of `.html` and `.htm` files. Source editing is native C#. The optional live HTML preview uses the operating system web component, with document scripts and remote requests disabled by default.
 
+Choose **Source**, **Preview**, **Split** or **Formatted** from **View → Document mode** in the ribbon. Home also provides Source, Preview and Split. These are mode buttons inside the compact ribbon; there is no second mode-tab row. Narrow groups open as dropdowns, and **Ctrl+F1** collapses or expands the command band. Save/Undo/Redo/Print stay in quick access; **File** contains Save as and the other document actions. Formatted mode retains its explicit Apply/Discard step.
+
 ## Open, create and save
 
 Open HTML from **Files**, or create it with **New document**. A new file starts with a small HTML skeleton. **Save** writes the source; **Save as** creates a separate file. Changing an extension does not convert the file.

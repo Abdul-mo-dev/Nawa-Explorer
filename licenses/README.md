@@ -26,7 +26,7 @@ The same command inventories the selected application's restored assets graph an
 
 ## Copied source, OCR and document fonts
 
-`../content/licenses/manifest.json` separately records copied MarkView extensions, retained ProEdit Layout/Editing/Skia source and equation controls, GenOffice C# adaptations, DrawingML definitions, Hancom acknowledgment, miPDFlib, native media components and embedded document fonts. Source revisions, local changes and hashes are retained with their applicable notices. Unlisted retained renderer/editing source files fail verification. Noto metadata records actual font names, versions, copyright strings and SHA-256 hashes alongside OFL texts.
+`../content/licenses/manifest.json` separately records copied MarkView extensions, retained ProEdit Layout/Editing/Word-controller/Skia source and equation controls, GenOffice C# adaptations, DrawingML definitions, Hancom acknowledgment, miPDFlib, native media components and embedded document fonts. Source revisions, local changes and hashes are retained with their applicable notices. Unlisted retained renderer/editing source files fail verification. Noto metadata records actual font names, versions, copyright strings and SHA-256 hashes alongside OFL texts.
 
 OCR uses the typed C# `Windows.Media.Ocr` helper, installed Windows recognizers and package identity. No Tesseract library or language-data model is shipped. The OCR helper uses the same native approval authority; the separate administrator utility additionally requires its own protected private-key storage. The generated notices use each application's real dependency graph.
 

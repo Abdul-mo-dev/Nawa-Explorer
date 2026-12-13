@@ -32,13 +32,13 @@ public sealed partial class WordEditorView
 
     private TabItem WordInkRibbon()
     {
-        wordInkStatus.Text = L("Select", "選択", "تحديد");
+        wordInkStatus.Text = L("Select", "選択", "تحديد"); wordInkStatus.FontSize = 11;
         var clear = Action(L("Clear document ink", "文書のインクを消去", "مسح حبر المستند"), () => { CancelWordInk(); return WordInkAction(() => NativeWordInk.Clear(editor.DocumentHost)); }); clear.Name = "NawaWordInk_clear";
+        var color = WordPopup(L("Stroke color", "線の色", "لون الخط"), WordInkSwatches(), wordInkColor);
         return NativeRibbon.Tab(L("Draw", "描画", "رسم"),
-            NativeRibbon.Group(L("Tools", "ツール", "الأدوات"), WordInkTool("select", L("Select", "選択", "تحديد")), WordInkTool("pen", L("Pen", "ペン", "قلم")), WordInkTool("highlighter", L("Highlighter", "蛍光ペン", "قلم تمييز")), WordInkTool("eraser", L("Stroke eraser", "線を消す", "ممحاة الخط"))),
-            NativeRibbon.Group(L("Stroke color", "線の色", "لون الخط"), WordInkSwatches(), wordInkColor),
-            NativeRibbon.Group(L("Width (pt)", "太さ（pt）", "العرض (نقطة)"), wordInkWidth, wordInkStatus),
-            NativeRibbon.Group(L("Ink", "インク", "الحبر"), clear));
+            NativeRibbon.Section(L("Tools", "ツール", "الأدوات"), "pen", WordInkTool("select", L("Select", "選択", "تحديد")), WordInkTool("pen", L("Pen", "ペン", "قلم")), WordInkTool("highlighter", L("Highlighter", "蛍光ペン", "قلم تمييز")), WordInkTool("eraser", L("Stroke eraser", "線を消す", "ممحاة الخط"))),
+            NativeRibbon.Section(L("Pens", "ペンの設定", "إعدادات القلم"), "font-color", WordLarge(color, "font-color"), NativeRibbon.Column(new TextBlock { Text = L("Width (pt)", "太さ（pt）", "العرض (نقطة)"), FontSize = 11 }, NativeRibbon.Field(wordInkWidth, 74), wordInkStatus)),
+            NativeRibbon.Section(L("Ink", "インク", "الحبر"), "eraser", WordLarge(clear, "eraser", available: () => !editor.DocumentHost.Document.TrackChangesEnabled && NativeWordInk.Strokes(editor.DocumentHost.Document).Count > 0)));
     }
     private Button WordInkTool(string tool, string label)
     {
@@ -49,12 +49,12 @@ public sealed partial class WordEditorView
             else if (tool == "pen") { wordInkColor.Text = "#2563EB"; wordInkWidth.Value = 2; }
             wordInkStatus.Text = label; wordInkSurface.IsHitTestVisible = tool != "select"; wordInkSurface.Cursor = new Cursor(tool == "select" ? StandardCursorType.Arrow : StandardCursorType.Cross);
             foreach (var pair in wordInkButtons) pair.Value.FontWeight = pair.Key == tool ? FontWeight.Bold : FontWeight.Normal;
-            if (tool == "select") editor.Focus(); return Task.CompletedTask;
+            if (tool == "select") editor.Focus(); RefreshWordRibbon(); return Task.CompletedTask;
         });
         button.Name = "NawaWordInk_" + tool; wordInkButtons.Add(tool, button);
         ToolTip.SetTip(button, tool == "select" ? L("Return to text selection and editing", "テキストの選択と編集に戻る", "العودة إلى تحديد النص وتحريره")
             : L("Draw on one page. Escape cancels a gesture. Turn off Track changes first.", "1 ページ内に描画します。Esc で操作をキャンセルできます。変更履歴をオフにしてください。", "ارسم على صفحة واحدة. يلغي Escape الحركة. أوقف تعقّب التغييرات أولاً."));
-        return button;
+        return WordButton(button, tool == "select" ? "select" : tool, 2, editing: tool != "select", selected: _ => wordInkTool == tool, available: () => tool == "select" || !editor.DocumentHost.Document.TrackChangesEnabled);
     }
     private Control WordInkSwatches()
     {
@@ -70,7 +70,10 @@ public sealed partial class WordEditorView
     {
         // Preserve the editor as the ScrollViewer's direct logical-scroll child.
         // The overlay only covers the actual editor viewport, leaving scrollbars live.
-        var viewport = new Grid { ClipToBounds = true }; viewport.Children.Add(scroller); viewport.Children.Add(wordInkSurface); wordInkSurface.Children.Add(wordInkPreview);
+        // The native document renderer performs paragraph bidi layout itself.
+        // Mirroring the Skia surface with the UI chrome would mirror glyphs
+        // and put ink coordinates on the opposite side of the page.
+        var viewport = new Grid { ClipToBounds = true, FlowDirection = FlowDirection.LeftToRight }; viewport.Children.Add(scroller); viewport.Children.Add(wordInkSurface); wordInkSurface.Children.Add(wordInkPreview);
         viewport.LayoutUpdated += (_, _) =>
         {
             if (editor.TranslatePoint(default, viewport) is not { } offset) return;
