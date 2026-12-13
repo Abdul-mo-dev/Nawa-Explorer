@@ -2,6 +2,15 @@
 
 Open a PDF in **Files**. Nawa displays the actual page beside its operation inspector. The native ribbon contains **Home**, **Edit**, **Pages**, **Comment**, **Forms**, **Protect** and **OCR**. Choose a ribbon action to open the corresponding page, form, text, redaction, OCR or signature tools in the inspector. Home contains the page control, AI-region selection and Stop. Pages contains rotation, blank-page insertion and merge. Stop cancels an active operation.
 
+
+## Text objects and page navigation
+
+The **View** ribbon controls zoom, Fit width and the page-thumbnail pane. Click a thumbnail to change the current page. File and quick actions share the tab row; Ctrl+F1 collapses the command band and Ctrl+Alt+K selects its compact density.
+
+With **Edit objects** active, double-click a text object or select it and press **F2/Enter** to edit it in place. Enter applies the edit; Escape cancels it. Save includes the current text draft. The operation changes the existing text object and retains its font, color and transform; it does not reflow a paragraph. Unsupported glyphs, multi-line replacements, unsafe font mappings or spacing that cannot be verified after reopening produce an explicit error and retain the draft. Use the separate Add text workflow with a suitable font when necessary.
+
+A PDF can store a visible line as many separate glyph objects. The selected object is the actual edit scope; this tool does not automatically reconstruct or merge a whole sentence.
+
 ## Save and review changes
 
 Edits change the open document in memory. **Save** writes them to the original file; **Save as** keeps a separate PDF copy. **Undo** and **Redo** use the current session's retained history. Switching tabs keeps open work available. Closing unsaved work asks whether to save, discard or cancel; a canceled or failed save keeps the document open. External changes or stale revisions stop unsafe overwrites and preserve your draft.

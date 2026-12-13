@@ -48,7 +48,7 @@ public sealed partial class SlideEditorView
             if (tool == "highlighter") { inkColor.Text = "#FFF100"; inkWidth.Value = 12; }
             else if (tool == "pen") { inkColor.Text = "#2563EB"; inkWidth.Value = 2; }
             inkStatus.Text = label; surface.Cursor = new Cursor(tool == "select" ? StandardCursorType.Arrow : StandardCursorType.Cross);
-            if (tool != "select") { selectedShape = ""; UpdateSelection(); UpdateInspector(); }
+            if (tool != "select") { EndShapeText(); ClearObjectSelection(); UpdateSelection(); UpdateInspector(); }
             RefreshRibbonSelection();
             return Task.CompletedTask;
         }, tool != "select"); button.Name = "NawaSlideInk_" + tool; return Checked(TrackRibbon(button, () => tool == "select" || vm.CanSave && Current is not null), () => inkTool == tool);

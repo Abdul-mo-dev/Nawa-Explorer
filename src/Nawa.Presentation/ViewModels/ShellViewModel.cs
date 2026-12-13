@@ -122,6 +122,7 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
             RememberFileLocation();
             await RestoreChatDraftsAsync();
             _initialized = true;
+            autoSavePump ??= AutoSaveLoopAsync(_lifetime.Token);
         }
         catch (Exception error) { ShowError(error); }
         finally { IsLoading = false; _initialize.Release(); }
@@ -401,6 +402,6 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
         await FlushChatDraftsAsync();
         await StopRecoveryAsync();
         Api.Event -= OnApiEvent; Text.Changed -= LanguageChanged; _events.Writer.TryComplete(); await _lifetime.CancelAsync();
-        await _eventPump; _lifetime.Dispose(); _initialize.Dispose();
+        await _eventPump; if (autoSavePump is not null) await autoSavePump; _lifetime.Dispose(); _initialize.Dispose();
     }
 }

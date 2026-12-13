@@ -1,8 +1,8 @@
 # Copilot, MXC and workspace update
 
-This is the implementation and validation entry point for the changes requested on **13 December 2026**. The working branch is `feat/copilot-mxc-workspace-parity`, based on Nawa-Explorer commit `8db95f798fa49563d2ae2d7554cdfadca6a1b214`. The reference application was inspected at nawa-agent commit `919ae7dc12d851d37a7b29376c0522bc9488456b`.
+This is the implementation and validation entry point for the changes requested on **13 December 2026**. The current editor branch is `feat/nawa-agent-editor-parity`, building on the Copilot/MXC implementation and Office refinement at `6d5afbd0a85362b3a9f5875cd7541287be4f3505`. The original Explorer baseline was `8db95f798fa49563d2ae2d7554cdfadca6a1b214`. The reference application was inspected at nawa-agent commit `919ae7dc12d851d37a7b29376c0522bc9488456b`.
 
-The application remains a native Avalonia/.NET desktop application. Conversations now use the official Copilot SDK. The shell, document editors, local-model manager, resource broker, approvals and persistent application state remain owned by Nawa. The subsequent `fix/office-ribbon-design` refinement is an incremental change on top of the completed implementation; its interface changes are described below.
+The application remains a native Avalonia/.NET desktop application. Conversations now use the official Copilot SDK. The shell, document editors, local-model manager, resource broker, approvals and persistent application state remain owned by Nawa. The subsequent editor work replaces the earlier cosmetic ribbon approximation with native editing interactions, selection-aware chat and the reference ribbon behavior described below.
 
 ## Requested behavior
 
@@ -20,27 +20,30 @@ The application remains a native Avalonia/.NET desktop application. Conversation
 | Compact full-height history | History occupies the available panel height. Rows show title plus folder, extension or agent icon. Metadata is available in a tooltip and the three-dot menu's More details action. |
 | Collapsible main sidebar | A collapse control switches between the expanded navigation pane and a narrow icon rail. |
 
-## Office ribbon and Explorer visual refinement
+## Nawa-agent editor experience
 
-The document editors now use a compact Office-style command layout. **File** sits beside **Home** in a single tab row. A separate 32-pixel quick-access strip contains Save, Undo, Redo, Print, the document title, conversion and chat. Folder address/search and Explorer file-operation bars are hidden while a document editor is active.
+The six editors use Nawa-agent's reference ribbon behavior while retaining Explorer's native C# document engines. **File**, Save, Undo, Redo and Print share one 32-pixel tab row; conversion and file-chat actions sit at the trailing edge. Full commands occupy 80 pixels, compact commands 38 pixels, and collapsed mode retains the header only. **Ctrl+F1** toggles collapse and **Ctrl+Alt+K** toggles compact density. Clicking the selected tab collapses it; selecting a tab expands it. Density is remembered per editor. Tab and command rows scroll horizontally at narrow widths. Pop-up commands retain keyboard shortcuts. There is no second quick-access strip, group-caption row or replacement group-menu system.
 
-| Editor | Home ribbon organization |
+The reference editor icon geometry is retained as 128 attributed SVG assets and rendered with native Avalonia shapes. File-list icons remain a separate Windows-shell integration. This does not embed the Electron application or require its Rust/JavaScript Office engines.
+
+| Editor | Native interaction now implemented |
 | --- | --- |
-| Word | Clipboard with large Paste and stacked Cut/Copy; font family/size and formatting icons; paragraph alignment/list/direction controls; a live paragraph-style gallery; Find, Replace and Select. |
-| Sheets | Clipboard, Font, Alignment, Number, Styles, Cells and Editing. Color/border/style menus and selectors operate on the actual selected range. |
-| Slides | Clipboard text commands, Slides, Font, Paragraph, Drawing and Editing. Font controls follow the selected text object; shape, theme and transition galleries use real native operations. |
-| PDF | Compact page, selection and document-action groups; detailed text/form/annotation/recognition tools open their existing inspectors. |
-| Markdown / HTML | Compact Home, Insert and View groups; Source, Preview, Split and Formatted are ribbon commands. HTML script and remote-content permissions remain explicit preview options. |
+| Word | Selection-aware font and point-size fields, style/color/list/table galleries, rich HTML clipboard and paste choices, Format Painter, contextual table/picture/shape/header-footer tabs, editable header/footer and shape text on the page, section-aware paper sizes/margins/breaks, and shared native undo/save. |
+| Sheets | In-cell text entry with IME/caret and formula-bar synchronization, F2/Enter/Escape, row/column/range selection, resizing, validation dropdowns, native/HTML/plain clipboard, Paste Special, supported Cut moves and fill series/formulas/styles, Format Painter, contextual pictures, and anchored chart/slicer selection, drag, resize and filtering. |
+| Slides | Native on-canvas rich text with real character formatting and draft history, editable table cells and table operations, rendered slide thumbnails, slide/object multiselection, native object clipboard, group/ungroup, pointer move/resize/rotation and contextual formatting. |
+| Markdown | Default formatted block editor; direct prose editing with normal Undo/Redo/Save; F2/source editing for complex blocks; exact surrounding source preservation; real insert dialogs, outline, native preview/export and graph/backlinks. |
+| HTML | Exact source plus original-element selection in preview, native inner-HTML/CSS inspector with Undo/Redo, element-only chat, AI theme requests and a presentation window. The earlier optional whole-body simple formatter keeps its explicit Apply/Discard restriction. |
+| PDF | Page thumbnails and zoom/Fit width, actual object selection/manipulation, F2/Enter/double-click editing of one existing text object, native draft/undo/save and selection chat. Existing forms, redaction, page tools, OCR, signatures and conversions remain available. |
 
-The ribbon has one 32-pixel tab strip and a fixed 98-pixel command band. Frequently used commands use large icons; related formatting controls use compact rows. Group captions and separators remain visible. At smaller widths, right-hand groups become labeled menus containing the same live command controls. Very narrow tab rows scroll horizontally rather than wrapping. **Ctrl+F1**, a double-click on a tab, or the arrow at the right controls collapse; a collapsed ribbon can reveal a tab temporarily and be pinned open.
+AI ribbon commands prepare a request in the shared file-chat sidebar. They use the current source/range/block/object, including an unsaved draft, rather than a stale saved text cache. Captured scopes are labeled accurately: a rich Markdown block and a selected slide object are not described as exact character selections. Slide table cells retain row/column scope; spreadsheet drawings capture the selected chart/slicer/image, not the previous cell range. Source and Word reviewed replacements reject changed selection/revision/draft identities. Opening full File chat after a selection-only conversation starts a separate whole-file conversation and preserves the earlier draft.
 
-Document operations keep their existing native undo, draft, revision and read-only checks. Word formatting controls reflect the actual selection; style cards preview the native document styles. Slides clipboard actions explicitly operate on text, while object duplication keeps its existing command. Below an editor width of 820 pixels, the Slides object inspector moves into a bounded, collapsible **Format object** pane below the canvas, leaving room for the slide beside chat. PDF inspectors also move below the canvas at smaller widths and stay closed until requested. Arabic shell controls follow the interface language while document canvases retain their own coordinate and text direction. Feature and file-preservation limits remain in [Document capabilities](DOCUMENT-CAPABILITIES.md).
+**File → Auto save** uses the normal atomic save/fingerprint path after the configured idle interval. It saves existing editable files, does not choose a destination for a new/imported file, and leaves separately reviewable staged content for explicit application. A failure preserves the document and suspends further automatic attempts until the setting is toggled again.
 
-The rendered checks exposed a native Word controller defect that classified viewport reflow as a content edit. The pinned `ProEdit.Word.Editor` 0.1.0 source is now retained alongside the existing native source overlays, with a narrow correction: changing viewport size repaints the document without advancing its edit version or creating a local draft. The content callback is restored before observers run, so a real edit triggered synchronously from a view notification still enters normal version and undo history. Exact source revision, hashes and MIT attribution are retained with the project.
+These are native implementations of the interaction contracts, not a claim that Explorer is binary-identical to Electron/Univer or Microsoft Office. The formula and renderer limits in [Document capabilities](DOCUMENT-CAPABILITIES.md) still apply. PDF text-object editing retains the original font mapping and rejects text that cannot safely round-trip; it does not reflow paragraphs. HTML uses the OS web component and does not expose a privileged Nawa bridge. Windows clipboard formats, display scaling, WebView2, installed printing and IME input still need target-machine acceptance.
 
-File lists also have denser Explorer-style rows and 14-pixel selection-checkbox artwork inside a 24-pixel pointer target. These remain native keyboard-accessible checkboxes, and choosing a chat source remains independent of opening a file. An indexed file displays the **same library glyph as Knowledge in the main sidebar**. Pending, stale and failed indexing states retain their own status information.
+File lists retain dense Explorer-style rows and 14-pixel selection artwork within a 24-pixel pointer target. Source selection is independent of opening a file. Indexed files use the same library glyph as Knowledge. Windows icons come from the current machine's registered file associations with a bounded cache; other platforms use bundled native artwork.
 
-On Windows, file and folder icons are requested from the Windows shell using registered file-type associations, with a bounded cache and a native fallback. This reflects the icons installed on that machine. Non-Windows hosts use the bundled vector file-type icons. The provider requests type information without opening document content or generating thumbnails.
+The earlier Word viewport correction is retained: resizing/reflow repaints without advancing document edit history. Exact retained source and icon provenance is recorded in the license manifest.
 
 ## Copilot execution and conversation ownership
 
@@ -126,7 +129,17 @@ dotnet run --file tools/GenerateUserGuides.cs -- --check
 
 For a self-contained Windows publication, use `./Build.ps1 -Configuration Release -Test -Smoke -Publish -Runtime win-x64` or `win-arm64`. Existing installer signing, PC approval and Windows OCR requirements continue to apply. The archived [baseline validation](VALIDATION.md) records earlier release results and must not be substituted for this branch's verification.
 
-### Verified result for the Office ribbon refinement
+### Verified result for the native Nawa-agent editor experience
+
+The complete .NET 10 `Nawa.slnx` Debug build passed with **0 warnings and 0 errors**. The six automated suites passed **988 tests**, with **3 opt-in MXC operating-system boundary tests skipped** and **0 failures**: Core 187, Documents 605, Presentation 89, CLI 27, Platform 27 and verification tools 53. The existing locked restore was reused; this editor update does not change package versions.
+
+The final full native application run passed **487 integration checks** and produced **50 captures**. The Office editor run passed **477 checks** with **38 captures**. The focused PDF editing run passed **24 checks**; the separate native-popup Word run passed **53 checks**. These runs overlap and are reported separately. They exercise the six editors, actual native editing controls, clipboard and selection behavior, current-draft chat capture, contextual ribbons, chart/slicer interaction, rich slide text and table cells, PDF text replacement, save/reopen, undo/redo, and responsive/localized layouts. The full-application drawing check navigates the worksheet before dragging its slicer with chat open and verifies the real pointer target.
+
+Source audit passed for **27 projects, 41 project references and 589 application/approval source files**, with **0 warnings and 0 errors**. Strict notices cover **108 packages**, including **100 with runtime/native assets**, with **0 unknown licenses**. The user-guide check passed for **78 localized topics, 304 links, 39 code blocks and 3 generated manuals**.
+
+These results come from the Linux native Avalonia/Skia host. Windows shell associations, actual IME composition, Windows clipboard interoperability, display scaling, WebView2, installed printing, Office and Zotero integration still require target-machine acceptance. The three skipped MXC boundary tests are not successful containment tests. This source update does not include a newly published Windows installer.
+
+### Earlier verified result for the Office ribbon refinement
 
 The refinement passed a fresh locked restore and complete `Nawa.slnx` Debug build with **0 warnings and 0 errors**. The six automated suites completed with **921 tests passed, 3 opt-in native MXC boundary tests gated, and 0 failures**. The Documents suite now contains **555 passing tests**, including two regressions proving that Word viewport changes preserve the edit version while real formatting, undo/redo and synchronous edits from a viewport notification retain their normal history. Core, Presentation, CLI, Platform and verification-tool counts remain 176, 84, 26, 27 and 53 passing tests respectively.
 

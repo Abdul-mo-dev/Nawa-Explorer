@@ -89,6 +89,32 @@ internal static partial class SpreadsheetReferences
         return References().Replace(part, m => m.Groups["sheet"].Success ? m.Value : prefix + m.Value);
     });
 
+    // A cut moves references even when the original address was absolute. A
+    // partially overlapping range cannot be represented as one rectangle; fail
+    // the transaction rather than silently change that formula's meaning.
+    internal static string Move(string expression, string contextSheet, string sourceSheet, string destinationSheet,
+        (int C1, int R1, int C2, int R2) source, int columnDelta, int rowDelta) => OutsideReferences(expression, part =>
+    {
+        RequireSafeReferences(part);
+        return References().Replace(part, match =>
+        {
+            var qualifier = match.Groups["sheet"].Value; var sheet = qualifier.Length == 0 ? contextSheet : SheetName(qualifier);
+            if (!string.Equals(sheet, sourceSheet, StringComparison.OrdinalIgnoreCase)) return match.Value;
+            var first = SpreadsheetDocumentFormat.ParseAddress(match.Groups["first"].Value.Replace("$", "", StringComparison.Ordinal).ToUpperInvariant());
+            var last = match.Groups["last"].Success ? SpreadsheetDocumentFormat.ParseAddress(match.Groups["last"].Value.Replace("$", "", StringComparison.Ordinal).ToUpperInvariant()) : first;
+            var c1 = Math.Min(first.Column, last.Column); var c2 = Math.Max(first.Column, last.Column); var r1 = Math.Min(first.Row, last.Row); var r2 = Math.Max(first.Row, last.Row);
+            if (c2 < source.C1 || c1 > source.C2 || r2 < source.R1 || r1 > source.R2) return match.Value;
+            if (c1 < source.C1 || c2 > source.C2 || r1 < source.R1 || r2 > source.R2) throw new DocumentOperationException("PARTIAL_RANGE_MOVE", "A formula partially overlaps the cut range. Move its entire referenced range, or copy and paste instead.");
+            string Moved(string address)
+            {
+                var flags = Cell().Match(address); var cell = SpreadsheetDocumentFormat.ParseAddress(address.Replace("$", "", StringComparison.Ordinal).ToUpperInvariant());
+                return flags.Groups["ca"].Value + SpreadsheetDocumentFormat.ColumnName(cell.Column + columnDelta) + flags.Groups["ra"].Value + ((int)cell.Row + rowDelta).ToString(CultureInfo.InvariantCulture);
+            }
+            var prefix = qualifier.Length == 0 && string.Equals(contextSheet, destinationSheet, StringComparison.OrdinalIgnoreCase) ? "" : QuoteSheet(destinationSheet) + "!";
+            return prefix + Moved(match.Groups["first"].Value) + (match.Groups["last"].Success ? ":" + Moved(match.Groups["last"].Value) : "");
+        });
+    });
+
     internal static IReadOnlyList<(string Sheet, string Range)> Enumerate(string expression, string contextSheet)
     {
         var result = new List<(string, string)>();

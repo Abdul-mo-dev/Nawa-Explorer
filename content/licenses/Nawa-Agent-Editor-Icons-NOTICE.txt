@@ -1,0 +1,10 @@
+Nawa-agent editor icons
+
+Source: https://github.com/Abdul-mo-dev/nawa-agent
+Revision: 919ae7dc12d851d37a7b29376c0522bc9488456b
+Original file: apps/docs/src/renderer/components/icons.tsx
+
+Copyright and license: Nawa-agent contributors, Apache License 2.0.
+The Apache License 2.0 is retained in Apache-2.0.txt.
+
+Adaptation in Nawa-Explorer: static SVG vector geometry was extracted from the original editor icon components. Native Avalonia shapes render the artwork; dynamic or unrepresented icons use authored native fallbacks. Source and asset hashes are recorded in Nawa-Agent-Editor-Icons-source.json.

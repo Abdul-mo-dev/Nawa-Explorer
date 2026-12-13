@@ -1,0 +1,8 @@
+<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="3.65" cy="4.09" r="0.87" fill="currentColor" stroke="none" />
+      <path d="M 5.83 4.09 h 6.96" />
+      <circle cx="5.83" cy="8" r="0.87" fill="currentColor" stroke="none" />
+      <path d="M 8 8 h 4.79" />
+      <circle cx="5.83" cy="11.92" r="0.87" fill="currentColor" stroke="none" />
+      <path d="M 8 11.92 h 4.79" />
+    </svg>

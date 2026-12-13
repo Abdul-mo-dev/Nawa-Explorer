@@ -33,7 +33,7 @@ public sealed partial class DocumentView : UserControl, IDisposable
     public DocumentView(DocumentTabViewModel model, ShellViewModel owner)
     {
         vm = model; shell = owner; presentationLanguage = vm.Text.Language; DataContext = vm; Name = "NawaDocumentView"; MinWidth = 0; MinHeight = 0;
-        var layout = new Grid { RowDefinitions = new("32,*"), MinWidth = 0, MinHeight = 0 };
+        var layout = new Grid { RowDefinitions = new("Auto,*"), MinWidth = 0, MinHeight = 0 };
         chrome.Content = CreateDocumentChrome(); layout.Children.Add(chrome); Grid.SetRow(body, 1); layout.Children.Add(body); Content = layout;
         Bind(IsEnabledProperty, new Binding("IsClosing") { Source = vm, Converter = NativeUi.Invert });
         AttachedToVisualTree += (_, _) => { Subscribe(); if (presentationLanguage != vm.Text.Language) LanguageChanged(); else Rebuild(); };
@@ -57,7 +57,7 @@ public sealed partial class DocumentView : UserControl, IDisposable
         presentationLanguage = vm.Text.Language;
         body.Content = null;
         if (persistentEditor is IDisposable disposable) disposable.Dispose();
-        persistentEditor = null; chrome.Content = CreateDocumentChrome(); QueueRebuild();
+        persistentEditor = null; chrome.IsVisible = true; chrome.Content = CreateDocumentChrome(); QueueRebuild();
     }
     private void Changed(object? sender, PropertyChangedEventArgs e)
     {
@@ -75,7 +75,7 @@ public sealed partial class DocumentView : UserControl, IDisposable
         {
             body.Content = null;
             if (persistentEditor is IDisposable previousEditor) previousEditor.Dispose();
-            persistentEditor = null; persistentKind = vm.Kind; chrome.Content = CreateDocumentChrome();
+            persistentEditor = null; persistentKind = vm.Kind; chrome.IsVisible = true; chrome.Content = CreateDocumentChrome();
         }
         body.Content = vm.Kind switch
         {
@@ -92,10 +92,18 @@ public sealed partial class DocumentView : UserControl, IDisposable
         vm.CaptureSelectionAsync = body.Content switch
         {
             WordEditorView word => _ => Task.FromResult(word.CaptureSelection()),
+            SpreadsheetEditorView sheet => _ => Task.FromResult(sheet.CaptureSelection()),
+            SlideEditorView slide => _ => Task.FromResult(slide.CaptureSelection()),
+            SourceDocumentView source => _ => Task.FromResult(source.CaptureSelection()),
             PdfEditorView pdf => pdf.CaptureSelectionAsync,
             _ => null
         };
-        vm.ReplaceCapturedSelection = body.Content is WordEditorView nativeWord ? nativeWord.ReplaceCapturedSelection : null;
+        vm.ReplaceCapturedSelection = body.Content switch
+        {
+            WordEditorView nativeWord => nativeWord.ReplaceCapturedSelection,
+            SourceDocumentView source => source.ReplaceCapturedSelection,
+            _ => null
+        };
     }
     private async Task PrintAsync()
     {

@@ -9,7 +9,7 @@
   </Style>
   <Style Selector="TabItem.office-ribbon-tab">
     <Setter Property="FontSize" Value="13"/>
-    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="Foreground" Value="{DynamicResource NawaText}"/>
     <Setter Property="Background" Value="Transparent"/>
     <Setter Property="BorderBrush" Value="Transparent"/>
@@ -18,23 +18,27 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="RibbonTabBorder" Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                Padding="{TemplateBinding Padding}">
+        <Grid Background="Transparent">
           <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}"
-                            ContentTemplate="{TemplateBinding HeaderTemplate}"
+                            ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="9,0"
                             HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
-        </Border>
+          <Border Name="RibbonTabUnderline" Background="{TemplateBinding BorderBrush}" Height="2.5"
+                  CornerRadius="1" Margin="13,0,13,0" VerticalAlignment="Bottom"/>
+        </Grid>
       </ControlTemplate>
     </Setter>
   </Style>
   <Style Selector="TabItem.office-ribbon-tab:pointerover">
-    <Setter Property="Background" Value="{DynamicResource NawaHover}"/>
+    <Setter Property="Foreground" Value="{DynamicResource NawaAccent}"/>
   </Style>
   <Style Selector="TabItem.office-ribbon-tab:selected">
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="Foreground" Value="{DynamicResource NawaAccent}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource NawaAccent}"/>
+  </Style>
+  <Style Selector="TabControl.office-ribbon.ribbon-collapsed TabItem.office-ribbon-tab:selected">
+    <Setter Property="Foreground" Value="{DynamicResource NawaText}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
   </Style>
   <Style Selector="Button.ribbon-file">
     <Setter Property="Background" Value="#185ABD"/>
@@ -60,8 +64,8 @@
     <Setter Property="FontSize" Value="11"/>
   </Style>
   <Style Selector="Button.office-command:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource NawaSoftAccent}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource NawaAccent}"/>
+    <Setter Property="Background" Value="{DynamicResource NawaHover}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
   </Style>
   <Style Selector="Button.office-command:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.office-command.ribbon-checked /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource NawaSoftAccent}"/>
@@ -105,9 +109,9 @@
     <Setter Property="Background" Value="{DynamicResource NawaSurface}"/>
   </Style>
   <Style Selector="TabControl.office-ribbon ScrollViewer /template/ ScrollBar:horizontal">
-    <Setter Property="Height" Value="6"/>
-    <Setter Property="MinHeight" Value="6"/>
-    <Setter Property="MaxHeight" Value="6"/>
+    <Setter Property="Height" Value="5"/>
+    <Setter Property="MinHeight" Value="5"/>
+    <Setter Property="MaxHeight" Value="5"/>
     <Setter Property="Margin" Value="0"/>
     <Setter Property="ClipToBounds" Value="True"/>
   </Style>

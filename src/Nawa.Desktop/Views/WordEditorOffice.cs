@@ -3,9 +3,12 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Nawa.Documents;
 using ProEdit.Documents;
 using ProEdit.Editing;
@@ -17,11 +20,13 @@ public sealed partial class WordEditorView
     private sealed record WordRibbonCommand(string Id, object? Payload);
     private readonly List<Action<RibbonContextSnapshot?>> wordRibbonRefreshers = [];
     private readonly Dictionary<string, Button> wordStyleButtons = new(StringComparer.OrdinalIgnoreCase);
-    private ComboBox? wordFontFamily;
+    private AutoCompleteBox? wordFontFamily;
     private NumericUpDown? wordFontSize;
     private CheckBox? wordFormattingMarks;
-    private TabItem? wordTableTab;
-    private bool refreshingWordRibbon, wordFontListReady;
+    private bool refreshingWordRibbon, wordFontListReady, wordFontCancelled, wordSizeDraftActive, wordFontDraftActive;
+    private IEditorSession? wordFontDraftSession;
+    private ProEdit.Documents.TextRange? wordFontDraftSelection;
+    private long wordFontDraftVersion;
     private string wordFindText = "", wordReplaceText = "";
 
     private Button WordButton(Button button, string icon, int size = 0, bool editing = true, Func<RibbonContextSnapshot, bool>? selected = null, Func<bool>? available = null)
@@ -51,30 +56,36 @@ public sealed partial class WordEditorView
         try
         {
             RibbonContextSnapshot? context = loaded && editor.DocumentHost.TryGetService<IRibbonContextSnapshotProvider>(out var provider) ? provider.GetSnapshot() : null;
-            foreach (var refresh in wordRibbonRefreshers) refresh(context);
-            if (wordTableTab is not null) wordTableTab.IsEnabled = loaded && context?.Selection.IsInTable == true;
+            foreach (var refresh in wordRibbonRefreshers.ToArray()) refresh(context);
+            RibbonContextSnapshot? history = loaded ? documentEditor.DocumentHost.Services.GetRequired<IRibbonContextSnapshotProvider>().GetSnapshot() : null;
+            vm.RefreshNativeHistory(history?.CanUndo == true, history?.CanRedo == true);
+            RefreshWordContextualTabs(context);
+            RefreshFormatPainter();
             if (wordFormattingMarks is not null) wordFormattingMarks.IsChecked = editor.ShowInvisibles;
             if (wordFontFamily is not null)
             {
+                var changedFontContext = wordFontDraftActive && !WordFontDraftMatchesSelection();
+                if (changedFontContext) { wordFontDraftActive = false; wordFontCancelled = true; wordFontFamily.IsDropDownOpen = false; }
                 wordFontFamily.IsEnabled = loaded && !loading && !mergeBusy && vm.CanSave;
                 if (!wordFontListReady && context is { } fontContext)
                 {
                     wordFontFamily.ItemsSource = fontContext.FontFamilies.Select(font => font.Name)
+                        .Concat(FontManager.Current.SystemFonts.Select(font => font.Name))
                         .Concat(wordFontFamily.ItemsSource?.OfType<string>() ?? []).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.CurrentCultureIgnoreCase).ToArray();
                     wordFontListReady = true;
                 }
-                if (!wordFontFamily.IsKeyboardFocusWithin && !wordFontFamily.IsDropDownOpen)
+                if (changedFontContext || !wordFontDraftActive && !wordFontFamily.IsKeyboardFocusWithin && !wordFontFamily.IsDropDownOpen)
                 {
                     var family = context is { Formatting.FontFamily.HasValue: true } snapshot ? snapshot.Formatting.FontFamily.Value : null;
                     if (family is not null && wordFontFamily.ItemsSource is IEnumerable<string> families && !families.Contains(family, StringComparer.OrdinalIgnoreCase))
                         wordFontFamily.ItemsSource = families.Append(family).ToArray();
-                    wordFontFamily.SelectedItem = family;
+                    SetWordFontInputText(family);
                 }
             }
             if (wordFontSize is not null)
             {
                 wordFontSize.IsEnabled = loaded && !loading && !mergeBusy && vm.CanSave;
-                if (!wordFontSize.IsKeyboardFocusWithin) wordFontSize.Value = context is { Formatting.FontSize.HasValue: true } snapshot ? (decimal)snapshot.Formatting.FontSize.Value : null;
+                if (!wordFontSize.IsKeyboardFocusWithin) wordFontSize.Value = context is { Formatting.FontSize.HasValue: true } snapshot ? (decimal)NativeWordExperience.DipsToPoints(snapshot.Formatting.FontSize.Value) : null;
             }
             foreach (var pair in wordStyleButtons)
                 pair.Value.Classes.Set("ribbon-checked", context is { CurrentParagraphStyleId.HasValue: true } snapshot && string.Equals(snapshot.CurrentParagraphStyleId.Value, pair.Key, StringComparison.OrdinalIgnoreCase));
@@ -84,7 +95,13 @@ public sealed partial class WordEditorView
 
     private Control[] Home()
     {
-        wordFontFamily = NativeRibbon.Field(new ComboBox { Name = "NawaWordFontFamily", MaxDropDownHeight = 320, ItemsSource = new[] { "Aptos", "Arial", "Calibri", "Times New Roman", "Yu Gothic", "Meiryo", "Noto Sans", "Noto Naskh Arabic" } }, 140);
+        wordFontFamily = NativeRibbon.Field(new AutoCompleteBox { Name = "NawaWordFontFamily", MaxDropDownHeight = 320, MinimumPrefixLength = 0, IsTextCompletionEnabled = true, FilterMode = AutoCompleteFilterMode.ContainsOrdinal, ItemsSource = new[] { "Aptos", "Arial", "Calibri", "Times New Roman", "Yu Gothic", "Meiryo", "Noto Sans", "Noto Naskh Arabic" } }, 140);
+        wordFontFamily.TemplateApplied += (_, e) =>
+        {
+            // Dismissing suggestions should also deliver the user's click to
+            // the chosen ribbon field or document, including overlay popups.
+            if (e.NameScope.Find("PART_Popup") is Popup popup) popup.OverlayDismissEventPassThrough = true;
+        };
         wordFontSize = NativeRibbon.Field(new NumericUpDown { Name = "NawaWordFontSize", Minimum = 1, Maximum = 400, Value = 11, Increment = 1, ShowButtonSpinner = false, FormatString = "0.##" }, 58);
         wordFontSize.Height = wordFontSize.MinHeight = 24; wordFontSize.Padding = new(4, 0);
         var sizeFrame = new Border { Child = wordFontSize, Width = 60, Height = 26, BorderThickness = new(1), CornerRadius = new(2), VerticalAlignment = VerticalAlignment.Center };
@@ -93,21 +110,61 @@ public sealed partial class WordEditorView
         AutomationProperties.SetName(wordFontFamily, L("Font family", "フォント名", "نوع الخط"));
         AutomationProperties.SetName(wordFontSize, L("Font size", "文字サイズ", "حجم الخط"));
         ToolTip.SetTip(wordFontFamily, L("Font family", "フォント名", "نوع الخط")); ToolTip.SetTip(wordFontSize, L("Font size", "文字サイズ", "حجم الخط"));
+        wordFontFamily.GotFocus += (_, _) => BeginWordFontDraft();
+        wordFontFamily.PropertyChanged += (_, change) =>
+        {
+            if (change.Property == AutoCompleteBox.TextProperty && !refreshingWordRibbon && wordFontFamily.IsKeyboardFocusWithin) BeginWordFontDraft();
+        };
+        wordFontFamily.AddHandler(KeyDownEvent, async (_, e) =>
+        {
+            if (refreshingWordRibbon || !loaded) return;
+            if (e.Key == Key.Escape) { e.Handled = true; wordFontCancelled = true; wordFontDraftActive = false; wordFontFamily.IsDropDownOpen = false; ResetWordFontInputs(); editor.Focus(); }
+            else if (e.Key == Key.Enter)
+            {
+                e.Handled = true;
+                // The native suggestion popup can defer synchronizing the
+                // AutoCompleteBox value with its visible template TextBox.
+                var family = wordFontFamily.GetVisualDescendants().OfType<TextBox>().FirstOrDefault()?.Text ?? wordFontFamily.Text;
+                wordFontDraftActive = false; await ApplyFontFamily(family); wordFontFamily.IsDropDownOpen = false;
+            }
+        }, RoutingStrategies.Tunnel);
+        wordFontFamily.DropDownOpening += (_, e) =>
+        {
+            // TextBox synchronization can queue suggestion population after a
+            // programmatic reset. Only a current user draft may open the popup.
+            if (refreshingWordRibbon || wordFontCancelled || !wordFontDraftActive || !WordFontDraftMatchesSelection()) e.Cancel = true;
+        };
+        wordFontFamily.DropDownClosed += async (_, _) =>
+        {
+            if (!wordFontCancelled && wordFontFamily.IsKeyboardFocusWithin && wordFontFamily.SelectedItem is string family) { wordFontDraftActive = false; await ApplyFontFamily(family); }
+            Dispatcher.UIThread.Post(CompleteWordFontFocusTransition);
+        };
         wordFontFamily.SelectionChanged += async (_, _) =>
         {
-            if (!loaded || loading || refreshingWordRibbon || wordFontFamily.SelectedItem is not string family) return;
-            // Selector/template notifications can arrive after the refresh guard
-            // is released. Compare to fresh native state before recording an edit.
-            var current = editor.DocumentHost.Services.GetRequired<IRibbonContextSnapshotProvider>().GetSnapshot().Formatting.FontFamily;
-            if (current.HasValue && string.Equals(current.Value, family, StringComparison.OrdinalIgnoreCase)) return;
-            await Execute(EditorHomeCommandIds.Font.FamilySet, family);
+            if (refreshingWordRibbon || !loaded || wordFontFamily.IsKeyboardFocusWithin || wordFontFamily.SelectedItem is not string family) return;
+            wordFontDraftActive = false; await ApplyFontFamily(family);
         };
+        wordFontFamily.LostFocus += (_, _) => Dispatcher.UIThread.Post(CompleteWordFontFocusTransition);
+        wordFontSize.GotFocus += (_, _) => wordSizeDraftActive = true;
+        wordFontSize.LostFocus += (_, _) => Dispatcher.UIThread.Post(() => { if (!wordFontSize.IsKeyboardFocusWithin) { ResetWordFontInputs(); wordSizeDraftActive = false; } });
+        wordFontSize.AddHandler(KeyDownEvent, async (_, e) =>
+        {
+            if (refreshingWordRibbon || !loaded) return;
+            if (e.Key == Key.Escape) { e.Handled = true; ResetWordFontInputs(); editor.Focus(); }
+            else if (e.Key == Key.Enter)
+            {
+                e.Handled = true;
+                if (float.TryParse(wordFontSize.Text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out var points) && points is >= 1 and <= 400)
+                    await Execute(EditorHomeCommandIds.Font.SizeSet, NativeWordExperience.PointsToDips(points));
+                else ResetWordFontInputs();
+            }
+        }, RoutingStrategies.Tunnel);
         wordFontSize.ValueChanged += async (_, _) =>
         {
-            if (!loaded || loading || refreshingWordRibbon || wordFontSize.Value is not { } size) return;
+            if (!loaded || loading || refreshingWordRibbon || wordSizeDraftActive || wordFontSize.Value is not { } size) return;
             var current = editor.DocumentHost.Services.GetRequired<IRibbonContextSnapshotProvider>().GetSnapshot().Formatting.FontSize;
-            if (current.HasValue && Math.Abs(current.Value - (float)size) < .001f) return;
-            await Execute(EditorHomeCommandIds.Font.SizeSet, (float)size);
+            if (current.HasValue && Math.Abs(current.Value - NativeWordExperience.PointsToDips((float)size)) < .001f) return;
+            await Execute(EditorHomeCommandIds.Font.SizeSet, NativeWordExperience.PointsToDips((float)size));
         };
         var caseButton = new Button { Content = L("Change case", "文字種の変換", "تغيير حالة الأحرف"), Flyout = new Flyout { Content = NativeUi.Stack(
             Cmd(L("Sentence case", "文頭を大文字に", "حالة الجملة"), EditorHomeCommandIds.Font.ChangeCaseSentence),
@@ -116,12 +173,13 @@ public sealed partial class WordEditorView
             Cmd(L("Capitalize Each Word", "各単語の先頭を大文字に", "بدء كل كلمة بحرف كبير"), EditorHomeCommandIds.Font.ChangeCaseCapitalize),
             Cmd(L("Toggle case", "大文字と小文字を切り替え", "تبديل حالة الأحرف"), EditorHomeCommandIds.Font.ChangeCaseToggle)) } };
         caseButton.Tag = new WordRibbonCommand(EditorHomeCommandIds.Font.ChangeCaseSentence, null);
-        var paste = WordLarge(Action(L("Paste", "貼り付け", "لصق"), () => ClipboardAsync(true, false)), "paste"); paste.Name = "NawaWordPaste";
+        var paste = CreateWordPasteButton();
         var marks = WordIcon(Action(L("Formatting marks", "編集記号", "علامات التنسيق"), () => { editor.ShowInvisibles = !editor.ShowInvisibles; RefreshWordRibbon(); return Task.CompletedTask; }), "paragraph", _ => editor.ShowInvisibles, editing: false);
         return [
+            NativeRibbon.AiGroup(vm),
             NativeRibbon.Section(L("Clipboard", "クリップボード", "الحافظة"), "paste", paste,
                 NativeRibbon.Column(WordSmall(Action(L("Cut", "切り取り", "قص"), () => ClipboardAsync(false, true)), "cut", available: () => editor.DocumentHost.TryGetService<IClipboardService>(out var clipboard) && clipboard.CanCut),
-                    WordSmall(Action(L("Copy", "コピー", "نسخ"), () => ClipboardAsync(false, false)), "copy", editing: false, available: () => editor.DocumentHost.TryGetService<IClipboardService>(out var clipboard) && clipboard.CanCopy))),
+                    WordSmall(Action(L("Copy", "コピー", "نسخ"), () => ClipboardAsync(false, false)), "copy", editing: false, available: () => editor.DocumentHost.TryGetService<IClipboardService>(out var clipboard) && clipboard.CanCopy), CreateFormatPainterButton())),
             NativeRibbon.Section(L("Font", "フォント", "الخط"), "font-color", NativeRibbon.Rows(
                 [wordFontFamily, sizeFrame, WordIcon(Cmd(L("Grow font", "文字を拡大", "تكبير الخط"), EditorHomeCommandIds.Font.SizeIncrease), "font-grow"), WordIcon(Cmd(L("Shrink font", "文字を縮小", "تصغير الخط"), EditorHomeCommandIds.Font.SizeDecrease), "font-shrink"), WordIcon(caseButton, "case")],
                 [WordIcon(Cmd(L("Bold", "太字", "عريض"), EditorHomeCommandIds.Font.BoldToggle), "bold", s => On(s.Formatting.Bold)),
@@ -133,8 +191,8 @@ public sealed partial class WordEditorView
                     WordIcon(FontColorPalette(true), "highlight"), WordIcon(FontColorPalette(false), "font-color"),
                     WordIcon(Cmd(L("Clear formatting", "書式をクリア", "مسح التنسيق"), EditorHomeCommandIds.Font.ClearFormatting), "clear-format")])),
             NativeRibbon.Section(L("Paragraph", "段落", "الفقرة"), "paragraph", NativeRibbon.Rows(
-                [WordIcon(Cmd(L("Bullets", "箇条書き", "تعداد نقطي"), EditorHomeCommandIds.Paragraph.ListBullets), "bullets", s => s.Paragraph.ListKind.HasValue && s.Paragraph.ListKind.Value == ListKind.Bullet),
-                    WordIcon(Cmd(L("Numbering", "番号", "ترقيم"), EditorHomeCommandIds.Paragraph.ListNumbering), "numbering", s => s.Paragraph.ListKind.HasValue && s.Paragraph.ListKind.Value == ListKind.Numbered),
+                [WordIcon(ListGallery(true), "bullets", s => s.Paragraph.ListKind.HasValue && s.Paragraph.ListKind.Value == ListKind.Bullet),
+                    WordIcon(ListGallery(false), "numbering", s => s.Paragraph.ListKind.HasValue && s.Paragraph.ListKind.Value == ListKind.Numbered), WordIcon(ListGallery(false, true), "multilevel"),
                     WordIcon(Cmd(L("Outdent", "インデントを減らす", "تقليل المسافة البادئة"), EditorHomeCommandIds.Paragraph.IndentDecrease), "outdent"),
                     WordIcon(Cmd(L("Indent", "インデントを増やす", "زيادة المسافة البادئة"), EditorHomeCommandIds.Paragraph.IndentIncrease), "indent"),
                     WordIcon(Cmd(L("Left to right", "左から右", "من اليسار إلى اليمين"), EditorHomeCommandIds.Paragraph.DialogApply, default(EditorParagraphDialogOptions) with { Bidi = false }), "ltr", s => s.Paragraph.Bidi.HasValue && !s.Paragraph.Bidi.Value),
@@ -148,6 +206,57 @@ public sealed partial class WordEditorView
             NativeRibbon.Section(L("Editing", "編集", "تحرير"), "search", NativeRibbon.Column(
                 WordSmall(FindReplaceMenu(false), "search", editing: false), WordSmall(FindReplaceMenu(true), "replace"),
                 WordSmall(Cmd(L("Select all", "すべて選択", "تحديد الكل"), EditorHomeCommandIds.Editing.SelectAll), "select", editing: false)))];
+    }
+
+    private void BeginWordFontDraft()
+    {
+        if (wordFontDraftActive || refreshingWordRibbon || !loaded || loading) return;
+        wordFontDraftSession = editor.DocumentHost.EditorSession;
+        wordFontDraftSelection = wordFontDraftSession.Selection; wordFontDraftVersion = wordFontDraftSession.DirtyVersion;
+        wordFontDraftActive = true; wordFontCancelled = false;
+    }
+    private bool WordFontDraftMatchesSelection() => loaded && wordFontDraftSession is { } session && ReferenceEquals(session, editor.DocumentHost.EditorSession)
+        && session.DirtyVersion == wordFontDraftVersion && session.Selection.Equals(wordFontDraftSelection);
+    private void CompleteWordFontFocusTransition()
+    {
+        if (wordFontFamily is null || !loaded || loading || refreshingWordRibbon || wordFontFamily.IsKeyboardFocusWithin || wordFontFamily.IsDropDownOpen) return;
+        if (!wordFontDraftActive || wordFontCancelled || !WordFontDraftMatchesSelection()) { ResetWordFontInputs(); return; }
+        var top = TopLevel.GetTopLevel(wordFontFamily);
+        if (top is null) return;
+        if (top.FocusManager?.GetFocusedElement() is not null) { ResetWordFontInputs(); return; }
+        // Closing a native suggestion popup can briefly clear its owner's
+        // focused element. Keep the current draft/caret in that case; an
+        // explicit focus move or a changed document selection cancels it above.
+        if (top is WindowBase { IsActive: false }) return;
+        wordFontFamily.GetVisualDescendants().OfType<TextBox>().FirstOrDefault()?.Focus();
+    }
+    private void ResetWordFontInputs()
+    {
+        if (!loaded || refreshingWordRibbon) return;
+        wordFontDraftActive = false; wordFontCancelled = true;
+        refreshingWordRibbon = true;
+        try
+        {
+            var formatting = editor.DocumentHost.Services.GetRequired<IRibbonContextSnapshotProvider>().GetSnapshot().Formatting;
+            if (wordFontFamily is not null) SetWordFontInputText(formatting.FontFamily.HasValue ? formatting.FontFamily.Value : null);
+            if (wordFontSize is not null)
+            {
+                wordFontSize.Value = formatting.FontSize.HasValue ? (decimal)NativeWordExperience.DipsToPoints(formatting.FontSize.Value) : null;
+                wordFontSize.Text = wordFontSize.Value?.ToString("0.##", System.Globalization.CultureInfo.CurrentCulture) ?? "";
+            }
+        }
+        finally { refreshingWordRibbon = false; }
+    }
+    private void SetWordFontInputText(string? family)
+    {
+        if (wordFontFamily is null) return;
+        wordFontFamily.SetCurrentValue(AutoCompleteBox.TextProperty, family);
+        // A cancelled native popup can leave the template input holding the
+        // old draft even after Text changes. Keep the rendered entry in sync
+        // for cancellation, context changes, and programmatic formatting.
+        if (wordFontFamily.GetVisualDescendants().OfType<TextBox>().FirstOrDefault() is { } input)
+            input.SetCurrentValue(TextBox.TextProperty, family);
+        wordFontFamily.IsDropDownOpen = false;
     }
 
     private Control StyleGallery()
@@ -178,11 +287,11 @@ public sealed partial class WordEditorView
         }
         var more = WordMenu(L("More styles", "その他のスタイル", "أنماط أخرى"), () =>
         {
-            var items = new StackPanel { Spacing = 2 };
+            var items = new UniformGrid { Columns = 4, MaxWidth = 480 };
             var builtIns = new[] { "Normal", "Title", "Heading1", "Heading2", "Heading3", "Heading4", "Heading5", "Heading6", "Quote" };
             var documentStyles = editor.DocumentHost.TryGetService<IStyleService>(out var service) ? service.GetParagraphStyles().Select(style => style.Id) : [];
             foreach (var id in builtIns.Concat(documentStyles).Distinct(StringComparer.OrdinalIgnoreCase))
-                items.Children.Add(Action(id, () => NativeAction(() => NativeWordEditingActions.ApplyParagraphStyle(editor.DocumentHost, id))));
+                items.Children.Add(ExpandedStyleCard(id));
             return items;
         });
         more.Name = "NawaWordMoreStyles";

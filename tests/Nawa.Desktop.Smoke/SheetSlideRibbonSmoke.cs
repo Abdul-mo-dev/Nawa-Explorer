@@ -10,6 +10,7 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
+using AvaloniaRichEditor.Controls;
 using Nawa.Desktop.Views;
 using Nawa.Desktop.Controls;
 using Nawa.Documents;
@@ -86,20 +87,23 @@ public static class SheetSlideRibbonSmoke
             var copiedText = await clipboard.TryGetTextAsync();
             if (copiedText != text) Console.WriteLine($"SLIDES COPY INPUT clicks={copyClicks}, top={TopLevel.GetTopLevel(copy)?.GetType().Name}, focused={window.FocusManager?.GetFocusedElement()?.GetType().Name}, enabled={copy.IsEffectivelyEnabled}, revision={vm.Revision}, clipboard={copiedText}, shellError={(window.DataContext as ShellViewModel)?.Error}");
             check(copyClicks == 1 && copiedText == text, "Slides Copy text uses the actual system clipboard and preserves multilingual content");
-            var objectText = Controls<TextBox>(view).Single(control => control.Name == "NawaSlideObjectText");
             var selectedStart = text.IndexOf("日本語", StringComparison.Ordinal); var selectedText = text[selectedStart..]; var remainingText = text[..selectedStart];
-            objectText.Focus(); await flush(); objectText.SelectionStart = selectedStart; objectText.SelectionEnd = text.Length;
+            canvas.Focus(); window.KeyPress(Key.F2, RawInputModifiers.None, PhysicalKey.F2, null); window.KeyRelease(Key.F2, RawInputModifiers.None, PhysicalKey.F2, null);
+            await Wait(() => Controls<RichEditor>(view).Any(control => control.Name == "NawaSlideTextEditor"), flush);
+            var objectText = Controls<RichEditor>(view).Single(control => control.Name == "NawaSlideTextEditor");
+            check(objectText.FindNext(selectedText, true) && objectText.HasSelection, "Slides opens the actual in-place rich-text selection for multilingual clipboard commands");
             await clipboard.SetTextAsync("Clipboard sentinel before selected Copy text");
             PointerClick(window, Controls<Button>(view).Single(button => button.Name == "NawaSlideCopyText")); await flush();
-            check(await clipboard.TryGetTextAsync() == selectedText && objectText.SelectionStart == selectedStart && objectText.SelectionEnd == text.Length,
-                "Slides ribbon Copy preserves the inspector's native selection and copies only the selected multilingual characters");
+            check(await clipboard.TryGetTextAsync() == selectedText && objectText.HasSelection,
+                "Slides ribbon Copy retains the native in-place selection and copies only the selected multilingual characters");
             revision = vm.Revision; var cut = Controls<Button>(view).Single(button => button.Name == "NawaSlideCutText"); var cutClicks = 0;
             void ObserveCut(object? sender, RoutedEventArgs args) => cutClicks++;
             cut.AddHandler(Avalonia.Controls.Button.ClickEvent, ObserveCut, RoutingStrategies.Bubble, handledEventsToo: true);
             try
             {
                 PointerClick(window, cut);
-                await Wait(() => vm.Revision > revision && Pasted().Text("text") == remainingText, flush);
+                await Wait(() => vm.HasLocalDraft && objectText.GetPlainText().TrimEnd('\n', '\r') == remainingText, flush);
+                await vm.ApplyDraftsAsync(); await Wait(() => vm.Revision > revision && Pasted().Text("text") == remainingText, flush);
             }
             catch (TimeoutException error)
             {
@@ -159,25 +163,28 @@ public static class SheetSlideRibbonSmoke
             var point = canvas.TranslatePoint(new Point((shape.Number("x") + shape.Number("width") / 2) * 96, (shape.Number("y") + Math.Min(.3, shape.Number("height") / 2)) * 96), window) ?? throw new InvalidOperationException("The slide canvas is detached.");
             window.MouseDown(point, MouseButton.Left); window.MouseUp(point, MouseButton.Left); await flush();
             var pane = Controls<Expander>(view).Single(control => control.Name == "NawaSlideFormatPane"); pane.IsExpanded = true; await flush();
-            var scroll = (ScrollViewer)pane.Content!; var editor = Controls<TextBox>(scroll).Single(control => control.Name == "NawaSlideObjectText");
-            check(editor.Text == originalText, "Slides inspector follows a real pointer-selected object");
-            var start = Math.Min(2, originalText.Length); var end = Math.Min(7, originalText.Length); editor.SelectionStart = start; editor.SelectionEnd = end;
+            var scroll = (ScrollViewer)pane.Content!; var summary = Controls<TextBox>(scroll).Single(control => control.Name == "NawaSlideObjectText");
+            check(summary.Text == originalText && summary.IsReadOnly, "The Slides inspector describes the pointer-selected object while text editing belongs to the slide canvas");
+            canvas.Focus(); window.KeyPress(Key.F2, RawInputModifiers.None, PhysicalKey.F2, null); window.KeyRelease(Key.F2, RawInputModifiers.None, PhysicalKey.F2, null);
+            await Wait(() => Controls<RichEditor>(view).Any(control => control.Name == "NawaSlideTextEditor"), flush);
+            var editor = Controls<RichEditor>(view).Single(control => control.Name == "NawaSlideTextEditor"); var start = Math.Min(2, originalText.Length); var end = Math.Min(7, originalText.Length);
+            check(end > start && editor.FindNext(originalText[start..end], true), "The in-place editor selects actual source characters before the responsive workspace is resized");
             window.Width = 900; await flush(); await flush();
             check(view.Bounds.Width < 820 && Grid.GetRow(pane) == 2 && !pane.IsExpanded, "Narrow Slides moves the same inspector to a collapsed bottom task pane");
             var viewport = Controls<Control>(view).Single(control => control.Name == "NawaSlideCanvasViewport");
             check(viewport.Bounds.Width > 180 && viewport.Bounds.Height > 180, "Narrow Slides retains a useful rendered canvas with live file chat open");
             await TogglePane();
-            check(pane.IsExpanded && ReferenceEquals(scroll, pane.Content) && ReferenceEquals(editor, Controls<TextBox>(scroll).Single(control => control.Name == "NawaSlideObjectText")) && editor.SelectionStart == start && editor.SelectionEnd == end,
-                "Opening the bottom inspector retains the selected object, exact text control and text selection");
-            editor.Focus(); editor.CaretIndex = editor.Text?.Length ?? 0; editor.SelectionStart = editor.SelectionEnd = editor.CaretIndex; window.KeyTextInput(" — pane edit"); await flush();
-            check(vm.HasLocalDraft && vm.Elements.Single(item => item.ParentId == selectedSlide && item.Id == shapeId).Text == originalText + " — pane edit", "The relocated inspector accepts actual native text input into the selected document object");
+            check(pane.IsExpanded && ReferenceEquals(scroll, pane.Content) && ReferenceEquals(editor, Controls<RichEditor>(view).Single(control => control.Name == "NawaSlideTextEditor")) && editor.HasSelection,
+                "Opening the bottom inspector retains the selected object, in-place rich editor and text selection");
+            editor.FocusDocumentEnd(); window.KeyTextInput(" — pane edit"); await flush();
+            check(vm.HasLocalDraft && editor.GetPlainText().TrimEnd('\n', '\r') == originalText + " — pane edit", "Native canvas text input updates the selected rich-text draft while file chat and the responsive inspector are open");
             window.Width = 1500; await flush(); await flush();
-            check(Grid.GetRow(pane) == 1 && Grid.GetColumn(pane) == 2 && ReferenceEquals(scroll, pane.Content) && ReferenceEquals(editor, Controls<TextBox>(scroll).Single(control => control.Name == "NawaSlideObjectText")) && editor.Text == originalText + " — pane edit",
-                "Widening Slides restores the right inspector without recreating controls or losing a text draft");
+            check(Grid.GetRow(pane) == 1 && Grid.GetColumn(pane) == 2 && ReferenceEquals(scroll, pane.Content) && ReferenceEquals(editor, Controls<RichEditor>(view).Single(control => control.Name == "NawaSlideTextEditor")) && editor.GetPlainText().TrimEnd('\n', '\r') == originalText + " — pane edit",
+                "Widening Slides restores the right inspector while preserving the native on-canvas editor and its rich-text draft");
             window.Width = 900; await flush(); await flush(); check(pane.IsExpanded, "The narrow inspector remembers its open state across a wide/narrow resize");
             await TogglePane(); check(!pane.IsExpanded, "The narrow Format object header closes its native task pane");
             await TogglePane(); await vm.ApplyDraftsAsync(); await Wait(() => vm.Structure["slides"].Objects().Single(slide => slide.Text("id") == selectedSlide)["shapes"].Objects().Single(item => item.Text("id") == shapeId).Text("text") == originalText + " — pane edit", flush);
-            check(!vm.HasLocalDraft && vm.CanUndo, "An inspector edit after pane moves commits through the existing undoable native document session");
+            check(!vm.HasLocalDraft && vm.CanUndo, "An in-place rich edit after pane moves commits through the existing undoable native document session");
             await vm.Undo.ExecuteAsync(); await flush();
 
             async Task TogglePane()

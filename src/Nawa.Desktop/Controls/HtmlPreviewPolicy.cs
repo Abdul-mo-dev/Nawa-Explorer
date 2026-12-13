@@ -13,11 +13,16 @@ public static class HtmlPreviewPolicy
     public const int MaximumAssetBytes = 12 * 1024 * 1024;
     private static readonly TimeSpan RegexDeadline = TimeSpan.FromMilliseconds(250);
 
-    public static string Prepare(string source, string? directory, bool scripts, bool remote, string? previewId = null)
+    public static string Prepare(string source, string? directory, bool scripts, bool remote, string? previewId = null, bool elementSelection = false)
     {
         if (source.Length > MaximumPreviewBytes) throw new InvalidDataException("HTML preview is limited to 2 MB including embedded local assets. The complete source remains editable.");
         var document = new HtmlDocument { OptionMaxNestedChildNodes = 128, OptionReadEncoding = false }; document.LoadHtml(source);
         if (document.DocumentNode.Descendants().Take(50_001).Count() > 50_000) throw new InvalidDataException("HTML preview contains too many elements.");
+        foreach (var node in document.DocumentNode.Descendants().Where(item => item.NodeType == HtmlNodeType.Element))
+        {
+            node.Attributes.Remove("data-nawa-source-start");
+            if (elementSelection && node.StreamPosition >= 0) node.SetAttributeValue("data-nawa-source-start", node.StreamPosition.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
         var html = document.DocumentNode.SelectSingleNode("//html");
         if (html is null)
         {

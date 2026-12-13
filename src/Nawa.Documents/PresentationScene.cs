@@ -38,7 +38,7 @@ internal static partial class PresentationScene
         colors.TryAdd("tx1", colors["dk1"]); colors.TryAdd("bg1", colors["lt1"]); colors.TryAdd("tx2", colors["dk2"]); colors.TryAdd("bg2", colors["lt2"]);
         var major = theme?.Descendants(A + "majorFont").FirstOrDefault(); var minor = theme?.Descendants(A + "minorFont").FirstOrDefault();
         string Font(string? name) => name switch { "+mj-lt" => major?.Element(A + "latin")?.Attribute("typeface")?.Value ?? "Arial", "+mn-lt" => minor?.Element(A + "latin")?.Attribute("typeface")?.Value ?? "Arial", "+mj-ea" => major?.Element(A + "ea")?.Attribute("typeface")?.Value ?? "Noto Sans CJK JP", "+mn-ea" => minor?.Element(A + "ea")?.Attribute("typeface")?.Value ?? "Noto Sans CJK JP", "+mj-cs" => major?.Element(A + "cs")?.Attribute("typeface")?.Value ?? "Noto Naskh Arabic", "+mn-cs" => minor?.Element(A + "cs")?.Attribute("typeface")?.Value ?? "Noto Naskh Arabic", null or "" => "Arial", _ => name };
-        var shapes = new JsonArray(); var warnings = new List<string>(); var visited = 0;
+        var shapes = new JsonArray(); var groups = new JsonArray(); var warnings = new List<string>(); var visited = 0;
         XElement? Placeholder(XElement shape, XDocument? source, bool byIndex)
         {
             var ph = shape.Descendants(P + "ph").FirstOrDefault(); if (ph is null) return null; var index = ph.Attribute("idx")?.Value ?? "0"; var type = ph.Attribute("type")?.Value ?? "obj";
@@ -60,7 +60,7 @@ internal static partial class PresentationScene
                 JsonObject Run(string text, XElement? specific)
                 {
                     var style = Merge([runDefault, specific], A + "rPr");
-                    return new() { ["text"] = text, ["fontSize"] = Math.Clamp(N(style, "sz", 2000) / 100, 1, 400), ["bold"] = True(style.Attribute("b")), ["italic"] = True(style.Attribute("i")), ["underline"] = style.Attribute("u")?.Value is not (null or "none"), ["strike"] = style.Attribute("strike")?.Value is not (null or "noStrike"), ["fontFamily"] = Font(style.Element(A + "latin")?.Attribute("typeface")?.Value), ["eastAsianFont"] = Font(style.Element(A + "ea")?.Attribute("typeface")?.Value), ["complexScriptFont"] = Font(style.Element(A + "cs")?.Attribute("typeface")?.Value), ["color"] = FillColor(style, colors["tx1"], colors), ["baseline"] = N(style, "baseline") / 1000 };
+                    return new() { ["text"] = text, ["fontSize"] = Math.Clamp(N(style, "sz", 2000) / 100, 1, 400), ["bold"] = True(style.Attribute("b")), ["italic"] = True(style.Attribute("i")), ["underline"] = style.Attribute("u")?.Value is not (null or "none"), ["strike"] = style.Attribute("strike")?.Value is not (null or "noStrike"), ["fontFamily"] = Font(style.Element(A + "latin")?.Attribute("typeface")?.Value), ["eastAsianFont"] = Font(style.Element(A + "ea")?.Attribute("typeface")?.Value), ["complexScriptFont"] = Font(style.Element(A + "cs")?.Attribute("typeface")?.Value), ["color"] = FillColor(style, colors["tx1"], colors), ["highlight"] = NodeColor(style.Element(A + "highlight")?.Elements().FirstOrDefault(), "transparent", colors), ["language"] = style.Attribute("lang")?.Value ?? "", ["baseline"] = N(style, "baseline") / 1000 };
                 }
                 string bullet = "";
                 if (paragraphStyle.Element(A + "buNone") is null)
@@ -76,7 +76,7 @@ internal static partial class PresentationScene
                 }
                 if (runs.Count == 0) runs.Add(Run("", paragraph.Element(A + "endParaRPr")));
                 var spacing = paragraphStyle.Element(A + "lnSpc");
-                result.Add(new JsonObject { ["text"] = string.Concat(runs.Select(r => r!["text"]!.ToString())), ["runs"] = runs, ["alignment"] = paragraphStyle.Attribute("algn")?.Value ?? "l", ["rtl"] = True(paragraphStyle.Attribute("rtl")), ["marginLeft"] = N(paragraphStyle, "marL") / 9525, ["marginRight"] = N(paragraphStyle, "marR") / 9525, ["indent"] = N(paragraphStyle, "indent") / 9525, ["spaceBefore"] = N(paragraphStyle.Element(A + "spcBef")?.Element(A + "spcPts"), "val") / 100, ["spaceAfter"] = N(paragraphStyle.Element(A + "spcAft")?.Element(A + "spcPts"), "val") / 100, ["linePercent"] = N(spacing?.Element(A + "spcPct"), "val", 100000) / 100000, ["linePoints"] = N(spacing?.Element(A + "spcPts"), "val") / 100 }); paragraphIndex++;
+                result.Add(new JsonObject { ["text"] = string.Concat(runs.Select(r => r!["text"]!.ToString())), ["runs"] = runs, ["list"] = paragraphStyle.Element(A + "buNone") is not null ? "none" : paragraphStyle.Element(A + "buAutoNum") is not null ? "number" : paragraphStyle.Element(A + "buChar") is not null ? "bullet" : "none", ["alignment"] = paragraphStyle.Attribute("algn")?.Value ?? "l", ["rtl"] = True(paragraphStyle.Attribute("rtl")), ["marginLeft"] = N(paragraphStyle, "marL") / 9525, ["marginRight"] = N(paragraphStyle, "marR") / 9525, ["indent"] = N(paragraphStyle, "indent") / 9525, ["spaceBefore"] = N(paragraphStyle.Element(A + "spcBef")?.Element(A + "spcPts"), "val") / 100, ["spaceAfter"] = N(paragraphStyle.Element(A + "spcAft")?.Element(A + "spcPts"), "val") / 100, ["linePercent"] = N(spacing?.Element(A + "spcPct"), "val", 100000) / 100000, ["linePoints"] = N(spacing?.Element(A + "spcPts"), "val") / 100 }); paragraphIndex++;
             }
             return result;
         }
@@ -116,6 +116,8 @@ internal static partial class PresentationScene
             var around = Matrix.Translate(x + width / 2, y + height / 2).Then(Matrix.Rotate(rotation)).Then(Matrix.Scale(flipX ? -1 : 1, flipY ? -1 : 1)).Then(Matrix.Translate(-x - width / 2, -y - height / 2));
             if (shape.Name.LocalName == "grpSp")
             {
+                if (!inherited && ancestors.Count == 0) groups.Add(new JsonObject { ["id"] = id, ["sourceId"] = id, ["name"] = identity?.Attribute("name")?.Value ?? "Group", ["kind"] = "group", ["editable"] = true, ["zOrder"] = visited, ["x"] = x, ["y"] = y, ["width"] = width, ["height"] = height, ["rotation"] = rotation, ["flipH"] = flipX, ["flipV"] = flipY,
+                    ["children"] = new JsonArray(shape.Descendants(P + "cNvPr").Skip(1).Select(child => (JsonNode?)JsonValue.Create(child.Attribute("id")?.Value ?? "")).ToArray()) });
                 var childWidth = Inches(transform.Element(A + "chExt"), "cx", width); var childHeight = Inches(transform.Element(A + "chExt"), "cy", height);
                 var scaleX = childWidth <= 0 ? 1 : width / childWidth; var scaleY = childHeight <= 0 ? 1 : height / childHeight;
                 if (!double.IsFinite(scaleX) || !double.IsFinite(scaleY) || Math.Abs(scaleX) > 100000 || Math.Abs(scaleY) > 100000) throw new InvalidDataException("A group transform exceeds the safe rendering scale.");
@@ -126,7 +128,7 @@ internal static partial class PresentationScene
             var style = Property("style"); var fill = FillColor(properties, "transparent", colors); var line = properties?.Element(A + "ln"); var stroke = FillColor(line, "transparent", colors);
             if (properties?.Elements().Any(e => e.Name.LocalName is "noFill" or "solidFill" or "gradFill" or "blipFill" or "pattFill") != true && style?.Element(A + "fillRef") is { } fillRef && N(fillRef, "idx") > 0) fill = NodeColor(fillRef.Elements().FirstOrDefault(), colors.GetValueOrDefault("accent1", "#2563EB"), colors);
             if (line is null && style?.Element(A + "lnRef") is { } lineRef && N(lineRef, "idx") > 0) stroke = NodeColor(lineRef.Elements().FirstOrDefault(), colors["tx1"], colors);
-            var item = new JsonObject { ["id"] = inherited ? "layout:" + owner + ":" + id : id, ["sourceId"] = id, ["name"] = identity?.Attribute("name")?.Value ?? "", ["kind"] = shape.Name.LocalName == "pic" ? "image" : "shape", ["editable"] = !inherited && ancestors.Count == 0, ["inherited"] = inherited, ["ancestorIds"] = new JsonArray(ancestors.Select(s => (JsonNode?)JsonValue.Create(s)).ToArray()), ["sourcePart"] = owner,
+            var item = new JsonObject { ["id"] = inherited ? "layout:" + owner + ":" + id : id, ["sourceId"] = id, ["name"] = identity?.Attribute("name")?.Value ?? "", ["kind"] = shape.Name.LocalName == "pic" ? "image" : "shape", ["editable"] = !inherited && ancestors.Count == 0, ["inherited"] = inherited, ["zOrder"] = visited, ["ancestorIds"] = new JsonArray(ancestors.Select(s => (JsonNode?)JsonValue.Create(s)).ToArray()), ["sourcePart"] = owner,
                 ["x"] = corners.Min(p => p.X), ["y"] = corners.Min(p => p.Y), ["width"] = Math.Max(.001, corners.Max(p => p.X) - corners.Min(p => p.X)), ["height"] = Math.Max(.001, corners.Max(p => p.Y) - corners.Min(p => p.Y)),
                 ["renderX"] = x, ["renderY"] = y, ["renderWidth"] = width, ["renderHeight"] = height, ["matrix"] = parent.Json(), ["rotation"] = rotation, ["flipH"] = flipX, ["flipV"] = flipY,
                 ["geometry"] = properties?.Element(A + "prstGeom")?.Attribute("prst")?.Value ?? (shape.Name.LocalName == "cxnSp" ? "line" : "rect"), ["fill"] = fill, ["stroke"] = stroke, ["strokeWidth"] = N(line, "w", 12700) / 9525, ["geometryUnits"] = "inches" };
@@ -212,7 +214,7 @@ internal static partial class PresentationScene
                 }
             }
         }
-        return new() { ["shapes"] = shapes, ["background"] = FillColor(background, colors["bg1"], colors), ["notes"] = notes, ["transition"] = playback["transition"]?["type"]?.ToString() ?? "none", ["playback"] = playback, ["pictureCount"] = shapes.Count(s => s?["kind"]?.ToString() == "image"), ["layoutPart"] = layoutPart, ["masterPart"] = masterPart, ["renderWarnings"] = new JsonArray(warnings.Distinct().Take(100).Select(s => (JsonNode?)JsonValue.Create(s)).ToArray()) };
+        return new() { ["shapes"] = shapes, ["groups"] = groups, ["background"] = FillColor(background, colors["bg1"], colors), ["notes"] = notes, ["transition"] = playback["transition"]?["type"]?.ToString() ?? "none", ["playback"] = playback, ["pictureCount"] = shapes.Count(s => s?["kind"]?.ToString() == "image"), ["layoutPart"] = layoutPart, ["masterPart"] = masterPart, ["renderWarnings"] = new JsonArray(warnings.Distinct().Take(100).Select(s => (JsonNode?)JsonValue.Create(s)).ToArray()) };
     }
     private static bool SameType(string a, string b) => a == b || a is "title" or "ctrTitle" && b is "title" or "ctrTitle" || a is "body" or "obj" && b is "body" or "obj";
     private static XElement Merge(IEnumerable<XElement?> sources, XName name)

@@ -23,9 +23,9 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
 {
     private readonly DocumentTabViewModel vm;
     private readonly SlideRenderer renderer = new();
-    private readonly ListBox slideList = new() { Width = 160 };
+    private readonly ListBox slideList = new() { Name = "NawaSlideThumbnails", Width = 160, SelectionMode = SelectionMode.Multiple };
     private readonly ContentControl inspector = new();
-    private readonly Expander formatPane = new() { Name = "NawaSlideFormatPane", IsExpanded = true, HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch };
+    private readonly Expander formatPane = new() { Name = "NawaSlideFormatPane", IsExpanded = false, HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch };
     private readonly Canvas surface = new() { Name = "NawaSlideCanvas", Focusable = true, Background = Brushes.Transparent, FlowDirection = FlowDirection.LeftToRight };
     private readonly Image picture = new() { Stretch = Stretch.Fill, IsHitTestVisible = false };
     private readonly Border selection = new() { BorderBrush = Brush.Parse("#E06446"), BorderThickness = new(2), Background = Brushes.Transparent, IsHitTestVisible = false, IsVisible = false };
@@ -36,13 +36,12 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private long loadVersion;
     private Point? dragStart;
     private Rect dragBounds;
-    private bool resizing;
     private double slideWidth = 1280, slideHeight = 720;
     private TextBox? textEditor;
     private readonly TextBox notesBox = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 90 };
     public SlideEditorView(DocumentTabViewModel model)
     {
-        vm = model; surface.Children.Add(picture); surface.Children.Add(selection); surface.Children.Add(inkPreview);
+        vm = model; surface.Children.Add(picture); surface.Children.Add(selection); surface.Children.Add(selectionAdorners); surface.Children.Add(inkPreview);
         var root = new Grid { RowDefinitions = new("Auto,*,Auto,Auto"), ColumnDefinitions = new("160,*,230") };
         var toolbar = Toolbar(); Grid.SetColumnSpan(toolbar, 3); root.Children.Add(toolbar);
         Grid.SetRow(slideList, 1); root.Children.Add(slideList);
@@ -56,7 +55,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         var notes = new Expander { Header = L("Speaker notes", "発表者ノート", "ملاحظات المتحدث"), HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new(6) };
         notesBox.IsReadOnly = !vm.CanSave;
         notes.Content = notesBox; Grid.SetRow(notes, 3); Grid.SetColumnSpan(notes, 3); root.Children.Add(notes); Content = root;
-        var compactWorkspace = false; var compactPaneExpanded = false; var widePaneExpanded = true; var changingLayout = false;
+        var compactWorkspace = false; var compactPaneExpanded = false; var widePaneExpanded = false; var changingLayout = false;
         void ArrangeWorkspace()
         {
             var compact = Bounds.Width is > 0 and < 820;
@@ -65,7 +64,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
                 changingLayout = true; compactWorkspace = compact; formatPane.IsExpanded = compact ? compactPaneExpanded : widePaneExpanded; changingLayout = false;
             }
             var outlineWidth = compact ? (Bounds.Width < 520 ? 96 : 104) : 160;
-            slideList.Width = outlineWidth; root.ColumnDefinitions[0].Width = new(outlineWidth); root.ColumnDefinitions[2].Width = new(compact ? 0 : 230);
+            slideList.Width = outlineWidth; root.ColumnDefinitions[0].Width = new(outlineWidth); root.ColumnDefinitions[2].Width = new(compact || !formatPane.IsExpanded ? 0 : 230);
             Grid.SetRow(formatPane, compact ? 2 : 1); Grid.SetColumn(formatPane, compact ? 0 : 2); Grid.SetColumnSpan(formatPane, compact ? 3 : 1);
             // The same inspector controls move below the canvas. They stay reachable
             // without consuming the entire slide area when file chat is also open.
@@ -73,24 +72,32 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
             formatPane.MaxHeight = compact ? properties.MaxHeight + 64 : double.PositiveInfinity;
             canvasHost.Margin = new(compact ? Bounds.Width < 520 ? 2 : 8 : 20);
         }
-        formatPane.PropertyChanged += (_, change) => { if (change.Property == Expander.IsExpandedProperty && !changingLayout) { if (compactWorkspace) compactPaneExpanded = formatPane.IsExpanded; else widePaneExpanded = formatPane.IsExpanded; } };
+        formatPane.PropertyChanged += (_, change) => { if (change.Property == Expander.IsExpandedProperty && !changingLayout) { if (compactWorkspace) compactPaneExpanded = formatPane.IsExpanded; else widePaneExpanded = formatPane.IsExpanded; ArrangeWorkspace(); } };
         SizeChanged += (_, _) => ArrangeWorkspace(); AttachedToVisualTree += (_, _) => ArrangeWorkspace();
-        slideList.SelectionChanged += (_, _) => { if (!updating && slideList.SelectedItem is JsonObject slide) { CancelInk(); selectedSlide = slide.Text("id"); selectedShape = ""; Render(); UpdateInspector(); UpdateNotes(); } };
+        slideList.SelectionChanged += (_, _) => { if (!updating && slideList.SelectedItem is JsonObject slide) { EndShapeText(); CancelInk(); selectedSlide = slide.Text("id"); ClearObjectSelection(); Render(); UpdateInspector(); UpdateNotes(); } };
+        ConfigureSlideNavigation();
         notesBox.TextChanged += (_, _) => { if (!updating && Current is not null) vm.StageOperation("slides.notes." + selectedSlide, "set_slide_notes", new() { ["slideId"] = selectedSlide, ["text"] = notesBox.Text ?? "" }); };
         AttachedToVisualTree += async (_, _) => { if (attached) return; attached = true; vm.PropertyChanged += Changed; vm.Text.Changed += LanguageChanged; await Reload(); UpdateNotes(); };
-        DetachedFromVisualTree += (_, _) => { CancelInk(); attached = false; vm.PropertyChanged -= Changed; vm.Text.Changed -= LanguageChanged; };
+        DetachedFromVisualTree += (_, _) => { EndShapeText(); CancelInk(); attached = false; vm.PropertyChanged -= Changed; vm.Text.Changed -= LanguageChanged; };
         surface.PointerPressed += Pressed; surface.PointerMoved += Moved; surface.PointerReleased += Released;
-        surface.PointerCaptureLost += (_, _) => { if (drawingInk) CancelInk(); };
-        surface.KeyDown += async (_, e) => { if (e.Key == Key.Delete && selectedShape.Length > 0) { e.Handled = true; await Guard(() => Run("delete_shape", new() { ["shapeId"] = selectedShape })); } };
+        surface.PointerCaptureLost += (_, _) => { if (drawingInk) CancelInk(); if (dragStart is not null) { dragStart = null; gesture = ""; gestureTransforms = null; Render(); } };
+        surface.KeyDown += SlideKeyDown;
     }
     private string L(string en, string ja, string ar) => vm.Text.Language switch { "ja" => ja, "ar" => ar, _ => en };
     private JsonObject? Current => slides.FirstOrDefault(s => s.Text("id") == selectedSlide);
-    private JsonObject? Shape => Current?["shapes"].Objects().FirstOrDefault(s => s.Text("id") == selectedShape);
+    private JsonObject? Shape => EditableObjects().FirstOrDefault(s => s.Text("id") == selectedShape);
     private async void Changed(object? sender, PropertyChangedEventArgs args)
     {
-        if (args.PropertyName == nameof(DocumentTabViewModel.Structure)) { CancelInk(); await Reload(); UpdateNotes(); }
-        else if (args.PropertyName == nameof(DocumentTabViewModel.DraftGeneration)) Render();
-        else if (args.PropertyName == nameof(DocumentTabViewModel.CanSave)) { RefreshRibbonSelection(); UpdateInspector(); notesBox.IsReadOnly = !vm.CanSave; }
+        if (args.PropertyName == nameof(DocumentTabViewModel.Structure))
+        {
+            // A document event and an explicit Apply can both refresh the same
+            // revision. Such a refresh must not close the next table-cell caret
+            // that was opened after applying the preceding cell.
+            if (editingRevision != vm.Revision) EndShapeText(stage: false);
+            CancelInk(); await Reload(); UpdateNotes();
+        }
+        else if (args.PropertyName == nameof(DocumentTabViewModel.DraftGeneration) && slideTextEditor is null) Render();
+        else if (args.PropertyName == nameof(DocumentTabViewModel.CanSave)) { if (slideTextEditor is not null) slideTextEditor.IsReadOnly = !vm.CanSave; RefreshRibbonSelection(); UpdateInspector(); notesBox.IsReadOnly = !vm.CanSave; }
     }
     private void UpdateNotes() { updating = true; notesBox.Text = vm.PendingOperation("slides.notes." + selectedSlide)?.Text("text") ?? Current?.Text("notes") ?? ""; updating = false; }
     private void LanguageChanged() { UpdateInspector(); }
@@ -105,18 +112,34 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
             slideWidth = vm.Structure.Number("widthEmu", 12192000) / 9525d; slideHeight = vm.Structure.Number("heightEmu", 6858000) / 9525d;
             if (slides.All(s => s.Text("id") != selectedSlide)) selectedSlide = slides.FirstOrDefault().Text("id");
             surface.Width = picture.Width = slideWidth; surface.Height = picture.Height = slideHeight;
-            updating = true;
+            var navigationSelection = SelectedSlideIds().ToHashSet(StringComparer.Ordinal); updating = true;
             slideList.ItemsSource = slides;
-            slideList.ItemTemplate = new FuncDataTemplate<JsonObject>((slide, _) => new TextBlock { Text = $"{slide?.Number("index") + 1}. {slide?.Text("text").Split('\n').FirstOrDefault()}", TextWrapping = TextWrapping.Wrap, MaxHeight = 90, Margin = new(8) });
-            slideList.SelectedItem = Current; updating = false; Render(); UpdateInspector();
+            ResetThumbnails(); slideList.ItemTemplate = new FuncDataTemplate<JsonObject>((slide, _) => SlideThumbnail(slide));
+            var kept = slides.Where(s => navigationSelection.Contains(s.Text("id"))).ToArray();
+            if (kept.Length > 0 && slideList.SelectedItems is { } selectedItems) { selectedItems.Clear(); foreach (var slide in kept) selectedItems.Add(slide); }
+            else slideList.SelectedItem = Current;
+            updating = false; Render(); UpdateInspector();
         }
         catch (Exception error) { vm.ReportError(error); }
     }
     private JsonObject ForRendering(JsonObject slide)
     {
         var data = slide.Copy();
+        ApplyGesturePreview(data);
         if (erasedInk.Count > 0 && data["shapes"] is JsonArray objects) foreach (var shape in objects.OfType<JsonObject>().Where(shape => erasedInk.Contains(shape.Text("id"))).ToArray()) objects.Remove(shape);
         foreach (var shape in data["shapes"].Objects()) if (vm.Elements.FirstOrDefault(e => e.ParentId == slide.Text("id") && e.Id == shape.Text("id")) is { IsChanged: true } element) shape["text"] = element.Text;
+        foreach (var shape in data["shapes"].Objects())
+        {
+            var key = "slides.rich." + slide.Text("id") + "." + shape.Text("id");
+            if (vm.PendingOperation(key) is { } draft) ApplyRichPreview(shape, draft);
+            if (shape["tableCells"] is not JsonArray tableRows) continue;
+            for (var row = 0; row < tableRows.Count; row++) for (var column = 0; column < (tableRows[row] as JsonArray)?.Count; column++)
+                if (tableRows[row]?[column] is JsonObject cell && vm.PendingOperation(key + "." + row + "." + column) is { } cellDraft) ApplyRichPreview(cell, cellDraft);
+        }
+        if (slideTextEditor is not null && slide.Text("id") == editingSlide)
+            foreach (var shape in data["shapes"].Objects().Where(shape => shape.Text("id") == editingShape))
+                if (editingRow >= 0 && shape["tableCells"]?[editingRow]?[editingColumn] is JsonObject cell) { cell["paragraphs"] = new JsonArray(); cell["text"] = ""; }
+                else { shape["paragraphs"] = new JsonArray(); shape["text"] = ""; }
         return data;
     }
     private void Render()
@@ -127,9 +150,10 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     }
     private void UpdateSelection()
     {
+        if (Shape?.Text("kind") == "table" && Shape["tableCells"] is JsonArray { Count: > 0 } rows) { selectedTableRow = Math.Clamp(selectedTableRow, 0, rows.Count - 1); if (rows[selectedTableRow] is JsonArray { Count: > 0 } cells) selectedTableColumn = Math.Clamp(selectedTableColumn, 0, cells.Count - 1); }
+        RefreshObjectAdorners();
         RefreshRibbonSelection();
-        selection.IsVisible = Shape is { } && Shape.Bool("editable"); if (!selection.IsVisible || Shape is not { } shape) return;
-        SetSelection(new Rect(shape.Number("x") * 96, shape.Number("y") * 96, shape.Number("width", 4) * 96, shape.Number("height", 1) * 96));
+        selection.IsVisible = false;
     }
     private void SetSelection(Rect rect) { Canvas.SetLeft(selection, rect.X); Canvas.SetTop(selection, rect.Y); selection.Width = rect.Width; selection.Height = rect.Height; }
     private Control Toolbar() => BuildRibbon();
@@ -150,7 +174,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private async Task Run(string operation, JsonObject args)
     {
         if (!vm.CanSave || vm.IsClosing) throw new InvalidOperationException(vm.Text["readOnly"]);
-        args["slideId"] ??= selectedSlide;
+        EndShapeText(); args["slideId"] ??= selectedSlide;
         if (vm.HasLocalDraft) await vm.ApplyDraftsAsync();
         await vm.ExecuteAsync(operation, args);
     }
@@ -194,17 +218,25 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         if (shape.Text("kind") == "chart") panel.Children.Add(Menu(L("Edit chart data", "グラフデータを編集", "تحرير بيانات المخطط"), () => ChartMenu(true)));
         if (shape.Text("kind") == "table")
         {
-            var rows = shape["rows"].Array();
-            var row = new NumericUpDown { Minimum = 1, Maximum = Math.Max(1, rows.Count), Value = 1, Width = 75, ShowButtonSpinner = false };
-            var column = new NumericUpDown { Minimum = 1, Maximum = Math.Max(1, (rows.FirstOrDefault() as JsonArray)?.Count ?? 1), Value = 1, Width = 75, ShowButtonSpinner = false };
-            var cell = new TextBox { PlaceholderText = L("Cell text", "セルのテキスト", "نص الخلية") };
-            panel.Children.Add(NativeUi.Stack(NativeUi.Row(Field(L("Row", "行", "صف"), row), Field(L("Column", "列", "عمود"), column)), cell, Action(L("Update cell", "セルを更新", "تحديث الخلية"), () => Run("set_table_cell", new() { ["shapeId"] = selectedShape, ["row"] = (int)(row.Value ?? 1) - 1, ["column"] = (int)(column.Value ?? 1) - 1, ["text"] = cell.Text ?? "" }))));
+            var rows = shape["tableCells"] as JsonArray ?? [];
+            int Columns(int index) => Math.Max(1, (rows.ElementAtOrDefault(index) as JsonArray)?.Count ?? 1);
+            var row = new NumericUpDown { Minimum = 1, Maximum = Math.Max(1, rows.Count), Value = selectedTableRow + 1, Width = 75, ShowButtonSpinner = false };
+            var column = new NumericUpDown { Minimum = 1, Maximum = Columns(selectedTableRow), Value = selectedTableColumn + 1, Width = 75, ShowButtonSpinner = false };
+            row.ValueChanged += (_, _) => { var maximum = Columns((int)(row.Value ?? 1) - 1); column.Maximum = maximum; column.Value = Math.Clamp(column.Value ?? 1, 1, maximum); };
+            panel.Children.Add(NativeUi.Stack(NativeUi.Row(Field(L("Row", "行", "صف"), row), Field(L("Column", "列", "عمود"), column)),
+                Action(L("Edit cell on slide", "スライド上でセルを編集", "تحرير الخلية على الشريحة"), async () =>
+                {
+                    var target = (Row: (int)(row.Value ?? 1) - 1, Column: (int)(column.Value ?? 1) - 1);
+                    if (!EditableTableCells(shape).Contains(target)) throw new InvalidOperationException(L("Choose the first cell of a merged area.", "結合範囲の先頭セルを選択してください。", "اختر الخلية الأولى في المنطقة المدمجة."));
+                    selectedTableRow = target.Row; selectedTableColumn = target.Column; await BeginTextAtAsync(target.Row, target.Column);
+                }), Menu(L("Rows / columns", "行／列", "الصفوف والأعمدة"), TableLayoutMenu), Menu(L("Cell styles", "セルのスタイル", "أنماط الخلايا"), TableStyleMenu)));
         }
         if (vm.Elements.FirstOrDefault(e => e.ParentId == selectedSlide && e.Id == selectedShape) is { } element)
         {
-            textEditor = new TextBox { Name = "NawaSlideObjectText", AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 130, IsReadOnly = !vm.CanSave, ClearSelectionOnLostFocus = false };
+            textEditor = new TextBox { Name = "NawaSlideObjectText", AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 70, IsReadOnly = true, ClearSelectionOnLostFocus = false };
             AutomationProperties.SetName(textEditor, L("Object text", "オブジェクトのテキスト", "نص العنصر"));
             textEditor.Bind(TextBox.TextProperty, new Binding("Text") { Source = element, Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged }); panel.Children.Add(textEditor);
+            panel.Children.Add(Action(L("Edit text on slide", "スライド上で文字を編集", "تحرير النص على الشريحة"), BeginShapeTextAsync));
         }
         NumericUpDown Number(double value) => new() { Value = (decimal)value, Minimum = -100, Maximum = 100, Increment = .1m, FormatString = "0.##", Width = 92, ShowButtonSpinner = false };
         var x = Number(shape.Number("x")); var y = Number(shape.Number("y")); var width = Number(shape.Number("width", 4)); var height = Number(shape.Number("height", 1));
@@ -218,38 +250,10 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         inspector.Content = panel;
     }
     private static Control Field(string label, Control control) => new StackPanel { Spacing = 3, Children = { new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap }, control } };
-    private void Pressed(object? sender, PointerPressedEventArgs args)
-    {
-        if (!args.GetCurrentPoint(surface).Properties.IsLeftButtonPressed || Current is null) return;
-        if (BeginInk(args)) return;
-        var point = args.GetPosition(surface); var shape = Current["shapes"].Objects().Reverse().FirstOrDefault(s => s.Bool("editable") && new Rect(s.Number("x") * 96, s.Number("y") * 96, s.Number("width", 4) * 96, s.Number("height", 1) * 96).Contains(point));
-        selectedShape = shape.Text("id"); UpdateSelection(); UpdateInspector();
-        if (shape is null) return;
-        if (args.ClickCount == 2 && textEditor is not null) { FocusShapeText(true); return; }
-        if (!vm.CanSave) return;
-        surface.Focus(); dragBounds = new Rect(shape.Number("x") * 96, shape.Number("y") * 96, shape.Number("width", 4) * 96, shape.Number("height", 1) * 96); resizing = point.X > dragBounds.Right - 18 && point.Y > dragBounds.Bottom - 18;
-        dragStart = point; args.Pointer.Capture(surface); args.Handled = true;
-    }
-    private void Moved(object? sender, PointerEventArgs args)
-    {
-        if (MoveInk(args)) return;
-        if (dragStart is not { } start) return;
-        var delta = args.GetPosition(surface) - start;
-        SetSelection(resizing ? new Rect(dragBounds.Position, new Size(Math.Max(16, dragBounds.Width + delta.X), Math.Max(16, dragBounds.Height + delta.Y))) : new Rect(dragBounds.Position + delta, dragBounds.Size));
-    }
-    private async void Released(object? sender, PointerReleasedEventArgs args)
-    {
-        if (await FinishInk(args)) return;
-        if (dragStart is not { } start) return;
-        dragStart = null; args.Pointer.Capture(null); var delta = args.GetPosition(surface) - start;
-        if (Math.Abs(delta.X) + Math.Abs(delta.Y) < 3) return;
-        await Guard(() => Run("set_shape_bounds", new() { ["shapeId"] = selectedShape, ["x"] = Canvas.GetLeft(selection) / 96, ["y"] = Canvas.GetTop(selection) / 96, ["width"] = selection.Width / 96, ["height"] = selection.Height / 96 }));
-    }
-    private void FocusShapeText(bool selectAll = false)
-    {
-        if (textEditor is null) return; formatPane.IsExpanded = true;
-        Dispatcher.UIThread.Post(() => { if (textEditor is { } editor) { editor.Focus(); if (selectAll) editor.SelectAll(); } }, DispatcherPriority.Input);
-    }
+    private void Pressed(object? sender, PointerPressedEventArgs args) => ObjectPressed(args);
+    private void Moved(object? sender, PointerEventArgs args) => ObjectMoved(args);
+    private async void Released(object? sender, PointerReleasedEventArgs args) => await ObjectReleased(args);
+    private void FocusShapeText(bool selectAll = false) => _ = Guard(BeginShapeTextAsync);
     private async Task InsertPicture()
     {
         if (TopLevel.GetTopLevel(this) is not { } top) return;
@@ -264,7 +268,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         var bytes = await vm.ReadBytesAsync(); var deck = slides.Select(ForRendering).ToArray();
         var window = new SlideShowWindow(bytes, deck, slideWidth, slideHeight, Math.Max(0, Array.FindIndex(slides, s => s.Text("id") == selectedSlide)), vm.Title, vm.Text.Language); window.Show();
     }
-    public void Dispose() { CancelInk(); bitmap?.Dispose(); renderer.Dispose(); }
+    public void Dispose() { EndShapeText(); ResetThumbnails(); CancelInk(); bitmap?.Dispose(); renderer.Dispose(); }
     public async Task<byte[]> GetPdfAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested(); await vm.PrepareChatSnapshotAsync();

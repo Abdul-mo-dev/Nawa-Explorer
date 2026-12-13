@@ -65,7 +65,8 @@ public sealed partial class WordEditorView
         if (TopLevel.GetTopLevel(this) is not Window owner || !loaded) return;
         var images = NativeWordEditingActions.Images(editor.DocumentHost.Document); if (images.Count == 0) throw new InvalidOperationException(L("Insert a picture first.", "先に画像を挿入してください。", "أدرج صورة أولًا."));
         var generation = vm.DraftGeneration; var revision = vm.Revision;
-        var choice = new ComboBox { ItemsSource = images.Select((image, index) => new Item<Guid>($"{index + 1} · {image.Width:0} × {image.Height:0}", image.Id)).ToArray(), SelectedIndex = 0 };
+        var selectedPicture = (SelectedWordObject() as ImageInline)?.Id;
+        var choice = new ComboBox { ItemsSource = images.Select((image, index) => new Item<Guid>($"{index + 1} · {image.Width:0} × {image.Height:0}", image.Id)).ToArray(), SelectedIndex = Math.Max(0, images.ToList().FindIndex(image => image.Id == selectedPicture)) };
         NumericUpDown Number(decimal value, decimal min, decimal max) => new() { Value = value, Minimum = min, Maximum = max, Width = 100, Increment = 1 };
         var width = Number(100, 1, 10_000); var height = Number(100, 1, 10_000); var rotation = Number(0, -360, 360);
         var left = Number(0, 0, 99); var top = Number(0, 0, 99); var right = Number(0, 0, 99); var bottom = Number(0, 0, 99);

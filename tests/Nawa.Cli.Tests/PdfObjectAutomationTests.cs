@@ -44,4 +44,22 @@ public sealed class PdfObjectAutomationTests : IDisposable
         request.Remove("expectedFileRevision"); stale = await Assert.ThrowsAsync<DocumentOperationException>(() => host.InvokeAsync("pdf_apply", request, default)); Assert.Equal("STALE_PDF_OBJECTS", stale.Code);
         Assert.Equal(saved, await File.ReadAllBytesAsync(path));
     }
+    [Fact]
+    public async Task NativeMcpTextEditCarriesTheVerifiedSessionRevisionAndPersistsTheActualText()
+    {
+        var path = await CreateAsync(); var host = Host(true);
+        var read = (await host.InvokeAsync("pdf_objects", new() { ["path"] = path, ["page"] = 1 }, default))!.AsObject();
+        var id = read["objects"]![0]!["id"]!.GetValue<string>();
+        var request = new JsonObject { ["path"] = path, ["expectedFileRevision"] = read["fileRevision"]!.DeepClone(),
+            ["ops"] = new JsonArray(new JsonObject { ["operation"] = "edit_text_object", ["args"] = new JsonObject
+            { ["page"] = 1, ["objectIds"] = new JsonArray(id), ["text"] = "Edited through native automation" } }) };
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => Host(false).InvokeAsync("pdf_apply", request, default));
+        var result = await host.InvokeAsync("pdf_apply", request, default);
+        Assert.True(result!["saved"]!.GetValue<bool>());
+        var saved = await File.ReadAllBytesAsync(path);
+        var edited = Assert.Single(PdfNativeObjects.Read(saved, 1).Objects);
+        Assert.Equal("Edited through native automation", edited.Text); Assert.NotEqual(id, edited.Id);
+        var stale = await Assert.ThrowsAsync<DocumentOperationException>(() => host.InvokeAsync("pdf_apply", request, default));
+        Assert.Equal("FILE_CHANGED", stale.Code); Assert.Equal(saved, await File.ReadAllBytesAsync(path));
+    }
 }

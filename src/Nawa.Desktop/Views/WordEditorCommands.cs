@@ -45,6 +45,7 @@ public sealed partial class WordEditorView
             NativeRibbon.Section(L("Pages", "ページ", "الصفحات"), "page-break", WordLarge(Cmd(L("Page break", "改ページ", "فاصل صفحة"), EditorInsertCommandIds.Pages.PageBreak), "page-break")),
             NativeRibbon.Section(L("Tables", "表", "الجداول"), "table", WordLarge(table, "table")),
             NativeRibbon.Section(L("Illustrations", "図", "الرسوم التوضيحية"), "image", WordLarge(Action(L("Picture", "画像", "صورة"), InsertImage), "image"),
+                WordLarge(WordMenu(L("Shapes", "図形", "الأشكال"), ShapeInsertGallery), "shape"), WordLarge(Cmd(L("Text Box", "テキスト ボックス", "مربع نص"), EditorInsertCommandIds.Text.TextBox), "text-box"),
                 WordSmall(Action(L("Picture properties", "画像のプロパティ", "خصائص الصورة"), PictureProperties), "settings", available: () => NativeWordEditingActions.Images(editor.DocumentHost.Document).Count > 0)),
             NativeRibbon.Section(L("Links", "リンク", "الروابط"), "link", WordLarge(linkButton, "link"), WordLarge(WordMenu(L("Cross-reference", "相互参照", "مرجع تبادلي"), CrossReferenceMenu), "citation")),
             NativeRibbon.Section(L("Header & footer", "ヘッダーとフッター", "الرأس والتذييل"), "header", WordLarge(HeaderFooterButton(false), "header"), WordLarge(HeaderFooterButton(true), "footer"),
@@ -52,31 +53,20 @@ public sealed partial class WordEditorView
             NativeRibbon.Section(L("Text & symbols", "テキストと記号", "النص والرموز"), "equation", WordLarge((Button)EquationTools(), "equation"), WordLarge((Button)ContentControlTools(), "paragraph"))];
     }
 
-    private Button HeaderFooterButton(bool footer)
-    {
-        var title = footer ? L("Footer", "フッター", "تذييل الصفحة") : L("Header", "ヘッダー", "رأس الصفحة");
-        var input = new TextBox { MinWidth = 300, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, PlaceholderText = title };
-        var button = new Button { Content = title };
-        button.Flyout = new Flyout { Content = NativeUi.Stack(input, Action(L("Apply", "適用", "تطبيق"), async () =>
-        {
-            await Execute(footer ? EditorInsertCommandIds.HeaderFooter.Footer : EditorInsertCommandIds.HeaderFooter.Header, new EditorHeaderFooterUpdateRequest(new Block[] { new ParagraphBlock(input.Text ?? "") }));
-            button.Flyout?.Hide();
-        })) }; return button;
-    }
+    private Button HeaderFooterButton(bool footer) => WordMenu(footer ? L("Footer", "フッター", "تذييل الصفحة") : L("Header", "ヘッダー", "رأس الصفحة"), () => NativeUi.Stack(
+        Action(footer ? L("Edit Footer", "フッターの編集", "تحرير التذييل") : L("Edit Header", "ヘッダーの編集", "تحرير الرأس"), () => { OpenHeaderFooter(footer); return Task.CompletedTask; }),
+        Action(L("First Page", "先頭ページ", "الصفحة الأولى"), () => { OpenHeaderFooter(footer, "first"); return Task.CompletedTask; }),
+        Action(L("Even Pages", "偶数ページ", "الصفحات الزوجية"), () => { OpenHeaderFooter(footer, "even"); return Task.CompletedTask; })));
 
     private Control[] LayoutTools() => [
         NativeRibbon.Section(L("Page setup", "ページ設定", "إعداد الصفحة"), "margins",
-            WordLarge(WordPopup(L("Margins", "余白", "الهوامش"),
-                Cmd(L("Normal margins", "標準の余白", "هوامش عادية"), EditorLayoutCommandIds.PageSetup.Margins, new EditorPageMarginsRequest(96, 96, 96, 96)),
-                Cmd(L("Narrow margins", "狭い余白", "هوامش ضيقة"), EditorLayoutCommandIds.PageSetup.Margins, new EditorPageMarginsRequest(48, 48, 48, 48))), "margins"),
+            WordLarge(WordMenu(L("Margins", "余白", "الهوامش"), WordMarginsGallery), "margins"),
             WordLarge(WordPopup(L("Orientation", "印刷の向き", "الاتجاه"),
-                Cmd(L("Portrait", "縦", "عمودي"), EditorLayoutCommandIds.PageSetup.Orientation, new EditorPageOrientationRequest(PageOrientation.Portrait)),
-                Cmd(L("Landscape", "横", "أفقي"), EditorLayoutCommandIds.PageSetup.Orientation, new EditorPageOrientationRequest(PageOrientation.Landscape))), "orientation"),
-            WordLarge(WordPopup(L("Size", "サイズ", "الحجم"),
-                Cmd("A4", EditorLayoutCommandIds.PageSetup.Size, new EditorPageSizeRequest(793.7f, 1122.52f)), Cmd("Letter", EditorLayoutCommandIds.PageSetup.Size, new EditorPageSizeRequest(816, 1056))), "paper-size"),
-            WordLarge(WordPopup(L("Columns", "段組み", "الأعمدة"),
-                Cmd(L("One column", "1 段組み", "عمود واحد"), EditorLayoutCommandIds.PageSetup.Columns, new EditorColumnLayoutRequest(1)),
-                Cmd(L("Two columns", "2 段組み", "عمودان"), EditorLayoutCommandIds.PageSetup.Columns, new EditorColumnLayoutRequest(2))), "columns")),
+                Action(L("Portrait", "縦", "عمودي"), () => NativeAction(() => NativeWordPageLayout.SetOrientation(documentEditor.DocumentHost, WordPageSection, PageOrientation.Portrait))),
+                Action(L("Landscape", "横", "أفقي"), () => NativeAction(() => NativeWordPageLayout.SetOrientation(documentEditor.DocumentHost, WordPageSection, PageOrientation.Landscape)))), "orientation"),
+            WordLarge(WordMenu(L("Size", "サイズ", "الحجم"), WordPaperGallery), "paper-size"),
+            WordLarge(WordMenu(L("Columns", "段組み", "الأعمدة"), WordColumnsMenu), "columns"),
+            WordLarge(WordMenu(L("Breaks", "区切り", "فواصل"), WordBreaksMenu), "page-break")),
         NativeRibbon.Section(L("Paragraph", "段落", "الفقرة"), "paragraph", WordLarge((Button)ParagraphSpacing(), "line-spacing"), NativeRibbon.Column(
             WordSmall(Cmd(L("Indent", "インデントを増やす", "زيادة المسافة البادئة"), EditorHomeCommandIds.Paragraph.IndentIncrease), "indent"),
             WordSmall(Cmd(L("Outdent", "インデントを減らす", "تقليل المسافة البادئة"), EditorHomeCommandIds.Paragraph.IndentDecrease), "outdent")))];

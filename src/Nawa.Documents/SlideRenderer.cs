@@ -144,6 +144,7 @@ public sealed partial class SlideRenderer : IDisposable
             var text = paragraph.Text("text"); var block = new ParagraphBlock(text);
             block.Properties.Alignment = paragraph.Text("alignment", "l") switch { "ctr" => ParagraphAlignment.Center, "r" => ParagraphAlignment.Right, "just" or "justLow" => ParagraphAlignment.Justify, _ => ParagraphAlignment.Left };
             block.Properties.SpacingBefore = (float)paragraph.Number("spaceBefore") * 4 / 3; block.Properties.SpacingAfter = (float)paragraph.Number("spaceAfter") * 4 / 3;
+            block.Properties.IndentLeft = (float)paragraph.Number("marginLeft"); block.Properties.IndentRight = (float)paragraph.Number("marginRight"); block.Properties.FirstLineIndent = (float)paragraph.Number("indent");
             block.Properties.LineSpacing = (int)Math.Round(paragraph.Number("linePoints") > 0 ? paragraph.Number("linePoints") * 20 : paragraph.Number("linePercent", 1.2) * 240); block.Properties.LineSpacingRule = paragraph.Number("linePoints") > 0 ? DocLineSpacingRule.Exactly : DocLineSpacingRule.Auto;
             if (paragraph["rtl"] is JsonValue rtl && rtl.TryGetValue<bool>(out var isRtl)) block.Properties.Bidi = isRtl;
             var runs = paragraph["runs"].Objects().ToArray();
@@ -181,12 +182,14 @@ public sealed partial class SlideRenderer : IDisposable
     private static TextStyleProperties RunStyle(JsonObject style)
     {
         var color = Color(style.Text("color", "#111111"), SKColors.Black);
+        var highlight = Color(style.Text("highlight", "transparent"), SKColors.Transparent);
         return new TextStyleProperties
         {
             FontFamily = style.Text("fontFamily", "Arial"), FontSize = Math.Clamp((float)style.Number("fontSize", 20) * 4 / 3, 2, 600),
             FontWeight = style.Bool("bold") ? DocFontWeight.Bold : DocFontWeight.Normal,
             FontStyle = style.Bool("italic") ? DocFontStyle.Italic : DocFontStyle.Normal,
             Underline = style.Bool("underline"), Color = new DocColor(color.Red, color.Green, color.Blue, color.Alpha),
+            Strikethrough = style.Bool("strike"), HighlightColor = highlight.Alpha == 0 ? null : new DocColor(highlight.Red, highlight.Green, highlight.Blue, highlight.Alpha),
             Language = style.Text("language") is { Length: > 0 } language ? language : null
         };
     }

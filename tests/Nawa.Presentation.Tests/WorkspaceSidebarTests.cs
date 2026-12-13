@@ -63,6 +63,25 @@ public sealed class WorkspaceSidebarTests
         Assert.Equal(first.Path, firstChat.FilePath); Assert.Equal("First question", firstChat.Draft);
     }
     [Fact]
+    public async Task EditorAutoSaveWaitsForIdleAndSelectionChatDoesNotReplaceWholeFileScope()
+    {
+        await using var fixture = await Fixture.CreateAsync();
+        var path = fixture.File("autosave.md"); await File.WriteAllTextAsync(path, "# Before");
+        var document = await fixture.Shell.OpenDocumentAsync(path); document.Content = "# After";
+        await document.SetAutoSaveEnabledAsync(true);
+        var now = DateTimeOffset.UtcNow;
+        Assert.False(await document.AutoSaveIfDueAsync(now));
+        Assert.False(await document.AutoSaveIfDueAsync(now.AddSeconds(1)));
+        Assert.True(await document.AutoSaveIfDueAsync(now.AddMinutes(2)));
+        Assert.False(document.HasLocalDraft);
+        var scoped = fixture.Shell.ShowFileChat(document, true);
+        scoped.SetCapturedSelection(new() { ["documentId"] = document.Id, ["kind"] = "markdown", ["revision"] = document.Revision, ["draftGeneration"] = document.DraftGeneration, ["scope"] = "text", ["start"] = 0, ["length"] = 3, ["text"] = "# A" });
+        scoped.Draft = "Preserve my selection question";
+        await document.OpenFileChat.ExecuteAsync();
+        Assert.NotSame(scoped, fixture.Shell.SidebarChat); Assert.False(fixture.Shell.SidebarChat!.IsSelectionOnly);
+        Assert.Equal("Preserve my selection question", scoped.Draft);
+    }
+    [Fact]
     public async Task MarkdownLinksUseTheClosestRegisteredDirectoryIncludingFilesystemRoots()
     {
         await using var fixture = await Fixture.CreateAsync();

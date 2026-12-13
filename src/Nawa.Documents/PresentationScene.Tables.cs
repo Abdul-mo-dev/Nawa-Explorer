@@ -14,6 +14,7 @@ internal static partial class PresentationScene
         var style = properties?.Element(A + "tableStyle") ?? definitions?.Root?.Elements(A + "tblStyle").FirstOrDefault(s => string.Equals(s.Attribute("styleId")?.Value, styleId, StringComparison.OrdinalIgnoreCase)) ?? BuiltinTableStyle(styleId, colors);
         if (style is null && styleId.Length > 0 && styleId != "{2D5ABB26-0587-4C30-8999-92F81FD0307D}") warnings.Add("The table style '" + styleId + "' has no known or embedded definition. Explicit cell formatting is shown and the original style ID is retained.");
         item["kind"] = "table"; item["tableRtl"] = True(properties?.Attribute("rtl")); item["tableStyleId"] = styleId;
+        foreach (var flag in new[] { "firstRow", "lastRow", "firstCol", "lastCol", "bandRow", "bandCol" }) item[flag] = True(properties?.Attribute(flag));
         item["rows"] = new JsonArray(rows.Select(row => (JsonNode)new JsonArray(row.Elements(A + "tc").Select(cell => (JsonNode?)JsonValue.Create(string.Join('\n', cell.Descendants(A + "p").Select(p => XmlText.ParagraphText(p, A))))).ToArray())).ToArray());
         item["columnWidths"] = new JsonArray(columns.Select(c => (JsonNode?)JsonValue.Create(Inches(c, "w") * 96)).ToArray()); item["rowHeights"] = new JsonArray(rows.Select(r => (JsonNode?)JsonValue.Create(Inches(r, "h") * 96)).ToArray());
         var tableBackground = style?.Element(A + "tblBg"); item["tableBackground"] = TableFill(tableBackground?.Element(A + "fill") ?? properties, tableBackground?.Element(A + "fillRef"), theme, colors).Color;

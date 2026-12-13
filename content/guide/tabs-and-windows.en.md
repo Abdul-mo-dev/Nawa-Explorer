@@ -3,6 +3,13 @@
 Nawa keeps files, document tabs, conversations, and Settings in one main desktop window. The editors use native controls and managed document sessions. Folder and file conversations open in a resizable right sidebar; General Agent occupies the main content panel.
 
 
+
+## Ribbon and automatic saving
+
+File and Save/Undo/Redo/Print share the editor's tab row. Ctrl+F1 collapses commands, Ctrl+Alt+K switches full/compact density, and narrow tab/command rows scroll horizontally. The last density is remembered separately for each editor. Contextual tabs appear for the selected table, picture, shape or other supported object.
+
+File → Auto save uses the ordinary guarded Save path after the configured idle interval. It saves existing editable files; it does not choose a destination for new/imported documents or apply separately reviewable staged content. A failed save preserves your work and pauses further automatic attempts until you toggle the setting again. Recovery copies remain separate from saving the original.
+
 ## Folder tabs
 
 Folder tabs are separate from editable document sessions. **New tab** or Ctrl+T opens another location tab. Each keeps its folder, Back/Forward history, search, sort order, view, and details-pane state. Use Ctrl+Tab or Ctrl+Shift+Tab to move through folder/document tabs, and Ctrl+W to close the active tab. Closing the final tab follows the window's unsaved-work checks. Folder history is navigation history; it is separate from the saved conversations in History.

@@ -43,6 +43,7 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
     private MarkdownLinksView? linksView;
     private string? selectedPreviewLink;
     private Button? openPreviewLink;
+    private MarkdownBlockComposer? markdownComposer;
 
     public SourceDocumentView(DocumentTabViewModel model)
     {
@@ -65,17 +66,19 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
         tabs.Items.Add(new TabItem { Header = L("Formatted", "書式付き", "منسّق"), Content = new ContentControl() });
         if (vm.Kind == "markdown") tabs.Items.Add(new TabItem { Header = L("Links", "リンク", "الروابط"), Name = "NawaSourceLinksTab", Content = new ContentControl() });
         tabs.SelectionChanged += (_, args) => { if (args.Source == tabs) ActivateTab(); };
-        tabs.SelectedIndex = 0;
+        tabs.SelectedIndex = vm.Kind == "markdown" ? 3 : 0;
         var root = new Grid { RowDefinitions = new("Auto,*"), MinWidth = 0, MinHeight = 0 }; root.Children.Add(SourceRibbon()); Grid.SetRow(tabs, 1); root.Children.Add(tabs); Content = root;
         AttachedToVisualTree += (_, _) =>
         {
             if (disposed) return;
             if (lifetime.IsCancellationRequested) { lifetime.Dispose(); lifetime = new(); }
             if (!subscribed) { vm.PropertyChanged += Changed; subscribed = true; }
+            vm.NativeHistoryAsync = SourceHistoryAsync;
             ActivateTab();
         };
-        DetachedFromVisualTree += (_, _) => { Unsubscribe(); lifetime.Cancel(); previewTimer.Stop(); };
+        DetachedFromVisualTree += (_, _) => { Unsubscribe(); lifetime.Cancel(); previewTimer.Stop(); htmlSelectionTimer.Stop(); if (vm.NativeHistoryAsync == SourceHistoryAsync) vm.NativeHistoryAsync = null; vm.RefreshNativeHistory(false, false); };
         previewTimer.Tick += (_, _) => { previewTimer.Stop(); RefreshWeb(); };
+        htmlSelectionTimer.Tick += async (_, _) => await ReadHtmlSelectionAsync();
     }
     private string L(string en, string ja, string ar) => vm.Text.Language switch { "ja" => ja, "ar" => ar, _ => en };
     private TextBox Source(bool readOnly = false)
@@ -84,6 +87,8 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
         var box = new TextBox { Name = readOnly ? "NawaSourceReadOnly" : "NawaSourceEditor", AcceptsReturn = true, AcceptsTab = true, ClearSelectionOnLostFocus = false, IsReadOnly = readOnly || !vm.CanSave, TextWrapping = TextWrapping.NoWrap, FontFamily = FontFamily.Parse("Cascadia Code,Consolas,DejaVu Sans Mono,monospace"), FontSize = 14 };
         box.Bind(TextBox.TextProperty, new Binding(nameof(vm.Content)) { Source = vm, Mode = readOnly ? BindingMode.OneWay : BindingMode.TwoWay });
         if (!readOnly) sourceEditors.Add(box);
+        box.TextChanged += (_, _) => RefreshSourceHistory();
+        box.GotFocus += (_, _) => RefreshSourceHistory();
         return box;
     }
     private void ActivateTab()
@@ -99,10 +104,18 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
                 split.Children.Add(Source()); var divider = new GridSplitter { ResizeDirection = GridResizeDirection.Columns, HorizontalAlignment = HorizontalAlignment.Stretch }; Grid.SetColumn(divider, 1); split.Children.Add(divider);
                 var preview = Preview(); Grid.SetColumn(preview, 2); split.Children.Add(preview); host.Content = split;
             }
-            else if (tabs.SelectedIndex == 3) host.Content = Formatted();
+            else if (tabs.SelectedIndex == 3)
+            {
+                if (vm.Kind == "markdown")
+                {
+                    markdownComposer = new MarkdownBlockComposer(vm); markdownComposer.HistoryChanged += RefreshSourceHistory; host.Content = markdownComposer;
+                }
+                else host.Content = Formatted();
+            }
             else if (tabs.SelectedIndex == 4 && vm.Kind == "markdown") host.Content = linksView = new MarkdownLinksView(vm);
         }
         if (tabs.SelectedIndex == 3) UpdateFormatted();
+        RefreshSourceHistory();
     }
     private Control Preview()
     {
@@ -133,6 +146,7 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
                 args.Cancel = true; SelectLink(url);
             };
             web.NewWindowRequested += (_, args) => { args.Handled = true; SelectLink(args.Request); };
+            web.NavigationCompleted += async (_, _) => await ConfigureHtmlSelectionAsync(state);
             web.EnvironmentRequested += (_, args) => args.EnableDevTools = false;
             web.PropertyChanged += (_, args) =>
             {
@@ -140,7 +154,7 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
                 { error.Text = L("HTML preview needs the operating system web component (WebView2 on Windows, WebKitGTK on Linux). ", "HTML プレビューには OS の Web コンポーネント（Windows は WebView2、Linux は WebKitGTK）が必要です。", "تحتاج معاينة HTML إلى مكوّن الويب للنظام (WebView2 على Windows وWebKitGTK على Linux). ") + info.UnavailableReason; web.IsVisible = false; error.IsVisible = true; }
             };
             web.AttachedToVisualTree += (_, _) => Dispatcher.UIThread.Post(() => { if (!disposed && !exporting && TopLevel.GetTopLevel(web) is not null) NavigateCurrent(state); }, DispatcherPriority.Background);
-            frame.Children.Add(web); frame.Children.Add(error); root.Children.Add(frame);
+            frame.Children.Add(web); frame.Children.Add(error); root.Children.Add(WithHtmlInspector(frame));
         }
         return root;
     }
@@ -328,7 +342,8 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
     private Uri? DocumentUri() => Uri.TryCreate(vm.Path, UriKind.Absolute, out var uri) ? uri : null;
     private void NavigateCurrent(WebPreview state)
     {
-        try { state.Id = Guid.NewGuid().ToString("N"); Navigate(state, HtmlPreviewPolicy.Prepare(vm.Content, Path.GetDirectoryName(vm.Path), scripts, remote, state.Id)); }
+        lastHtmlPick = -1;
+        try { state.Id = Guid.NewGuid().ToString("N"); Navigate(state, HtmlPreviewPolicy.Prepare(vm.Content, Path.GetDirectoryName(vm.Path), scripts, remote, state.Id, elementSelection: true)); }
         catch (Exception error)
         {
             // Revoking scripts/network must not leave a previous active page running when preparing
@@ -349,6 +364,13 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
     }
     private void Changed(object? sender, PropertyChangedEventArgs args)
     {
+        if (args.PropertyName == nameof(vm.Content)) markdownComposer?.Synchronize();
+        if (args.PropertyName == nameof(vm.Content))
+        {
+            if (!publishingHtmlEdit) { htmlUndo.Clear(); htmlRedo.Clear(); }
+            foreach (var inspector in htmlInspectors) inspector.Refresh();
+            RefreshSourceHistory();
+        }
         if (args.PropertyName is nameof(vm.Content) or nameof(vm.Path)) linksView?.MarkStale();
         if (args.PropertyName is not (nameof(vm.Content) or nameof(vm.Revision))) return;
         if (!loadingRich)
@@ -366,7 +388,9 @@ public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor
     private void Unsubscribe() { if (!subscribed) return; vm.PropertyChanged -= Changed; subscribed = false; }
     public void Dispose()
     {
-        if (disposed) return; disposed = true; previewTimer.Stop(); Unsubscribe(); lifetime.Cancel();
+        if (disposed) return; disposed = true; previewTimer.Stop(); htmlSelectionTimer.Stop(); Unsubscribe(); lifetime.Cancel();
+        if (vm.NativeHistoryAsync == SourceHistoryAsync) vm.NativeHistoryAsync = null;
+        vm.RefreshNativeHistory(false, false);
         foreach (var state in webViews) { try { state.Web.Stop(); } catch (InvalidOperationException) { } }
         Content = null; webViews.Clear(); markdownPreviews.Clear(); lifetime.Dispose();
     }

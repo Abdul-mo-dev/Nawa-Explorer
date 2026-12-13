@@ -24,11 +24,12 @@ public sealed class SpreadsheetEditorView : UserControl, IPdfDocumentEditor
 {
     private readonly DocumentTabViewModel vm;
     private bool attached, queued;
+    private readonly Func<bool, Task<bool>> nativeHistory;
     public SpreadsheetEditorView(DocumentTabViewModel model)
     {
-        vm = model; Content = new SpreadsheetEditorSurface(vm);
-        AttachedToVisualTree += (_, _) => { if (attached) return; attached = true; vm.PropertyChanged += Changed; vm.Text.Changed += Queue; Queue(); };
-        DetachedFromVisualTree += (_, _) => { attached = false; vm.PropertyChanged -= Changed; vm.Text.Changed -= Queue; };
+        vm = model; nativeHistory = redo => (Content as SpreadsheetEditorSurface)?.NativeCellHistoryAsync(redo) ?? Task.FromResult(false); Content = new SpreadsheetEditorSurface(vm);
+        AttachedToVisualTree += (_, _) => { if (attached) return; attached = true; vm.NativeHistoryAsync = nativeHistory; vm.PropertyChanged += Changed; vm.Text.Changed += Queue; Queue(); };
+        DetachedFromVisualTree += (_, _) => { attached = false; if (vm.NativeHistoryAsync == nativeHistory) vm.NativeHistoryAsync = null; vm.RefreshNativeHistory(false, false); vm.PropertyChanged -= Changed; vm.Text.Changed -= Queue; };
     }
     private void Changed(object? sender, PropertyChangedEventArgs args) { if (args.PropertyName is nameof(DocumentTabViewModel.Structure) or nameof(DocumentTabViewModel.SelectedWorksheet) or nameof(DocumentTabViewModel.CanSave)) Queue(); }
     private void Queue()
@@ -43,6 +44,7 @@ public sealed class SpreadsheetEditorView : UserControl, IPdfDocumentEditor
         var state = SpreadsheetEditorSurface.StateFor(vm, id); var structure = (JsonObject)vm.Structure.DeepClone(); var options = state.PrintOptions; var title = vm.Title; var language = vm.Text.Language; var bytes = await vm.ReadBytesAsync();
         return await Task.Run(() => SpreadsheetPdfRenderer.Render(structure, state.PrintAllSheets ? null : id, title, options, language, cancellationToken, bytes), cancellationToken);
     }
+    public JsonObject? CaptureSelection() => (Content as SpreadsheetEditorSurface)?.CaptureSelection();
 }
 
 internal sealed partial class SpreadsheetEditorSurface : UserControl
@@ -59,57 +61,73 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
     private readonly TextBox formula = new() { Name = "NawaSpreadsheetFormula", MinHeight = 30, HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly TextBlock status = new() { VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
     private bool updatingFormula;
-    private string editOriginal = "";
+    private readonly ContentControl ribbonHost = new() { Name = "NawaSheetRibbonHost" };
+    private string ribbonContext = "";
     public SpreadsheetEditorSurface(DocumentTabViewModel model)
     {
         vm = model; DataContext = vm;
+        void SheetAccent()
+        {
+            var dark = ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
+            Resources["NawaAccent"] = Brush.Parse(dark ? "#34A853" : "#217346"); Resources["NawaSoftAccent"] = Brush.Parse(dark ? "#1D3328" : "#E9F3ED");
+        }
+        SheetAccent(); ActualThemeVariantChanged += (_, _) => SheetAccent();
         var worksheet = vm.SelectedWorksheet ?? vm.Worksheets.FirstOrDefault();
         if (worksheet is null) { selected = null!; Content = Label(L("No worksheets", "シートがありません", "لا توجد أوراق عمل")); grid = null!; sheet = new(); return; }
         selected = worksheet;
         sheet = (vm.Structure["sheets"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(s => S(s, "id") == selected.Id) ?? new();
         var state = StateFor(vm, selected.Id);
-        grid = new(selected, sheet, state); grid.SelectionChanged += SelectionChanged;
+        grid = new(selected, sheet, state); grid.SelectionChanged += () => { SelectDrawing(null, null); SelectionChanged(); };
         formula.IsReadOnly = !vm.CanSave || Flag(sheet, "protected");
         grid.CanEdit = !formula.IsReadOnly;
         AutomationProperties.SetName(formula, L("Cell value or formula", "セルの値または数式", "قيمة الخلية أو الصيغة"));
         AutomationProperties.SetName(address, L("Cell or range address", "セルまたは範囲", "عنوان الخلية أو النطاق"));
         // TextChanged is deferred by the native TextBox. Capture the property
         // change synchronously so Apply/Save always sees the latest keystroke.
-        formula.PropertyChanged += (_, change) => { if (change.Property == TextBox.TextProperty && !updatingFormula && !formula.IsReadOnly) { vm.SetCellDraft(selected.Id, grid.Address, formula.Text ?? ""); grid.RefreshCells(); } };
-        formula.KeyDown += async (_, e) =>
-        {
-            if (e.Key == Key.Escape) { formula.Text = editOriginal; grid.Focus(); e.Handled = true; }
-            else if (e.Key is Key.Enter or Key.Tab) { var row = grid.State.Row; var col = grid.State.Column; var backwards = e.KeyModifiers.HasFlag(KeyModifiers.Shift); grid.Select(row + (e.Key == Key.Enter ? backwards ? -1 : 1 : 0), col + (e.Key == Key.Tab ? backwards ? -1 : 1 : 0)); grid.Focus(); e.Handled = true; await Guard(Commit); }
-        };
+        formula.PropertyChanged += (_, change) => { if (change.Property == TextBox.TextProperty && !updatingFormula && !formula.IsReadOnly) UpdateCellInput(formula.Text ?? "", false); };
+        formula.AddHandler(KeyDownEvent, CellInputKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        formula.GotFocus += (_, _) => { if (!formula.IsReadOnly && !editingCell) BeginCellSession(false); };
         address.KeyDown += (_, e) => { if (e.Key != Key.Enter) return; if (SpreadsheetGrid.TryRange(address.Text, out var range)) { grid.Select(range.R1, range.C1); grid.Select(range.R2, range.C2, true); grid.Focus(); } else status.Text = L("Use an address such as B12 or A1:C20.", "B12 または A1:C20 のように入力してください。", "استخدم عنوانًا مثل B12 أو A1:C20."); e.Handled = true; };
-        grid.EditRequested += value => { if (formula.IsReadOnly) return; editOriginal = grid.Raw(grid.Address); formula.Focus(); if (value is not null) formula.Text = value; formula.CaretIndex = formula.Text?.Length ?? 0; };
+        grid.EditRequested += BeginCellEdit;
         grid.ShortcutRequested += async e =>
         {
-            if (e.Key is Key.C or Key.X or Key.V) { e.Handled = true; await Guard(() => Clipboard(e.Key)); }
-            else if (e.Key is Key.Delete or Key.Back && !formula.IsReadOnly) { e.Handled = true; await Guard(() => Run("clear_cells", new() { ["range"] = grid.Selection })); }
-            else if (e.Key == Key.A) { var bounds = UsedRange(); grid.Select(1, 1); grid.Select(bounds.R2, bounds.C2, true); e.Handled = true; }
+            if (e.Key == Key.Escape) { CutRanges.Remove(vm); FormatPainterRanges.Remove(vm); RefreshRibbonSelection(); status.Text = ""; e.Handled = true; }
+            else if (e.Key is Key.C or Key.X or Key.V) { e.Handled = true; await Guard(() => Clipboard(e.Key)); }
+            else if (e.Key is Key.Delete or Key.Back && !formula.IsReadOnly) { e.Handled = true; await Guard(() => Run("clear_cells", new() { ["range"] = BoundedSelection() })); }
+            else if (e.Key == Key.A) { grid.SelectAllCells(); e.Handled = true; }
             else if (e.Key == Key.Home) { grid.Select(1, 1, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; }
             else if (e.Key == Key.End) { var bounds = UsedRange(); grid.Select(bounds.R2, bounds.C2, e.KeyModifiers.HasFlag(KeyModifiers.Shift)); e.Handled = true; }
             else if (e.Key is Key.B or Key.I && !formula.IsReadOnly) { e.Handled = true; var key = e.Key == Key.B ? "bold" : "italic"; await Guard(() => Format(new() { [key] = !Flag(grid.CellStyle, key) })); }
+            else if (e.Key is Key.Z or Key.Y) { e.Handled = true; await Guard(async () => { EndCellInput(); await Commit(); await (e.Key == Key.Y || e.KeyModifiers.HasFlag(KeyModifiers.Shift) ? vm.Redo : vm.Undo).ExecuteAsync(); }); }
+            else if (e.Key is Key.D or Key.R && !formula.IsReadOnly) { e.Handled = true; await Guard(() => FillSelection(e.Key == Key.D)); }
         };
+        grid.AutoFitRequested += async (rows, index) => await Guard(() => AutoFit(rows, index));
         grid.ResizeRequested += async (rows, index, value) => await Guard(() => Run(rows ? "set_row_height" : "set_column_width", new() { ["index"] = index, [rows ? "height" : "width"] = value }));
         var layout = new Grid { RowDefinitions = new("Auto,Auto,*,Auto,Auto"), RowSpacing = 6 };
-        layout.Children.Add(Toolbar());
-        var formulaBar = new Grid { ColumnDefinitions = new("Auto,Auto,*,Auto"), ColumnSpacing = 7 };
-        formulaBar.Children.Add(address); var fx = Label("ƒx"); Grid.SetColumn(fx, 1); formulaBar.Children.Add(fx); Grid.SetColumn(formula, 2); formulaBar.Children.Add(formula);
-        var apply = Action(L("Apply", "適用", "تطبيق"), Commit); Grid.SetColumn(apply, 3); formulaBar.Children.Add(apply); Grid.SetRow(formulaBar, 1); layout.Children.Add(formulaBar);
+        ribbonHost.Content = Toolbar(); layout.Children.Add(ribbonHost);
+        var formulaBar = new Grid { ColumnDefinitions = new("Auto,Auto,Auto,Auto,*"), ColumnSpacing = 3, Margin = new(3, 0) };
+        address.MinHeight = formula.MinHeight = 26; address.Width = 104; formula.Height = 28; formula.Padding = new(5, 2);
+        formulaBar.Children.Add(address);
+        var cancel = NativeRibbon.Icon(ViewAction(L("Cancel entry", "入力を取り消す", "إلغاء الإدخال"), () => { CancelCellInput(); return Task.CompletedTask; }), "clear"); cancel.Name = "NawaSheetEntryCancel";
+        var accept = NativeRibbon.Icon(Action(L("Accept entry", "入力を確定", "قبول الإدخال"), Commit), "check"); accept.Name = "NawaSheetEntryAccept";
+        var fx = Menu("ƒx", FunctionMenu); fx.MinHeight = fx.Height = 26; fx.Padding = new(6, 1); AutomationProperties.SetName(fx, L("Insert function", "関数の挿入", "إدراج دالة"));
+        Grid.SetColumn(cancel, 1); formulaBar.Children.Add(cancel); Grid.SetColumn(accept, 2); formulaBar.Children.Add(accept); Grid.SetColumn(fx, 3); formulaBar.Children.Add(fx); Grid.SetColumn(formula, 4); formulaBar.Children.Add(formula); Grid.SetRow(formulaBar, 1); layout.Children.Add(formulaBar);
         var viewport = new Grid { Name = "NawaSheetCanvasViewport", RowDefinitions = new("*,Auto"), ColumnDefinitions = new("*,Auto"), ClipToBounds = true, FlowDirection = FlowDirection.LeftToRight };
         var vertical = new ScrollBar { Orientation = Orientation.Vertical, Minimum = 1, Maximum = 1048576, SmallChange = 3, LargeChange = 24, Value = state.FirstRow, Width = 14 };
         var horizontal = new ScrollBar { Orientation = Orientation.Horizontal, Minimum = 1, Maximum = 16384, SmallChange = 1, LargeChange = 10, Value = state.FirstColumn, Height = 14 };
-        vertical.ValueChanged += (_, _) => { state.FirstRow = (int)vertical.Value; grid.InvalidateVisual(); };
-        horizontal.ValueChanged += (_, _) => { state.FirstColumn = (int)horizontal.Value; grid.InvalidateVisual(); };
+        vertical.ValueChanged += (_, _) => { state.FirstRow = (int)vertical.Value; grid.NotifyViewportChanged(); };
+        horizontal.ValueChanged += (_, _) => { state.FirstColumn = (int)horizontal.Value; grid.NotifyViewportChanged(); };
         grid.Scrolled += () => { vertical.Value = state.FirstRow; horizontal.Value = state.FirstColumn; };
-        viewport.Children.Add(grid); Grid.SetColumn(vertical, 1); viewport.Children.Add(vertical); Grid.SetRow(horizontal, 1); viewport.Children.Add(horizontal); Grid.SetRow(viewport, 2); layout.Children.Add(viewport);
+        viewport.Children.Add(grid); InitializeDrawings(viewport); InitializeCellEditing(viewport); Grid.SetColumn(vertical, 1); viewport.Children.Add(vertical); Grid.SetRow(horizontal, 1); viewport.Children.Add(horizontal); Grid.SetRow(viewport, 2); layout.Children.Add(viewport);
         var footer = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8 }; footer.Children.Add(SheetTabs()); Grid.SetColumn(status, 1); footer.Children.Add(status); Grid.SetRow(footer, 3); layout.Children.Add(footer);
         var objects = Objects(); if (objects is not null) { Grid.SetRow(objects, 4); layout.Children.Add(objects); }
         Content = layout; SelectionChanged(); AttachedToVisualTree += async (_, _) => await LoadImageAssets(); DetachedFromVisualTree += (_, _) => grid.ClearImages();
     }
-    public void FocusGrid() => grid?.Focus();
+    public void FocusGrid()
+    {
+        var drawing = grid is null ? null : drawingFrames.FirstOrDefault(item => S(item.Model, "id") == grid.State.SelectedDrawingId);
+        if (drawing is not null) drawing.Frame.Focus(); else grid?.Focus();
+    }
     private string L(string english, string japanese, string arabic) => vm.Text.Language switch { "ja" => japanese, "ar" => arabic, _ => english };
     private static string S(JsonObject? value, string key, string fallback = "") => value?[key]?.ToString() ?? fallback;
     private static bool Flag(JsonObject? value, string key) => value?[key]?.ToString().Equals("true", StringComparison.OrdinalIgnoreCase) == true;
@@ -124,9 +142,9 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
         button.Click += (_, _) => { var panel = new ScrollViewer { Content = content(), MaxHeight = 600, MaxWidth = 560, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled }; button.Flyout = new Flyout { Content = panel, Placement = PlacementMode.Bottom }; button.Flyout.ShowAt(button); }; return button;
     }
     private async Task Guard(Func<Task> action) { try { await action(); } catch (Exception error) { vm.ReportError(error); } }
-    private async Task Commit() { if (vm.HasLocalDraft) await vm.ApplyDraftsAsync(); }
+    private async Task Commit() { if (vm.HasLocalDraft) await vm.ApplyDraftsAsync(); if (!vm.HasLocalDraft) EndCellInput(); }
     private async Task Run(string operation, JsonObject args) { if (formula.IsReadOnly || !vm.CanSave || vm.IsClosing) throw new InvalidOperationException(vm.Text["readOnly"]); args["sheetId"] ??= selected.Id; await Commit(); await vm.ExecuteAsync(operation, args); }
-    private Task Format(JsonObject format) => Run("format_cells", new() { ["range"] = grid.Selection, ["format"] = format });
+    private Task Format(JsonObject format) => Run("format_cells", new() { ["range"] = BoundedSelection(), ["format"] = format });
     private Control FormatMenu()
     {
         var font = new TextBox { Text = S(grid.CellStyle, "fontFamily", "Calibri"), Width = 180 };
@@ -234,7 +252,11 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
         foreach (var worksheet in vm.Worksheets)
         {
             var descriptor = (vm.Structure["sheets"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(s => S(s, "id") == worksheet.Id); if (S(descriptor, "state", "visible") != "visible") continue;
-            var tab = new Button { Content = worksheet.Name, MinHeight = 30, Padding = new(12, 5) }; tab.Classes.Add(worksheet.Id == selected.Id ? "primary" : "quiet"); tab.Click += (_, _) => vm.SelectedWorksheet = worksheet; panel.Children.Add(tab);
+            var active = worksheet.Id == selected.Id;
+            var tab = new Button { Content = worksheet.Name, MinHeight = 28, Padding = new(12, 3), Background = Brushes.Transparent,
+                BorderThickness = new(0, 0, 0, active ? 2 : 0), BorderBrush = Brush.Parse("#217346"), FontWeight = active ? FontWeight.SemiBold : FontWeight.Normal };
+            tab.Classes.Add("quiet"); if (active) tab.Foreground = Brush.Parse(ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark ? "#34A853" : "#217346");
+            tab.Click += async (_, _) => await Guard(async () => { await Commit(); vm.SelectedWorksheet = worksheet; }); panel.Children.Add(tab);
         }
         var add = Menu("+", () => { var name = new TextBox { Text = "Sheet" + (vm.Worksheets.Count + 1), Width = 180 }; return NativeUi.Stack(Field(L("Sheet name", "シート名", "اسم الورقة"), name), Action(L("Add sheet", "シートを追加", "إضافة ورقة"), () => Run("add_sheet", new() { ["name"] = name.Text }))); });
         AutomationProperties.SetName(add, L("Add worksheet", "ワークシートを追加", "إضافة ورقة عمل")); panel.Children.Add(add);
@@ -260,8 +282,24 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
     }
     private void SelectionChanged()
     {
-        updatingFormula = true; address.Text = grid.Selection; formula.Text = grid.Raw(grid.Address); editOriginal = formula.Text ?? ""; updatingFormula = false;
-        RefreshRibbonSelection();
+        if (editingCell && cellInputAddress != grid.Address)
+        {
+            var previousAddress = cellInputAddress; var previousOriginal = cellInputOriginal; var generation = vm.DraftGeneration;
+            EndCellInput();
+            _ = Guard(async () =>
+            {
+                try { await Commit(); }
+                catch
+                {
+                    if (VisualRoot is not null && generation == vm.DraftGeneration && SpreadsheetGrid.TryCell(previousAddress, out var previousRow, out var previousColumn))
+                    { grid.Select(previousRow, previousColumn); BeginCellSession(true); cellInputOriginal = previousOriginal; ArrangeCellEditor(); cellEditor.Focus(); }
+                    throw;
+                }
+            });
+        }
+        updatingFormula = true; address.Text = grid.Selection; formula.Text = grid.Raw(grid.Address); updatingFormula = false;
+        RefreshRibbonContext(); RefreshRibbonSelection();
+        RefreshValidationButton();
         var values = grid.CellsInSelection().ToArray();
         var numbers = values.Select(cell => double.TryParse(cell.IsChanged ? cell.Text : cell.Data["value"]?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var n) ? n : double.NaN).Where(double.IsFinite).ToArray();
         status.Text = grid.CalculationError ?? (L("Count", "個数", "العدد") + ": " + values.Count(v => v.Text.Length > 0) + (numbers.Length > 0 ? "  ·  " + L("Sum", "合計", "المجموع") + ": " + numbers.Sum().ToString("G10", CultureInfo.CurrentCulture) + "  ·  " + L("Average", "平均", "المتوسط") + ": " + numbers.Average().ToString("G10", CultureInfo.CurrentCulture) : ""));
@@ -271,26 +309,6 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
         var row = 1; var column = 1; foreach (var cell in selected.Cells) if (SpreadsheetGrid.TryCell(cell.Id, out var r, out var c) && cell.Text.Length > 0) { row = Math.Max(row, r); column = Math.Max(column, c); } return (column, row);
     }
     private string UsedRangeText() { var range = UsedRange(); return "A1:" + SpreadsheetGrid.ColumnName(range.C2) + range.R2; }
-    private async Task Clipboard(Key key)
-    {
-        if (TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard) return;
-        if (key == Key.V)
-        {
-            if (formula.IsReadOnly) return; var text = await clipboard.TryGetTextAsync(); if (text is null) return;
-            var rows = SpreadsheetDelimited.Parse(text, '\t'); var originRow = grid.State.Row; var originColumn = grid.State.Column;
-            var edits = new JsonArray(); for (var r = 0; r < rows.Count; r++) for (var c = 0; c < rows[r].Length; c++)
-            {
-                var value = rows[r][c]; var cell = new JsonObject { ["address"] = SpreadsheetGrid.ColumnName(originColumn + c) + (originRow + r) };
-                // Clipboard text is data. Formula entry is explicit in the formula bar.
-                cell["value"] = SpreadsheetDelimited.Typed(value); edits.Add(cell);
-            }
-            if (edits.Count > 10000) throw new ArgumentException(L("Paste up to 10000 cells at once; use CSV import for larger tables.", "一度に貼り付けられるのは 10000 セルです。大きな表は CSV を取り込んでください。", "الصق حتى 10000 خلية في المرة؛ استخدم استيراد CSV للجداول الأكبر."));
-            await Run("set_cells", new() { ["cells"] = edits }); return;
-        }
-        var range = grid.SelectedRange; if ((long)(range.R2 - range.R1 + 1) * (range.C2 - range.C1 + 1) > 100000) throw new ArgumentException(L("Select at most 100000 cells to copy.", "コピーする範囲は 100000 セル以下にしてください。", "حدد 100000 خلية كحد أقصى للنسخ."));
-        static string Escape(string value) => value.IndexOfAny(['\t', '\n', '\r', '"']) < 0 ? value : "\"" + value.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"";
-        var lines = new List<string>(); for (var r = range.R1; r <= range.R2; r++) lines.Add(string.Join('\t', Enumerable.Range(range.C1, range.C2 - range.C1 + 1).Select(c => Escape(grid.Display(SpreadsheetGrid.ColumnName(c) + r)))));
-        await clipboard.SetTextAsync(string.Join('\n', lines)); if (key == Key.X && !formula.IsReadOnly) await Run("clear_cells", new() { ["range"] = grid.Selection });
-    }
+    private Task Clipboard(Key key) => CopyOrPasteAsync(key);
     private static JsonArray Strings(IEnumerable<string> values) => new(values.Select(v => (JsonNode?)JsonValue.Create(v)).ToArray());
 }

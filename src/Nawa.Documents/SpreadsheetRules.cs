@@ -76,15 +76,16 @@ internal sealed partial class SpreadsheetDocumentFormat
     }
     private static void ValidateEditedValues(ArchivePackage package, string main, XDocument workbook, string operation, JsonObject args, SpreadsheetCalculation.Result calculation)
     {
-        if (operation is not ("set_cell" or "set_cells" or "fill_series" or "import_delimited" or "copy_range" or "goal_seek")) return;
+        if (operation is not ("set_cell" or "set_cells" or "fill_series" or "autofill_range" or "paste_cells" or "move_range" or "import_delimited" or "copy_range" or "goal_seek")) return;
+        if (operation == "paste_cells" && args.Text("mode") == "formats") return;
         var id = operation == "copy_range" ? args.Text("destinationSheetId", args.Text("sheetId")) : args.Text("sheetId"); var sheet = Sheets(workbook).FirstOrDefault(s => s.Attribute("sheetId")?.Value == id || s.Attribute("name")?.Value == args.Text("sheet")); if (sheet is null) return;
         id = sheet.Attribute("sheetId")!.Value; var xml = package.Xml(SheetPart(package, main, sheet)); var rules = xml.Root?.Element(Sn + "dataValidations")?.Elements(Sn + "dataValidation").ToArray() ?? []; if (rules.Length == 0) return;
         IEnumerable<string> addresses;
         if (operation == "set_cell") addresses = [args.Text("address").ToUpperInvariant()];
-        else if (operation == "set_cells") addresses = (args["cells"] as JsonArray)?.OfType<JsonObject>().Select(c => c.Text("address").ToUpperInvariant()) ?? [];
+        else if (operation is "set_cells" or "paste_cells") addresses = (args["cells"] as JsonArray)?.OfType<JsonObject>().Select(c => c.Text("address").ToUpperInvariant()) ?? [];
         else if (operation == "goal_seek") addresses = [args.Text("changingCell").ToUpperInvariant()];
-        else if (operation == "fill_series") addresses = Addresses(Range(args.Text("range")));
-        else if (operation == "copy_range") { var source = Range(args.Text("range")); var start = ParseAddress(args.Text("address").ToUpperInvariant()); addresses = Addresses((start.Column, (int)start.Row, start.Column + source.C2 - source.C1, (int)start.Row + source.R2 - source.R1)); }
+        else if (operation is "fill_series" or "autofill_range") addresses = Addresses(Range(args.Text("range")));
+        else if (operation is "copy_range" or "move_range") { var source = Range(args.Text(operation == "move_range" ? "sourceRange" : "range")); var start = ParseAddress(args.Text("address").ToUpperInvariant()); addresses = Addresses((start.Column, (int)start.Row, start.Column + source.C2 - source.C1, (int)start.Row + source.R2 - source.R1)); }
         else { var rows = SpreadsheetDelimited.Parse(args.Text("content"), args.Text("delimiter", ",")[0]); var start = ParseAddress(args.Text("address", "A1").ToUpperInvariant()); addresses = rows.SelectMany((fields, r) => fields.Select((_, c) => ColumnName(start.Column + c) + (start.Row + r))); }
         foreach (var address in addresses)
         {

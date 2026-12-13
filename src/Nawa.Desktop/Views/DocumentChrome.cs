@@ -15,6 +15,31 @@ namespace Nawa.Desktop.Views;
 public sealed partial class DocumentView
 {
     private Button? documentFileMenu;
+    private Control? documentQuickActions, documentTrailingActions;
+
+    internal string ReadRibbonDensity(string name) => shell.Preferences.Text("ribbonDensity." + name, "full");
+    internal async void SaveRibbonDensity(string name, string density)
+    {
+        try { await shell.UpdatePreferencesAsync(new() { ["ribbonDensity." + name] = density }); }
+        catch (Exception error) { vm.ReportError(error); }
+    }
+    private static void MoveTo(Control control, ContentControl slot)
+    {
+        if (ReferenceEquals(slot.Content, control)) return;
+        if (control.Parent is Panel panel) panel.Children.Remove(control);
+        else if (control.Parent is ContentControl parent) parent.Content = null;
+        else if (control.Parent is Decorator decorator) decorator.Child = null;
+        slot.Content = control;
+    }
+    internal void AttachRibbonChrome(ContentControl file, ContentControl quick, ContentControl trailing)
+    {
+        AttachRibbonFileMenu(file);
+        if (documentQuickActions is not null) MoveTo(documentQuickActions, quick);
+        if (documentTrailingActions is not null) MoveTo(documentTrailingActions, trailing);
+        if (documentQuickActions is Panel quickPanel) foreach (var child in quickPanel.Children) child.IsVisible = true;
+        if (documentTrailingActions is Panel trailingPanel) foreach (var child in trailingPanel.Children) child.IsVisible = true;
+        chrome.IsVisible = false;
+    }
 
     internal void AttachRibbonFileMenu(ContentControl slot)
     {
@@ -29,15 +54,18 @@ public sealed partial class DocumentView
     {
         var row = new Grid { Name = "NawaDocumentQuickAccess", ColumnDefinitions = new("Auto,*,Auto"), Height = 32, MinWidth = 0, ColumnSpacing = 5, Margin = new(5, 0) };
         var left = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 1, VerticalAlignment = VerticalAlignment.Center };
+        var quickActions = new StackPanel { Name = "NawaDocumentQuickActions", Orientation = Orientation.Horizontal, Spacing = 1, VerticalAlignment = VerticalAlignment.Center };
+        documentQuickActions = quickActions;
         var file = documentFileMenu = new Button { Name = "NawaDocumentFileMenu", Content = new TextBlock { Text = L("File", "ファイル", "ملف"), FontSize = 12, TextWrapping = TextWrapping.NoWrap },
             Height = 26, MinHeight = 26, MinWidth = 44, Padding = new(8, 0), CornerRadius = new(3) };
         file.Classes.Add("quiet"); AutomationProperties.SetName(file, L("File", "ファイル", "ملف"));
         left.Children.Add(file);
-        left.Children.Add(QuickAction("NawaDocumentSave", "save", vm.Text["save"], vm.Save, "Ctrl+S"));
-        left.Children.Add(QuickAction("NawaDocumentUndo", "undo", vm.Text["undo"], vm.Undo));
-        left.Children.Add(QuickAction("NawaDocumentRedo", "redo", vm.Text["redo"], vm.Redo));
+        left.Children.Add(quickActions);
+        quickActions.Children.Add(QuickAction("NawaDocumentSave", "save", vm.Text["save"], vm.Save, "Ctrl+S"));
+        quickActions.Children.Add(QuickAction("NawaDocumentUndo", "undo", vm.Text["undo"], vm.Undo, "Ctrl+Z"));
+        quickActions.Children.Add(QuickAction("NawaDocumentRedo", "redo", vm.Text["redo"], vm.Redo, "Ctrl+Y"));
         var printCommand = new AsyncCommand(PrintAsync, onError: vm.ReportError);
-        var print = QuickAction("NawaDocumentPrint", "print", vm.Text["print"], printCommand, "Ctrl+P"); left.Children.Add(print); row.Children.Add(left);
+        var print = QuickAction("NawaDocumentPrint", "print", vm.Text["print"], printCommand, "Ctrl+P"); quickActions.Children.Add(print); row.Children.Add(left);
 
         var title = new TextBlock { Name = "NawaDocumentTitle", FontSize = 12, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis,
             VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Margin = new(4, 0), MinWidth = 0 };
@@ -45,6 +73,7 @@ public sealed partial class DocumentView
         title.Bind(ToolTip.TipProperty, new Binding(nameof(vm.Path)) { Source = vm }); Grid.SetColumn(title, 1); row.Children.Add(title);
 
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 1, VerticalAlignment = VerticalAlignment.Center };
+        documentTrailingActions = right;
         var conversion = vm.Kind is "docs" or "sheets" or "slides" or "pdf" or "markdown" or "html" ? (Button)ConversionMenu() : null;
         if (conversion is not null)
         {
@@ -70,6 +99,10 @@ public sealed partial class DocumentView
         }
         menu.Items.Add(create); menu.Items.Add(Item(vm.Text["openFile"], shell.OpenFile, "folder")); menu.Items.Add(new Separator());
         menu.Items.Add(Item(vm.Text["save"], vm.Save, "save")); menu.Items.Add(Item(vm.Text["saveAs"], vm.SaveAs, "save")); menu.Items.Add(Item(vm.Text["print"], printCommand, "print"));
+        var autoSave = new CheckBox { Name = "NawaDocumentAutoSave", Content = vm.Text["autoSave"], IsChecked = vm.AutoSaveEnabled, IsEnabled = vm.CanSave, MinHeight = 24, FontSize = 12 };
+        autoSave.Bind(ToolTip.TipProperty, new Binding(nameof(vm.AutoSaveStatus)) { Source = vm });
+        autoSave.IsCheckedChanged += async (_, _) => { try { await vm.SetAutoSaveEnabledAsync(autoSave.IsChecked == true); } catch (Exception error) { vm.ReportError(error); } };
+        menu.Items.Add(new MenuItem { Header = autoSave });
         if (conversion is not null)
         {
             var convert = new MenuItem { Header = L("Convert / export…", "変換・出力…", "تحويل / تصدير…"), Name = "NawaDocumentFileConvert", Icon = NativeUi.Icon("download", 15) };
@@ -77,7 +110,7 @@ public sealed partial class DocumentView
         }
         menu.Items.Add(new Separator());
         menu.Items.Add(Item(vm.Text["fileChat"], vm.OpenFileChat, "chat"));
-        if (vm.Kind is "docs" or "pdf") menu.Items.Add(Item(L("Ask about selection", "選択範囲について質問", "اسأل عن التحديد"), vm.OpenSelectionChat, "chat"));
+        if (vm.Kind is "docs" or "sheets" or "slides" or "markdown" or "html" or "pdf") menu.Items.Add(Item(L("Ask about selection", "選択範囲について質問", "اسأل عن التحديد"), vm.OpenSelectionChat, "chat"));
         var support = new MenuItem { Header = L("Format support", "対応する機能", "دعم التنسيق"), Icon = NativeUi.Icon("info", 15) };
         support.Click += (_, _) =>
         {
@@ -89,8 +122,8 @@ public sealed partial class DocumentView
         void Adapt()
         {
             var width = row.Bounds.Width;
-            print.IsVisible = width >= 440;
-            if (conversion is not null) conversion.IsVisible = width >= 520;
+            print.IsVisible = !chrome.IsVisible || width >= 440;
+            if (conversion is not null) conversion.IsVisible = !chrome.IsVisible || width >= 520;
             title.IsVisible = width >= 250;
         }
         row.SizeChanged += (_, _) => Adapt(); Adapt();

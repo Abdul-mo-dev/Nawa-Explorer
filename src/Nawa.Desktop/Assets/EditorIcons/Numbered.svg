@@ -1,0 +1,12 @@
+<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <text x="1" y="5.4" font-size="5.4" fill="currentColor" stroke="none" font-family="Segoe UI, sans-serif">
+        1
+      </text>
+      <text x="1" y="10.4" font-size="5.4" fill="currentColor" stroke="none" font-family="Segoe UI, sans-serif">
+        2
+      </text>
+      <text x="1" y="15.4" font-size="5.4" fill="currentColor" stroke="none" font-family="Segoe UI, sans-serif">
+        3
+      </text>
+      <path d="M6.5 3.5h8M6.5 8.5h8M6.5 13.5h8" />
+    </svg>

@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Presenters;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -78,7 +79,7 @@ public static class WordAdvancedInteractionSmoke
         check(NativeWordEditingActions.ContentControls(reopened).Single().DataType == ContentControlDataType.CheckBox, "The actual DOCX file reopens with the newly authored content control");
         SelectTab("Mailings"); await flush();
         foreach (var label in new[] { "Choose recipients", "Review recipients", "Insert merge field", "Preview records", "Merge to one DOCX", "One DOCX per record" })
-            check((await RevealRibbonButton(label)).IsEffectivelyVisible, "The Word Mailings ribbon exposes its actual action through the adaptive group: " + label);
+            check((await RevealRibbonButton(label)).IsEffectivelyVisible, "The Word Mailings ribbon exposes its actual action through the horizontal command band: " + label);
         HideFlyouts(view); await flush();
         using (var bitmap = new RenderTargetBitmap(new PixelSize((int)window.Bounds.Width, (int)window.Bounds.Height), new Vector(96, 96)))
         { bitmap.Render(window); await using var saved = File.Create(Path.Combine(output, "word-native-mailings.png")); bitmap.Save(saved, PngBitmapEncoderOptions.Default); }
@@ -86,14 +87,15 @@ public static class WordAdvancedInteractionSmoke
 
         async Task<Button> RevealRibbonButton(string label)
         {
-            // Dismiss the prior group before opening another: native light-dismiss
+            // Dismiss the prior popup before opening another: native light-dismiss
             // consumes the first outside click instead of activating its target.
             HideFlyouts(view); await flush();
             var button = Button(view, label);
-            if (button.IsEffectivelyVisible && button.Bounds.Width > 0) return button;
-            var group = button.GetVisualAncestors().OfType<Panel>().FirstOrDefault(parent => parent.Children.OfType<Button>().Any(item => item.Classes.Contains("ribbon-group-menu") && item.IsEffectivelyVisible));
-            var compact = group?.Children.OfType<Button>().Single(item => item.Classes.Contains("ribbon-group-menu")) ?? throw new InvalidOperationException("No reachable adaptive Word group for " + label);
-            PointerClick(compact); await flush(); return Button(view, label);
+            // IsEffectivelyVisible does not account for a ScrollViewer clipping
+            // its offscreen children. Reveal the real command before clicking.
+            button.BringIntoView(); await flush();
+            _ = PointerTarget(button);
+            return button;
         }
         async Task<Button> OpenRibbonMenu(string label)
         {
@@ -103,10 +105,23 @@ public static class WordAdvancedInteractionSmoke
         }
         static void PointerClick(Control control)
         {
+            var (top, point) = PointerTarget(control);
+            if (!control.IsEffectivelyEnabled) throw new InvalidOperationException("Disabled Word pointer action: " + AutomationProperties.GetName(control));
+            if (top.InputHitTest(point) is not Visual hit || !ReferenceEquals(hit, control) && !control.IsVisualAncestorOf(hit))
+                throw new InvalidOperationException("Word action is covered at its native pointer target: " + AutomationProperties.GetName(control));
+            top.MouseMove(point); top.MouseDown(point, MouseButton.Left); top.MouseUp(point, MouseButton.Left);
+        }
+        static (TopLevel Top, Point Point) PointerTarget(Control control)
+        {
             var top = TopLevel.GetTopLevel(control) ?? throw new InvalidOperationException("Detached Word action.");
-            if (!control.IsEffectivelyVisible || !control.IsEffectivelyEnabled || control.Bounds.Width <= 0 || control.Bounds.Height <= 0) throw new InvalidOperationException("Unavailable Word pointer action: " + AutomationProperties.GetName(control));
-            var point = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), top) ?? throw new InvalidOperationException("Unarranged Word action.");
-            top.MouseDown(point, MouseButton.Left); top.MouseUp(point, MouseButton.Left);
+            if (!control.IsEffectivelyVisible || control.Bounds.Width <= 0 || control.Bounds.Height <= 0) throw new InvalidOperationException("Unavailable Word pointer action: " + AutomationProperties.GetName(control));
+            var center = new Point(control.Bounds.Width / 2, control.Bounds.Height / 2);
+            var point = control.TranslatePoint(center, top) ?? throw new InvalidOperationException("Unarranged Word action.");
+            if (!new Rect(top.Bounds.Size).Contains(point)) throw new InvalidOperationException("Word action lies outside its native window: " + AutomationProperties.GetName(control));
+            foreach (var clip in control.GetVisualAncestors().OfType<Control>().Where(parent => parent.ClipToBounds || parent is ScrollContentPresenter))
+                if (control.TranslatePoint(center, clip) is not { } local || !new Rect(clip.Bounds.Size).Contains(local))
+                    throw new InvalidOperationException("Word action remains outside its scroll viewport: " + AutomationProperties.GetName(control));
+            return (top, point);
         }
         void SelectTab(string title) { HideFlyouts(view); tabs.SelectedItem = tabs.Items.OfType<TabItem>().First(item => item.Header?.ToString() == title); }
         void Press(Key key, RawInputModifiers modifiers, PhysicalKey physical) { window.KeyPress(key, modifiers, physical, null); window.KeyRelease(key, modifiers, physical, null); }

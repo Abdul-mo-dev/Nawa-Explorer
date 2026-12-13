@@ -18,16 +18,23 @@ public sealed partial class SourceDocumentView
         var markdown = vm.Kind == "markdown";
         Button Snippet(string label, string icon, string before, string after = "", string fallback = "", bool large = false)
         {
-            var button = Button(label, () => InsertSource(before, after, fallback));
+            var button = Button(label, () => icon switch
+            {
+                "bullets" => FormatSource(editor => editor.ToggleBullet(), before, after, fallback),
+                "numbering" => FormatSource(editor => editor.ToggleNumbering(), before, after, fallback),
+                "quote" => FormatSource(editor => editor.ToggleQuote(), before, after, fallback),
+                _ => InsertSource(before, after, fallback)
+            });
             return large ? NativeRibbon.Large(button, icon) : NativeRibbon.Small(button, icon);
         }
-        var bold = NativeRibbon.Icon(Button(L("Bold", "太字", "عريض"), () => InsertSource(markdown ? "**" : "<strong>", markdown ? "**" : "</strong>", L("Text", "文字", "نص"))), "bold");
-        var italic = NativeRibbon.Icon(Button(L("Italic", "斜体", "مائل"), () => InsertSource(markdown ? "*" : "<em>", markdown ? "*" : "</em>", L("Text", "文字", "نص"))), "italic");
-        var strike = NativeRibbon.Icon(Button(L("Strike", "取り消し線", "يتوسطه خط"), () => InsertSource(markdown ? "~~" : "<s>", markdown ? "~~" : "</s>", L("Text", "文字", "نص"))), "strike");
+        var bold = NativeRibbon.Icon(Button(L("Bold", "太字", "عريض"), () => FormatSource(editor => editor.ToggleBold(), markdown ? "**" : "<strong>", markdown ? "**" : "</strong>", L("Text", "文字", "نص"))), "bold");
+        var italic = NativeRibbon.Icon(Button(L("Italic", "斜体", "مائل"), () => FormatSource(editor => editor.ToggleItalic(), markdown ? "*" : "<em>", markdown ? "*" : "</em>", L("Text", "文字", "نص"))), "italic");
+        var strike = NativeRibbon.Icon(Button(L("Strike", "取り消し線", "يتوسطه خط"), () => FormatSource(editor => editor.ToggleStrikethrough(), markdown ? "~~" : "<s>", markdown ? "~~" : "</s>", L("Text", "文字", "نص"))), "strike");
         var inlineCode = NativeRibbon.Icon(Button(L("Inline code", "インラインコード", "شيفرة مضمنة"), () => InsertSource(markdown ? "`" : "<code>", markdown ? "`" : "</code>", "code")), "code");
         bold.Name = "NawaSourceBold"; italic.Name = "NawaSourceItalic"; strike.Name = "NawaSourceStrike"; inlineCode.Name = "NawaSourceInlineCode";
         var ribbon = NativeRibbon.Create(markdown ? "NawaMarkdownRibbon" : "NawaHtmlRibbon", L("Collapse / expand ribbon", "リボンを折りたたむ／展開", "طي الشريط أو توسيعه"), RibbonStates.GetValue(vm, _ => new()),
             NativeRibbon.Tab(L("Home", "ホーム", "الصفحة الرئيسية"),
+                NativeRibbon.AiGroup(vm),
                 NativeRibbon.Section(L("Document", "文書", "المستند"), "source", SourceModeButton(1, "preview", true), NativeRibbon.Column(SourceModeButton(0, "source"), SourceModeButton(2, "split"))),
                 NativeRibbon.Section(L("Text", "文字", "النص"), "bold", NativeRibbon.Column(NativeRibbon.Small((Button)SourceHeadingMenu(), "heading"), NativeRibbon.Row(bold, italic, strike, inlineCode))),
                 NativeRibbon.Section(L("Paragraph", "段落", "الفقرة"), "bullets", NativeRibbon.Column(
@@ -35,13 +42,14 @@ public sealed partial class SourceDocumentView
                     Snippet(L("Numbering", "番号", "ترقيم"), "numbering", markdown ? "\n1. " : "\n<ol><li>", markdown ? "\n" : "</li></ol>\n", L("List item", "項目", "عنصر")),
                     Snippet(L("Quote", "引用", "اقتباس"), "quote", markdown ? "\n> " : "\n<blockquote>", markdown ? "\n" : "</blockquote>\n", L("Quotation", "引用文", "اقتباس")))),
                 NativeRibbon.Section(L("Editing", "編集", "تحرير"), "search", NativeRibbon.Column(NativeRibbon.Small((Button)SourceFindMenu(), "search"),
-                    NativeRibbon.Row(NativeRibbon.Icon(Button(L("Undo source", "ソースを元に戻す", "تراجع عن المصدر"), () => { SourceBox().Undo(); return Task.CompletedTask; }), "undo"), NativeRibbon.Icon(Button(L("Redo source", "ソースをやり直す", "إعادة المصدر"), () => { SourceBox().Redo(); return Task.CompletedTask; }), "redo"))))),
+                    NativeRibbon.Row(NativeRibbon.Icon(Button(L("Undo source", "ソースを元に戻す", "تراجع عن المصدر"), async () => { await SourceHistoryAsync(false); }), "undo"), NativeRibbon.Icon(Button(L("Redo source", "ソースをやり直す", "إعادة المصدر"), async () => { await SourceHistoryAsync(true); }), "redo"))))),
             NativeRibbon.Tab(L("Insert", "挿入", "إدراج"),
-                NativeRibbon.Section(L("Table", "表", "جدول"), "table", Snippet(L("Table", "表", "جدول"), "table", markdown ? "\n| Column 1 | Column 2 |\n| --- | --- |\n| " : "\n<table><thead><tr><th>Column 1</th><th>Column 2</th></tr></thead><tbody><tr><td>", markdown ? " | Value |\n" : "</td><td>Value</td></tr></tbody></table>\n", "Value", true)),
-                NativeRibbon.Section(L("Illustrations", "図", "الرسوم التوضيحية"), "image", Snippet(L("Image", "画像", "صورة"), "image", markdown ? "![" : "<img src=\"image.png\" alt=\"", markdown ? "](image.png)" : "\">", L("Image description", "画像の説明", "وصف الصورة"), true),
+                HtmlToolsGroup(),
+                NativeRibbon.Section(L("Table", "表", "جدول"), "table", NativeRibbon.Large(SourceTableMenu(), "table")),
+                NativeRibbon.Section(L("Illustrations", "図", "الرسوم التوضيحية"), "image", NativeRibbon.Large(SourceImageMenu(), "image"),
                     markdown ? Snippet("Mermaid", "diagram", "\n```mermaid\n", "\n```\n", "flowchart TD\n    A[Start] --> B[Finish]", true) : Snippet(L("Section", "セクション", "قسم"), "section", "\n<section>\n", "\n</section>\n", "<h2>Section</h2>\n<p>Content</p>", true)),
                 NativeRibbon.Section(L("Content", "内容", "المحتوى"), "code", NativeRibbon.Column(
-                    Snippet(L("Link", "リンク", "رابط"), "link", markdown ? "[" : "<a href=\"https://example.com\">", markdown ? "](https://example.com)" : "</a>", L("Link text", "リンクの文字", "نص الرابط")),
+                    NativeRibbon.Small(SourceLinkMenu(), "link"),
                     Snippet(L("Code block", "コードブロック", "كتلة شيفرة"), "code", markdown ? "\n```text\n" : "\n<pre><code>", markdown ? "\n```\n" : "</code></pre>\n", "code"),
                     Snippet(L("Divider", "区切り線", "فاصل"), "divider", markdown ? "\n\n---\n\n" : "\n<hr>\n"))),
                 NativeRibbon.Section(markdown ? L("Symbols", "記号", "الرموز") : L("Page elements", "ページ要素", "عناصر الصفحة"), markdown ? "equation" : "section", NativeRibbon.Column(
@@ -56,7 +64,7 @@ public sealed partial class SourceDocumentView
     private Control SourceLinksGroup()
     {
         var group = NativeRibbon.Section(L("Linked documents", "関連文書", "المستندات المرتبطة"), "graph",
-            NativeRibbon.Large(Button(L("Graph", "グラフ", "الرسم البياني"), () => ShowMarkdownLinks(false)), "graph"), NativeRibbon.Small(Button(L("Backlinks", "バックリンク", "الروابط الواردة"), () => ShowMarkdownLinks(true)), "backlinks"));
+            NativeRibbon.Large(Button(L("Graph", "グラフ", "الرسم البياني"), () => ShowMarkdownLinks(false)), "graph"), NativeRibbon.Small(SourceOutlineMenu(), "outline"), NativeRibbon.Small(Button(L("Backlinks", "バックリンク", "الروابط الواردة"), () => ShowMarkdownLinks(true)), "backlinks"));
         group.IsVisible = vm.Kind == "markdown"; return group;
     }
     private Button SourceModeButton(int mode, string icon, bool large = false)
@@ -95,7 +103,14 @@ public sealed partial class SourceDocumentView
     }
     private Task InsertSource(string before, string after = "", string fallback = "")
     {
-        var box = SourceBox(); var original = box.Text ?? ""; var start = Math.Clamp(Math.Min(box.SelectionStart, box.SelectionEnd), 0, original.Length); var end = Math.Clamp(Math.Max(box.SelectionStart, box.SelectionEnd), start, original.Length);
+        if (vm.Kind == "html" && tabs.SelectedIndex is 1 or 2 && selectedHtmlElement is { } element)
+        {
+            CommitHtmlEdit(Nawa.Documents.HtmlElementEditing.InsertAfter(vm.Content, element, before + fallback + after));
+            foreach (var inspector in htmlInspectors) inspector.Refresh(element.Start); return Task.CompletedTask;
+        }
+        if (tabs.SelectedIndex == 3 && markdownComposer is not null && markdownComposer.ActiveSourceEditor is null)
+        { markdownComposer.AppendBlock(before + fallback + after); return Task.CompletedTask; }
+        var box = tabs.SelectedIndex == 3 && markdownComposer?.ActiveSourceEditor is { } raw ? raw : SourceBox(); var original = box.Text ?? ""; var start = Math.Clamp(Math.Min(box.SelectionStart, box.SelectionEnd), 0, original.Length); var end = Math.Clamp(Math.Max(box.SelectionStart, box.SelectionEnd), start, original.Length);
         var text = end == start ? fallback : original[start..end];
         box.SelectedText = before + text + after; box.SelectionStart = start + before.Length; box.SelectionEnd = start + before.Length + text.Length; box.Focus();
         return Task.CompletedTask;
@@ -103,7 +118,7 @@ public sealed partial class SourceDocumentView
     private Control SourceHeadingMenu()
     {
         var button = new Button { Content = L("Heading", "見出し", "عنوان") };
-        button.Flyout = new Flyout { Content = NativeUi.Stack(Enumerable.Range(1, 6).Select(level => (Control)Button(L("Heading ", "見出し ", "عنوان ") + level, () => InsertSource(vm.Kind == "markdown" ? "\n" + new string('#', level) + " " : "\n<h" + level + ">", vm.Kind == "markdown" ? "\n" : "</h" + level + ">\n", L("Heading", "見出し", "عنوان")))).ToArray()) };
+        button.Flyout = new Flyout { Content = NativeUi.Stack(Enumerable.Range(1, 6).Select(level => (Control)Button(L("Heading ", "見出し ", "عنوان ") + level, () => FormatSource(editor => editor.SetHeading(level), vm.Kind == "markdown" ? "\n" + new string('#', level) + " " : "\n<h" + level + ">", vm.Kind == "markdown" ? "\n" : "</h" + level + ">\n", L("Heading", "見出し", "عنوان")))).ToArray()) };
         return button;
     }
     private Control SourceFindMenu()

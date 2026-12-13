@@ -20,6 +20,12 @@ public sealed class PdfNativeObjectTests : IDisposable
     {
         var path = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".pdf"); await File.WriteAllBytesAsync(path, bytes); return await new DocumentEngine().OpenAsync(path);
     }
+    private async Task<byte[]> GlyphFixtureAsync(string content)
+    {
+        var path = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".pdf");
+        await using var session = await new DocumentEngine().CreateAsync(path, "pdf", "Glyph fixture", content);
+        return await session.BytesAsync();
+    }
     private static byte[] Fixture(int rotation = 0)
     {
         using var document = PdfDocument.Create(); var page = document.AddPage(); page.CropBox = new(20, 30, 560, 800); page.Rotation = rotation;
@@ -87,6 +93,91 @@ public sealed class PdfNativeObjectTests : IDisposable
         Close(260, resized.Bounds.X); Close(280, resized.Bounds.Y); Close(160, resized.Bounds.Width); Close(120, resized.Bounds.Height);
         using var png = SKBitmap.Decode(await PdfRegionCapture.RenderRegionAsync(changed, 1, new(280, 300, 80, 60), 200));
         var pixel = png.GetPixel(png.Width / 2, png.Height / 2); Assert.True(pixel.Green > 100 && pixel.Red < 5 && pixel.Blue < 5);
+    }
+
+    [Fact]
+    public async Task InPlaceTextChangesOnlyTheSelectedObjectAndRoundTripsUndo()
+    {
+        var original = Fixture(); await using var session = await OpenAsync(original);
+        var inventory = PdfNativeObjects.Read(original, 1); var first = Text(inventory, "First");
+        var args = Select(inventory, first); args["text"] = "Revised movable line";
+        await session.ExecuteAsync("edit_text_object", args, 0);
+        var changed = await session.BytesAsync(); var result = PdfNativeObjects.Read(changed, 1);
+        var edited = Text(result, "Revised"); Assert.Equal(first.Matrix, edited.Matrix);
+        Assert.Equal(Text(inventory, "Indented").Text, Text(result, "Indented").Text);
+        Assert.Equal(Text(inventory, "Unchanged").Bounds, Text(result, "Unchanged").Bounds);
+        using (var pdf = PigDocument.Open(changed)) { Assert.Contains("Revised movable line", pdf.GetPage(1).Text); Assert.DoesNotContain("First movable line", pdf.GetPage(1).Text); }
+        await session.SaveAsync(); Assert.Equal(changed, await File.ReadAllBytesAsync(session.Path));
+        await session.UndoAsync(); Assert.Equal(original, await session.BytesAsync());
+    }
+
+    [Theory]
+    [InlineData("Native PDF preview", "Native preview")]
+    [InlineData("Native PDF preview\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz 0123456789.", "First retained edit")]
+    [InlineData("Native PDF preview\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz 0123456789.", " First retained edit ")]
+    public async Task PerGlyphTextEditingExcludesGeneratedLayoutSpacesAndPreservesRealSpaces(string content, string replacement)
+    {
+        var original = await GlyphFixtureAsync(content);
+        await using var session = await OpenAsync(original);
+        var inventory = PdfNativeObjects.Read(original, 1);
+        var textObjects = inventory.Objects.Where(item => item.Kind == "text" && item.Visible && item.Bounds.Width > 1 && item.Bounds.Height > 1).ToArray();
+        Assert.True(textObjects.Length > 5);
+        var first = textObjects.FirstOrDefault(item => item.Text.Length == 1) ?? textObjects[0];
+        var neighbor = textObjects.First(item => item.Index != first.Index);
+        Assert.InRange(first.Text.Length, 1, "Native PDF preview".Length - 1);
+        var args = Select(inventory, first); args["text"] = replacement;
+        await session.ExecuteAsync("edit_text_object", args, 0);
+        var after = PdfNativeObjects.Read(await session.BytesAsync(), 1);
+        var edited = after.Objects.Single(item => item.Index == first.Index);
+        Assert.Equal(replacement, edited.Text);
+        Assert.Equal(first.Matrix, edited.Matrix);
+        Assert.Equal(neighbor.Text, after.Objects.Single(item => item.Index == neighbor.Index).Text);
+        Assert.Equal(neighbor.Bounds, after.Objects.Single(item => item.Index == neighbor.Index).Bounds);
+        Assert.Equal(original, await File.ReadAllBytesAsync(session.Path));
+        await session.SaveAsync();
+        Assert.Equal(replacement, PdfNativeObjects.Read(await File.ReadAllBytesAsync(session.Path), 1).Objects.Single(item => item.Index == first.Index).Text);
+        await session.UndoAsync(); Assert.Equal(original, await session.BytesAsync());
+    }
+
+    [Theory]
+    [InlineData("First retained edit")]
+    [InlineData("\u0378")]
+    [InlineData("\ufffd")]
+    public async Task PerGlyphSubsetFontRejectsUnrepresentableTextWithoutChangingSessionOrDisk(string replacement)
+    {
+        var original = await GlyphFixtureAsync("Native PDF preview");
+        await using var session = await OpenAsync(original); var inventory = PdfNativeObjects.Read(original, 1);
+        var first = inventory.Objects.First(item => item.Kind == "text" && item.Visible && item.Bounds.Width > 1 && item.Bounds.Height > 1);
+        var args = Select(inventory, first); args["text"] = replacement;
+        var error = await Assert.ThrowsAsync<InvalidDataException>(() => session.ExecuteAsync("edit_text_object", args, 0));
+        Assert.Contains("font", error.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(original, await session.BytesAsync()); Assert.Equal(original, await File.ReadAllBytesAsync(session.Path));
+        Assert.Equal(0, session.Descriptor()["revision"]!.GetValue<long>());
+    }
+
+    [Fact]
+    public async Task PdfiumUnverifiableRepeatedSpacesAreRejectedInsteadOfSilentlyNormalized()
+    {
+        var content = "Native PDF preview\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz 0123456789.";
+        var original = await GlyphFixtureAsync(content);
+        await using var session = await OpenAsync(original); var inventory = PdfNativeObjects.Read(original, 1);
+        var first = inventory.Objects.First(item => item.Kind == "text" && item.Visible && item.Bounds.Width > 1 && item.Bounds.Height > 1);
+        var args = Select(inventory, first); args["text"] = "  First  retained edit  ";
+        var error = await Assert.ThrowsAsync<InvalidDataException>(() => session.ExecuteAsync("edit_text_object", args, 0));
+        Assert.Contains("exact characters and spacing", error.Message, StringComparison.Ordinal);
+        Assert.Equal(original, await session.BytesAsync()); Assert.Equal(original, await File.ReadAllBytesAsync(session.Path));
+        Assert.Equal(0, session.Descriptor()["revision"]!.GetValue<long>());
+    }
+
+    [Fact]
+    public async Task InPlaceTextRejectsMultilineAndWrongObjectWithoutPartialChanges()
+    {
+        var original = Fixture(); await using var session = await OpenAsync(original); var inventory = PdfNativeObjects.Read(original, 1);
+        var invalid = Select(inventory, Text(inventory, "First")); invalid["text"] = "One\nTwo";
+        await Assert.ThrowsAsync<ArgumentException>(() => session.ExecuteAsync("edit_text_object", invalid, 0));
+        invalid = Select(inventory, inventory.Objects.First(item => item.Kind == "image")); invalid["text"] = "Text";
+        await Assert.ThrowsAsync<ArgumentException>(() => session.ExecuteAsync("edit_text_object", invalid, 0));
+        Assert.Equal(original, await session.BytesAsync());
     }
 
     [Fact]

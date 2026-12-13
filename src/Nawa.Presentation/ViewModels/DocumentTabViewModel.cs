@@ -42,8 +42,16 @@ public sealed partial class DocumentTabViewModel : FeatureViewModel
     private string _title = "", _path = "", _kind = "text", _content = "", _savedContent = "", _operationArguments = "{}";
     private bool _dirty, _canSave = true, _canUndo, _canRedo, _loaded, _applying, _isClosing;
     private long _revision, _draftGeneration, _latestObservedRevision, _snapshotRequest;
+    private Task _latestSnapshotLoad = Task.CompletedTask;
     private readonly Dictionary<string, string> _editorDrafts = [];
     private Func<byte[]>? _captureNativeEditor;
+    public Func<bool, Task<bool>>? NativeHistoryAsync { get; set; }
+    private bool nativeCanUndo, nativeCanRedo;
+    public void RefreshNativeHistory(bool canUndo, bool canRedo)
+    {
+        nativeCanUndo = canUndo; nativeCanRedo = canRedo;
+        Undo?.Refresh(); Redo?.Refresh();
+    }
     private byte[]? _nativeDraft;
     private bool _nativeDirty;
     private bool _requiresSaveAs;
@@ -60,11 +68,11 @@ public sealed partial class DocumentTabViewModel : FeatureViewModel
         SaveAs = Command(async () => await SaveAsync(true), () => CanSave && !IsClosing);
         Close = Command(async () => await Shell.CloseDocumentAsync(this));
         Apply = Command(ApplyDraftsAsync, () => CanSave && HasLocalDraft && !IsClosing);
-        Undo = Command(() => UndoRedoAsync(false), () => CanUndo || HasLocalDraft);
-        Redo = Command(() => UndoRedoAsync(true), () => CanRedo && !HasLocalDraft);
+        Undo = Command(() => UndoRedoAsync(false), () => nativeCanUndo || CanUndo || HasLocalDraft);
+        Redo = Command(() => UndoRedoAsync(true), () => nativeCanRedo || CanRedo && !HasLocalDraft);
         ExecuteOperation = Command(ExecuteSelectedOperationAsync, () => CanSave && SelectedOperation is not null);
-        OpenFileChat = Command(async () => { await PrepareChatSnapshotAsync(); Shell.ShowFileChat(this); });
-        OpenSelectionChat = Command(OpenSelectionChatAsync, () => Kind is "docs" or "pdf" && !IsClosing);
+        OpenFileChat = Command(async () => { await PrepareChatSnapshotAsync(); Shell.ShowFileChat(this, newConversation: Shell.FileChatFor(this).IsSelectionOnly); });
+        OpenSelectionChat = Command(OpenSelectionChatAsync, () => CaptureSelectionAsync is not null && !IsClosing);
         OpenLink = Command(async (value, cancellationToken) => { if (Uri.TryCreate(value?.ToString(), UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https" or "mailto") await Dialogs.OpenExternalAsync(uri, cancellationToken); });
     }
     public string Id { get; }
@@ -132,29 +140,54 @@ public sealed partial class DocumentTabViewModel : FeatureViewModel
         if (acceptRevision || !_loaded) Revision = incomingRevision;
         RefreshDirty();
     }
-    public async Task LoadAsync(bool force = false, long? expectedDraftGeneration = null)
+    public Task LoadAsync(bool force = false, long? expectedDraftGeneration = null)
     {
         var generation = expectedDraftGeneration ?? _draftGeneration;
-        if (generation != _draftGeneration) return;
-        if (HasLocalDraft && !force) return;
+        if (generation != _draftGeneration || HasLocalDraft && !force) return Task.CompletedTask;
         var request = ++_snapshotRequest;
-        var snapshot = (await CallAsync("documents.read", new() { ["id"] = Id })).Object();
-        var capabilities = snapshot["capabilities"].Object();
-        if (!capabilities.ContainsKey("operations")) capabilities = (await CallAsync("documents.operations", new() { ["id"] = Id })).Object();
-        if (request != _snapshotRequest || generation != _draftGeneration || _loaded && snapshot.Long("revision") < _latestObservedRevision) return;
-        if (!force && HasLocalDraft) return;
-        UpdateDescriptor(snapshot, true); Structure = snapshot["structure"].Copy();
-        _savedContent = snapshot.Text("text", Structure.Text("content")); _content = _savedContent; Raise(nameof(Content));
-        Warnings.ReplaceWith(snapshot["warnings"].Strings());
-        Limitations.ReplaceWith(capabilities["limitations"].Strings());
-        Operations.ReplaceWith(capabilities["operations"].Objects().Select(DocumentOperation.From));
-        var oldElement = SelectedElement?.Id; var oldSheet = SelectedWorksheet?.Id;
-        Elements.ReplaceWith(ReadElements());
-        Worksheets.ReplaceWith(Structure["sheets"].Objects().Select(sheet => new WorksheetViewModel(sheet.Text("id"), sheet.Text("name"), sheet["cells"].Objects().Select(cell => new DocumentElementViewModel(cell.Text("address"), cell.Text("address"), cell.Text("formula").Length > 0 ? "=" + cell.Text("formula").TrimStart('=') : cell.Text("value"), sheet.Text("id"), cell.Copy())))));
-        foreach (var row in Elements.Concat(Worksheets.SelectMany(sheet => sheet.Cells))) row.PropertyChanged += ElementChanged;
-        SelectedElement = Elements.FirstOrDefault(item => item.Id == oldElement) ?? Elements.FirstOrDefault();
-        SelectedWorksheet = Worksheets.FirstOrDefault(item => item.Id == oldSheet) ?? Worksheets.FirstOrDefault();
-        _loaded = true; RefreshDirty(); Raise(nameof(Structure));
+        var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        // Publish completion before starting the read: a synchronous API or a
+        // property-change callback may initiate another load re-entrantly.
+        _latestSnapshotLoad = completion.Task;
+        _ = LoadSnapshotAsync(request, generation, force, completion);
+        return completion.Task;
+    }
+    private async Task LoadSnapshotAsync(long request, long generation, bool force, TaskCompletionSource completion)
+    {
+        try
+        {
+            var snapshot = (await CallAsync("documents.read", new() { ["id"] = Id })).Object();
+            var capabilities = snapshot["capabilities"].Object();
+            if (!capabilities.ContainsKey("operations")) capabilities = (await CallAsync("documents.operations", new() { ["id"] = Id })).Object();
+            if (generation != _draftGeneration) return;
+            if (request != _snapshotRequest)
+            {
+                // Keep last-request-wins publication, but an awaited mutation
+                // reload must also await the read that took its place. Each
+                // dependency points to a newer request, never an earlier one.
+                await _latestSnapshotLoad;
+                return;
+            }
+            if (_loaded && snapshot.Long("revision") < _latestObservedRevision || !force && HasLocalDraft) return;
+            UpdateDescriptor(snapshot, true); Structure = snapshot["structure"].Copy();
+            _savedContent = snapshot.Text("text", Structure.Text("content")); _content = _savedContent; Raise(nameof(Content));
+            Warnings.ReplaceWith(snapshot["warnings"].Strings());
+            Limitations.ReplaceWith(capabilities["limitations"].Strings());
+            Operations.ReplaceWith(capabilities["operations"].Objects().Select(DocumentOperation.From));
+            var oldElement = SelectedElement?.Id; var oldSheet = SelectedWorksheet?.Id;
+            Elements.ReplaceWith(ReadElements());
+            Worksheets.ReplaceWith(Structure["sheets"].Objects().Select(sheet => new WorksheetViewModel(sheet.Text("id"), sheet.Text("name"), sheet["cells"].Objects().Select(cell => new DocumentElementViewModel(cell.Text("address"), cell.Text("address"), cell.Text("formula").Length > 0 ? "=" + cell.Text("formula").TrimStart('=') : cell.Text("value"), sheet.Text("id"), cell.Copy())))));
+            foreach (var row in Elements.Concat(Worksheets.SelectMany(sheet => sheet.Cells))) row.PropertyChanged += ElementChanged;
+            SelectedElement = Elements.FirstOrDefault(item => item.Id == oldElement) ?? Elements.FirstOrDefault();
+            SelectedWorksheet = Worksheets.FirstOrDefault(item => item.Id == oldSheet) ?? Worksheets.FirstOrDefault();
+            _loaded = true; RefreshDirty(); Raise(nameof(Structure));
+            // Publication can synchronously notify a subscriber that starts a
+            // newer read. Include that completion in the same await contract.
+            if (request != _snapshotRequest && generation == _draftGeneration) await _latestSnapshotLoad;
+        }
+        catch (OperationCanceledException error) { completion.TrySetCanceled(error.CancellationToken); }
+        catch (Exception error) { completion.TrySetException(error); }
+        finally { completion.TrySetResult(); }
     }
     private IEnumerable<DocumentElementViewModel> ReadElements()
     {
@@ -291,6 +324,7 @@ public sealed partial class DocumentTabViewModel : FeatureViewModel
     }
     private async Task UndoRedoAsync(bool redo)
     {
+        if (NativeHistoryAsync is not null && await NativeHistoryAsync(redo)) return;
         await _mutation.WaitAsync(); var generation = _draftGeneration;
         try
         {
@@ -335,6 +369,11 @@ public sealed partial class DocumentTabViewModel : FeatureViewModel
         _pendingOperations[key] = (operation, arguments.Copy()); _draftGeneration++; RefreshDirty();
     }
     public JsonObject? PendingOperation(string key) => _pendingOperations.TryGetValue(key, out var current) ? current.Arguments.Copy() : null;
+    public void RemovePendingOperation(string key)
+    {
+        if (!_pendingOperations.Remove(key)) return;
+        _draftGeneration++; RefreshDirty();
+    }
     public AsyncCommand CreateEditCommand(Func<Task> operation) => Command(operation, () => CanSave && !IsClosing);
     public void ReportError(Exception error) => Shell.ShowError(error);
     public async Task ExportAsync(string format, byte[]? renderedBytes = null, string? sheetId = null, long? expectedRevision = null, long? expectedDraftGeneration = null, JsonObject? options = null)

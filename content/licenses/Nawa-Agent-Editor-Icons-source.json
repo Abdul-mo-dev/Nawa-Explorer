@@ -1,0 +1,522 @@
+{
+  "upstream": "https://github.com/Abdul-mo-dev/nawa-agent",
+  "revision": "919ae7dc12d851d37a7b29376c0522bc9488456b",
+  "source": "apps/docs/src/renderer/components/icons.tsx",
+  "sourceSha256": "3b7093ea6a30ee172289bbc76e2c4fb21389b82e0bcbf4d2db65e2efc828bfd2",
+  "license": "Apache-2.0",
+  "adaptation": "Static SVG geometry extracted from reference components; native Avalonia primitives render the original vectors with the reference pinned stroke sizing. Dynamic/contextual icons remain authored fallbacks.",
+  "assets": [
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Accept.svg",
+      "sha256": "177dfa2b723ed0ffee6c770fff8d25a7e3ef0b85075c5522996d96671b3d87f3"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/AiPanel.svg",
+      "sha256": "182cb0d5762fc5b5683079d6c313c6eb2c8d51c5c0d96d7724879d56a73067b6"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Alert.svg",
+      "sha256": "5ff51f08237ce22ad91451fc90ae8b5eddf55150defcdc1964e4f178432d33e4"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/AlignCenter.svg",
+      "sha256": "b838051bc981fac5473d8aa53622a8b07a82e152f5f17fdd08d48940ad583b1d"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/AlignJustify.svg",
+      "sha256": "cbded05668d7ddb6cf787b6613e486b1db2664c60811604ae8f4482d0b4e0b92"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/AlignLeft.svg",
+      "sha256": "04ac5e17edc5cae84a54cf5e50e98534d322bc3873a03425846a0f8f7f1f5bb3"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/AlignRight.svg",
+      "sha256": "aa066dca05f4e8b1686072b29d7840d68f1d2af958227c024f81734241da5ab3"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/ArrangeAll.svg",
+      "sha256": "3931d7a070d32eb1d1093a74bfb8306afc15d14a6ebcf253c37e2410f09a822e"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/AutoFit.svg",
+      "sha256": "12798b3a160fd724db01b4ee39b3685081896f39dd217ca624e60d1f51692c87"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Book.svg",
+      "sha256": "e2d19a74d1ef21ae316bf1d7032111a89d0fb8c3f6496bc0b4e2d87ebec8ed41"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/BorderAll.svg",
+      "sha256": "94b26b894c6f31385252da650a8972d2c2c80bad51dd5483263d65d60d1cca34"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/BorderInner.svg",
+      "sha256": "48e5f959e44065bfc07034ab80e150d7a83579f63b76e1fb7279f3d4146285e1"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/BorderNone.svg",
+      "sha256": "ae1b907ee62964916279291d6b06369fcf0cf71311b7f5e79035f3fae6058ae5"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/BorderOuter.svg",
+      "sha256": "bf83c59272aa769c117586c66332a98ebebbb515462f3c4fca3c265e56535cbf"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/BringForward.svg",
+      "sha256": "d7bac2a5c39efafe7a481745b3f933b88fbc99c98d59a4e55b036eedb2af52b7"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/BringToFront.svg",
+      "sha256": "7e33e37232d0cc2d7377477160487e577747f27a22fc2186f7b37d26a05ff3ca"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Bullets.svg",
+      "sha256": "fec3bdf0cd3636752c3396372832561ba6bd0980ed6251691e17f1e3b968761c"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Caption.svg",
+      "sha256": "283e71b80609fcd7fe53037953613ae62bd2af60bfab983f280557c1a1b6c5b7"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/CellAlignBottom.svg",
+      "sha256": "fbe04e9a26471690ee0a1af725f6e46db336c8f1cdf6089726c093ea87bd847e"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/CellAlignMiddle.svg",
+      "sha256": "df99193c17214828d9eb25912821306d7f79066bbb69b053b45835d5ac59921f"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/CellAlignTop.svg",
+      "sha256": "b5c3aa847db793e8715d4961666937957af68092698bd80a7e3f2be21dbc372c"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Chart.svg",
+      "sha256": "6f8b408c06bb7099dbb21dfa03fd228a9a5edfb2db61fd7e994995bda1f6bee7"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Check.svg",
+      "sha256": "2c383aa36ac13bfceba7fdd1eaccd80e0e73ef4c89384cb9bcc88ca83770b8bc"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Checkbox.svg",
+      "sha256": "946278a9244b06703c7b9f2052ff233e5fac80b015302ac6334d1bd00040a599"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/CheckboxChecked.svg",
+      "sha256": "2f6db4908074ae998a47ffd8e42026a99adba006ecb22191a76829d658dc6cf9"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/ChevronLeft.svg",
+      "sha256": "6520400681366d14193dcb47960d1f71e1b45945803b99ec53e72d0ccc1993be"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/ChevronRight.svg",
+      "sha256": "49fc1a1027c02ccc5b281401157c8fbd67ac6ca3bccd4cf9c218dae207d10ce8"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Citation.svg",
+      "sha256": "0c50b1a3ec80485e346b5f2fd4ad4070c3bf4bee773ffbcd8a991f54c72216d0"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Clock.svg",
+      "sha256": "63bddf9ae3652da8684c6084aa7211f7b9393914ad63fb5dae3fe8680e8b2099"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Close.svg",
+      "sha256": "7c62fff20ba277d31bf611d97e0488fb05cef5da6fad6b1715d339f86622af8b"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/ColDelete.svg",
+      "sha256": "2979d92fd415d903f8d0729a20b0616e201cf22441a463662eec88607f856ad7"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/ColInsertLeft.svg",
+      "sha256": "371ba4a1e105e2604a618fae29ca8876b6d336d9b6f6408433aeda9cf8cf22f1"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/ColInsertRight.svg",
+      "sha256": "00174f3e1f44c980e537b29c4693b7283018bcb111261e249014509a2822970d"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Columns.svg",
+      "sha256": "e7b55e35d2595d00533def6dc892bf8c0d5290f7a40c8297b51e3e606669d6ce"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Comment.svg",
+      "sha256": "232fd6561559ad61e17663597bb1d48ad63e543d1ea005220a02c1520c76b634"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/CommentNext.svg",
+      "sha256": "9b5fd32c137947d7d120ac94a69cca8885c476d16ad3bbc590d95772c31a9a63"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/CommentPrev.svg",
+      "sha256": "c6b4092bf6712c1dad3d4c647d6d285826ea1d0f7895e4a37f40c404e6e7dec0"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Comments.svg",
+      "sha256": "0f0664d767976d46dc3adc4406b7d072f39001eeb542bfebf7a88a4a4b16cd40"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Compare.svg",
+      "sha256": "91f9e53ef37f4f33ac9aeae140a61b451067a0b76f9a96b2b78be43fb463bc48"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Copy.svg",
+      "sha256": "486824abd8389d71de97d330959bd5d725bdf6930505701d81569f6b323c88d9"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Crop.svg",
+      "sha256": "3df6a9bc9a4457d1cf53fb199da98b31ed47453ced9fdb4455b91e97ecde9ded"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Cursor.svg",
+      "sha256": "9897c44ab2aa5ead8269614f77fca3ff00d7be6524a8e0bbab797d0ac1c8be91"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Cut.svg",
+      "sha256": "5249408191cc0060525d806bb03dbfef3ec1f27e707edeaeb87bca4be295a312"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/DirLtr.svg",
+      "sha256": "ce2ae2a1534b0c1f393e6fa349a092413d2a5686816faf45cdcf477e7377f22a"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/DirRtl.svg",
+      "sha256": "4fd8987011e1a7bbe286130d70454dc79394dc3b0db5566de257df9bc8cb97c7"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Eraser.svg",
+      "sha256": "9eb0dc242b0b9bc4186cfbbdb546d28e4dcd1a0adf15c74ec7cb0f870a5666f1"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Eye.svg",
+      "sha256": "cd9736564ddf32f1259560c6afe258df619bb2783f83a6d8c0499f109372ccdd"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/EyeOff.svg",
+      "sha256": "a853325d19deb29a8c706dfbdd745e3ed77bc894ba443a8e6ff3b2f7740e7e24"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/FlipH.svg",
+      "sha256": "afd58eb56555fd9683d9ff3f47cef34f2400272ec00eea5ad6be56662b2eaa60"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/FlipV.svg",
+      "sha256": "ee3a97294ee5af32acc35d4f84d51f79dba0cf497723daafa306c96f39cb040b"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Footer.svg",
+      "sha256": "56a23f6664ccb4ec9893bc4337c4342b9acfa1551208d0c3bf3c3dad62030495"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/FormatPainter.svg",
+      "sha256": "08f0afa2c4ff6fb2571183839a11d6a6b0e089610b5921e5ba7113b5aaa514d2"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Gear.svg",
+      "sha256": "82bedb88874c6178fae33fa60450ccec5a442c58fde24d8878c33da87c41153f"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Gridlines.svg",
+      "sha256": "07a5443b83f45b78851148097d897c09a7fc42f6a3a57805f4da3f1937c78702"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Header.svg",
+      "sha256": "b234e9e01b813606174e67c15a12f68a27116bd1f87a6f5ddfa22d059020712f"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Highlight.svg",
+      "sha256": "3690f5e1c6b4618bb3db16d107e6dc53614b335d704aceae10644bb177ffef2e"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/HighlighterPen.svg",
+      "sha256": "eb70952c169e6a0e3fcc117f8868a66a3cad554621703c3f7fc532fd88359acf"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/IndentDec.svg",
+      "sha256": "083b9756d6e10142928cbca370cbe957f4fc816069bc51a32cdf0a12b65f4870"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/IndentInc.svg",
+      "sha256": "6b70e98e8e3a1b9d4dcfca98d6312b8672c44e67d212b37983d67a5739e56e5a"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Key.svg",
+      "sha256": "cc844730c0f202dfc860c081489d93982587524aee86b95f93830dbff484ba98"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/LineSpacing.svg",
+      "sha256": "54327e6fb6265f13df0176eee772fc96c373cc13612cf6825fd3339721ecfdcd"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Link.svg",
+      "sha256": "5178c70cedd24827bc93138c5ec50fbb177ddf12bb7f1c42a7141ed81f79a2fa"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Lock.svg",
+      "sha256": "4de317d4a8fd71c50017e27d074d2edcc8d2f7d63dc4ec30ce1c39f5c0e2d16b"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Mail.svg",
+      "sha256": "26c95a9d51a3518a9778b609878362557e36a532f39fe381ef2ca45749856b77"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Margins.svg",
+      "sha256": "385eca201b598ddbe4e43b84111244a4e453c8270e53179d46df63f5d78530f5"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/MergeCells.svg",
+      "sha256": "536ec0500d746637f1f434b58737f59aa431ad0c17e3bad5f5970b4f37a194a3"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/MergeField.svg",
+      "sha256": "f97e1abcecc97d3afadb6c35a25d96a6d2cc6df77dcc24c041b999a242160796"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Moon.svg",
+      "sha256": "819eb380606352c1d5533d0ff67bc5967440fff20cfd6a3aee688104bd5376e5"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/MultiPage.svg",
+      "sha256": "dbf09aaf1ff86a60f9f5782a5e3e8c59733713e0fe28beee299d1ba3e30852a3"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Multilevel.svg",
+      "sha256": "209275036189736a1989cca63547e18657c4a418c0f49cb2f24e3a650f9e0b9a"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/NavPane.svg",
+      "sha256": "22508229e8f1658bef85e8748d393b9d655a447bb79803194041a101757f43fe"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/NewChat.svg",
+      "sha256": "29561b637463d5f6ceb03e2f8dda62545acee485346441ba2420041314982557"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/NewWindow.svg",
+      "sha256": "77843eb1f1d52a35b623733934e8d74c987217163fb373378c51c854e0837ac4"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Numbered.svg",
+      "sha256": "fd754ec41b122eb17826650497d36bdf2a08a2bc908828470c8d0309ef4c08e5"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Orientation.svg",
+      "sha256": "1d4760dce1d45ae7efbd607c4fb7ef1371fa87fcd2568a6d8ce1e5aba57f926e"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/OutlineView.svg",
+      "sha256": "1bdc9905807ef9f68e7998c95601c3ad82af447a19103685d53b945c3dd24a16"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/PageBorders.svg",
+      "sha256": "a365d5cd3a6f5248a983b882a122790340c951545551bebd655eec82d5d5eba2"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/PageBreak.svg",
+      "sha256": "2d85b1a6ed9948898e8d6429f20a4c03375e865f7582f7058e546c05906e97ad"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/PageColor.svg",
+      "sha256": "5ca773543cd473c1e8db693ab0d5376eae652b67d8f72544f32bd950c0f692c7"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/PageSize.svg",
+      "sha256": "3a58063756889ae227e95ce57dd26f78ceb1a84773d31635cd158403ced03183"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/PageWidth.svg",
+      "sha256": "7c70b716188d01fd1957af0722c67e77b3c4baa0fee533c3a93dc72953bd0744"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Palette.svg",
+      "sha256": "88b3a4745da18c9b080ef9e9441862e14349eb0c1217139b00b628385345f1c1"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Paperclip.svg",
+      "sha256": "83eacd7c84cc9466c2e0a9a25a60b82df886512e110645e640a8578ac54ca149"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Paste.svg",
+      "sha256": "c46091dcf5b02247a550951a2e897af03a0c736f075b5f3a3d32cd9bc67a9306"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Pen.svg",
+      "sha256": "ca6bae797bdce20088419808767bcf84a153060c97d39786cfbecae47e15cf33"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Pencil.svg",
+      "sha256": "cc5d5f2bfa0af09f149f41d37658a98f701eeb44712d32c01f4124e94c37d41b"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Picture.svg",
+      "sha256": "c627f05314dc063fddc5c2b0cdb70e490744e66e9a5f1fa4c45054ce5f92b1c4"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Pilcrow.svg",
+      "sha256": "91dd570ab4fd3ab5743026236565d71a46aefcef55c88100f4260f0f71cea223"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Position.svg",
+      "sha256": "4012b7adb083814aeb28c360444234f424fa238147db5df572509c72748e1ba5"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/PrintLayout.svg",
+      "sha256": "ed2ca90410647ff52740a2996aa81d707fffffe9f30a1ca3d4fdb2332d05d248"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Refresh.svg",
+      "sha256": "0cc6fcfde3722df6997e5909fd0d40a253b0e03494389cc28c821c20da59885c"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Reject.svg",
+      "sha256": "5e202cff9fb6948660ec8ed2d6ce8c4e29ae1bf17b6b5d0f93c9a508c995c20b"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/RemoveBg.svg",
+      "sha256": "3095ddecc4d286305ad6ac74582a53860a0405e3613f1ca33bb55f89da51b21c"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/RepeatHeader.svg",
+      "sha256": "0602e45bc104257df86de1758a8ae0cd80baf3c89294c0e07afd522d2b391dc8"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Replace.svg",
+      "sha256": "78e95d48cd64a715f59f92187c9e7e0f4e4412330d494d037d4473e538537935"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/ReplacePicture.svg",
+      "sha256": "131dc501a59cc3d8cd4abf8db8765bcfd610e4655315cc01567278645f4a6f5b"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/RotateLeft.svg",
+      "sha256": "619dc3e43d6c9d93c01acd325756033959bbd0c8f346435183ebd6c55176e909"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/RotateRight.svg",
+      "sha256": "0dd2d2867ee92395533aefed0dec9a2ac067c4ee4d3bd76d0d16bfadff7fa5b8"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/RowDelete.svg",
+      "sha256": "92b3ecc4fcc7abebed0766c16f6a43474e03198e14fc645c98ce1dcdb85a2b26"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/RowInsertAbove.svg",
+      "sha256": "51c38059ad7377018ad896ed7ba5b53ed9eee1a9b0effac57c11a463192767ec"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/RowInsertBelow.svg",
+      "sha256": "117dc8eeace8969fc5fefe266831b99e731d967ba38bf9e7be3dfcbd596adddb"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Ruler.svg",
+      "sha256": "e45d765a1b691b7c3fbe6b3f4636bd0343c55ba390578d6eff5fd218a0587940"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Search.svg",
+      "sha256": "eeb7c286f4b1b6ae30c797a02dfbc299309cf7b693693234c931bd0097992103"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/SelectAll.svg",
+      "sha256": "927d913d65557769ec0a4d313b176082cf91e6816457bfb300ea79616f0ce450"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Send.svg",
+      "sha256": "6710beb66b9e1ffcbb0ef34fab85ddcfa43b63b0032fa4243b4895c23ddbaac2"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/SendBackward.svg",
+      "sha256": "14e831863513ab3d89db1587c4b2f61f42acabaa9389c2eddce54f5beae3e5fe"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/SendToBack.svg",
+      "sha256": "67d87a5ae29d8c3a16875bd742b025cc1f1e23412d0b0609f87f81a2ddceec6d"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Shading.svg",
+      "sha256": "09ef9f23d162930158d8984ee359543432477ccb1ea8c5012a353a09dcd9927b"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Shapes.svg",
+      "sha256": "a755ad72d46ed9e20e4d5e539ac49cf6a164a0e7f84fb521946b31f8ab33ed58"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Sparkle.svg",
+      "sha256": "5ea3f08286f5b7dcbdf3f1dba16b2383e6a418411118165153cab8a3df51f0cd"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Split.svg",
+      "sha256": "2a7358d31607c16000d34e9d964b1c438ae8c1677fe31b5731b1cd617d945054"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/SplitCells.svg",
+      "sha256": "c8eaa6fc9d7b00cec22e48cc598169da47e3e7cb221d8c4c34b826fe8cb0e0bf"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Stop.svg",
+      "sha256": "6c1b785b947f1463802e8e524c2eac773bd070be7fd40367d27807e7ba190a2d"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/StylesPane.svg",
+      "sha256": "04fd958917dd1d00d7a6abf8f76d91f408f5c501051826b1c432c73c5950207c"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Subscript.svg",
+      "sha256": "1a4435e76e9b25e42a4a36f67269c35b6360249cb5f3aaf1aa2b3ba6952c0339"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Superscript.svg",
+      "sha256": "7a8e75a926d389ee7361c64f7eaabfcac280d5ca486e229d8fdb6603c83222c2"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/SwitchWindows.svg",
+      "sha256": "83585f59c793049c0432400cd744a2f7265f1e6588855115b386ba92eed9dee0"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Table.svg",
+      "sha256": "45a12aef1d49cb221938c49341dea304423664a7da31768b8f82deb0e1225bf2"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/TableDelete.svg",
+      "sha256": "39bb114469996e0db8c7b4f8a75869bcc2df6656f34b1c07b1c32a2964a8db93"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/TableProperties.svg",
+      "sha256": "ee659692f504f7760e9db8ff1c9e18ecb214323fe8c1b2df97f7223d70367474"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/TextBox.svg",
+      "sha256": "3b125de326685be1a6dbaff7bd7ab868475d6d98eec9017295514cd012a523de"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/ThemeColors.svg",
+      "sha256": "0efa4325ba20876c19230c549bfb404791728aff14a7556c2bf532e8b03a8213"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Trash.svg",
+      "sha256": "30cd28a6b097119b9a18157e10dc817ed331af5b93f9994f369519d6e8101fd3"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/Wand.svg",
+      "sha256": "fc820ac4b70fc3f3e65dea99c4195a925e7bb20789ceaa065aaec770097511d8"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/WebLayout.svg",
+      "sha256": "4ccef6a87e81951e67a8326b26019cd4803804c158c1e27f215db5e128ab8a0f"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/WholePage.svg",
+      "sha256": "9905b37c419d15f94cc1796a8b6d9e555eecd3c13ea34979e1cbd90529060751"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/WordArt.svg",
+      "sha256": "186f3c22d0b9610d5c7e0699f60fcb3e5fc73e273c128812e9ddcf1e9d1c2e1f"
+    },
+    {
+      "path": "src/Nawa.Desktop/Assets/EditorIcons/WrapText.svg",
+      "sha256": "3e61331f767647f29c6d2c9ca45c72d3628cc005a73c63d8949a581161d3a061"
+    }
+  ]
+}

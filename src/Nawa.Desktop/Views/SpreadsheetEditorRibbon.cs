@@ -13,6 +13,7 @@ internal sealed partial class SpreadsheetEditorSurface
 {
     private readonly List<(Button Button, Func<bool> Selected)> ribbonChecks = [];
     private ComboBox? ribbonFont, ribbonSize, ribbonNumber;
+    private TextBox? ribbonFontEntry, ribbonSizeEntry;
     private bool refreshingRibbon;
     private static readonly string[] NumberCodes = ["General", "#,##0.00", "$#,##0.00", "0.00%", "yyyy-mm-dd", "@"];
 
@@ -21,17 +22,23 @@ internal sealed partial class SpreadsheetEditorSurface
         ribbonFont = RibbonField(new ComboBox { Name = "NawaSheetFont" }, 142, L("Font", "フォント", "الخط"));
         ribbonSize = RibbonField(new ComboBox { Name = "NawaSheetFontSize" }, 64, L("Font size", "フォント サイズ", "حجم الخط"));
         ribbonNumber = RibbonField(new ComboBox { Name = "NawaSheetNumberFormat" }, 128, L("Number format", "表示形式", "تنسيق الأرقام"));
+        var fontField = EditableChoice(ribbonFont, "fontFamily", 142, out ribbonFontEntry);
+        var sizeField = EditableChoice(ribbonSize, "fontSize", 64, out ribbonSizeEntry);
         ribbonFont.SelectionChanged += async (_, _) => { if (!refreshingRibbon && ribbonFont.SelectedItem is string font) await Guard(() => Format(new() { ["fontFamily"] = font })); };
         ribbonSize.SelectionChanged += async (_, _) => { if (!refreshingRibbon && double.TryParse(ribbonSize.SelectedItem?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var size)) await Guard(() => Format(new() { ["fontSize"] = size })); };
         ribbonNumber.SelectionChanged += async (_, _) => { if (!refreshingRibbon && ribbonNumber.SelectedIndex is >= 0 and < 6) await Guard(() => Format(new() { ["numberFormat"] = NumberCodes[ribbonNumber.SelectedIndex] })); };
-        return NativeRibbon.Create("NawaSheetsRibbon", L("Collapse / expand ribbon", "リボンを折りたたむ／展開", "طي الشريط أو توسيعه"), RibbonStates.GetOrCreateValue(vm),
+        var tabs = new List<TabItem>
+        {
             NativeRibbon.Tab(L("Home", "ホーム", "الصفحة الرئيسية"),
+                NativeRibbon.AiGroup(vm),
                 NativeRibbon.Section(L("Clipboard", "クリップボード", "الحافظة"), "paste",
                     BigEdit(L("Paste", "貼り付け", "لصق"), "paste", () => Clipboard(Key.V), "NawaSheetPaste"),
                     NativeRibbon.Column(SmallEdit(L("Cut", "切り取り", "قص"), "cut", () => Clipboard(Key.X)),
-                        NativeRibbon.Small(ViewAction(L("Copy", "コピー", "نسخ"), () => Clipboard(Key.C)), "copy"))),
+                        NativeRibbon.Small(ViewAction(L("Copy", "コピー", "نسخ"), () => Clipboard(Key.C)), "copy"),
+                        NativeRibbon.Small(EditMenu(L("Paste special", "形式を選択して貼り付け", "لصق خاص"), PasteSpecialMenu), "paste")),
+                    Checked(SmallEdit(L("Format painter", "書式のコピー", "نسخ التنسيق"), "format-painter", ToggleFormatPainter), () => FormatPainterRanges.TryGetValue(vm, out _))),
                 NativeRibbon.Section(L("Font", "フォント", "الخط"), "font",
-                    NativeRibbon.Rows([ribbonFont, ribbonSize],
+                    NativeRibbon.Rows([fontField, sizeField],
                         [FormatToggle(L("Bold", "太字", "عريض"), "bold", "bold"), FormatToggle(L("Italic", "斜体", "مائل"), "italic", "italic"), FormatToggle(L("Underline", "下線", "تسطير"), "underline", "underline"),
                         NativeRibbon.Icon(EditMenu(L("Borders", "罫線", "حدود"), BordersMenu), "borders"),
                         NativeRibbon.Icon(EditMenu(L("Fill color", "塗りつぶしの色", "لون التعبئة"), () => CellColorMenu("background")), "fill-color"),
@@ -57,7 +64,7 @@ internal sealed partial class SpreadsheetEditorSurface
                 NativeRibbon.Section(L("Editing", "編集", "تحرير"), "find", NativeRibbon.Column(
                     NativeRibbon.Small(EditMenu(L("Sort & filter", "並べ替えとフィルター", "فرز وتصفية"), DataMenu), "sort"),
                     NativeRibbon.Small(Menu(L("Find & replace", "検索と置換", "بحث واستبدال"), ExtraDataTools), "find"),
-                    SmallEdit(L("Clear contents", "内容のクリア", "مسح المحتوى"), "clear", () => Run("clear_cells", new() { ["range"] = grid.Selection }))))),
+                    SmallEdit(L("Clear contents", "内容のクリア", "مسح المحتوى"), "clear", () => Run("clear_cells", new() { ["range"] = BoundedSelection() }))))),
             NativeRibbon.Tab(L("Insert", "挿入", "إدراج"),
                 NativeRibbon.Section(L("Tables", "表", "جداول"), "pivot-table", BigMenu(L("Pivot table", "ピボットテーブル", "جدول محوري"), "pivot-table", PivotMenu)),
                 NativeRibbon.Section(L("Illustrations", "図", "الرسومات"), "picture", BigMenu(L("Pictures", "画像", "صور"), "picture", PicturesMenu)),
@@ -78,11 +85,37 @@ internal sealed partial class SpreadsheetEditorSurface
                 NativeRibbon.Section(L("Forecast", "予測", "التنبؤ"), "goal-seek", BigMenu(L("Goal Seek", "ゴールシーク", "البحث عن الهدف"), "goal-seek", GoalSeekMenu))),
             NativeRibbon.Tab(L("View", "表示", "عرض"),
                 NativeRibbon.Section(L("Window & zoom", "ウィンドウとズーム", "النافذة والتكبير"), "zoom", NativeRibbon.Large(Menu(L("Zoom / freeze panes", "ズーム／枠の固定", "تكبير وتثبيت الأجزاء"), ViewMenu), "freeze-panes")),
-                NativeRibbon.Section(L("Worksheet", "ワークシート", "ورقة العمل"), "sheet", BigMenu(L("Manage sheets", "シートを管理", "إدارة الأوراق"), "sheet", SheetMenu))));
+                NativeRibbon.Section(L("Worksheet", "ワークシート", "ورقة العمل"), "sheet", BigMenu(L("Manage sheets", "シートを管理", "إدارة الأوراق"), "sheet", SheetMenu)))
+        };
+        if ((grid.SelectedImage is not null || CurrentFloatingObject() is not null) && tabs[0].Content is ScrollViewer { Content: StackPanel home }) foreach (var group in home.Children.Skip(1)) group.IsEnabled = false;
+        if (ContextualTab() is { } context) tabs.Add(context);
+        return NativeRibbon.Create("NawaSheetsRibbon", L("Collapse / expand ribbon", "リボンを折りたたむ／展開", "طي الشريط أو توسيعه"), RibbonStates.GetOrCreateValue(vm), tabs.ToArray());
     }
 
     private T RibbonField<T>(T control, double width, string label) where T : Control
     { NativeRibbon.Field(control, width); AutomationProperties.SetName(control, label); ToolTip.SetTip(control, label); control.IsEnabled = !formula.IsReadOnly; return control; }
+    private Control EditableChoice(ComboBox choice, string property, double width, out TextBox editor)
+    {
+        var input = new TextBox { Name = choice.Name + "Entry", MinWidth = 0, MinHeight = 24, Height = 26, Padding = new(4, 2), BorderThickness = new(1, 1, 0, 1), IsEnabled = !formula.IsReadOnly };
+        AutomationProperties.SetName(input, AutomationProperties.GetName(choice));
+        var panel = new Grid { ColumnDefinitions = new("*,23"), Width = width, Height = 26 };
+        choice.Width = choice.MinWidth = 23; choice.Height = 26; choice.Padding = new(0); choice.HorizontalContentAlignment = HorizontalAlignment.Right;
+        panel.Children.Add(input); Grid.SetColumn(choice, 1); panel.Children.Add(choice);
+        async Task ApplyTyped()
+        {
+            if (refreshingRibbon || formula.IsReadOnly || string.Equals(input.Text?.Trim(), choice.SelectedItem?.ToString(), StringComparison.OrdinalIgnoreCase)) return;
+            var value = input.Text?.Trim() ?? "";
+            if (property == "fontSize")
+            {
+                if (!double.TryParse(value, NumberStyles.Float, CultureInfo.CurrentCulture, out var size) || !double.IsFinite(size) || size is < 1 or > 409) throw new ArgumentException(L("Font size must be between 1 and 409 points.", "フォント サイズは 1～409 ポイントです。", "يجب أن يكون حجم الخط بين 1 و409 نقطة."));
+                await Format(new() { [property] = size });
+            }
+            else { if (value.Length is < 1 or > 100) throw new ArgumentException(L("Enter a font family name.", "フォント名を入力してください。", "أدخل اسم عائلة الخط.")); await Format(new() { [property] = value }); }
+        }
+        input.KeyDown += async (_, e) => { if (e.Key == Key.Enter) { e.Handled = true; await Guard(ApplyTyped); grid.Focus(); } else if (e.Key == Key.Escape) { input.Text = choice.SelectedItem?.ToString(); grid.Focus(); e.Handled = true; } };
+        input.LostFocus += async (_, _) => { if (!choice.IsDropDownOpen && VisualRoot is not null) await Guard(ApplyTyped); };
+        editor = input; return panel;
+    }
     private Button EditButton(string title, Func<Task> action, string? name = null)
     { var button = Action(title, action); button.IsEnabled = !formula.IsReadOnly; if (name is not null) button.Name = name; return button; }
     private Button EditMenu(string title, Func<Control> content)
@@ -103,7 +136,9 @@ internal sealed partial class SpreadsheetEditorSurface
         {
             var font = S(grid.CellStyle, "fontFamily", "Calibri");
             ribbonFont.ItemsSource = new[] { font, "Calibri", "Arial", "Aptos", "Cambria", "Times New Roman", "Noto Sans", "Noto Sans CJK JP", "Noto Naskh Arabic", "Yu Gothic" }.Distinct(StringComparer.OrdinalIgnoreCase).ToArray(); ribbonFont.SelectedItem = font;
+            if (ribbonFontEntry is not null) ribbonFontEntry.Text = font;
             var size = S(grid.CellStyle, "fontSize", "11"); ribbonSize.ItemsSource = new[] { "8", "9", "10", "11", "12", "14", "16", "18", "20", "24", "28", "32", "36", "48", "72", size }.Distinct().OrderBy(s => double.TryParse(s, CultureInfo.InvariantCulture, out var number) ? number : 11).ToArray(); ribbonSize.SelectedItem = size;
+            if (ribbonSizeEntry is not null) ribbonSizeEntry.Text = size;
             var code = S(grid.CellStyle, "numberFormat", "General"); var index = Array.IndexOf(NumberCodes, code);
             var labels = new[] { L("General", "標準", "عام"), L("Number", "数値", "رقم"), L("Currency", "通貨", "عملة"), L("Percentage", "パーセント", "نسبة مئوية"), L("Date", "日付", "تاريخ"), L("Text", "文字列", "نص") };
             ribbonNumber.ItemsSource = index >= 0 ? labels : [.. labels, code]; ribbonNumber.SelectedIndex = index >= 0 ? index : 6;

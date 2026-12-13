@@ -18,10 +18,10 @@ using Nawa.Presentation.ViewModels;
 
 namespace Nawa.Desktop.Smoke;
 
-/// <summary>Rendered Office chrome, adaptive group and real document-command checks.</summary>
+/// <summary>Rendered Nawa-agent ribbon density/overflow contracts and real document commands.</summary>
 public static class OfficeRibbonSmoke
 {
-    public static async Task RunAsync(string output, Action<bool, string> check, Func<Task> flush, bool captureMatrix = true)
+    public static async Task RunAsync(string output, Action<bool, string> check, Func<Task> flush, bool captureMatrix = true, string? onlyEditor = null)
     {
         var directory = Path.Combine(Path.GetTempPath(), "nawa-office-ribbon-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(directory);
         MainWindow? window = null;
@@ -59,7 +59,8 @@ public static class OfficeRibbonSmoke
             var markdown = await New("markdown", "Review notes.md");
             markdown.Content = "# Quarterly review\n\nA **native workspace** keeps documents and context together.\n\n## Next steps\n\n- Review the budget\n- Share the presentation\n- Follow up on the decisions\n\n日本語の資料を確認します。\n";
             await markdown.SaveAsync(); await flush(); documents.Add(("markdown", "NawaMarkdownRibbon", markdown));
-            check(Controls<TextBox>(window).Any(box => box.Name == "NawaSourceEditor" && box.IsEffectivelyVisible && box.Bounds.Height > 250), "The source content-only tab template presents its actual editor immediately");
+            check(Controls<Control>(window).Any(control => control.Name == "NawaMarkdownComposer" && control.IsEffectivelyVisible && control.Bounds.Height > 250)
+                && ((TabControl)Named(window, "NawaSourceModes")).SelectedIndex == 3, "Markdown opens directly in the formatted block composer without an activation step");
             var html = await New("html", "Report page.html");
             html.Content = "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Quarterly report</title></head>\n<body>\n  <main>\n    <h1>Quarterly review</h1>\n    <p>Revenue, expenses and next-quarter priorities.</p>\n  </main>\n</body>\n</html>\n";
             await html.SaveAsync(); await flush(); documents.Add(("html", "NawaHtmlRibbon", html));
@@ -67,6 +68,24 @@ public static class OfficeRibbonSmoke
             var pdf = await shell.OpenDocumentAsync(descriptor["path"]!.GetValue<string>()); await flush();
             await Wait(() => Controls<Image>(window).Any(image => image.Name == "pdf-page-image" && image.Source is not null), flush);
             documents.Add(("pdf", "NawaPdfRibbon", pdf));
+
+            if (onlyEditor is not null)
+            {
+                await Appearance("en", "light"); window.Width = 1850; window.Height = 980; shell.HideChatSidebar.Execute(null);
+                switch (onlyEditor)
+                {
+                    case "word": await RunWord(); break;
+                    case "sheets": await RunSheets(); break;
+                    case "slides": await RunSlides(); break;
+                    case "pdf": await CheckPdfTools(pdf, shell, window, check, flush); break;
+                    case "source":
+                        shell.SelectedDocument = markdown; await flush(); await SetHome("NawaMarkdownRibbon");
+                        await CheckAdaptiveSource(markdown, window, output, check, flush);
+                        await CheckCollapseAndFileMenu(markdown, pdf, runtime, shell, window, "NawaMarkdownRibbon", check, flush); break;
+                    default: throw new ArgumentException("Choose word, sheets, slides, source, or pdf for the focused controls run.", nameof(onlyEditor));
+                }
+                check(!shell.HasError, onlyEditor + " controls finish without a shell error"); window.Close(); return;
+            }
 
             if (captureMatrix)
             {
@@ -128,17 +147,33 @@ public static class OfficeRibbonSmoke
             check(!word.HasLocalDraft && word.DraftGeneration == openingGeneration, captureMatrix
                 ? "Width, chat, theme, language and ribbon layout changes preserve the opened Word document without edits"
                 : "Opening other documents and returning to Word preserves its native draft generation");
-            await WordRibbonInteractionSmoke.RunAsync(word, window, check, flush);
-            await RibbonPopupKeyboardSmoke.RunAsync(word, window, check, flush);
-            shell.SelectedDocument = sheets; await flush(); await SheetSlideRibbonSmoke.SheetsAsync(sheets, window, check, flush);
-            shell.SelectedDocument = slides; await flush(); await SheetSlideRibbonSmoke.SlidesAsync(slides, window, check, flush);
-            await SheetSlideRibbonSmoke.SlideWorkspaceAsync(slides, window, check, flush);
+            await RunWord();
+            await RunSheets(); await RunSlides();
             shell.SelectedDocument = markdown; window.Width = 900; window.Height = 680; if (!shell.IsChatSidebarOpen) shell.ToggleChatSidebar.Execute(null);
             if (!shell.IsNavigationCollapsed) await shell.ToggleNavigationAsync(); await flush(); await SetHome("NawaMarkdownRibbon");
             await CheckAdaptiveSource(markdown, window, output, check, flush);
-            await CheckCollapseAndFileMenu(window, "NawaMarkdownRibbon", check, flush);
+            await CheckCollapseAndFileMenu(markdown, pdf, runtime, shell, window, "NawaMarkdownRibbon", check, flush);
             await CheckPdfTools(pdf, shell, window, check, flush);
             check(!shell.HasError, "Office ribbon interactions finish without a shell error"); window.Close();
+
+            async Task RunWord()
+            {
+                shell.SelectedDocument = word; await flush();
+                await WordRibbonInteractionSmoke.RunAsync(word, window, check, flush);
+                await RibbonPopupKeyboardSmoke.RunAsync(word, window, check, flush);
+            }
+            async Task RunSheets()
+            {
+                shell.SelectedDocument = sheets; await flush(); await SheetSlideRibbonSmoke.SheetsAsync(sheets, window, check, flush);
+                await SpreadsheetEditorExperienceSmoke.RunAsync(sheets, window, check, flush);
+                await SpreadsheetDrawingInteractionSmoke.RunAsync(sheets, window, output, check, flush);
+            }
+            async Task RunSlides()
+            {
+                shell.SelectedDocument = slides; await flush(); await SheetSlideRibbonSmoke.SlidesAsync(slides, window, check, flush);
+                await SheetSlideRibbonSmoke.SlideWorkspaceAsync(slides, window, check, flush);
+                await SlideEditorExperienceSmoke.RunAsync(slides, window, output, check, flush);
+            }
 
             async Task<DocumentTabViewModel> New(string kind, string name)
             { var document = await shell.CreateDocumentAsync(kind, Path.Combine(directory, name)) ?? throw new InvalidOperationException("No " + kind + " session."); await flush(); return document; }
@@ -156,16 +191,20 @@ public static class OfficeRibbonSmoke
     private static void CheckLayout(Window window, string ribbonName, string state, Action<bool, string> check)
     {
         var ribbon = (TabControl)Named(window, ribbonName); var host = Named(window, ribbonName + "Host");
-        var header = Named(window, ribbonName + "TabStrip"); var quick = Named(window, "NawaDocumentQuickAccess");
+        var header = Named(window, ribbonName + "TabStrip"); var quick = Named(window, "NawaDocumentQuickActions");
         var file = Named(window, "NawaDocumentFileMenu"); var main = Named(window, "NawaMainContent");
         var commands = Controls<ContentPresenter>(ribbon).Single(item => AutomationProperties.GetAutomationId(item) == ribbonName + "Commands");
-        var tabTops = Controls<TabItem>(header).Select(tab => Bounds(tab, window).Top).ToArray();
-        check(Math.Abs(quick.Bounds.Height - 32) < 1 && !Named(window, "NawaExplorerAddressRow").IsEffectivelyVisible && !Named(window, "NawaExplorerCommandBar").IsEffectivelyVisible,
-            state + ": a compact quick-access strip replaces duplicate folder chrome");
-        check(host.Bounds.Height is >= 130 and <= 132 && commands.Bounds.Height is >= 97 and <= 99 && header.Bounds.Height <= 33 && tabTops.Length > 1 && tabTops.Max() - tabTops.Min() < 1,
-            state + ": single-row tabs and a fixed command band leave space for the document");
+        var tabTops = Controls<TabItem>(header).Where(tab => tab.IsEffectivelyVisible).Select(tab => Bounds(tab, window).Top).ToArray();
+        var collapsed = ribbon.Classes.Contains("ribbon-collapsed"); var compact = ribbon.Classes.Contains("ribbon-compact");
+        var commandHeight = collapsed ? 0 : compact ? 38 : 80;
+        check(header.IsVisualAncestorOf(quick) && !Named(window, "NawaDocumentQuickAccess").IsEffectivelyVisible
+            && !Named(window, "NawaExplorerAddressRow").IsEffectivelyVisible && !Named(window, "NawaExplorerCommandBar").IsEffectivelyVisible,
+            state + ": Save, Undo, Redo and Print share the tab row with no duplicate document or folder toolbar");
+        check(Math.Abs(host.Bounds.Height - (33 + commandHeight)) < 1 && (collapsed ? !commands.IsEffectivelyVisible : Math.Abs(commands.Bounds.Height - commandHeight) < 1)
+            && Math.Abs(header.Bounds.Height - 32) < 1 && tabTops.Length > 1 && tabTops.Max() - tabTops.Min() < 1,
+            state + ": the reference 32-pixel tabs and 80/38/0 command density preserve document space");
         check(header.IsVisualAncestorOf(file) && !quick.IsVisualAncestorOf(file) && Controls<Button>(window).Count(button => button.Name == "NawaDocumentFileMenu") == 1,
-            state + ": the one live File menu leads the ribbon beside Home");
+            state + ": the one live File menu leads the ribbon beside its quick actions and Home");
         var headerBounds = Bounds(header, window); var hostBounds = Bounds(host, window); var mainBounds = Bounds(main, window);
         check(headerBounds.Left >= mainBounds.Left - 1 && headerBounds.Right <= mainBounds.Right + 1 && hostBounds.Bottom < mainBounds.Bottom - 200,
             state + ": ribbon bounds fit the editor column and preserve a useful canvas");
@@ -175,8 +214,13 @@ public static class OfficeRibbonSmoke
             state + ": overflow scrollbars stay within their ribbon band");
         foreach (var button in visibleCommands.Where(button => Bounds(button, window).Top < headerBounds.Bottom - 1 || Bounds(button, window).Bottom > hostBounds.Bottom + 1))
             Console.WriteLine($"RIBBON BOUNDS {state}: {button.GetType().Name} name={button.Name} label={Label(button)} classes={string.Join(',', button.Classes)} bounds={Bounds(button, window)} host={hostBounds} header={headerBounds} scrollbar={button.GetVisualAncestors().OfType<ScrollBar>().FirstOrDefault()?.Name}");
-        check(visibleCommands.Length > 0 && visibleCommands.All(button => Bounds(button, window).Top >= headerBounds.Bottom - 1 && Bounds(button, window).Bottom <= hostBounds.Bottom + 1),
+        check((collapsed ? visibleCommands.Length == 0 : visibleCommands.Length > 0) && visibleCommands.All(button => Bounds(button, window).Top >= headerBounds.Bottom - 1 && Bounds(button, window).Bottom <= hostBounds.Bottom + 1),
             state + ": command controls fit vertically inside the ribbon without clipping or overlaying the canvas");
+        check(Controls<Button>(commands).All(button => !button.Classes.Contains("ribbon-group-menu"))
+            && Controls<Control>(commands).All(control => !control.Classes.Contains("ribbon-group-caption")), state + ": command groups retain horizontal access without replacement group menus or caption rows");
+        var quickBounds = Bounds(quick, window);
+        check(Controls<Button>(quick).Count() == 4 && quickBounds.Top >= headerBounds.Top && quickBounds.Bottom <= headerBounds.Bottom,
+            state + ": all four quick actions fit in the same tab row");
         if (ribbonName == "NawaSlidesRibbon")
         {
             var viewport = Named(window, "NawaSlideCanvasViewport");
@@ -192,43 +236,68 @@ public static class OfficeRibbonSmoke
     private static async Task CheckAdaptiveSource(DocumentTabViewModel vm, Window window, string output, Action<bool, string> check, Func<Task> flush)
     {
         var view = Controls<SourceDocumentView>(window).Single(); var original = vm.Content;
+        var ribbon = (TabControl)Named(window, "NawaMarkdownRibbon"); var band = (ScrollViewer)ribbon.SelectedContent!;
+        await Reveal("Source"); PointerClick(NamedCommand("Source")); await flush();
         var source = (TextBox)Named(window, "NawaSourceEditor"); source.Focus(); await flush(); source.SelectionStart = 2; source.SelectionEnd = 11; await flush();
-        var compact = Controls<Button>(view).Where(button => button.Classes.Contains("ribbon-group-menu") && button.IsEffectivelyVisible).ToArray();
-        check(compact.Length > 0, "Narrow source ribbons replace secondary groups with compact, usable menus");
-        await Reveal("Text");
+        check(band.Extent.Width > band.Viewport.Width && !Controls<Button>(view).Any(button => button.Classes.Contains("ribbon-group-menu")), "Narrow source ribbons keep the reference horizontal command band and expose real overflow scrolling");
+        await Reveal("Bold");
         check(source.SelectionStart == 2 && source.SelectionEnd == 11, "The source selection remains intact before the ribbon formatting command");
         PointerClick(NamedCommand("Bold")); await flush();
-        check(vm.Content != original && vm.Content.Contains("**Quarterly**", StringComparison.Ordinal), "A compact native source formatting control edits the retained text selection");
-        await Reveal("Editing"); var undo = NamedCommand("Undo source"); PointerClick(undo); await flush();
-        check(vm.Content == original, "An adaptive ribbon group exposes the real source Undo command and native history");
-        Capture(window, output, "markdown-adaptive-group"); HideFlyouts(view);
-        await Reveal("Document"); PointerClick(NamedCommand("Preview")); await flush();
+        check(vm.Content != original && vm.Content.Contains("**Quarterly**", StringComparison.Ordinal), "A horizontally revealed native source command edits the retained text selection");
+        await Reveal("Undo source"); var undo = NamedCommand("Undo source"); PointerClick(undo); await flush();
+        check(vm.Content == original && band.Offset.X > 0, "The far-end source Undo command remains reachable and uses native history");
+        Capture(window, output, "markdown-horizontal-ribbon"); HideFlyouts(view);
+        await Reveal("Preview"); PointerClick(NamedCommand("Preview")); await flush();
         check(((TabControl)Named(window, "NawaSourceModes")).SelectedIndex == 1 && Controls<MarkdownPresenter>(view).Any(item => item.IsEffectivelyVisible), "Source mode buttons switch to the live native Markdown preview");
-        await Reveal("Document"); PointerClick(NamedCommand("Source")); await flush(); HideFlyouts(view);
+        await Reveal("Source"); PointerClick(NamedCommand("Source")); await flush(); HideFlyouts(view);
 
         Button NamedCommand(string label) => AllControls(view).OfType<Button>().First(button => Label(button) == label && button.IsEffectivelyVisible);
-        async Task Reveal(string group)
+        async Task Reveal(string command)
         {
             HideFlyouts(view); await flush();
-            if (Controls<Button>(view).FirstOrDefault(button => button.Name == "RibbonGroup" + group && button.IsEffectivelyVisible) is { } button) { PointerClick(button); await flush(); }
+            var button = NamedCommand(command); button.BringIntoView(); await flush();
+            var bounds = Bounds(button, window); var viewport = Bounds(band, window);
+            check(bounds.Left >= viewport.Left - 1 && bounds.Right <= viewport.Right + 1, command + " is reachable inside the scrolled ribbon viewport");
         }
     }
 
-    private static async Task CheckCollapseAndFileMenu(Window window, string ribbon, Action<bool, string> check, Func<Task> flush)
+    private static async Task CheckCollapseAndFileMenu(DocumentTabViewModel vm, DocumentTabViewModel other, NawaApplication runtime, ShellViewModel shell, Window window, string ribbon, Action<bool, string> check, Func<Task> flush)
     {
-        var host = Named(window, ribbon + "Host"); var source = Named(window, "NawaSourceEditor"); source.Focus();
+        var host = Named(window, ribbon + "Host"); var source = Named(window, "NawaSourceEditor"); var generation = vm.DraftGeneration; var content = vm.Content; source.Focus();
+        var tabs = (TabControl)Named(window, ribbon);
+        Press(window, Key.K, RawInputModifiers.Control | RawInputModifiers.Alt, PhysicalKey.K); await flush();
+        check(tabs.Classes.Contains("ribbon-compact") && host.Bounds.Height is >= 70 and <= 72, "Ctrl+Alt+K reveals the reference 38-pixel compact band while retaining the selected tab");
+        CheckLayout(window, ribbon, "Markdown compact", check); await Persisted("compact");
+        shell.SelectedDocument = other; await flush(); shell.SelectedDocument = vm; await flush();
+        tabs = (TabControl)Named(window, ribbon); host = Named(window, ribbon + "Host"); source = Named(window, "NawaSourceEditor");
+        check(tabs.Classes.Contains("ribbon-compact") && host.Bounds.Height is >= 70 and <= 72, "Returning to the document restores the persisted compact ribbon density");
+        source.Focus();
         Press(window, Key.F1, RawInputModifiers.Control, PhysicalKey.F1); await flush();
         check(host.Bounds.Height is >= 32 and <= 34 && source.Bounds.Height > 300, "Ctrl+F1 collapses the command band and gives its space back to the editor");
-        var tabs = (TabControl)Named(window, ribbon); PointerClick(tabs.Items.OfType<TabItem>().ElementAt(1)); await flush();
-        check(host.Bounds.Height > 120, "Clicking a collapsed ribbon tab temporarily reveals its commands");
-        Press(window, Key.Escape, physical: PhysicalKey.Escape); await flush(); check(host.Bounds.Height <= 34, "Escape dismisses a temporary ribbon without changing the collapsed preference");
-        PointerClick(tabs.Items.OfType<TabItem>().First()); await flush(); PointerClick(Named(window, ribbon + "Collapse")); await flush();
-        check(host.Bounds.Height > 120, "Pinning a temporarily open ribbon keeps its command band expanded");
-        PointerClick(source); await flush(); check(host.Bounds.Height > 120, "A pinned ribbon stays expanded when focus returns to the document");
+        await Persisted("collapsed");
+        check(tabs.Items.OfType<TabItem>().Where(tab => tab.IsSelected).All(tab => tab.BorderBrush is Avalonia.Media.ISolidColorBrush brush && brush.Color.A == 0), "Collapsed ribbons remove the selected-tab underline just like the reference");
+        PointerClick(tabs.Items.OfType<TabItem>().ElementAt(1)); await flush();
+        check(host.Bounds.Height is >= 112 and <= 114 && !tabs.Classes.Contains("ribbon-compact"), "Clicking any collapsed tab restores the full 80-pixel band persistently");
+        Press(window, Key.Escape, physical: PhysicalKey.Escape); await flush(); check(host.Bounds.Height is >= 112 and <= 114, "Escape after expanding a tab preserves the reference persistent expansion");
+        PointerClick(source); await flush(); check(host.Bounds.Height is >= 112 and <= 114, "Returning to the document keeps the ribbon expanded"); await Persisted("full");
+        PointerClick((TabItem)tabs.SelectedItem!); await flush();
+        check(host.Bounds.Height is >= 32 and <= 34, "Clicking the selected tab collapses the ribbon as in Nawa-agent");
+        source.Focus(); window.KeyPress(Key.K, RawInputModifiers.Control | RawInputModifiers.Alt, PhysicalKey.K, null); window.KeyPress(Key.K, RawInputModifiers.Control | RawInputModifiers.Alt, PhysicalKey.K, null); window.KeyRelease(Key.K, RawInputModifiers.Control | RawInputModifiers.Alt, PhysicalKey.K, null); await flush();
+        check(tabs.Classes.Contains("ribbon-compact") && host.Bounds.Height is >= 70 and <= 72, "A held compact shortcut toggles once and reveals compact commands from collapsed state");
+        PointerClick(Named(window, ribbon + "Compact")); await flush();
+        check(host.Bounds.Height is >= 112 and <= 114 && !tabs.Classes.Contains("ribbon-compact"), "The compact toggle restores full density without hiding commands"); await Persisted("full");
+        check(vm.Content == content && vm.DraftGeneration == generation, "Density changes and persistence do not edit the source or advance its draft generation");
         var file = (Button)Named(window, "NawaDocumentFileMenu"); PointerClick(file); await flush();
         var menu = (MenuFlyout)file.Flyout!;
         check(menu.IsOpen && menu.Items.OfType<MenuItem>().Any(item => item.Header?.ToString() == "Save as") && menu.Items.OfType<MenuItem>().Any(item => item.Name == "NawaDocumentFileConvert"),
             "The relocated File menu retains Save As and Convert/export actions at narrow widths"); menu.Hide();
+
+        async Task Persisted(string expected)
+        {
+            await Wait(() => shell.Preferences.Text("ribbonDensity." + ribbon) == expected, flush);
+            var settings = await runtime.InvokeAsync("settings.get", new());
+            check(settings?["ribbonDensity." + ribbon]?.GetValue<string>() == expected, "Ribbon density '" + expected + " is persisted in application settings");
+        }
     }
 
     private static async Task CheckPdfTools(DocumentTabViewModel vm, ShellViewModel shell, Window window, Action<bool, string> check, Func<Task> flush)

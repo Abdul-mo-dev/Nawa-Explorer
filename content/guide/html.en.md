@@ -2,7 +2,7 @@
 
 Nawa edits the actual source of `.html` and `.htm` files. Source editing is native C#. The optional live HTML preview uses the operating system web component, with document scripts and remote requests disabled by default.
 
-Choose **Source**, **Preview**, **Split** or **Formatted** from **View → Document mode** in the ribbon. Home also provides Source, Preview and Split. These are mode buttons inside the compact ribbon; there is no second mode-tab row. Narrow groups open as dropdowns, and **Ctrl+F1** collapses or expands the command band. Save/Undo/Redo/Print stay in quick access; **File** contains Save as and the other document actions. Formatted mode retains its explicit Apply/Discard step.
+Choose Source, Preview, Split or Formatted from the ribbon. Save/Undo/Redo/Print share its tab row. Ctrl+F1 collapses commands, Ctrl+Alt+K switches full/compact density, and narrow commands scroll horizontally. File includes Save as and Auto save. Simple whole-body Formatted mode keeps its explicit Apply/Discard step; the element inspector below edits complex pages without whole-body conversion.
 
 ## Open, create and save
 
@@ -44,6 +44,14 @@ Local stylesheet image and font URLs resolve relative to that stylesheet's folde
 The prepared HTML, including embedded assets, is limited to **2 MB**. An oversized preview reports an explicit error; it does not truncate or overwrite the original source. Local asset references are also bounded. Preview is intended for reviewing documents, not for serving a complete website.
 
 Save and Save as retain the source's paths. They do not copy assets, download dependencies or rewrite a site folder. Moving an HTML file can change its relative references.
+
+## Select and edit an element
+
+Choose **Insert → Select element**, then click an element in Preview or choose it in the native inspector list. The inspector edits that element's inner HTML and inline CSS. **Apply content** and **Apply style** update the exact source span while retaining surrounding CSS, scripts, siblings and document structure. Undo/Redo works for these edits. Save writes the resulting source. Source changes invalidate stale selections.
+
+Only elements mapped to the original source can be applied; script-created preview DOM is not silently saved. Use Source for element attributes and empty elements. The inspector remains a source editor, not a full browser page-design application.
+
+**Ask Nawa about element** captures only the selected element, including unsaved changes. **AI theme** prepares a whole-page redesign request using Minimal, Editorial, Technology, Playful or Dark; review the request before sending it. **Present** opens a presentation window; F11 toggles full screen and Escape closes it. The same preview permissions apply.
 
 ## Formatted editing without losing the original page
 

@@ -24,6 +24,7 @@ internal sealed partial class PresentationDocumentFormat
     private static JsonObject ReadVisualSlide(ArchivePackage package, string part, XDocument xml) => PresentationScene.Read(package, part, xml);
     private static bool ApplyVisualOperation(ArchivePackage package, string main, XDocument presentation, string operation, JsonObject args)
     {
+        if (ApplyRichText(package, main, presentation, operation, args) || ApplySelectionOperation(package, main, presentation, operation, args) || ApplyTableOperation(package, main, presentation, operation, args) || ApplySlideSelectionOperation(package, main, presentation, operation, args)) return true;
         if (operation == "set_theme") { ApplyThemePreset(package, main, presentation, args); return true; }
         if (operation is "insert_ink" or "erase_ink")
         {
@@ -192,20 +193,11 @@ internal sealed partial class PresentationDocumentFormat
     }
     private static void StyleShape(XElement shape, JsonObject args)
     {
+        if (shape.Name == Pn + "grpSp") { foreach (var child in shape.Elements().Where(e => e.Name.LocalName is "sp" or "pic" or "grpSp" or "graphicFrame" or "cxnSp")) StyleShape(child, args); return; }
         var properties = shape.Element(Pn + "spPr");
         if (properties is not null && args.ContainsKey("fill")) { properties.Elements().Where(e => e.Name.LocalName is "noFill" or "solidFill" or "gradFill" or "blipFill" or "pattFill").Remove(); var geometry = properties.Elements().LastOrDefault(e => e.Name == A + "prstGeom" || e.Name == A + "custGeom"); if (geometry is null) properties.Add(Fill(args.Text("fill"))); else geometry.AddAfterSelf(Fill(args.Text("fill"))); }
         if (properties is not null && args.ContainsKey("stroke")) { var line = properties.Element(A + "ln"); if (line is null) { line = new XElement(A + "ln"); properties.Add(line); } line.ReplaceNodes(Fill(args.Text("stroke"))); line.SetAttributeValue("w", (long)Math.Round(args.Number("strokeWidth", 1) * 12700)); }
-        foreach (var paragraph in shape.Element(Pn + "txBody")?.Elements(A + "p") ?? [])
-        {
-            if (args.ContainsKey("alignment")) { var value = args.Text("alignment"); if (value is not ("l" or "ctr" or "r" or "just")) throw new ArgumentException("Choose l, ctr, r or just alignment."); var style = paragraph.Element(A + "pPr"); if (style is null) { style = new XElement(A + "pPr"); paragraph.AddFirst(style); } style.SetAttributeValue("algn", value); }
-            foreach (var run in paragraph.Elements(A + "r"))
-            {
-                var style = run.Element(A + "rPr"); if (style is null) { style = new XElement(A + "rPr"); run.AddFirst(style); }
-                foreach (var (key, attr) in new[] { ("bold", "b"), ("italic", "i") }) if (args.ContainsKey(key)) style.SetAttributeValue(attr, args.Flag(key) ? "1" : "0");
-                if (args.ContainsKey("fontSize")) { var size = args.Number("fontSize"); if (size is < 1 or > 400) throw new ArgumentException("Font size must be 1–400 points."); style.SetAttributeValue("sz", (int)Math.Round(size * 100)); }
-                if (args.ContainsKey("color")) { style.Elements(A + "solidFill").Remove(); style.AddFirst(Fill(args.Text("color"))); }
-                if (args.ContainsKey("fontFamily")) { style.Element(A + "latin")?.Remove(); style.Add(new XElement(A + "latin", new XAttribute("typeface", args.Required("fontFamily", 100)))); }
-            }
-        }
+        if (shape.Element(Pn + "txBody") is { } body) PresentationRichText.Format(body, args);
+        foreach (var cellBody in shape.Descendants(A + "tc").Elements(A + "txBody")) PresentationRichText.Format(cellBody, args);
     }
 }

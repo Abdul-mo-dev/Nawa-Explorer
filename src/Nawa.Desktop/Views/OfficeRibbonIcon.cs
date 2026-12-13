@@ -13,6 +13,7 @@ internal static class OfficeRibbonIcon
     internal static Control Create(string name, double size = 16)
     {
         name = name.ToLowerInvariant();
+        if (ReferenceEditorIcons.Create(name, size) is { } reference) return reference;
         // Directional formatting glyphs describe document operations, so shell
         // RTL must not turn Align Left into a right-aligned illustration.
         var canvas = new Canvas { Width = 24, Height = 24, FlowDirection = FlowDirection.LeftToRight };

@@ -51,7 +51,9 @@ internal static partial class SpreadsheetCharts
         var drawingPart = package.RelatedPart(worksheet, reference.Attribute(R + "id")!.Value); var drawing = package.Xml(drawingPart);
         var relation = package.Xml(ArchivePackage.RelationshipsPart(drawingPart)); var target = relation.Root!.Elements().FirstOrDefault(x => x.Attribute("Type")?.Value.EndsWith("/chart", StringComparison.Ordinal) == true && ArchivePackage.ResolvePart(drawingPart, x.Attribute("Target")!.Value) == chartId) ?? throw new ArgumentException("Choose an existing chart ID.");
         var rid = target.Attribute("Id")!.Value; var node = drawing.Descendants(C + "chart").FirstOrDefault(x => x.Attribute(R + "id")?.Value == rid) ?? throw new InvalidDataException("The chart anchor is missing.");
-        node.Ancestors().First(x => x.Name.Namespace == D && x.Name.LocalName.EndsWith("Anchor", StringComparison.Ordinal)).Remove(); target.Remove();
+        var anchor = node.Ancestors().First(x => x.Name.Namespace == D && x.Name.LocalName.EndsWith("Anchor", StringComparison.Ordinal));
+        if (anchor.Descendants(D + "grpSp").Any() || anchor.Descendants(D + "graphicFrame").Count() != 1) throw new DocumentOperationException("GROUPED_DRAWING", "Separate this chart from its grouped drawing before deleting it, so other objects are retained.");
+        anchor.Remove(); target.Remove();
         package.Remove(chartId); package.Remove(ArchivePackage.RelationshipsPart(chartId)); var types = package.Xml("[Content_Types].xml"); types.Root!.Elements().Where(x => x.Attribute("PartName")?.Value == "/" + chartId).Remove(); package.SetXml("[Content_Types].xml", types);
         package.SetXml(drawingPart, drawing); package.SetXml(ArchivePackage.RelationshipsPart(drawingPart), relation);
     }
@@ -65,6 +67,7 @@ internal static partial class SpreadsheetCharts
             var model = OfficeChartReader.Read(package.Xml(part), SpreadsheetTheme.Read(package, package.MainPart()), hiddenPoints: formula => HiddenSourcePoints(package, formula)); model["id"] = part;
             var anchor = node.Ancestors().FirstOrDefault(n => n.Name.Namespace == D && n.Name.LocalName.EndsWith("Anchor", StringComparison.Ordinal));
             if (anchor is not null) model["anchor"] = new JsonObject { ["column"] = (int?)anchor.Element(D + "from")?.Element(D + "col") ?? 0, ["row"] = (int?)anchor.Element(D + "from")?.Element(D + "row") ?? 0 };
+            if (anchor is not null) { SpreadsheetDrawingGeometry.Read(anchor, model); model["positionEditable"] = !anchor.Descendants(D + "grpSp").Any() && anchor.Descendants(D + "graphicFrame").Count() == 1; }
             result.Add(model);
         }
         return result;

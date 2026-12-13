@@ -49,7 +49,7 @@ internal sealed partial class SpreadsheetDocumentFormat
     }
     private static JsonArray ReadSlicers(ArchivePackage package, string main, XDocument workbook, string worksheet)
     {
-        var result = new JsonArray(); var caches = WorkbookSlicerCaches(package, main).ToArray();
+        var result = new JsonArray(); var caches = WorkbookSlicerCaches(package, main).ToArray(); var frames = SpreadsheetDrawingGeometry.SlicerFrames(package, worksheet);
         foreach (var (part, xml) in SlicerParts(package, worksheet, "slicer")) foreach (var slicer in xml.Root?.Elements(X14 + "slicer") ?? [])
         {
             if (result.Count >= 100) throw new DocumentOperationException("SLICER_LIMIT", "A worksheet exceeds the 100-control slicer budget.");
@@ -65,6 +65,7 @@ internal sealed partial class SpreadsheetDocumentFormat
                 if (item["editable"]?.ToString() != "true") item["warning"] = "This imported pivot layout is preserved. Native slicer changes require a pivot created by Nawa with this field on a row or column axis.";
             }
             catch (Exception error) when (error is DocumentOperationException or InvalidDataException or ArgumentException) { item["warning"] = error.Message; }
+            if (frames.TryGetValue(name, out var frame)) foreach (var (key, value) in frame) item[key] = value?.DeepClone();
             result.Add(item);
         }
         return result;
@@ -186,7 +187,7 @@ internal sealed partial class SpreadsheetDocumentFormat
         {
             var part = package.RelatedPart(worksheet, reference.Attribute(R + "id")?.Value ?? ""); var drawing = package.Xml(part);
             foreach (var anchor in drawing.Root!.Elements().Where(a => a.Descendants(sle + "slicer").Any(s => s.Attribute("name")?.Value == name)).ToArray())
-            { if (anchor.Descendants(sle + "slicer").Any(s => s.Attribute("name")?.Value != name)) throw new DocumentOperationException("SLICER_GROUP", "The control shares a grouped drawing anchor. Separate it before deletion."); anchor.Remove(); }
+            { if (anchor.Descendants(sle + "slicer").Any(s => s.Attribute("name")?.Value != name) || anchor.Descendants(SpreadsheetImages.D + "grpSp").Any()) throw new DocumentOperationException("SLICER_GROUP", "The control shares a grouped drawing anchor. Separate it before deletion."); anchor.Remove(); }
             package.SetXml(part, drawing);
         }
     }

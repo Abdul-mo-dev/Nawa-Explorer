@@ -2,6 +2,13 @@
 
 Single-click a supported file to open its editor and File chat in the right sidebar. **File chat** in the editor returns to the same conversation. Resize the sidebar with its divider or hide/show it without losing the draft. Each file keeps its own text, model, sources and history, while General Agent stays in the main content panel. Select a Chat model and enable Tool calls for edits.
 
+
+## Selection chat and ribbon AI
+
+Nawa AI, Summarize and Polish prepare a request in the sidebar; review and send it with the chosen model. Focused chat uses the current selection and its unsaved draft: Word text or active header/footer story, spreadsheet cells or the selected chart/slicer/picture, slide objects or an active table cell, the active rich Markdown block or source range, an HTML element, or PDF text objects/regions.
+
+The visible scope label describes what was captured. A rich Markdown block or a slide object includes that whole scope, not an invented character range. Selection-only requests exclude other document content, prior full-file history and ambient tools. Use full File chat for tasks requiring broader document tools; opening it from a selection-only session creates a separate whole-file conversation and keeps the earlier draft.
+
 ## What the model sees
 
 Starting File chat applies local editor drafts to the in-memory document session, including the native Word editor's current content. It does not save the original file. Each message captures the current session's readable text, structure, ID and revision. Later edits become context on the next message.

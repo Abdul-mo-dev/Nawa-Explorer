@@ -13,7 +13,12 @@ namespace Nawa.Desktop.Views;
 
 public sealed partial class SlideEditorView
 {
-    private Task InsertPreset(string preset) => Run("insert_shape", new() { ["geometry"] = preset, ["x"] = 2, ["y"] = 2, ["width"] = 3, ["height"] = 2, ["fill"] = "#4472C4", ["stroke"] = "#2F5597" });
+    private async Task InsertPreset(string preset)
+    {
+        var existing = EditableObjects().Select(s => s.Text("id")).ToHashSet(StringComparer.Ordinal);
+        await Run("insert_shape", new() { ["geometry"] = preset, ["x"] = 2, ["y"] = 2, ["width"] = 3, ["height"] = 2, ["fill"] = "#4472C4", ["stroke"] = "#2F5597" });
+        await Reload(); if (EditableObjects().LastOrDefault(s => !existing.Contains(s.Text("id"))) is { } inserted) SelectObject(inserted, false);
+    }
     private Button ShapePreviewButton(string preset, string label, double width = 72, double height = 68, bool tracked = true)
     {
         var button = tracked ? RibbonAction(label, () => InsertPreset(preset)) : Action(label, () => InsertPreset(preset));
@@ -71,14 +76,15 @@ public sealed partial class SlideEditorView
     }
     private Control ShapeColorMenu(string key)
     {
+        Task ApplyColor(string color) => key == "color" ? FormatText("color", color) : Shape?.Text("kind") == "table" ? TableCommand("format_cell", new() { [key] = color }) : SelectedShapeCommand("format_shape", new() { [key] = color });
         var palette = new WrapPanel { Width = 216, Orientation = Orientation.Horizontal };
         foreach (var color in new[] { "#000000", "#FFFFFF", "#44546A", "#E7E6E6", "#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47", "#C00000", "#FF0000", "#FFFF00", "#00B050", "#00B0F0", "#0070C0", "#7030A0", "#F2CEEF" })
         {
-            var button = Action(color, () => SelectedShapeCommand("format_shape", new() { [key] = color })); button.Content = new Border { Background = Brush.Parse(color), Width = 18, Height = 18, BorderBrush = Brush.Parse("#808080"), BorderThickness = new(1) }; button.Width = button.Height = 30; button.MinHeight = 30; button.Padding = new(4); button.Margin = new(3); button.Classes.Add("ribbon-gallery-item"); AutomationProperties.SetName(button, color); ToolTip.SetTip(button, color); palette.Children.Add(button);
+            var button = Action(color, () => ApplyColor(color)); button.Content = new Border { Background = Brush.Parse(color), Width = 18, Height = 18, BorderBrush = Brush.Parse("#808080"), BorderThickness = new(1) }; button.Width = button.Height = 30; button.MinHeight = 30; button.Padding = new(4); button.Margin = new(3); button.Classes.Add("ribbon-gallery-item"); AutomationProperties.SetName(button, color); ToolTip.SetTip(button, color); palette.Children.Add(button);
         }
         var custom = new TextBox { Text = key == "color" ? TextRuns.FirstOrDefault()?.Text("color", "#000000") ?? "#000000" : Shape?.Text(key, "#4472C4") ?? "#4472C4", Width = 140, MaxLength = 11 };
-        var content = NativeUi.Stack(palette, Field(L("Custom color", "その他の色", "لون مخصص"), custom), Action(L("Apply color", "色を適用", "تطبيق اللون"), () => SelectedShapeCommand("format_shape", new() { [key] = custom.Text })));
-        if (key != "color") content.Children.Add(Action(L("None", "なし", "بلا"), () => SelectedShapeCommand("format_shape", new() { [key] = "transparent" })));
+        var content = NativeUi.Stack(palette, Field(L("Custom color", "その他の色", "لون مخصص"), custom), Action(L("Apply color", "色を適用", "تطبيق اللون"), () => ApplyColor(custom.Text ?? "#000000")));
+        if (key != "color") content.Children.Add(Action(L("None", "なし", "بلا"), () => ApplyColor("transparent")));
         return content;
     }
     private Button TransitionPreview(string kind, string title)

@@ -70,7 +70,11 @@ internal sealed class SpreadsheetStyles
             }
             if (changes.ContainsKey("fontFamily")) { var family = changes.Required("fontFamily", 100); if (string.IsNullOrWhiteSpace(family)) throw new ArgumentException("Choose a font name."); SetFont(font, "name", family); }
             if (changes.ContainsKey("fontSize")) { var size = changes.Number("fontSize"); if (size is < 1 or > 409) throw new ArgumentException("Font size must be between 1 and 409 points."); SetFont(font, "sz", size.ToString(CultureInfo.InvariantCulture)); }
-            if (changes.ContainsKey("foreground")) { font.Element(S + "color")?.Remove(); font.Add(new XElement(S + "color", new XAttribute("rgb", Rgb(changes.Required("foreground", 9))))); }
+            if (changes.ContainsKey("foreground"))
+            {
+                font.Element(S + "color")?.Remove(); var color = changes.Text("foreground");
+                font.Add(new XElement(S + "color", color.Length == 0 ? new XAttribute("auto", "1") : new XAttribute("rgb", Rgb(color))));
+            }
             // CT_Font is an ordered sequence in the spreadsheet schema.
             OrderChildren(font, ["b", "i", "strike", "condense", "extend", "outline", "shadow", "u", "vertAlign", "sz", "color", "name", "family", "charset", "scheme"]);
             xf.SetAttributeValue("fontId", Add("fonts", font)); xf.SetAttributeValue("applyFont", "1");
@@ -95,6 +99,20 @@ internal sealed class SpreadsheetStyles
             var border = new XElement(At("borders", (int?)xf.Attribute("borderId") ?? 0));
             foreach (var edge in new[] { "left", "right", "top", "bottom" }) { var node = border.Element(S + edge); if (node is null) { node = new XElement(S + edge); border.Add(node); } node.RemoveAttributes(); node.RemoveNodes(); if (value != "none") { node.SetAttributeValue("style", value); node.Add(new XElement(S + "color", new XAttribute("rgb", Rgb(changes.Text("borderColor", "#808080"))))); } }
             OrderChildren(border, ["start", "end", "left", "right", "top", "bottom", "diagonal", "vertical", "horizontal"]);
+            xf.SetAttributeValue("borderId", Add("borders", border)); xf.SetAttributeValue("applyBorder", "1");
+        }
+        if (changes["borders"] is JsonObject edges)
+        {
+            var border = new XElement(S + "border");
+            foreach (var edge in new[] { "start", "end", "left", "right", "top", "bottom", "diagonal", "vertical", "horizontal" })
+            {
+                if (edge is "start" or "end" && !edges.ContainsKey(edge)) continue;
+                var node = new XElement(S + edge); var definition = edges[edge] as JsonObject;
+                var value = definition?.Text("style", "none") ?? "none";
+                if (value is not ("none" or "thin" or "medium" or "thick" or "dashed" or "dotted" or "double" or "hair" or "mediumDashed" or "dashDot" or "mediumDashDot" or "dashDotDot" or "mediumDashDotDot" or "slantDashDot")) throw new ArgumentException("Unsupported cell-edge border style.");
+                if (value != "none") { node.SetAttributeValue("style", value); node.Add(new XElement(S + "color", new XAttribute("rgb", Rgb(definition!.Text("color", "#808080"))))); }
+                border.Add(node);
+            }
             xf.SetAttributeValue("borderId", Add("borders", border)); xf.SetAttributeValue("applyBorder", "1");
         }
         if (new[] { "horizontalAlignment", "verticalAlignment", "wrapText" }.Any(changes.ContainsKey))

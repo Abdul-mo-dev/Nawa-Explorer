@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
@@ -9,7 +10,7 @@ using Nawa.Presentation.ViewModels;
 
 namespace Nawa.Desktop.Smoke;
 
-/// <summary>Native keyboard routing from a real field in a compact ribbon flyout.</summary>
+/// <summary>Native shortcut routing from a real command flyout in the reference horizontal ribbon.</summary>
 public static class RibbonPopupKeyboardSmoke
 {
     public static async Task RunAsync(DocumentTabViewModel word, Window window, Action<bool, string> check, Func<Task> flush)
@@ -20,52 +21,56 @@ public static class RibbonPopupKeyboardSmoke
         var ribbon = view.GetVisualDescendants().OfType<TabControl>().Single(control => control.Name == "NawaWordRibbon");
         var host = view.GetVisualDescendants().OfType<Border>().Single(control => control.Name == "NawaWordRibbonHost");
         var toggle = view.GetVisualDescendants().OfType<Button>().Single(control => control.Name == "NawaWordRibbonCollapse");
-        var originalTab = ribbon.SelectedItem; var originallyCollapsed = host.Bounds.Height < 40;
+        var compactToggle = view.GetVisualDescendants().OfType<Button>().Single(control => control.Name == "NawaWordRibbonCompact");
+        var originalTab = ribbon.SelectedItem; var originallyCollapsed = ribbon.Classes.Contains("ribbon-collapsed"); var originallyCompact = ribbon.Classes.Contains("ribbon-compact");
         var generation = word.DraftGeneration; Flyout? flyout = null;
         try
         {
             HideFlyouts(view);
             if (originallyCollapsed) PointerClick(toggle);
+            if (originallyCompact) PointerClick(compactToggle);
             if (!shell.IsNavigationCollapsed) await shell.ToggleNavigationAsync();
             await word.OpenFileChat.ExecuteAsync(); window.Width = 900;
             var home = ribbon.Items.OfType<TabItem>().Single(tab => tab.Header?.ToString() == "Home"); ribbon.SelectedItem = home;
             await flush(); await flush();
-            var group = view.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "RibbonGroupFont" && button.IsEffectivelyVisible);
-            PointerClick(group); await flush();
-            flyout = (Flyout)group.Flyout!;
-            var popupContent = (Border)flyout.Content!;
-            var commands = popupContent.Child ?? throw new InvalidOperationException("The Font group did not move its commands into the popup.");
-            var size = commands.GetVisualDescendants().OfType<NumericUpDown>().Single(control => control.Name == "NawaWordFontSize");
-            var value = size.Value;
-            var input = size.GetVisualDescendants().OfType<TextBox>().Single();
+            var find = view.GetVisualDescendants().OfType<Button>().Single(button => AutomationProperties.GetName(button) == "Find" && button.IsEffectivelyVisible);
+            find.BringIntoView(); await flush(); PointerClick(find); await flush();
+            flyout = (Flyout)find.Flyout!;
+            var popupContent = (Control)flyout.Content!;
+            var input = popupContent.GetVisualDescendants().OfType<TextBox>().Single(control => control.Name == "NawaWordFindText");
+            var value = input.Text;
             PointerClick(input); await flush();
             var popupTop = TopLevel.GetTopLevel(input) ?? throw new InvalidOperationException("The native font field has no popup host.");
             var popupHost = input.GetVisualAncestors().FirstOrDefault(ancestor => ancestor is PopupRoot or OverlayPopupHost);
-            Console.WriteLine($"RIBBON POPUP FOCUS input={input.IsFocused} within={size.IsKeyboardFocusWithin} host={popupHost?.GetType().Name} top={popupTop.GetType().Name} sameOwner={ReferenceEquals(popupTop, window)} focused={popupTop.FocusManager?.GetFocusedElement()?.GetType().Name} open={flyout.IsOpen} inputBounds={input.Bounds} sizeBounds={size.Bounds}");
+            Console.WriteLine($"RIBBON POPUP FOCUS input={input.IsFocused} host={popupHost?.GetType().Name} top={popupTop.GetType().Name} sameOwner={ReferenceEquals(popupTop, window)} focused={popupTop.FocusManager?.GetFocusedElement()?.GetType().Name} open={flyout.IsOpen} inputBounds={input.Bounds}");
             // Avalonia Headless uses OverlayPopupHost by default. Both popup hosts
             // have a separate interactive route, even when they share a TopLevel.
             check(input.IsFocused && popupHost is not null && !host.IsVisualAncestorOf(input) && flyout.IsOpen,
-                "The compact Font field owns actual keyboard focus inside the platform's real popup host");
+                "The real Find field owns keyboard focus in the platform popup after horizontal ribbon scrolling");
+
+            PopupKey(popupTop, Key.K, RawInputModifiers.Control | RawInputModifiers.Alt, PhysicalKey.K); await flush();
+            check(ribbon.Classes.Contains("ribbon-compact") && host.Bounds.Height is >= 70 and <= 72,
+                "Ctrl+Alt+K from a real popup field toggles the reference compact band exactly once");
+
+            if (!flyout.IsOpen) { find.BringIntoView(); await flush(); PointerClick(find); await flush(); }
+            PointerClick(input); await flush(); popupTop = TopLevel.GetTopLevel(input) ?? throw new InvalidOperationException("The compact command field has no popup host.");
 
             PopupKey(popupTop, Key.F1, RawInputModifiers.Control, PhysicalKey.F1); await flush(); await flush();
             check(host.Bounds.Height is >= 32 and <= 34 && !flyout.IsOpen,
-                "Ctrl+F1 from the native popup field closes the group and collapses its ribbon exactly once");
-            check(popupContent.Child is null && size.GetVisualAncestors().Any(ancestor => ReferenceEquals(ancestor, host)),
-                "Popup keyboard collapse restores the same Font controls to the retained ribbon subtree");
+                "Ctrl+F1 from the native popup field closes the flyout and collapses the ribbon exactly once");
 
             PointerClick(home); await flush();
-            check(host.Bounds.Height > 120, "A keyboard-collapsed ribbon can reveal its temporary command band again");
-            PointerClick(group); await flush();
-            check(ReferenceEquals(popupContent.Child, commands) && ReferenceEquals(size, commands.GetVisualDescendants().OfType<NumericUpDown>().Single(control => control.Name == "NawaWordFontSize")),
-                "Reopening the compact Font group reuses its field and command controls");
+            check(host.Bounds.Height is >= 112 and <= 114, "Clicking a keyboard-collapsed tab restores the persistent full command band");
+            find.BringIntoView(); await flush(); PointerClick(find); await flush();
+            check(ReferenceEquals(popupContent, flyout.Content) && ReferenceEquals(input, popupContent.GetVisualDescendants().OfType<TextBox>().Single(control => control.Name == "NawaWordFindText")),
+                "Reopening Find reuses its actual field and preserves its draft query");
             PointerClick(input); await flush();
             popupTop = TopLevel.GetTopLevel(input) ?? throw new InvalidOperationException("The reopened font field has no popup host.");
             PopupKey(popupTop, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape); await flush(); await flush();
-            check(!flyout.IsOpen && host.Bounds.Height > 120 && popupContent.Child is null,
-                "Escape from the popup field dismisses only that group and preserves the temporary ribbon");
-            PointerClick(toggle); await flush();
-            check(host.Bounds.Height > 120 && size.Value == value && word.DraftGeneration == generation,
-                "Pinning after popup keyboard navigation preserves the font value and Word draft generation");
+            check(!flyout.IsOpen && host.Bounds.Height is >= 112 and <= 114,
+                "Escape from the popup field dismisses the command flyout and preserves the expanded ribbon");
+            check(input.Text == value && word.DraftGeneration == generation,
+                "Popup keyboard navigation and density switches preserve document content and the draft query");
 
             // The owning-window path must still toggle once when no popup owns focus.
             home.Focus(); window.KeyPress(Key.F1, RawInputModifiers.Control, PhysicalKey.F1, null); window.KeyRelease(Key.F1, RawInputModifiers.Control, PhysicalKey.F1, null); await flush();
@@ -77,7 +82,9 @@ public static class RibbonPopupKeyboardSmoke
             flyout?.Hide();
             ribbon.SelectedItem = originalTab;
             if (host.Bounds.Height < 40) PointerClick(toggle);
+            if (ribbon.Classes.Contains("ribbon-compact")) PointerClick(compactToggle);
             if (originallyCollapsed) PointerClick(toggle);
+            if (originallyCompact) PointerClick(compactToggle);
             window.Width = originalWidth;
             if (!originalChat) shell.HideChatSidebar.Execute(null);
             if (shell.IsNavigationCollapsed != originalNavigation) await shell.ToggleNavigationAsync();

@@ -236,6 +236,7 @@ internal sealed partial class SpreadsheetDocumentFormat
         if (operation == "delete_chart") { SpreadsheetCharts.Delete(package, partName, args.Required("chartId", 1024)); return 1; }
         if (ApplySlicerOperation(package, main, workbook, selectedSheet, xml, partName, operation, args) is { } slicerChanges) return slicerChanges;
         if (ApplyImageOperation(package, main, workbook, selectedSheet, xml, partName, operation, args) is { } imageChanges) return imageChanges;
+        if (ApplyInteractiveOperation(package, main, workbook, selectedSheet, xml, partName, operation, args) is { } interactiveChanges) return interactiveChanges;
         if (ApplyDataOperation(package, main, workbook, selectedSheet, xml, partName, operation, args) is { } dataChanges) return dataChanges;
         if (ApplyRuleOperation(package, main, xml, partName, operation, args) is { } ruleChanges) return ruleChanges;
         if (ApplyArrayOperation(package, main, workbook, selectedSheet, xml, partName, operation, args) is { } formulaChanges) return formulaChanges;

@@ -1,41 +1,33 @@
-# Markdown: source, native preview and PDF
+# Markdown: native block editing, source and PDF
 
-Nawa edits the actual Markdown text and renders it with a native .NET preview. Headings, lists, tables, links, code highlighting, supported Mermaid diagrams, SVG images and mathematical notation are rendered without a browser page or JavaScript runtime.
+Markdown opens in **Formatted**, a native block editor with rendered headings, lists, tables, code, Mermaid and equations. Choose **Source**, **Preview**, **Split** or **Formatted** from the ribbon. Switching views preserves the source.
 
-Choose **Source**, **Preview**, **Split** or **Formatted** from **View → Document mode** in the ribbon. Home also provides Source, Preview and Split. These are mode buttons inside the compact ribbon; there is no second mode-tab row. Narrow groups open as dropdowns, and **Ctrl+F1** collapses or expands the command band. Save/Undo/Redo/Print stay in quick access; **File** contains Save as and the other document actions. Formatted mode retains its explicit Apply/Discard step.
+**File**, Save, Undo, Redo and Print share the ribbon tab row. **Ctrl+F1** collapses or expands commands; **Ctrl+Alt+K** switches full and compact density. Commands scroll horizontally when space is narrow. **File → Auto save** enables saving existing editable files after the configured idle interval; new files and separate staged drafts still need an explicit save or apply.
 
-## Open, create and save
+## Edit a block directly
 
-Open a `.md` or `.markdown` file from **Files**, or create a Markdown file with **New document**. It opens in a document tab. **Save** writes the current source; **Save as** creates another Markdown file. Changing a filename extension is not a format conversion.
+Select a block and press **Enter**, or double-click it, to edit supported prose with the native rich editor. Home formatting applies to that active block. Changes immediately join the normal document draft: use Undo/Redo and Save without a separate formatting-activation or Apply step.
 
-The **Home**, **Insert** and **View** ribbon tabs group source formatting, find/replace, inserts and display/export controls. A formatting or insert action wraps the actual source selection and uses the source editor's Undo/Redo history. Insert includes tables, links, image references, code, Mermaid, equations and task lists. The separate Formatted view keeps its explicit Apply/Discard workflow.
+Press **F2** to edit a block's exact Markdown. Complex blocks, such as code, Mermaid, equations, front matter or syntax that cannot round-trip through rich formatting, use this source editor within the block. Other blocks remain rendered. **Escape** leaves editing; use Undo to reverse a change.
 
-Pending source edits stay in memory until saved. If another program changes the source file, Nawa stops the conflicting save and keeps your edits. Use Save as to preserve a separate copy or reopen the external version. Closing unsaved work offers Save, Discard and Cancel. See [Files and formats](help://file-ops) and [Tabs and windows](help://tabs-and-windows).
+Rich editing can normalize markup inside the edited block. The source before and after that block is preserved exactly, including neighboring diagrams and metadata. An advanced block no longer prevents ordinary paragraphs elsewhere in the document from being edited visually.
 
-## The four editing views
+## Views and insertion
 
-| View | What it does |
+| View | Use |
 | --- | --- |
-| **Source** | Edit the exact Markdown, including code, metadata, formulas and diagram definitions. |
-| **Preview** | Read the current source draft with Nawa's native renderer. Saving is not required to preview changes. |
-| **Split** | Edit the source beside its live preview. Drag the divider to adjust the two panes. |
-| **Formatted** | Review and explicitly edit simple content. Advanced source constructs are protected from conversion. |
+| **Formatted** | Default native block editor; edit prose visually or a complex block as source. |
+| **Source** | Edit the complete exact Markdown text. |
+| **Preview** | Read the current in-memory source with the native renderer. |
+| **Split** | Edit source beside preview and resize the two panes. |
 
-Switching views never rewrites the source. **Source** and **Split** are the appropriate editing views for documents containing diagrams, mathematics, code blocks, images, reference definitions, front matter, comments or other advanced syntax.
+**Insert** provides real link, image and table choices, together with code, Mermaid, equations and task lists. Images may use a reference or an explicitly chosen local file; the local embed option is bounded to 1 MB. **Outline** jumps to a heading. Source formatting operates on the actual selected characters; formatted operations use the active block.
 
-## Simple formatted editing
+## Open, save and chat
 
-The simple formatter supports ordinary text, headings, bold, italic, lists, quotations, links and basic tables. It is deliberately limited to content that can be represented by its conversion pipeline.
+Open `.md` or `.markdown` from **Files**, or use **New document**. Save writes current source; Save as creates a separate file. A changed file on disk stops a conflicting save while preserving your draft. Closing unsaved work offers Save, Discard and Cancel. See [Files and formats](help://file-ops) and [Tabs and windows](help://tabs-and-windows).
 
-1. Open **Formatted**. If the document contains unsupported constructs, the view explains the restriction and shows the unchanged source.
-2. For eligible content, choose **Enable simple formatting**. Use the native formatting buttons or type in the editor.
-3. The changes form a separate draft. The original source remains unchanged while you work.
-4. Expand **Review generated source** to inspect the markup that will be written.
-5. Choose **Apply formatted edits** to update the source, then Save. **Discard formatted edits** keeps the original source.
-
-Applying formatted edits can normalize whitespace, Markdown delimiters and simple markup. Source mode preserves exact markup. Save, export and file-chat snapshot operations require a formatted draft to be applied or discarded first.
-
-If the source changes while a formatted draft exists, Nawa retains the draft for review and prevents it from overwriting the newer source. Discard the old formatted draft before starting again from the current source.
+**Nawa AI**, **Summarize** and **Polish** prepare a request in the file-chat sidebar for review and sending. Focused chat receives the active formatted block or the selected source characters, including unsaved changes. It labels block scope explicitly; it does not claim that only a character subset of a rich block was captured. **File chat** opens whole-file context separately.
 
 ## Diagrams, formulas and code
 
@@ -70,13 +62,13 @@ Use the document **Print** command or **Ctrl+P** to send this rendering through 
 
 ## Convert Markdown to Word or HTML
 
-Choose **Convert → Word document (.docx)**, or use **View → DOCX**, then choose an output file. Nawa converts supported headings, inline formatting, lists, tables and links to editable Word content. The current in-memory source is captured, including ordinary unsaved edits; a pending formatted draft must first be applied or discarded. Conversion creates a separate file and does not save over the Markdown source.
+Choose **Convert → Word document (.docx)**, or use **View → DOCX**, then choose an output file. Nawa converts supported headings, inline formatting, lists, tables and links to editable Word content. The current in-memory source is captured, including current unsaved block or source edits. Conversion creates a separate file and does not save over the Markdown source.
 
 The Convert menu's **Include relative images inside this source folder** option is off by default. Enable it to include supported pictures from that folder or its subfolders. Embedded base64 bitmap pictures are supported. Remote resources are not downloaded by DOCX conversion. Browser layout and embedded raw HTML are not reproduced; Mermaid and mathematical source remain text. Choose PDF to preserve their supported rendered appearance. **Convert → HTML** produces static HTML with script execution blocked. Review conversion warnings and the output before sharing.
 
 ## File chat and language
 
-**File chat** opens an agent conversation for the current file. Ordinary source edits are applied to the in-memory document before its snapshot is shared; a separate formatted draft must be applied or discarded first. Review proposed source changes before saving them to disk.
+**File chat** opens an agent conversation for the current file. Current source and block edits are included before its snapshot is shared. Review proposed source changes before saving them to disk.
 
 The interface and guide support English, Japanese and Arabic. Change the interface language in **Settings**. See [AI models](help://ai-models) and [HTML](help://html).
 

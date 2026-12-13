@@ -38,6 +38,11 @@ public static class Program
             {
                 if (args.Contains("--office-ribbon", StringComparer.Ordinal)) { phase = "native Office ribbon"; await OfficeRibbonSmoke.RunAsync(output, Check, Flush); }
                 else if (args.Contains("--office-controls", StringComparer.Ordinal)) { phase = "native Office controls"; await OfficeRibbonSmoke.RunAsync(output, Check, Flush, captureMatrix: false); }
+                else if (args.Contains("--word-controls", StringComparer.Ordinal)) { phase = "native Word controls"; await OfficeRibbonSmoke.RunAsync(output, Check, Flush, captureMatrix: false, onlyEditor: "word"); }
+                else if (args.Contains("--sheets-controls", StringComparer.Ordinal)) { phase = "native Sheets controls"; await OfficeRibbonSmoke.RunAsync(output, Check, Flush, captureMatrix: false, onlyEditor: "sheets"); }
+                else if (args.Contains("--slides-controls", StringComparer.Ordinal)) { phase = "native Slides controls"; await OfficeRibbonSmoke.RunAsync(output, Check, Flush, captureMatrix: false, onlyEditor: "slides"); }
+                else if (args.Contains("--source-controls", StringComparer.Ordinal)) { phase = "native source controls"; await SourceExperienceSmoke.RunAsync(output, Check, Flush); }
+                else if (args.Contains("--pdf-controls", StringComparer.Ordinal)) { phase = "native PDF controls"; await SourceExperienceSmoke.RunAsync(output, Check, Flush, pdfOnly: true); }
                 else if (args.Contains("--word-ink", StringComparer.Ordinal)) { phase = "native Word ink"; await WordInkSmoke.RunFocusedAsync(output, Check, Flush); }
                 else await RunAsync(output);
                 return true;
@@ -119,6 +124,7 @@ public static class Program
             var markdown = await shell.CreateDocumentAsync("markdown", Path.Combine(directory, "review.md")) ?? throw new Exception("No Markdown session");
             await Flush();
             var sourceView = window.GetVisualDescendants().OfType<SourceDocumentView>().Single();
+            sourceView.GetVisualDescendants().OfType<TabControl>().Single(control => control.Name == "NawaSourceModes").SelectedIndex = 0; await Flush();
             var editor = sourceView.GetVisualDescendants().OfType<TextBox>().Single(box => box.Name == "NawaSourceEditor");
             editor.Focus(); editor.SelectAll(); window.KeyTextInput("# Native review\n\n**Bold**, 日本語 and العربية.\n\n| Feature | Status |\n| --- | --- |\n| C# UI | Ready |\n\n```csharp\nConsole.WriteLine(\"Nawa\");\n```\n\n```mermaid\nflowchart LR\n A[Native C#] --> B[Nawa]\n```\n\n$$\nx^2 + y^2 = z^2\n$$\n\nDone.\n");
             await Flush(); Check(markdown.HasLocalDraft && markdown.Content.Contains("日本語"), "Native Unicode text input updates document draft");
@@ -131,6 +137,7 @@ public static class Program
             Check(!window.GetVisualDescendants().OfType<Border>().Any(border => border.Classes.Contains("markdown-mermaid-fallback")), "Mermaid renders natively with the shared Skia 3 runtime");
             Capture(window, output, "03-markdown");
             await SourceEditorSmoke.CheckAsync(markdown, window, output, Check, Flush);
+            await SourceExperienceSmoke.CheckHtmlAsync(shell, window, directory, output, Check, Flush);
 
             phase = "native Word editing";
             var word = await shell.CreateDocumentAsync("docs", Path.Combine(directory, "review.docx")) ?? throw new Exception("No Word session");
@@ -174,7 +181,9 @@ public static class Program
             Check(window.GetVisualDescendants().OfType<Control>().Any(control => control.Name == "NawaSpreadsheetGrid" && control.Bounds.Width > 200 && control.Bounds.Height > 100), "Native virtual spreadsheet grid has a usable viewport"); Capture(window, output, "05-sheets");
 
             await SheetSlideRibbonSmoke.SheetsAsync(workbook, window, Check, Flush);
+            await SpreadsheetEditorExperienceSmoke.RunAsync(workbook, window, Check, Flush);
             await SpreadsheetSlideInteractionSmoke.SheetsAsync(workbook, window, output, Check, Flush);
+            await SpreadsheetDrawingInteractionSmoke.RunAsync(workbook, window, output, Check, Flush);
 
             phase = "native slide editing";
             var slides = await shell.CreateDocumentAsync("slides", Path.Combine(directory, "review.pptx")) ?? throw new Exception("No presentation");
@@ -183,11 +192,12 @@ public static class Program
             slides.Elements.Last().Text = "Updated native slide text"; await slides.SaveAsync(); await Flush(); Capture(window, output, "06-slides");
 
             await SheetSlideRibbonSmoke.SlidesAsync(slides, window, Check, Flush);
+            await SlideEditorExperienceSmoke.RunAsync(slides, window, output, Check, Flush);
             await SheetSlideRibbonSmoke.SlideWorkspaceAsync(slides, window, Check, Flush);
             await SpreadsheetSlideInteractionSmoke.SlidesAsync(slides, window, output, Check, Flush);
 
             phase = "native PDF rendering";
-            var descriptor = (await runtime.InvokeAsync("documents.new", new() { ["kind"] = "pdf", ["path"] = Path.Combine(directory, "review.pdf"), ["title"] = "Review", ["content"] = "Native PDF preview" }))!.AsObject();
+            var descriptor = (await runtime.InvokeAsync("documents.new", new() { ["kind"] = "pdf", ["path"] = Path.Combine(directory, "review.pdf"), ["title"] = "Review", ["content"] = PdfObjectInteractionSmoke.EditableFixtureContent }))!.AsObject();
             var pdf = await shell.OpenDocumentAsync(descriptor["path"]!.GetValue<string>()); await Flush();
             await WaitFor(() => window.GetVisualDescendants().OfType<Image>().Any(image => image.Source is not null));
             Check(window.GetVisualDescendants().OfType<Image>().Any(image => image.Source is not null), "PDFium renders actual PDF bytes in native Avalonia Image");

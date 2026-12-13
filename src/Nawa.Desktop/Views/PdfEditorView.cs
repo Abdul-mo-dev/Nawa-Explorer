@@ -21,14 +21,22 @@ namespace Nawa.Desktop.Views;
 /// <summary>Native PDF page viewer, field editor, content editing, OCR and local signing.</summary>
 public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
 {
-    public async Task<byte[]> GetPdfAsync(CancellationToken cancellationToken = default) { if (vm.HasLocalDraft) await vm.ApplyDraftsAsync(); return await vm.ReadBytesAsync(cancellationToken); }
+    public async Task<byte[]> GetPdfAsync(CancellationToken cancellationToken = default) { await CommitTextObjectEditAsync(); if (vm.HasLocalDraft) await vm.ApplyDraftsAsync(); return await vm.ReadBytesAsync(cancellationToken); }
     private sealed class ViewState
     {
         public readonly NativeRibbon.State Ribbon = new();
         public bool ToolsOpen;
+        public bool ShowThumbnails = true;
+        public double Zoom = 1;
         public int Page = 1, Tab; public double X = 36, Y = 600, Width = 180, Height = 50; public byte[]? Font; public string FontName = "Helvetica"; public OcrResult? Ocr; public long OcrRevision = -1; public int OcrPage; public string Language = "auto";
         public PdfOcrBounds? RegionBounds; public JsonObject? RegionSnapshot; public int RegionPage; public long RegionRevision = -1, RegionGeneration = -1; public bool EditObjects;
-        public int[] SelectedObjectIndices = []; public long SelectedObjectRevision = -1; public string FindText = "";
+        public int[] SelectedObjectIndices = []; public long SelectedObjectRevision = -1; public int SelectedObjectPage = 1; public string FindText = "";
+        public WeakReference<PdfEditorView>? ActiveView;
+        public bool CommittingText;
+        public int? ResumeTextObjectIndex, OpenTextObjectIndex;
+        public int TextObjectPage = 1, TextDraftIndex, TextDraftPage;
+        public long TextDraftRevision = -1;
+        public string? TextDraftValue;
     }
     private static readonly ConditionalWeakTable<DocumentTabViewModel, ViewState> States = new();
     private readonly DocumentTabViewModel vm; private readonly ViewState state; private readonly CancellationTokenSource lifetime = new();
@@ -36,6 +44,7 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
     private readonly Grid main = new() { Name = "NawaPdfWorkspace", ColumnDefinitions = new("*,0"), RowDefinitions = new("*"), MinWidth = 0, MinHeight = 0 };
     private Bitmap? bitmap; private CancellationTokenSource? operationCancellation, regionCancellation; private bool busy;
     private ToggleButton? regionMode;
+    private NumericUpDown? pageNumber;
     public event Action<JsonObject>? RegionCaptured;
     private readonly List<(NumericUpDown X, NumericUpDown Y, NumericUpDown Width, NumericUpDown Height)> areaInputs = [];
     private bool synchronizingAreas;
@@ -44,14 +53,24 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
     private JsonObject Page => Pages[Math.Clamp(state.Page - 1, 0, Math.Max(0, Pages.Length - 1))];
     public PdfEditorView(DocumentTabViewModel model)
     {
-        vm = model; state = States.GetOrCreateValue(vm); DataContext = vm;
+        vm = model; state = States.GetOrCreateValue(vm); state.ActiveView = new(this); DataContext = vm;
         state.EditObjects &= vm.CanSave;
         var pages = Pages; if (pages.Length == 0) { Content = Label(L("No readable PDF pages.", "読み取れる PDF ページがありません。", "لا توجد صفحات PDF قابلة للقراءة.")); return; }
         state.Page = Math.Clamp(state.Page, 1, pages.Length);
-        var pager = new NumericUpDown { Minimum = 1, Maximum = pages.Length, Value = state.Page, Width = 48, ShowButtonSpinner = false, FormatString = "0" };
-        pager.ValueChanged += (_, _) => { var next = (int)(pager.Value ?? 1); if (next != state.Page) { state.Page = next; state.RegionBounds = null; state.RegionSnapshot = null; regionCancellation?.Cancel(); ClearObjectSelection(); BuildTools(); _ = PreviewAsync(); } };
+        var pager = pageNumber = new NumericUpDown { Minimum = 1, Maximum = pages.Length, Value = state.Page, Width = 48, ShowButtonSpinner = false, FormatString = "0" };
+        pager.ValueChanged += async (_, _) => { try { await ChangePdfPageAsync((int)(pager.Value ?? 1)); } catch (Exception error) { pager.Value = state.Page; vm.ReportError(error); } };
         objectMode = new ToggleButton { Name = "pdf-object-edit", Content = L("Edit objects", "オブジェクトを編集", "تحرير العناصر"), IsChecked = state.EditObjects, IsEnabled = vm.CanSave };
-        objectMode.IsCheckedChanged += async (_, _) => { state.EditObjects = objectMode.IsChecked == true; objectMode.Classes.Set("ribbon-checked", state.EditObjects); if (state.EditObjects) { if (regionMode is not null) regionMode.IsChecked = false; state.Tab = 2; state.ToolsOpen = true; } else ClearObjectSelection(); BuildTools(); await RefreshObjectsAsync(); };
+        objectMode.IsCheckedChanged += async (_, _) =>
+        {
+            try
+            {
+                state.EditObjects = objectMode.IsChecked == true; objectMode.Classes.Set("ribbon-checked", state.EditObjects);
+                if (state.EditObjects) { state.RegionBounds = null; state.RegionSnapshot = null; if (regionMode is not null) regionMode.IsChecked = false; state.Tab = 2; state.ToolsOpen = true; }
+                else { await CommitTextObjectEditAsync([]); ClearObjectSelection(); }
+                BuildTools(); await RefreshObjectsAsync();
+            }
+            catch (Exception error) { vm.ReportError(error); }
+        };
         regionMode = new ToggleButton { Content = L("Select region for AI", "AI に渡す範囲を選択", "تحديد منطقة للذكاء الاصطناعي") };
         regionMode.IsCheckedChanged += (_, _) => { if (regionMode.IsChecked == true) { objectMode.IsChecked = false; status.Text = L("Drag a region on the page. Only its text or cropped picture will be prepared for chat.", "ページ上で範囲をドラッグしてください。その範囲の文字または切り抜いた画像だけを会話用に準備します。", "اسحب لتحديد منطقة في الصفحة. سيُجهّز نصها أو صورتها المقصوصة فقط للمحادثة."); } };
         objectMode.Classes.Set("ribbon-checked", state.EditObjects);
@@ -65,6 +84,7 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
         pager.ValueChanged += (_, _) => PageButtons(); PageButtons();
         var actions = NativeRibbon.Create("NawaPdfRibbon", L("Collapse / expand ribbon", "リボンを折りたたむ／展開", "طي الشريط أو توسيعه"), state.Ribbon,
             NativeRibbon.Tab(L("Home", "ホーム", "الصفحة الرئيسية"),
+                NativeRibbon.AiGroup(vm),
                 NativeRibbon.Section(L("Navigation", "移動", "التنقل"), "page", NativeRibbon.Column(NativeRibbon.Row(pageField, new TextBlock { Text = "/ " + pages.Length, FontSize = 12, VerticalAlignment = VerticalAlignment.Center }), NativeRibbon.Row(previous, next))),
                 NativeRibbon.Section(L("Selection", "選択", "التحديد"), "select", NativeRibbon.Large(regionMode, "select", L("Select region", "範囲を選択", "تحديد منطقة"))),
                 NativeRibbon.Section(L("Find", "検索", "بحث"), "search", NativeRibbon.Large(ReadAction(L("Find / replace / add text", "検索／置換／文字を追加", "بحث واستبدال وإضافة نص"), () => SelectToolPanel(2)), "search", L("Find text", "文字を検索", "البحث عن نص"))),
@@ -80,15 +100,23 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
             NativeRibbon.Tab(L("Comment", "注釈", "تعليق"), NativeRibbon.Section(L("Annotations", "注釈", "التعليقات"), "comment", NativeRibbon.Large(ReadAction(L("Page notes", "ページの注釈", "ملاحظات الصفحة"), () => SelectToolPanel(0)), "comment"), NativeRibbon.Large(ReadAction(L("Highlight text", "文字列を強調", "تمييز النص"), () => SelectToolPanel(2)), "highlight"))),
             NativeRibbon.Tab(L("Forms", "フォーム", "النماذج"), NativeRibbon.Section(L("Form fields", "フォームのフィールド", "حقول النماذج"), "form", NativeRibbon.Large(ReadAction(L("Fill / create / flatten fields", "入力／作成／フラット化", "ملء وإنشاء وتسطيح الحقول"), () => SelectToolPanel(1)), "form", L("Form fields", "フォーム", "حقول النموذج")))),
             NativeRibbon.Tab(L("Protect", "保護", "حماية"), NativeRibbon.Section(L("Redaction", "墨消し", "تنقيح"), "protect", NativeRibbon.Large(ReadAction(L("Review and redact", "確認して墨消し", "مراجعة وتنقيح"), () => SelectToolPanel(3)), "protect", L("Redact", "墨消し", "تنقيح"))), NativeRibbon.Section(L("Digital signature", "電子署名", "التوقيع الرقمي"), "sign", NativeRibbon.Large(ReadAction(L("Sign / inspect signatures", "署名／署名の確認", "توقيع وفحص التوقيعات"), () => SelectToolPanel(5)), "sign", L("Signatures", "署名", "التوقيعات")))),
-            NativeRibbon.Tab("OCR", NativeRibbon.Section(L("Text recognition", "文字認識", "التعرف على النص"), "ocr", NativeRibbon.Large(ReadAction(L("Recognize / searchable layer", "認識／検索用テキスト層", "التعرف وطبقة النص القابلة للبحث"), () => SelectToolPanel(4)), "ocr", L("Recognize text", "文字を認識", "التعرف على النص")))));
+            NativeRibbon.Tab("OCR", NativeRibbon.Section(L("Text recognition", "文字認識", "التعرف على النص"), "ocr", NativeRibbon.Large(ReadAction(L("Recognize / searchable layer", "認識／検索用テキスト層", "التعرف وطبقة النص القابلة للبحث"), () => SelectToolPanel(4)), "ocr", L("Recognize text", "文字を認識", "التعرف على النص")))), PdfViewTab());
         var scroll = new ScrollViewer { Content = preview, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }; main.Children.Add(scroll); Grid.SetColumn(toolContent, 1); main.Children.Add(toolContent);
         main.SizeChanged += (_, _) => AdaptTools();
-        var layout = new Grid { RowDefinitions = new("Auto,*,Auto"), MinWidth = 0, MinHeight = 0 }; layout.Children.Add(actions); Grid.SetRow(main, 1); layout.Children.Add(main); Grid.SetRow(status, 2); layout.Children.Add(status); status.FontSize = 12; status.Margin = new(6, 2); Content = layout;
+        var workspace = new Grid { ColumnDefinitions = new("Auto,*"), MinWidth = 0, MinHeight = 0 }; workspace.Children.Add(ThumbnailPane(pager)); Grid.SetColumn(main, 1); workspace.Children.Add(main);
+        var layout = new Grid { RowDefinitions = new("Auto,*,Auto"), MinWidth = 0, MinHeight = 0 }; layout.Children.Add(actions); Grid.SetRow(workspace, 1); layout.Children.Add(workspace); Grid.SetRow(status, 2); layout.Children.Add(status); status.FontSize = 12; status.Margin = new(6, 2); Content = layout;
         BuildTools(); AttachedToVisualTree += async (_, _) => await PreviewAsync();
-        DetachedFromVisualTree += (_, _) => { lifetime.Cancel(); operationCancellation?.Cancel(); regionCancellation?.Cancel(); bitmap?.Dispose(); bitmap = null; };
+        DetachedFromVisualTree += (_, _) => { lifetime.Cancel(); operationCancellation?.Cancel(); regionCancellation?.Cancel(); bitmap?.Dispose(); bitmap = null; CloseTextObjectEditor(false, preserveState: true); foreach (var item in thumbnailImages) item.Dispose(); thumbnailImages.Clear(); thumbnailCache.Clear(); };
     }
     /// <summary>The explicit region snapshot, invalidated by edits, page changes, or a newer drag.</summary>
-    public JsonObject? CaptureSelection() => state.RegionSnapshot is { } snapshot && snapshot.Long("revision") == vm.Revision && snapshot.Long("draftGeneration") == vm.DraftGeneration && snapshot.Int("page") == state.Page ? snapshot.Copy() : null;
+    public JsonObject? CaptureSelection()
+    {
+        if (state.RegionSnapshot is { } snapshot && snapshot.Long("revision") == vm.Revision && snapshot.Long("draftGeneration") == vm.DraftGeneration && snapshot.Int("page") == state.Page) return snapshot.Copy();
+        if (objectRevision != vm.Revision || SelectedObjects.Count == 0) return null;
+        return new JsonObject { ["documentId"] = vm.Id, ["kind"] = "pdf", ["revision"] = vm.Revision, ["draftGeneration"] = vm.DraftGeneration,
+            ["page"] = state.Page, ["scope"] = "objects", ["objectIds"] = new JsonArray(SelectedObjects.Select(item => (JsonNode?)JsonValue.Create(item.Id)).ToArray()),
+            ["text"] = textObjectEditor is not null ? textObjectEditor.Text : string.Join('\n', SelectedObjects.Select(item => item.Text)) };
+    }
     public async Task<JsonObject?> CaptureSelectionAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested(); if (CaptureSelection() is { } current) return current;
@@ -109,7 +137,7 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
     private string L(string en, string ja, string ar) => vm.Text.Language switch { "ja" => ja, "ar" => ar, _ => en };
     private static TextBlock Label(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap };
     private static Control Field(string label, Control value) { AutomationProperties.SetName(value, label); return NativeUi.Stack(Label(label), value); }
-    private Button Edit(string label, Func<Task> action) => new() { Content = label, Command = vm.CreateEditCommand(() => Run(action)), HorizontalAlignment = HorizontalAlignment.Left };
+    private Button Edit(string label, Func<Task> action) => new() { Content = label, Command = vm.CreateEditCommand(async () => { await CommitTextObjectEditAsync(); if (vm.HasLocalDraft) await vm.ApplyDraftsAsync(); await Run(action); }), HorizontalAlignment = HorizontalAlignment.Left };
     private Button ReadAction(string label, Func<Task> action) => new() { Content = label, Command = new AsyncCommand(action, onError: vm.ReportError), HorizontalAlignment = HorizontalAlignment.Left };
     private async Task Run(Func<Task> action)
     {
@@ -257,7 +285,8 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
         {
             var page = state.Page; var revision = vm.Revision; var bytes = await vm.ReadBytesAsync(lifetime.Token); var png = await PdfRendering.RenderPageAsync(bytes, page, 1400, lifetime.Token); if (lifetime.IsCancellationRequested || page != state.Page || revision != vm.Revision) return;
             using var memory = new MemoryStream(png); var next = new Bitmap(memory); bitmap?.Dispose(); bitmap = next;
-            var width = Math.Min(850, bitmap.PixelSize.Width); var height = width * (double)bitmap.PixelSize.Height / bitmap.PixelSize.Width;
+            CloseTextObjectEditor(false, preserveState: true);
+            var width = Math.Min(850, bitmap.PixelSize.Width) * state.Zoom; var height = width * (double)bitmap.PixelSize.Height / bitmap.PixelSize.Width;
             var image = new Image { Name = "pdf-page-image", Source = bitmap, Width = width, Height = height, Stretch = Stretch.Fill, Focusable = true }; var canvas = new Canvas { Name = "pdf-page-canvas", Width = width, Height = height }; var box = new Avalonia.Controls.Shapes.Rectangle { Stroke = Brushes.DodgerBlue, Fill = new SolidColorBrush(Color.FromArgb(35, 50, 130, 220)), StrokeThickness = 2, IsHitTestVisible = false }; canvas.Children.Add(image); canvas.Children.Add(box);
             Point? start = null;
             void Select(Point a, Point b)

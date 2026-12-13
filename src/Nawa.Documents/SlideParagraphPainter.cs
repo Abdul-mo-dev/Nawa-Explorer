@@ -70,11 +70,20 @@ internal static class SlideParagraphPainter
                         var color = piece.Style.Color;
                         using var paint = new SKPaint { IsAntialias = true, Color = new SKColor(color.R, color.G, color.B, color.A) };
                         var baseline = line.Y + line.Ascent - piece.BaselineOffset;
+                        if (piece.Style.HighlightColor is { } highlight)
+                        {
+                            using var marker = new SKPaint { Color = new SKColor(highlight.R, highlight.G, highlight.B, highlight.A) };
+                            canvas.DrawRect(x, line.Y, piece.Advance, line.LineHeight, marker);
+                        }
                         canvas.DrawShapedText(Shaper(piece.Typeface), piece.Text, x, baseline, SKTextAlign.Left, font, paint);
                         if (piece.Style.Underline)
                         {
                             paint.StrokeWidth = Math.Max(1, font.Size / 18);
                             canvas.DrawLine(x, baseline + Math.Max(1.5f, font.Size / 12), x + piece.Advance, baseline + Math.Max(1.5f, font.Size / 12), paint);
+                        }
+                        if (piece.Style.Strikethrough)
+                        {
+                            paint.StrokeWidth = Math.Max(1, font.Size / 18); canvas.DrawLine(x, baseline - font.Size * .3f, x + piece.Advance, baseline - font.Size * .3f, paint);
                         }
                     }
                     x += piece.Advance;

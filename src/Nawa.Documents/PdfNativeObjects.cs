@@ -51,7 +51,7 @@ public static class PdfNativeObjects
 
     internal static JsonObject BoundsJson(PdfOcrBounds bounds) => new() { ["x"] = bounds.X, ["y"] = bounds.Y, ["width"] = bounds.Width, ["height"] = bounds.Height };
 
-    internal static bool Supports(string operation) => operation is "transform_objects" or "delete_objects" or "reorder_objects";
+    internal static bool Supports(string operation) => operation is "transform_objects" or "delete_objects" or "reorder_objects" or "edit_text_object";
 
     internal static DocumentEdit Apply(byte[] bytes, string operation, JsonObject args)
     {
@@ -70,6 +70,21 @@ public static class PdfNativeObjects
 
             switch (operation)
             {
+                case "edit_text_object":
+                {
+                    if (selected.Length != 1 || selected[0].Kind != "text") throw new ArgumentException("Select exactly one native PDF text object.");
+                    var text = args.Text("text");
+                    if (text.Length is < 1 or > 32000 || text.Any(character => char.IsControl(character)))
+                        throw new ArgumentException("A PDF text object must contain 1–32,000 characters on one line. Use separate text objects for additional lines.");
+                    var buffer = Marshal.AllocHGlobal(checked((text.Length + 1) * 2));
+                    try
+                    {
+                        var encoded = Encoding.Unicode.GetBytes(text + '\0'); Marshal.Copy(encoded, 0, buffer, encoded.Length);
+                        if (Native.FPDFText_SetText(handles[0], buffer) == 0) throw new InvalidDataException("The original PDF font cannot encode this text. Choose a replacement font using Add text.");
+                    }
+                    finally { Marshal.FreeHGlobal(buffer); }
+                    break;
+                }
                 case "transform_objects":
                 {
                     var before = Union(selected.Select(item => item.Bounds));
@@ -121,6 +136,14 @@ public static class PdfNativeObjects
             // Reparse the resulting bytes independently before a session can accept them.
             using var verified = MiPdf.PdfDocument.Open(result);
             if (verified.PageCount != Native.FPDF_GetPageCount(document)) throw new InvalidDataException("The edited PDF did not retain its page count.");
+            if (operation == "edit_text_object")
+            {
+                // Reopening exercises the saved font/ToUnicode mapping. An unsupported glyph must
+                // not silently turn into a blank or replacement character in the saved document.
+                var reopened = Read(result, pageNumber);
+                if (reopened.Objects.FirstOrDefault(item => item.Index == selected[0].Index)?.Text != args.Text("text"))
+                    throw new InvalidDataException("This PDF text object cannot round-trip the exact characters and spacing with its original font. The edit was not applied; choose a replacement font using Add text.");
+            }
             return new DocumentEdit(result, $"Applied {operation} to {selected.Length} actual PDF content object(s)." + (operation == "delete_objects" ? " Object deletion does not sanitize hidden data; use Redact for sensitive information." : ""));
         });
     }
@@ -147,13 +170,21 @@ public static class PdfNativeObjects
         if (hasCrop == 0 && Native.FPDFPage_GetMediaBox(page, out left, out bottom, out right, out top) == 0) throw new InvalidDataException("The PDF page has no readable bounds.");
         var crop = new PdfOcrBounds(left, bottom, right - left, top - bottom);
         if (!Finite(crop) || crop.Width <= 0 || crop.Height <= 0) throw new InvalidDataException("The PDF page bounds are invalid.");
-        var objects = new List<PdfNativeObject>(); var warnings = new List<string>(); var totalText = 0;
+        var objects = new List<PdfNativeObject>(); var warnings = new List<string>();
+        var handles = new nint[count]; var textHandles = new HashSet<nint>();
+        for (var i = 0; i < count; i++)
+        {
+            ct.ThrowIfCancellationRequested(); var handle = Native.FPDFPage_GetObject(page, i);
+            if (handle == 0) throw new InvalidDataException("PDFium could not enumerate a page object.");
+            handles[i] = handle; if (Native.FPDFPageObj_GetType(handle) == 1) textHandles.Add(handle);
+        }
         var textPage = Native.FPDFText_LoadPage(page);
         try
         {
+            Dictionary<nint, StringBuilder> objectText = textPage != 0 ? ReadObjectText(textPage, textHandles, ct) : [];
             for (var i = 0; i < count; i++)
             {
-                ct.ThrowIfCancellationRequested(); var handle = Native.FPDFPage_GetObject(page, i); if (handle == 0) throw new InvalidDataException("PDFium could not enumerate a page object.");
+                ct.ThrowIfCancellationRequested(); var handle = handles[i];
                 var type = Native.FPDFPageObj_GetType(handle);
                 if (Native.FPDFPageObj_GetBounds(handle, out var x, out var y, out var r, out var t) == 0 || Native.FPDFPageObj_GetMatrix(handle, out var matrix) == 0)
                 {
@@ -161,8 +192,7 @@ public static class PdfNativeObjects
                 }
                 var bounds = new PdfOcrBounds(x, y, r - x, t - y);
                 if (!Finite(bounds) || bounds.Width < 0 || bounds.Height < 0) { warnings.Add($"Object {i.ToString(CultureInfo.InvariantCulture)} has invalid bounds and was omitted."); continue; }
-                var text = type == 1 && textPage != 0 ? ReadText(handle, textPage) : ""; totalText += text.Length;
-                if (totalText > MaximumTextCharacters) throw new DocumentOperationException("PDF_TEXT_LIMIT", "A PDF object inventory is limited to two million text characters.");
+                var text = objectText.TryGetValue(handle, out var content) ? content.ToString() : "";
                 var visible = type != 1 || Native.FPDFTextObj_GetTextRenderMode(handle) is not (3 or 7);
                 objects.Add(new($"pdfobj:{hash}:{pageNumber.ToString(CultureInfo.InvariantCulture)}:{i.ToString(CultureInfo.InvariantCulture)}", i,
                     type switch { 1 => "text", 2 => "path", 3 => "image", 4 => "shading", 5 => "group", _ => "unknown" }, text, bounds,
@@ -174,20 +204,39 @@ public static class PdfNativeObjects
         return new(pageNumber, hash, crop, Native.FPDFPage_GetRotation(page) * 90, objects, warnings);
     }
 
-    private static string ReadText(nint handle, nint textPage)
+    private static Dictionary<nint, StringBuilder> ReadObjectText(nint textPage, HashSet<nint> handles, CancellationToken ct)
     {
-        var length = checked((ulong)Native.FPDFTextObj_GetText(handle, textPage, 0, new CULong(0)).Value);
-        if (length == 0) return "";
-        if (length > (MaximumTextCharacters + 1L) * 2 || length % 2 != 0) throw new InvalidDataException("A PDF text object exceeds the extraction budget.");
-        var buffer = Marshal.AllocHGlobal(checked((int)length));
-        try
+        var result = new Dictionary<nint, StringBuilder>();
+        if (handles.Count == 0) return result;
+        var count = Native.FPDFText_CountChars(textPage);
+        if (count < 0) throw new InvalidDataException("PDFium could not enumerate page characters.");
+        if (count > MaximumTextCharacters) throw new DocumentOperationException("PDF_TEXT_LIMIT", "A PDF object inventory is limited to two million text characters.");
+        var total = 0;
+        // FPDFTextObj_GetText is a layout extraction: it can append an inferred
+        // space outside the selected object's content after a per-glyph edit.
+        // Public character APIs identify the actual owning object and synthetic
+        // layout characters. Never trim real whitespace; exact round-trip
+        // validation rejects text whose characters or spacing cannot be verified.
+        // https://pdfium.googlesource.com/pdfium/+/refs/heads/main/public/fpdf_text.h
+        for (var i = 0; i < count; i++)
         {
-            var written = checked((ulong)Native.FPDFTextObj_GetText(handle, textPage, buffer, new CULong(checked((nuint)length))).Value);
-            if (written != length) throw new InvalidDataException("The PDF text object changed while being read.");
-            var bytes = new byte[checked((int)length)]; Marshal.Copy(buffer, bytes, 0, bytes.Length);
-            return Encoding.Unicode.GetString(bytes).TrimEnd('\0');
+            if ((i & 255) == 0) ct.ThrowIfCancellationRequested();
+            var generated = Native.FPDFText_IsGenerated(textPage, i);
+            if (generated < 0) throw new InvalidDataException("PDFium could not identify a page character.");
+            if (generated != 0) continue;
+            var owner = Native.FPDFText_GetTextObject(textPage, i);
+            if (!handles.Contains(owner)) continue;
+            var unicode = Native.FPDFText_GetUnicode(textPage, i);
+            if (!result.TryGetValue(owner, out var text)) result.Add(owner, text = new StringBuilder());
+            // U+0000 records an unmapped character and is forbidden as edit
+            // input. Substituting U+FFFD here could falsely verify a requested
+            // replacement character that the embedded font did not encode.
+            if (unicode is 0 or > 0x10ffff) { text.Append('\0'); total++; }
+            else if (unicode <= 0xffff) { text.Append((char)unicode); total++; }
+            else { text.Append(char.ConvertFromUtf32((int)unicode)); total += 2; }
+            if (total > MaximumTextCharacters) throw new DocumentOperationException("PDF_TEXT_LIMIT", "A PDF object inventory is limited to two million text characters.");
         }
-        finally { Marshal.FreeHGlobal(buffer); }
+        return result;
     }
 
     private static T WithPage<T>(byte[] bytes, int pageNumber, CancellationToken ct, Func<nint, nint, T> action)
@@ -270,7 +319,11 @@ public static class PdfNativeObjects
         [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern int FPDFPage_GenerateContent(nint page);
         [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern nint FPDFText_LoadPage(nint page);
         [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern void FPDFText_ClosePage(nint textPage);
-        [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern CULong FPDFTextObj_GetText(nint textObject, nint textPage, nint buffer, CULong length);
+        [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern int FPDFText_CountChars(nint textPage);
+        [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern nint FPDFText_GetTextObject(nint textPage, int index);
+        [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern int FPDFText_IsGenerated(nint textPage, int index);
+        [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern uint FPDFText_GetUnicode(nint textPage, int index);
+        [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern int FPDFText_SetText(nint textObject, nint text);
         [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern int FPDFTextObj_GetTextRenderMode(nint textObject);
         [DllImport("pdfium", CallingConvention = CallingConvention.Cdecl)] internal static extern int FPDF_SaveAsCopy(nint document, ref FileWrite write, CULong flags);
     }

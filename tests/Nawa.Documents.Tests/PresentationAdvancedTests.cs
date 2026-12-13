@@ -71,6 +71,38 @@ public sealed class PresentationAdvancedTests : IDisposable
     }
 
     [Fact]
+    public async Task NativeObjectSelectionRetainsModelAlternativeContentAcrossGroupDuplicateAndClipboard()
+    {
+        var original = Model(); await using var source = await engine.CreateAsync(PathFor("model-selection.pptx"), "slides", "Model selection", "");
+        await source.ExecuteAsync("insert_model3d", new() { ["slideId"] = "256", ["base64"] = Convert.ToBase64String(original), ["width"] = 4, ["height"] = 3 });
+        var model = Slide(await source.ReadAsync())["shapes"]!.AsArray().OfType<JsonObject>().Single(s => s["kind"]!.ToString() == "model3d"); var modelId = model["id"]!.ToString();
+        await source.ExecuteAsync("group_shapes", new() { ["slideId"] = "256", ["shapeIds"] = new JsonArray("2", modelId) }); var groupId = Slide(await source.ReadAsync())["groups"]![0]!["id"]!.ToString();
+        await source.ExecuteAsync("ungroup_shape", new() { ["slideId"] = "256", ["shapeId"] = groupId });
+        Assert.Single(Slide(await source.ReadAsync())["shapes"]!.AsArray().OfType<JsonObject>(), s => s["kind"]!.ToString() == "model3d");
+        await source.ExecuteAsync("duplicate_shapes", new() { ["slideId"] = "256", ["shapeIds"] = new JsonArray(modelId) });
+        Assert.Equal(2, Slide(await source.ReadAsync())["shapes"]!.AsArray().OfType<JsonObject>().Count(s => s["kind"]!.ToString() == "model3d"));
+        var payload = PresentationShapeClipboard.Copy(await source.BytesAsync(), "256", new[] { modelId });
+        await using var target = await engine.CreateAsync(PathFor("model-pasted.pptx"), "slides", "Pasted model", "");
+        await target.ExecuteAsync("paste_shapes", new() { ["slideId"] = "256", ["payload"] = payload });
+        var pasted = Slide(await target.ReadAsync())["shapes"]!.AsArray().OfType<JsonObject>().Single(s => s["kind"]!.ToString() == "model3d"); Assert.Equal(original, Part(await target.BytesAsync(), pasted["modelPart"]!.ToString()));
+        using (var nativeModel = PresentationModel3d.Open(await target.BytesAsync(), pasted["modelPart"]!.ToString())) Assert.NotEmpty(nativeModel.RenderPng(64, 64));
+        foreach (var bytes in new[] { await source.BytesAsync(), await target.BytesAsync() })
+        {
+            using var office = PresentationDocument.Open(new MemoryStream(bytes, false), false); var errors = new OpenXmlValidator(FileFormatVersions.Office2021).Validate(office).Select(e => e.Description + " " + e.Path?.XPath).Take(12).ToArray(); Assert.True(errors.Length == 0, string.Join('\n', errors));
+            var xml = XDocument.Parse(Encoding.UTF8.GetString(Part(bytes, office.PresentationPart!.SlideParts.First().Uri.ToString().TrimStart('/'))));
+            XNamespace mc = "http://schemas.openxmlformats.org/markup-compatibility/2006";
+            foreach (var alternative in xml.Descendants(mc + "AlternateContent"))
+            {
+                Assert.Single(alternative.Descendants(P + "cNvPr").Select(e => e.Attribute("id")!.Value).Distinct());
+                var frame = alternative.Element(mc + "Choice")!.Element(P + "graphicFrame")!.Element(P + "xfrm")!;
+                var fallback = alternative.Element(mc + "Fallback")!.Element(P + "pic")!.Element(P + "spPr")!.Element(A + "xfrm")!;
+                foreach (var (child, attribute) in new[] { ("off", "x"), ("off", "y"), ("ext", "cx"), ("ext", "cy") })
+                    Assert.Equal((long?)fallback.Element(A + child)!.Attribute(attribute), (long?)frame.Element(A + child)!.Attribute(attribute));
+            }
+        }
+    }
+
+    [Fact]
     public async Task EmbeddedAudioAndImageCropKeepOriginalMediaAndRejectPlaylists()
     {
         await using var session = await engine.CreateAsync(PathFor("media.pptx"), "slides", "Media", ""); var wav = new byte[44 + 160]; Encoding.ASCII.GetBytes("RIFF").CopyTo(wav, 0); BinaryPrimitives.WriteInt32LittleEndian(wav.AsSpan(4), wav.Length - 8); Encoding.ASCII.GetBytes("WAVEfmt ").CopyTo(wav, 8); BinaryPrimitives.WriteInt32LittleEndian(wav.AsSpan(16), 16); BinaryPrimitives.WriteUInt16LittleEndian(wav.AsSpan(20), 1); BinaryPrimitives.WriteUInt16LittleEndian(wav.AsSpan(22), 1); BinaryPrimitives.WriteInt32LittleEndian(wav.AsSpan(24), 8000); BinaryPrimitives.WriteInt32LittleEndian(wav.AsSpan(28), 16000); BinaryPrimitives.WriteUInt16LittleEndian(wav.AsSpan(32), 2); BinaryPrimitives.WriteUInt16LittleEndian(wav.AsSpan(34), 16); Encoding.ASCII.GetBytes("data").CopyTo(wav, 36); BinaryPrimitives.WriteInt32LittleEndian(wav.AsSpan(40), 160);

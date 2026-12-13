@@ -15,28 +15,10 @@ namespace Nawa.Desktop.Views;
 public sealed partial class WordEditorView
 {
     private Button ColorPalette(string label, string initial, Func<string, Task> apply, Button? reset = null)
-    {
-        var value = new TextBox { Text = initial, Width = 130, MaxLength = 9 };
-        AutomationProperties.SetName(value, L("Custom color", "ユーザー設定の色", "لون مخصص"));
-        var button = new Button { Content = label };
-        var colors = new UniformGrid { Columns = 10, HorizontalAlignment = HorizontalAlignment.Left };
-        foreach (var color in new[] {
-            "#FFFFFF", "#111827", "#E7E6E6", "#44546A", "#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#70AD47", "#7030A0",
-            "#F2F2F2", "#7F7F7F", "#D0CECE", "#D6DCE4", "#D9E2F3", "#FBE4D5", "#EDEDED", "#FFF2CC", "#E2EFD9", "#E4DFEC",
-            "#D9D9D9", "#595959", "#AEAAAA", "#ADB9CA", "#8EAADB", "#F4B183", "#C9C9C9", "#FFD966", "#A9D18E", "#B4A7D6",
-            "#C00000", "#FF0000", "#FFC000", "#FFFF00", "#92D050", "#00B050", "#00B0F0", "#0070C0", "#002060", "#7030A0" })
-        {
-            var swatch = Action(color, async () => { value.Text = color; await apply(color); button.Flyout?.Hide(); });
-            swatch.Content = new Border { Background = Brush.Parse(color), Width = 17, Height = 17, BorderBrush = new SolidColorBrush(Color.FromArgb(90, 100, 100, 100)), BorderThickness = new(1) };
-            swatch.Width = swatch.Height = 23; swatch.MinWidth = swatch.MinHeight = 23; swatch.Padding = new(2); swatch.Margin = new(1); ToolTip.SetTip(swatch, color); colors.Children.Add(swatch);
-        }
-        var content = NativeUi.Stack(new TextBlock { Text = label, FontWeight = FontWeight.SemiBold }, colors,
-            NativeUi.Row(value, Action(L("Apply", "適用", "تطبيق"), async () => { await apply(value.Text ?? initial); button.Flyout?.Hide(); })));
-        if (reset is not null) { reset.Click += (_, _) => button.Flyout?.Hide(); content.Children.Add(reset); }
-        button.Flyout = new Flyout { Content = content, Placement = PlacementMode.Bottom }; return button;
-    }
+        => WordMenu(label, () => BuildWordColorPalette(label, initial, apply, reset));
     private Button FontColorPalette(bool highlight) => ColorPalette(highlight ? L("Highlight", "蛍光ペン", "تمييز") : L("Text color", "文字色", "لون النص"), highlight ? "#FFF59D" : "#232425",
-        color => Execute(highlight ? EditorHomeCommandIds.Font.HighlightSet : EditorHomeCommandIds.Font.ColorSet, DocColorOf(color)));
+        color => Execute(highlight ? EditorHomeCommandIds.Font.HighlightSet : EditorHomeCommandIds.Font.ColorSet, DocColorOf(color)),
+        Action(highlight ? L("No Color", "色なし", "بلا لون") : L("Automatic", "自動", "تلقائي"), () => Execute(highlight ? EditorHomeCommandIds.Font.HighlightSet : EditorHomeCommandIds.Font.ColorSet, null)));
 
     private Button ParagraphSpacing()
     {

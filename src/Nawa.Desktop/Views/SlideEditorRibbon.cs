@@ -19,40 +19,56 @@ public sealed partial class SlideEditorView
     private ComboBox? ribbonFont, ribbonSize;
     private bool refreshingRibbon;
     private bool HasEditableShape => Shape?.Bool("editable") == true;
-    private bool HasTextShape => HasEditableShape && vm.Elements.Any(element => element.ParentId == selectedSlide && element.Id == selectedShape);
-    private JsonObject[] TextRuns => Shape?["paragraphs"].Objects().SelectMany(paragraph => paragraph["runs"].Objects()).Where(run => run.Text("text").Length > 0).ToArray() ?? [];
+    private bool HasTextShape => HasEditableShape && (Shape?.Text("kind") == "table" || vm.Elements.Any(element => element.ParentId == selectedSlide && element.Id == selectedShape));
+    private JsonObject[] TextParagraphs
+    {
+        get
+        {
+            var shape = Shape;
+            if (shape?.Text("kind") != "table") return shape?["paragraphs"].Objects().ToArray() ?? [];
+            if (shape["tableCells"] is not JsonArray rows || selectedTableRow < 0 || selectedTableRow >= rows.Count || rows[selectedTableRow] is not JsonArray cells || selectedTableColumn < 0 || selectedTableColumn >= cells.Count) return [];
+            return cells[selectedTableColumn]?["paragraphs"].Objects().ToArray() ?? [];
+        }
+    }
+    private JsonObject[] TextRuns => TextParagraphs.SelectMany(paragraph => paragraph["runs"].Objects()).Where(run => run.Text("text").Length > 0).ToArray();
 
     private Control BuildRibbon()
     {
         ribbonFont = NativeRibbon.Field(new ComboBox { Name = "NawaSlideFont" }, 136); AutomationProperties.SetName(ribbonFont, L("Font", "フォント", "الخط"));
         ribbonSize = NativeRibbon.Field(new ComboBox { Name = "NawaSlideFontSize" }, 62); AutomationProperties.SetName(ribbonSize, L("Font size", "フォント サイズ", "حجم الخط"));
-        ribbonFont.SelectionChanged += async (_, _) => { if (!refreshingRibbon && ribbonFont.SelectedItem is string font) await Guard(() => SelectedShapeCommand("format_shape", new() { ["fontFamily"] = font })); };
-        ribbonSize.SelectionChanged += async (_, _) => { if (!refreshingRibbon && double.TryParse(ribbonSize.SelectedItem?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var size)) await Guard(() => SelectedShapeCommand("format_shape", new() { ["fontSize"] = size })); };
+        ribbonFont.SelectionChanged += async (_, _) => { if (!refreshingRibbon && ribbonFont.SelectedItem is string font) await Guard(() => FormatText("fontFamily", font)); };
+        ribbonSize.SelectionChanged += async (_, _) => { if (!refreshingRibbon && double.TryParse(ribbonSize.SelectedItem?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var size)) await Guard(() => FormatText("fontSize", size)); };
         TrackRibbon(ribbonFont, () => vm.CanSave && HasTextShape); TrackRibbon(ribbonSize, () => vm.CanSave && HasTextShape);
-        var paste = BigAction(L("Paste text", "テキスト貼り付け", "لصق النص"), "paste", PasteSlideText); paste.Name = "NawaSlidePasteText";
-        ToolTip.SetTip(paste, L("Paste clipboard text at the selected text box's caret, or insert a new text box. Object clipboard formats are not used.", "選択したテキスト ボックスのカーソル位置に文字を貼り付けます。未選択時は新しいテキスト ボックスを挿入します。オブジェクト形式は使用しません。", "لصق نص الحافظة عند مؤشر مربع النص المحدد أو إدراج مربع نص جديد. لا تُستخدم تنسيقات حافظة العناصر."));
-        var copy = TextAction(L("Copy text", "テキストをコピー", "نسخ النص"), "copy", () => CopySlideText(false), false); copy.Name = "NawaSlideCopyText";
-        var cut = TextAction(L("Cut text", "テキスト切り取り", "قص النص"), "cut", () => CopySlideText(true)); cut.Name = "NawaSlideCutText";
-        ToolTip.SetTip(copy, L("Copy the selected characters, or all text in the selected text box.", "選択した文字、または選択したテキスト ボックス全体をコピーします。", "نسخ الأحرف المحددة أو كامل نص مربع النص المحدد."));
-        ToolTip.SetTip(cut, L("Cut the selected characters, or all text in the selected text box.", "選択した文字、または選択したテキスト ボックス全体を切り取ります。", "قص الأحرف المحددة أو كامل نص مربع النص المحدد."));
+        var paste = BigAction(L("Paste", "貼り付け", "لصق"), "paste", PasteObjectsAsync); paste.Name = "NawaSlidePasteText";
+        ToolTip.SetTip(paste, L("Paste rich text at the caret, slide objects, or a picture. Ctrl+V", "カーソル位置に書式付き文字、スライドのオブジェクト、画像を貼り付けます。Ctrl+V", "لصق نص منسق عند المؤشر أو عناصر الشرائح أو صورة. Ctrl+V"));
+        var copy = NativeRibbon.Small(SelectionAction(L("Copy", "コピー", "نسخ"), () => CopyObjectsAsync(false), mutating: false), "copy"); copy.Name = "NawaSlideCopyText";
+        var cut = NativeRibbon.Small(SelectionAction(L("Cut", "切り取り", "قص"), () => CopyObjectsAsync(true)), "cut"); cut.Name = "NawaSlideCutText";
+        ToolTip.SetTip(copy, L("Copy selected text or slide objects. Ctrl+C", "選択した文字またはオブジェクトをコピーします。Ctrl+C", "نسخ النص أو عناصر الشريحة المحددة. Ctrl+C"));
+        ToolTip.SetTip(cut, L("Cut selected text or slide objects. Ctrl+X", "選択した文字またはオブジェクトを切り取ります。Ctrl+X", "قص النص أو عناصر الشريحة المحددة. Ctrl+X"));
         var ribbon = NativeRibbon.Create("NawaSlidesRibbon", L("Collapse / expand ribbon", "リボンを折りたたむ／展開", "طي الشريط أو توسيعه"), ribbonState,
+        [
             NativeRibbon.Tab(L("Home", "ホーム", "الصفحة الرئيسية"),
+                NativeRibbon.AiGroup(vm),
                 NativeRibbon.Section(L("Clipboard", "クリップボード", "الحافظة"), "paste", paste, NativeRibbon.Column(cut, copy)),
                 NativeRibbon.Section(L("Slides", "スライド", "الشرائح"), "new-slide",
-                    BigAction(L("New slide", "新しいスライド", "شريحة جديدة"), "new-slide", async () => { await Run("add_slide", new() { ["title"] = L("New slide", "新しいスライド", "شريحة جديدة"), ["text"] = "" }); selectedSlide = vm.Structure["slides"].Objects().LastOrDefault().Text("id"); await Reload(); }, requiresSlide: false),
-                    NativeRibbon.Column(SmallMenu(L("Layout", "レイアウト", "التخطيط"), "layout", LayoutMenu), SmallAction(L("Duplicate slide", "スライドを複製", "تكرار الشريحة"), "duplicate", () => Run("duplicate_slide", new())), SmallAction(L("Delete slide", "スライドを削除", "حذف الشريحة"), "delete", () => Run("delete_slide", new())))),
+                    BigAction(L("New slide", "新しいスライド", "شريحة جديدة"), "new-slide", AddSlideAsync, requiresSlide: false),
+                    NativeRibbon.Column(SmallMenu(L("Layout", "レイアウト", "التخطيط"), "layout", LayoutMenu), SmallAction(L("Duplicate slide", "スライドを複製", "تكرار الشريحة"), "duplicate", () => SelectedSlidesCommand("duplicate_slides")), SmallAction(L("Delete slide", "スライドを削除", "حذف الشريحة"), "delete", () => SelectedSlidesCommand("delete_slides")))),
                 NativeRibbon.Section(L("Font", "フォント", "الخط"), "font", NativeRibbon.Rows([ribbonFont, ribbonSize], [
-                    TextToggle(L("Bold", "太字", "عريض"), "bold", "bold"), TextToggle(L("Italic", "斜体", "مائل"), "italic", "italic"),
+                    TextToggle(L("Bold", "太字", "عريض"), "bold", "bold"), TextToggle(L("Italic", "斜体", "مائل"), "italic", "italic"), TextToggle(L("Underline", "下線", "تسطير"), "underline", "underline"), TextToggle(L("Strikethrough", "取り消し線", "يتوسطه خط"), "strikethrough", "strike"),
                     NativeRibbon.Icon(SelectionMenu(L("Font color", "フォントの色", "لون الخط"), () => ShapeColorMenu("color"), true), "font-color"),
                     NativeRibbon.Icon(TextAction(L("Increase font size", "文字を大きく", "زيادة حجم الخط"), "font-grow", () => ResizeShapeFont(true)), "font-grow"),
                     NativeRibbon.Icon(TextAction(L("Decrease font size", "文字を小さく", "تقليل حجم الخط"), "font-shrink", () => ResizeShapeFont(false)), "font-shrink")])),
                 NativeRibbon.Section(L("Paragraph", "段落", "فقرة"), "paragraph", NativeRibbon.Column(NativeRibbon.Row(
                     ParagraphAlign(L("Align left", "左揃え", "محاذاة يسار"), "align-left", "l"), ParagraphAlign(L("Center", "中央揃え", "توسيط"), "align-center", "ctr"), ParagraphAlign(L("Align right", "右揃え", "محاذاة يمين"), "align-right", "r"), ParagraphAlign(L("Justify", "両端揃え", "ضبط"), "align-justify", "just")),
-                    TextAction(L("Edit text", "テキストを編集", "تحرير النص"), "text-box", () => { FocusShapeText(); return Task.CompletedTask; }, false))),
+                    NativeRibbon.Row(NativeRibbon.Icon(TextAction(L("Bullets", "箇条書き", "تعداد نقطي"), "bullets", () => FormatText("bullet", true)), "bullets"),
+                        NativeRibbon.Icon(TextAction(L("Numbering", "段落番号", "ترقيم"), "numbering", () => FormatText("number", true)), "numbering"),
+                        NativeRibbon.Icon(TextAction(L("Decrease indent", "インデントを減らす", "تقليل المسافة البادئة"), "outdent", () => FormatText("indent", -24d)), "outdent"),
+                        NativeRibbon.Icon(TextAction(L("Increase indent", "インデントを増やす", "زيادة المسافة البادئة"), "indent", () => FormatText("indent", 24d)), "indent"),
+                        NativeRibbon.Icon(TextAction(L("Clear formatting", "書式をクリア", "مسح التنسيق"), "clear", () => FormatText("clear", true)), "clear")))),
                 NativeRibbon.Section(L("Drawing", "描画", "رسم"), "shapes",
                     NativeRibbon.Gallery(ShapePreviewButton("rect", L("Rectangle", "四角形", "مستطيل"), 44, 56), ShapePreviewButton("ellipse", L("Oval", "楕円", "شكل بيضوي"), 44, 56), ShapePreviewButton("rightArrow", L("Right arrow", "右矢印", "سهم لليمين"), 44, 56)),
                     NativeRibbon.Column(SmallMenu(L("Shapes", "図形", "أشكال"), "shapes", ShapeGallery), NativeRibbon.Small(SelectionMenu(L("Arrange", "配置", "ترتيب"), ArrangeMenu), "arrange"), NativeRibbon.Small(SelectionMenu(L("Shape styles", "図形のスタイル", "أنماط الأشكال"), ShapeStylesMenu), "fill-color"))),
-                NativeRibbon.Section(L("Editing", "編集", "تحرير"), "find", NativeRibbon.Column(SmallMenu(L("Find & replace", "検索と置換", "بحث واستبدال"), "find", SlideFindMenu), NativeRibbon.Small(SelectionAction(L("Delete object", "オブジェクトを削除", "حذف العنصر"), () => SelectedShapeCommand("delete_shape")), "delete")))),
+                NativeRibbon.Section(L("Editing", "編集", "تحرير"), "find", NativeRibbon.Column(SmallMenu(L("Find & replace", "検索と置換", "بحث واستبدال"), "find", SlideFindMenu), NativeRibbon.Small(SelectionAction(L("Delete object", "オブジェクトを削除", "حذف العنصر"), () => SelectionOperation("delete_shapes")), "delete")))),
             NativeRibbon.Tab(L("Insert", "挿入", "إدراج"),
                 NativeRibbon.Section(L("Text", "文字", "النص"), "text-box", BigAction(L("Text box", "テキストボックス", "مربع نص"), "text-box", () => InsertTextBox(L("Type here", "ここに入力", "اكتب هنا")))),
                 NativeRibbon.Section(L("Tables", "表", "جداول"), "table", BigMenu(L("Table", "表", "جدول"), "table", TableMenu)),
@@ -77,9 +93,12 @@ public sealed partial class SlideEditorView
                 NativeRibbon.Section(L("Editing", "編集", "تحرير"), "find", BigMenu(L("Find and replace", "検索と置換", "البحث والاستبدال"), "find", SlideFindMenu)),
                 NativeRibbon.Section(L("Notes", "ノート", "ملاحظات"), "notes", BigAction(L("Speaker notes", "発表者ノート", "ملاحظات المتحدث"), "notes", () => { if (notesBox.Parent is Expander expander) expander.IsExpanded = true; notesBox.Focus(); return Task.CompletedTask; }, false))),
             NativeRibbon.Tab(L("View", "表示", "عرض"),
+                NativeRibbon.Section(L("Panels", "パネル", "اللوحات"), "settings", BigAction(L("Format pane", "書式パネル", "لوحة التنسيق"), "settings", () => { formatPane.IsExpanded = !formatPane.IsExpanded; return Task.CompletedTask; }, false)),
                 NativeRibbon.Section(L("Export", "出力", "تصدير"), "pdf", BigAction("PDF", "pdf", ExportSlidesPdf, false), BigAction(L("Current slide PNG", "現在のスライドを PNG に", "الشريحة الحالية كصورة PNG"), "image", ExportSlidePng, false)),
-                NativeRibbon.Section(L("Picture", "画像", "صورة"), "crop", NativeRibbon.Large(TrackRibbon(Menu(L("Crop picture", "画像をトリミング", "اقتصاص الصورة"), CropMenu), () => vm.CanSave && HasEditableShape && Shape?.Text("kind") == "image"), "crop"))));
-        RefreshRibbonSelection(); return ribbon;
+                NativeRibbon.Section(L("Picture", "画像", "صورة"), "crop", NativeRibbon.Large(TrackRibbon(Menu(L("Crop picture", "画像をトリミング", "اقتصاص الصورة"), CropMenu), () => vm.CanSave && HasEditableShape && Shape?.Text("kind") == "image"), "crop"))),
+            .. ContextTabs()
+        ]);
+        slideRibbonTabs = (ribbon as Border)?.Child as TabControl; RefreshContextTabs(); RefreshRibbonSelection(); return ribbon;
     }
 
     private T TrackRibbon<T>(T control, Func<bool> enabled) where T : Control
@@ -93,8 +112,13 @@ public sealed partial class SlideEditorView
     private Button SelectionMenu(string title, Func<Control> content, bool text = false) => TrackRibbon(Menu(title, content), () => vm.CanSave && (text ? HasTextShape : HasEditableShape));
     private Button TextAction(string title, string icon, Func<Task> action, bool mutating = true) => NativeRibbon.Small(SelectionAction(title, action, true, mutating), icon);
     private Button Checked(Button button, Func<bool> selected) { ribbonChecks.Add((button, selected)); return button; }
-    private Button TextToggle(string title, string icon, string property) => Checked(NativeRibbon.Icon(SelectionAction(title, () => ToggleShapeTextStyle(property), true), icon), () => TextRuns is { Length: > 0 } runs && runs.All(run => run.Bool(property)));
-    private Button ParagraphAlign(string title, string icon, string value) => Checked(NativeRibbon.Icon(SelectionAction(title, () => SelectedShapeCommand("format_shape", new() { ["alignment"] = value }), true), icon), () => Shape?["paragraphs"].Objects().ToArray() is { Length: > 0 } paragraphs && paragraphs.All(paragraph => paragraph.Text("alignment", "l") == value));
+    private Button TextToggle(string title, string icon, string property) => Checked(NativeRibbon.Icon(SelectionAction(title, () => ToggleShapeTextStyle(property), true), icon), () => IsTextStyle(property));
+    private bool IsTextStyle(string property)
+    {
+        if (slideTextEditor is { } rich) { var caret = rich.GetCaretFormat(); return property switch { "bold" => caret.Bold, "italic" => caret.Italic, "underline" => caret.Underline, "strike" => caret.Strike, _ => false }; }
+        return TextRuns is { Length: > 0 } runs && runs.All(run => run.Bool(property));
+    }
+    private Button ParagraphAlign(string title, string icon, string value) => Checked(NativeRibbon.Icon(SelectionAction(title, () => FormatText("alignment", value), true), icon), () => slideTextEditor is { } rich ? Alignment(rich.GetCaretFormat().Align) == value : TextParagraphs is { Length: > 0 } paragraphs && paragraphs.All(paragraph => paragraph.Text("alignment", "l") == value));
 
     private void RefreshRibbonSelection()
     {
@@ -105,31 +129,49 @@ public sealed partial class SlideEditorView
         try
         {
             var runs = TextRuns; var fonts = runs.Select(run => run.Text("fontFamily", "Arial")).Distinct().ToArray(); var sizes = runs.Select(run => run.Number("fontSize", 24).ToString("0.##", CultureInfo.InvariantCulture)).Distinct().ToArray();
+            if (slideTextEditor is { } rich) { var caret = rich.GetCaretFormat(); fonts = [caret.FontFamily ?? rich.DefaultFontFamily.ToString()]; sizes = [caret.FontSize.ToString("0.##", CultureInfo.InvariantCulture)]; }
             ribbonFont.ItemsSource = fonts.Concat(["Arial", "Calibri", "Aptos", "Cambria", "Times New Roman", "Noto Sans", "Noto Sans CJK JP", "Noto Naskh Arabic", "Yu Gothic"]).Distinct(StringComparer.OrdinalIgnoreCase).ToArray(); ribbonFont.SelectedItem = fonts.Length == 1 ? fonts[0] : null;
             ribbonSize.ItemsSource = sizes.Concat(["8", "10", "12", "14", "16", "18", "20", "24", "28", "32", "36", "44", "48", "54", "60", "72", "96"]).Distinct().OrderBy(size => double.TryParse(size, CultureInfo.InvariantCulture, out var number) ? number : 24).ToArray(); ribbonSize.SelectedItem = sizes.Length == 1 ? sizes[0] : null;
         }
         finally { refreshingRibbon = false; }
     }
     private void RequireShape() { if (Shape is not { } shape || !shape.Bool("editable")) throw new InvalidOperationException(L("Select an editable object first.", "編集可能なオブジェクトを選択してください。", "حدد عنصرًا قابلًا للتحرير أولًا.")); }
-    private Task SelectedShapeCommand(string operation, JsonObject? args = null) { RequireShape(); args ??= new(); args["shapeId"] = selectedShape; return Run(operation, args); }
+    private Task SelectedShapeCommand(string operation, JsonObject? args = null)
+    {
+        RequireShape(); args ??= new();
+        if (operation == "format_shape" && SelectedObjects().Length > 1) return Run("format_shapes", new() { ["shapeIds"] = SelectedIds(), ["style"] = args.Copy() });
+        args["shapeId"] = selectedShape; return Run(operation, args);
+    }
     private Task ToggleShapeTextStyle(string property)
     {
+        if (slideTextEditor is not null) return FormatText(property, !IsTextStyle(property));
         RequireShape(); var runs = TextRuns;
         if (runs.Length == 0) throw new InvalidOperationException(L("Select an object containing text.", "文字を含むオブジェクトを選択してください。", "حدد عنصرًا يحتوي على نص."));
-        return SelectedShapeCommand("format_shape", new() { [property] = !runs.All(run => run.Bool(property)) });
+        return FormatText(property, !IsTextStyle(property));
     }
     private Task ResizeShapeFont(bool increase)
     {
-        var size = TextRuns.FirstOrDefault()?.Number("fontSize", 24) ?? 24; double[] ladder = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 44, 48, 54, 60, 72, 96, 120, 144, 200, 300, 400];
+        var size = slideTextEditor?.GetCaretFormat().FontSize ?? TextRuns.FirstOrDefault()?.Number("fontSize", 24) ?? 24; double[] ladder = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 44, 48, 54, 60, 72, 96, 120, 144, 200, 300, 400];
         var next = increase ? ladder.FirstOrDefault(value => value > size, 400) : ladder.LastOrDefault(value => value < size, 1);
-        return SelectedShapeCommand("format_shape", new() { ["fontSize"] = next });
+        return FormatText("fontSize", next);
     }
     private Control ArrangeMenu() => NativeRibbon.Column(
-        NativeRibbon.Small(SelectionAction(L("Bring to front", "最前面へ", "إحضار إلى المقدمة"), () => SelectedShapeCommand("order_shape", new() { ["direction"] = "front" })), "bring-front"),
-        NativeRibbon.Small(SelectionAction(L("Send to back", "最背面へ", "إرسال إلى الخلف"), () => SelectedShapeCommand("order_shape", new() { ["direction"] = "back" })), "send-back"),
-        NativeRibbon.Small(SelectionAction(L("Duplicate object", "オブジェクトを複製", "تكرار العنصر"), () => SelectedShapeCommand("duplicate_shape")), "duplicate"),
-        NativeRibbon.Small(SelectionAction(L("Delete object", "オブジェクトを削除", "حذف العنصر"), () => SelectedShapeCommand("delete_shape")), "delete"));
-    private Task InsertTextBox(string text) => Run("insert_text_box", new() { ["text"] = text, ["x"] = 1, ["y"] = 1, ["width"] = 5, ["height"] = 1, ["fontSize"] = 24 });
+        NativeRibbon.Small(SelectionAction(L("Bring to front", "最前面へ", "إحضار إلى المقدمة"), () => SelectionOperation("order_shapes", "front")), "bring-front"),
+        NativeRibbon.Small(SelectionAction(L("Send to back", "最背面へ", "إرسال إلى الخلف"), () => SelectionOperation("order_shapes", "back")), "send-back"),
+        NativeRibbon.Small(SelectionAction(L("Bring forward", "前面へ", "إحضار للأمام"), () => SelectionOperation("order_shapes", "forward")), "bring-front"),
+        NativeRibbon.Small(SelectionAction(L("Send backward", "背面へ", "إرسال للخلف"), () => SelectionOperation("order_shapes", "backward")), "send-back"),
+        NativeRibbon.Small(SelectionAction(L("Duplicate object", "オブジェクトを複製", "تكرار العنصر"), () => SelectionOperation("duplicate_shapes")), "duplicate"),
+        NativeRibbon.Small(TrackRibbon(Action(L("Group", "グループ化", "تجميع"), GroupAsync), () => vm.CanSave && SelectedObjects().Length > 1), "group"),
+        NativeRibbon.Small(TrackRibbon(Action(L("Ungroup", "グループ解除", "فك التجميع"), UngroupAsync), () => vm.CanSave && Shape?.Text("kind") == "group"), "ungroup"),
+        NativeRibbon.Small(SelectionMenu(L("Align", "整列", "محاذاة"), AlignmentMenu), "align-left"),
+        NativeRibbon.Small(SelectionMenu(L("Rotate", "回転", "تدوير"), RotationMenu), "rotate"),
+        NativeRibbon.Small(SelectionAction(L("Delete object", "オブジェクトを削除", "حذف العنصر"), () => SelectionOperation("delete_shapes")), "delete"));
+    private async Task InsertTextBox(string text)
+    {
+        var existing = EditableObjects().Select(s => s.Text("id")).ToHashSet(StringComparer.Ordinal);
+        await Run("insert_text_box", new() { ["text"] = text, ["x"] = 1, ["y"] = 1, ["width"] = 5, ["height"] = 1, ["fontSize"] = 24 });
+        await Reload(); if (EditableObjects().LastOrDefault(s => !existing.Contains(s.Text("id"))) is { } inserted) SelectObject(inserted, false);
+    }
     private async Task CopySlideText(bool cut)
     {
         if (cut && !vm.CanSave) return;
@@ -144,13 +186,11 @@ public sealed partial class SlideEditorView
     private async Task PasteSlideText()
     {
         if (!vm.CanSave || Current is null || TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard) return;
-        var element = HasTextShape ? vm.Elements.FirstOrDefault(item => item.ParentId == selectedSlide && item.Id == selectedShape) : null;
-        var original = element?.Text ?? ""; var start = Math.Clamp(Math.Min(textEditor?.SelectionStart ?? original.Length, textEditor?.SelectionEnd ?? original.Length), 0, original.Length); var end = Math.Clamp(Math.Max(textEditor?.SelectionStart ?? original.Length, textEditor?.SelectionEnd ?? original.Length), 0, original.Length);
+        if (slideTextEditor is { } rich) { await rich.PasteAsync(false); return; }
         var slide = selectedSlide; var shape = selectedShape; var revision = vm.Revision; var generation = vm.DraftGeneration; var text = await clipboard.TryGetTextAsync(); if (string.IsNullOrEmpty(text)) return;
         EnsureClipboardTarget(slide, shape, revision, generation);
-        var result = original[..start] + text + original[end..]; if (result.Length > 100000) throw new InvalidOperationException(L("Paste up to 100,000 characters in one text box.", "1 つのテキスト ボックスに貼り付けられるのは 100,000 文字までです。", "الصق حتى 100000 حرف في مربع نص واحد."));
-        if (element is null) await InsertTextBox(text);
-        else await Run("set_slide_text", new() { ["slideId"] = slide, ["shapeId"] = shape, ["text"] = result });
+        if (text.Length > 100000) throw new InvalidOperationException(L("Paste up to 100,000 characters in one text box.", "1 つのテキスト ボックスに貼り付けられるのは 100,000 文字までです。", "الصق حتى 100000 حرف في مربع نص واحد."));
+        await InsertTextBox(text);
     }
     private void EnsureClipboardTarget(string slide, string shape, long revision, long generation)
     { if (!attached || slide != selectedSlide || shape != selectedShape || revision != vm.Revision || generation != vm.DraftGeneration) throw new InvalidOperationException(vm.Text["documentChangedDuringClose"]); }

@@ -37,7 +37,7 @@ public static class SourceEditorSmoke
             await ClickRibbon("Undo source");
             tabs.SelectedIndex = 3; await flush();
             check(vm.Content == original && !vm.HasStagedDrafts, "Switching to Formatted preserves all Markdown source exactly");
-            check(view.GetVisualDescendants().OfType<TextBox>().Any(control => control.Name == "NawaSourceReadOnly" && control.IsVisible), "Math, Mermaid and code cannot be erased by simple formatted editing");
+            check(view.GetVisualDescendants().Any(control => control is Control { Name: "NawaMarkdownComposer", IsVisible: true }), "Math, Mermaid and code coexist with the live formatted Markdown block editor");
             tabs.SelectedIndex = 1; await flush();
             var visualPdf = await view.GetPdfAsync();
             await File.WriteAllBytesAsync(Path.Combine(output, "source-markdown-visual.pdf"), visualPdf);
@@ -68,19 +68,26 @@ public static class SourceEditorSmoke
             var fenced = false;
             try { _ = await pending; } catch (InvalidOperationException error) when (error.Message.Contains("changed", StringComparison.OrdinalIgnoreCase)) { fenced = true; }
             check(fenced, "Changing the source during native PDF rendering rejects the stale export");
-            vm.Content = "# Simple heading\n\nA **basic** paragraph. 日本語 العربية.\n"; var basic = vm.Content;
+            vm.Content = original;
             tabs.SelectedIndex = 3; await flush();
-            Click(view, "NawaEnableFormatting"); await flush();
-            var rich = view.GetVisualDescendants().OfType<RichEditor>().First();
-            check(!rich.IsReadOnly, "Simple source explicitly enables native formatted editing");
-            rich.Focus(); window.KeyPress(Key.End, Avalonia.Input.RawInputModifiers.Control, PhysicalKey.End, null); window.KeyRelease(Key.End, Avalonia.Input.RawInputModifiers.Control, PhysicalKey.End, null);
-            window.KeyTextInput(" staged edit"); await flush();
-            check(vm.HasStagedDrafts && vm.Content == basic, "Formatted typing is a reviewable draft and cannot overwrite source automatically");
-            Click(view, "NawaApplyFormatting"); await flush();
-            check(!vm.HasStagedDrafts && vm.Content.Contains("staged edit", StringComparison.Ordinal), "Apply explicitly writes reviewed formatted source");
-            Click(view, "NawaEnableFormatting"); await flush(); rich.Focus(); window.KeyTextInput(" discard me"); await flush();
-            var applied = vm.Content; Click(view, "NawaDiscardFormatting"); await flush();
-            check(!vm.HasStagedDrafts && vm.Content == applied, "Discard formatted edits retains the prior source");
+            var block = view.GetVisualDescendants().OfType<Border>().First(control => control.Name == "NawaMarkdownBlock" && control.Child is MarkdownPresenter markdown && markdown.Text?.StartsWith("# Native review", StringComparison.Ordinal) == true);
+            block.Focus(); window.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null); window.KeyRelease(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null); await flush();
+            var rich = view.GetVisualDescendants().OfType<RichEditor>().Single(control => control.Name == "NawaMarkdownBlockRich");
+            rich.FocusDocumentEnd(); rich.FocusEditor(); window.KeyTextInput(" edited inline"); await flush();
+            check(!vm.HasStagedDrafts && vm.HasLocalDraft && vm.Content.Contains("edited inline", StringComparison.Ordinal), "Markdown edits directly in the native formatted block and participates in Save without a separate Apply mode");
+            check(vm.Content.Contains("```csharp\nConsole.WriteLine(\"Nawa\");\n```", StringComparison.Ordinal) && vm.Content.Contains("```mermaid\nflowchart LR\n A[Native C#] --> B[Nawa]\n```", StringComparison.Ordinal) && vm.Content.Contains("$$\nx^2 + y^2 = z^2\n$$", StringComparison.Ordinal), "Editing one rich heading preserves the exact neighboring code, diagram and equation source");
+            var changed = vm.Content; await vm.Undo.ExecuteAsync(); await flush(); check(vm.Content == original, "Native Markdown block undo restores the exact original source");
+            await vm.Redo.ExecuteAsync(); await flush(); check(vm.Content == changed, "Native Markdown block redo restores the edit without regenerating opaque blocks");
+            check(await vm.SaveAsync(), "Formatted Markdown saves through the normal document lifecycle");
+            check(await File.ReadAllTextAsync(vm.Path) == changed, "The saved Markdown source includes the actual native block edit");
+            tabs.SelectedIndex = 0; await flush(); source = view.GetVisualDescendants().OfType<TextBox>().First(control => control.Name == "NawaSourceEditor");
+            source.SelectionStart = 2; source.SelectionEnd = 15;
+            var captured = view.CaptureSelection(); check(captured?["text"]?.GetValue<string>() == vm.Content[2..15], "Markdown selection chat captures the real source range");
+            tabs.SelectedIndex = 3; await flush();
+            var code = view.GetVisualDescendants().OfType<Border>().First(control => control.Name == "NawaMarkdownBlock" && control.Child is MarkdownPresenter markdown && markdown.Text?.StartsWith("```csharp", StringComparison.Ordinal) == true);
+            code.Focus(); window.KeyPress(Key.F2, RawInputModifiers.None, PhysicalKey.F2, null); window.KeyRelease(Key.F2, RawInputModifiers.None, PhysicalKey.F2, null); await flush();
+            var raw = view.GetVisualDescendants().OfType<TextBox>().Single(control => control.Name == "NawaMarkdownBlockSource");
+            check(raw.Text?.Contains("Console.WriteLine", StringComparison.Ordinal) == true, "F2 opens a native source editor for the selected complex Markdown block");
             await CheckMarkdownLinksAsync(vm, view, tabs, ribbon, window, output, check, flush);
 
             async Task ClickRibbon(string label)
@@ -125,8 +132,8 @@ public static class SourceEditorSmoke
         check(modes.SelectedIndex == 1, "The native Backlinks ribbon button selects incoming links");
         var incoming = links.GetVisualDescendants().OfType<Button>().Single(button => button.Content?.ToString() == "incoming-reference.md");
         incoming.BringIntoView(); await flush(); PointerClick(incoming);
-        for (var attempt = 0; attempt < 100 && !window.GetVisualDescendants().OfType<TextBox>().Any(box => box.Name == "NawaSourceEditor" && box.Text?.Contains("# Incoming reference", StringComparison.Ordinal) == true); attempt++) await flush();
-        check(window.GetVisualDescendants().OfType<TextBox>().Any(box => box.Name == "NawaSourceEditor" && box.Text?.Contains("# Incoming reference", StringComparison.Ordinal) == true), "A backlink opens its real referenced Markdown document");
+        for (var attempt = 0; attempt < 100 && !window.GetVisualDescendants().OfType<MarkdownPresenter>().Any(markdown => markdown.Text?.Contains("# Incoming reference", StringComparison.Ordinal) == true); attempt++) await flush();
+        check(window.GetVisualDescendants().OfType<MarkdownPresenter>().Any(markdown => markdown.Text?.Contains("# Incoming reference", StringComparison.Ordinal) == true), "A backlink opens its real referenced Markdown document");
         await vm.OpenRelatedDocumentAsync(vm.Path); await flush();
 
     }

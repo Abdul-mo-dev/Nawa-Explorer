@@ -20,7 +20,7 @@ This complete manual contains all 26 English topics from Nawa's in-app guide. St
 14. [Spreadsheets](#sheets)
 15. [Presentations](#slides)
 16. [PDF pages, forms, text, OCR and signatures](#pdf)
-17. [Markdown: source, native preview and PDF](#markdown)
+17. [Markdown: native block editing, source and PDF](#markdown)
 18. [HTML: source, confined preview and PDF](#html)
 19. [AI models](#ai-models)
 20. [Local models](#local-models)
@@ -130,13 +130,22 @@ Errors and completion notices appear above the active content. Read them before 
 Nawa keeps files, document tabs, conversations, and Settings in one main desktop window. The editors use native controls and managed document sessions. Folder and file conversations open in a resizable right sidebar; General Agent occupies the main content panel.
 
 
+
 <a id="tabs-and-windows-section-1"></a>
+
+### Ribbon and automatic saving
+
+File and Save/Undo/Redo/Print share the editor's tab row. Ctrl+F1 collapses commands, Ctrl+Alt+K switches full/compact density, and narrow tab/command rows scroll horizontally. The last density is remembered separately for each editor. Contextual tabs appear for the selected table, picture, shape or other supported object.
+
+File → Auto save uses the ordinary guarded Save path after the configured idle interval. It saves existing editable files; it does not choose a destination for new/imported documents or apply separately reviewable staged content. A failed save preserves your work and pauses further automatic attempts until you toggle the setting again. Recovery copies remain separate from saving the original.
+
+<a id="tabs-and-windows-section-2"></a>
 
 ### Folder tabs
 
 Folder tabs are separate from editable document sessions. **New tab** or Ctrl+T opens another location tab. Each keeps its folder, Back/Forward history, search, sort order, view, and details-pane state. Use Ctrl+Tab or Ctrl+Shift+Tab to move through folder/document tabs, and Ctrl+W to close the active tab. Closing the final tab follows the window's unsaved-work checks. Folder history is navigation history; it is separate from the saved conversations in History.
 
-<a id="tabs-and-windows-section-2"></a>
+<a id="tabs-and-windows-section-3"></a>
 
 ### Open and switch documents
 
@@ -144,7 +153,7 @@ Use **Open file**, Ctrl+O, or click a file once in Files. Use Ctrl or Shift when
 
 Moving to Agent, History, Knowledge, or the guide does not discard document changes. Each tab retains its in-memory content. The dot beside its title means the file has changed or contains an unapplied local edit.
 
-<a id="tabs-and-windows-section-3"></a>
+<a id="tabs-and-windows-section-4"></a>
 
 ### Apply and save
 
@@ -154,7 +163,7 @@ Use **Save As** to choose another destination. If that destination already exist
 
 Applying a local editor draft includes the document revision from which it was prepared. If an agent changed the document while you were editing an older draft, the conflicting apply is rejected. Keep your draft, compare the latest content, and deliberately reconcile it.
 
-<a id="tabs-and-windows-section-4"></a>
+<a id="tabs-and-windows-section-5"></a>
 
 ### Close a document
 
@@ -162,13 +171,13 @@ Use its tab close button. A changed document offers **Save**, **Discard changes*
 
 Closing the main window checks document drafts and Settings drafts. If an agent is running, it asks whether to stop those tasks. Completed actions remain even when later work is canceled.
 
-<a id="tabs-and-windows-section-5"></a>
+<a id="tabs-and-windows-section-6"></a>
 
 ### Settings panel
 
 Open the gear or press Ctrl+, to show Settings in the main content panel. A contextual settings action selects the relevant section. Each section retains its draft while you move between sections or return to your work. Use Save to apply a section or Discard to reload its saved values. The close button returns to the previous page. Closing the application still checks all unsaved Settings drafts and offers Save, Discard, or Cancel.
 
-<a id="tabs-and-windows-section-6"></a>
+<a id="tabs-and-windows-section-7"></a>
 
 ### Recovery after an interrupted session
 
@@ -178,7 +187,7 @@ On startup, review any available copies. You can also open **See more → Recove
 
 The list reports whether the source is unchanged, changed, missing, or unreadable. Changed/missing/imported originals require Save as on restoration. Restoring never immediately replaces a source file. Normal saves and explicitly reviewed closes clear the corresponding recovery copy. The store holds up to 100 documents and 512 MiB; a failed checkpoint is reported visibly.
 
-<a id="tabs-and-windows-section-7"></a>
+<a id="tabs-and-windows-section-8"></a>
 
 ### Presentation window and printing
 
@@ -491,7 +500,16 @@ Document drafts use separate recovery checkpoints. On the next startup, explicit
 
 Single-click a supported file to open its editor and File chat in the right sidebar. **File chat** in the editor returns to the same conversation. Resize the sidebar with its divider or hide/show it without losing the draft. Each file keeps its own text, model, sources and history, while General Agent stays in the main content panel. Select a Chat model and enable Tool calls for edits.
 
+
 <a id="ai-panel-section-1"></a>
+
+### Selection chat and ribbon AI
+
+Nawa AI, Summarize and Polish prepare a request in the sidebar; review and send it with the chosen model. Focused chat uses the current selection and its unsaved draft: Word text or active header/footer story, spreadsheet cells or the selected chart/slicer/picture, slide objects or an active table cell, the active rich Markdown block or source range, an HTML element, or PDF text objects/regions.
+
+The visible scope label describes what was captured. A rich Markdown block or a slide object includes that whole scope, not an invented character range. Selection-only requests exclude other document content, prior full-file history and ambient tools. Use full File chat for tasks requiring broader document tools; opening it from a selection-only session creates a separate whole-file conversation and keeps the earlier draft.
+
+<a id="ai-panel-section-2"></a>
 
 ### What the model sees
 
@@ -501,7 +519,7 @@ If a saved file conversation is reopened, Nawa first matches an open session by 
 
 The composer offers the same **Task options** as other chats: selected skills, project instructions, reasoning and file-access policy. Additional attachments are separate message sources. Vision inputs require a compatible model. OCR or extracted text does not preserve every visual detail.
 
-<a id="ai-panel-section-2"></a>
+<a id="ai-panel-section-3"></a>
 
 ### Request and inspect changes
 
@@ -513,7 +531,7 @@ The native UI and operation catalog cover Word content and formatting; spreadshe
 
 Inspect the result in its document tab, use Undo/Redo where supported, and choose Save or Save As. Imported formats and a recovered source that changed outside Nawa require Save As. Export writes a separate file. Native Word, spreadsheet and slide PDF export also works for the agent and [CLI](#cli); an output card records the destination, not a guarantee of visual correctness.
 
-<a id="ai-panel-section-3"></a>
+<a id="ai-panel-section-4"></a>
 
 ### Unsaved drafts and recovery
 
@@ -523,7 +541,7 @@ After an interrupted session, **Recover documents** lists available drafts with 
 
 Successful saves and reviewed normal closes clean up their checkpoints. A source file is never deleted by discarding a recovery entry. Checkpoints are bounded: 64 MiB per document, 2 MiB of editor state, 100 entries and 512 MiB total. Errors or quota limits appear as recovery status; do not assume an edit made after the last successful checkpoint is recoverable.
 
-<a id="ai-panel-section-4"></a>
+<a id="ai-panel-section-5"></a>
 
 ### Transcript and stopping
 
@@ -739,9 +757,9 @@ Under **Combine datasets**, select compatible reviewed datasets for a union, or 
 
 ## Word documents
 
-Nawa opens Word documents in a native, paginated editor. Type directly on the page and use the **Home**, **Insert**, **Draw**, **Design**, **Layout**, **References**, **Mailings**, **Review**, **View** and contextual **Table** tabs. The Office-style ribbon has one row of tabs and compact labeled command groups. At narrow widths, a group opens from its labeled dropdown; tab headers scroll instead of wrapping. Use the ribbon arrow or **Ctrl+F1** to collapse or expand the command band. All edits stay in the document session until saved.
+Nawa opens Word documents in a native, paginated editor. Type directly on the page and use **Home**, **Insert**, **Draw**, **Design**, **Layout**, **References**, **Mailings**, **Review** and **View**. Selecting a table, picture, shape or header/footer exposes the matching contextual tabs. The ribbon uses a single 32-pixel tab row above an 80-pixel command band; compact mode reduces the band to 38 pixels. These are logical pixels and follow display scaling. Commands and tab headers scroll horizontally at narrow widths. Use **Ctrl+Alt+K** to switch compact mode and the arrow or **Ctrl+F1** to collapse the command band. Clicking a tab while collapsed opens the full ribbon; clicking the selected tab collapses it again. The density choice is remembered for this editor. All edits stay in the document session until saved.
 
-The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print** around the document title. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Convert and File chat also have direct controls when space permits; Print and Convert remain available in File at narrow widths.
+**Save**, **Undo**, **Redo** and **Print** share the tab row. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Print and Convert remain available in File at narrow widths. The Home AI commands open the document's sidebar conversation and can capture the current selection.
 
 <a id="docs-section-1"></a>
 
@@ -753,17 +771,29 @@ Open DOCX, DOCM, DOTX, or DOTM from Files or Ctrl+O. Create a document through *
 
 ### Write and format
 
-Place the caret on the page and type. Select text before applying font family, size, bold, italic, underline, strikethrough, subscript or superscript. **Text color** and **Highlight** open swatch palettes with a custom hex-color field. The style gallery previews Normal and headings; **More styles** includes Title, Heading 1–6, Quote and available document styles; a missing built-in style is created when applied. Home also provides bullets, numbering, indentation, alignment and paragraph spacing. Use Cut, Copy and Paste, or your platform's clipboard shortcuts. Text pasted from another application is accepted as plain text; copying within the editor can retain its local rich selection.
+Place the caret on the page and type. Select text before applying font family, size, bold, italic, underline, strikethrough, subscript or superscript. Choose an installed font from the editable font box or type its name and press Enter. Sizes are shown in points. Enter applies a typed font or size; Escape cancels the uncommitted entry. The controls follow the active text selection, including a header, footer or shape text editor, and show mixed formatting when the selection contains several values.
 
-**Review → History → Undo typing / Redo typing** undo local editor changes. The document-level Undo and Redo controls operate on applied session revisions. Saving or starting File chat first captures the current editor content; you do not need to retype a draft into another panel.
+**Text color** and **Highlight** provide theme shades, standard colors and a custom hex-color field. Use Automatic or No Color to remove the corresponding direct color. The style gallery previews the document's real paragraph styles; **More styles** includes Title, Heading 1–6 and Quote, creating a missing built-in definition when it is applied. Bullets, numbering and multilevel list galleries apply actual list definitions, with custom symbols, number formats and starting values. Home also provides indentation, alignment and paragraph spacing. **Format Painter** copies the selected character and paragraph formatting: select the destination to apply once, double-click the command to keep applying it, or press Escape to stop.
+
+Cut and Copy put plain text, formatted HTML and Nawa's rich document fragment on the system clipboard. Paste accepts rich HTML text and tables from other applications, Nawa fragments, plain text and clipboard images. Open the Paste arrow for **Keep source formatting**, **Merge formatting**, **Keep text only**, **Picture** or **Paste Special**. Embedded HTML pictures are accepted; linked external images and active HTML content are not fetched or run. Clipboard HTML/text are bounded to eight million characters, Nawa fragments to 16 MB and images to 40 million pixels. A paste is one undoable edit.
+
+Quick-access Undo/Redo and **Ctrl+Z / Ctrl+Y** use the native editing history, including edits made inside a header, footer or shape. **Review → History → Undo typing / Redo typing** is also available. Saving or starting File chat captures the current editor content, including an open rich editing area.
 
 <a id="docs-section-3"></a>
 
 ### Insert content
 
-In **Insert**, choose Table and select a size from the grid palette or enter its row and column count, or choose Picture and select a local image. Images are bounded to 16 MB and 40 million pixels. GIF, WebP, TIFF, and other accepted raster images are normalized when necessary for Word compatibility. Link accepts HTTP, HTTPS, or email addresses. Page break, Page number, Header, and Footer are in the same tab; Header and Footer open a text field and an Apply action.
+In **Insert**, choose Table and select a size from the grid palette or enter its row and column count, or choose Picture and select a local image. Images are bounded to 16 MB and 40 million pixels. GIF, WebP, TIFF, and other accepted raster images are normalized when necessary for Word compatibility. Link accepts HTTP, HTTPS, or email addresses. Page break, Page number, Header, Footer, Shapes and Text Box are available from Insert.
 
-Select a table cell before using **Table** to insert or delete rows and columns, merge or split cells, fit the contents, or repeat header rows. A command that needs a selection reports that requirement instead of modifying an unrelated object.
+Inserting a table places the caret in its first cell and opens **Table Design**. This tab supplies real style previews, shading, borders and options for header/total rows, first/last columns and banding. **Table Layout** inserts or deletes rows and columns, merges or splits cells, fits/distributes their sizes, changes cell alignment and repeats header rows. Both tabs are available while a table cell is selected; leaving the table restores the preceding regular tab. A command that needs a selection reports that requirement instead of modifying an unrelated object.
+
+<a id="docs-section-4"></a>
+
+#### Headers, footers and shape text
+
+Choose **Header → Edit Header** or **Footer → Edit Footer**, or double-click the page's header/footer margin. A rich editor opens in that page area. Select text there and use the same Home font, paragraph, list, style and clipboard commands used in the body. The **Header & Footer** tab inserts page/count/date fields or pictures, switches sections and manages Link to Previous, different first-page/odd/even variants and the distance from the page edge. **Close Header and Footer** returns to the body. Changes share the document's Undo history and are included in Save while the area remains open.
+
+Selecting a picture opens **Picture Format**; selecting a shape opens **Shape Format**. These tabs target the selected object for dimensions, rotation, wrapping and stacking. Picture properties include numeric cropping and aspect ratio; shape controls include fill, outline and **Edit Text**. Shape text uses a rich editor with the same selection and formatting commands. Selection chat identifies the active body, header, footer or shape text range.
 
 **Design → Themes** applies an Office, Facet, Ion or Retrospect palette and font pair. Choose Colors only to keep the font choices, or edit the heading, body and East Asian families and choose Apply font pair. Directly formatted text can override the theme. Design also contains page color, Watermark and Page borders. Watermark inserts a behind-text header shape across the document; choose a preset or enter text, size, color and diagonal orientation. Remove Nawa watermark keeps other header content. Page borders apply to all sections and can be removed with the same menu.
 
@@ -773,17 +803,17 @@ In **Sources / citation**, add a source tag, type, author, title, year, publishe
 
 **View** provides formatting marks, zoom/page-fit controls and PDF, Markdown or HTML export. Markdown/HTML export retains supported main-body text and tables and reports the richer structures it cannot reproduce; use PDF when the page appearance is the intended result.
 
-<a id="docs-section-4"></a>
+<a id="docs-section-5"></a>
 
 ### Page layout and output
 
-**Layout** contains dropdowns for portrait/landscape, A4/Letter paper, normal/narrow margins and one/two columns. Zoom and page-fit controls are in **View**. Export PDF writes a separate paginated PDF using the native document renderer. **Print** or Ctrl+P prepares the current document snapshot, then opens the platform print workflow. On Windows this uses the native print dialog; Linux/macOS use the available CUPS printers. Canceling a print dialog submits no job.
+**Layout** provides portrait/landscape, 13 paper presets plus custom sizes, six margin presets plus custom/mirrored margins, and one/two/three columns with custom count, gap and separator. Layout choices target the current section; the custom paper-size dialog can also apply its size to every section. Breaks include page, column and next/continuous/odd/even section breaks. Zoom and page-fit controls are in **View**. Export PDF writes a separate paginated PDF using the native document renderer. **Print** or Ctrl+P prepares the current document snapshot, then opens the platform print workflow. On Windows this uses the native print dialog; Linux/macOS use the available CUPS printers. Canceling a print dialog submits no job.
 
 The installed fonts affect wrapping and page breaks. Missing fonts use available fallbacks. Check a PDF before sharing when the source contains complex layouts, floating objects, embedded Office content, or specialized typography; this editor is not a guarantee of identical Microsoft Word layout.
 
 Arabic and mixed-direction paragraphs use native bidirectional layout. Pointer selection, visual arrow-key movement, selection collapse, editing and Undo share the same caret positions used by the renderer. These behaviors and multilingual PDF text are covered by regression tests. Complex typography and pagination still depend on the source document and available fonts.
 
-<a id="docs-section-5"></a>
+<a id="docs-section-6"></a>
 
 ### Pictures, equations, and content controls
 
@@ -791,9 +821,9 @@ Arabic and mixed-direction paragraphs use native bidirectional layout. Pointer s
 
 **Insert → Equation** inserts a new equation or edits a chosen existing equation. The native palette builds fractions, roots, scripts, operators, brackets and structured expressions with a live preview. Apply stores real Word math; it does not paste a screenshot of the formula.
 
-**Insert → Content controls** provides supported text, checkbox, date and list controls with their labels/tags and values. Select the target control before changing its properties. Locked or unsupported controls report their restrictions. **Table → Shading and borders** applies a fill and border color/width to selected cells, with separate Clear shading and Remove borders choices. **View → Formatting marks** toggles invisible paragraph/spacing marks in the editor without printing them.
+**Insert → Content controls** provides supported text, checkbox, date and list controls with their labels/tags and values. Select the target control before changing its properties. Locked or unsupported controls report their restrictions. **Table Design → Shading and borders** applies a fill and border color/width to selected cells, with separate Clear shading and Remove borders choices. **View → Formatting marks** toggles invisible paragraph/spacing marks in the editor without printing them.
 
-<a id="docs-section-6"></a>
+<a id="docs-section-7"></a>
 
 ### Mail merge
 
@@ -803,7 +833,7 @@ Choose a column and **Insert merge field** at the caret, then **Preview records*
 
 Lists are bounded to 16 MB and 10,000 records. Ordinary MERGEFIELD fields and supported formatting are available. Advanced conditional/NEXT rules are reported as unsupported. Recipient import, preview and export also have reviewed native agent/CLI/MCP operations.
 
-<a id="docs-section-7"></a>
+<a id="docs-section-8"></a>
 
 ### Find, replace, and review
 
@@ -811,7 +841,7 @@ In **Home → Editing** or **Review → Editing**, open **Find** or **Replace**,
 
 **Review → Comments** lists comments and replies. Select text to add a comment, choose a thread to reply, edit its text, resolve/reopen it or delete it. The operations participate in native Undo and survive save/reopen. Existing tables of contents, figures, field instructions, structured controls and tracked paragraphs are retained by the supported Word bridge; accepting/rejecting changes updates the current model.
 
-<a id="docs-section-8"></a>
+<a id="docs-section-9"></a>
 
 ### Ask about a selection
 
@@ -819,7 +849,7 @@ Select text and choose **File → Ask about selection**. Expand the captured-sel
 
 For Word, **Replace selection with this response** applies the chosen answer to the captured range through the native editor and its Undo history. If you edit the document or the session revision changes, capture the selection again before sending or replacing. This prevents a response from silently replacing a different passage. Ordinary File chat remains available for reviewed whole-document work.
 
-<a id="docs-section-9"></a>
+<a id="docs-section-10"></a>
 
 ### Save, recovery, and File chat
 
@@ -829,7 +859,7 @@ Recovery snapshots retain unsaved native editor content. After an interrupted se
 
 **File chat** captures the current in-memory version for the agent. Review proposed document operations, inspect the result in the editor, and save when satisfied. See [Files](#file-ops), [Tabs and windows](#tabs-and-windows), and [Fonts](#fonts).
 
-<a id="docs-section-10"></a>
+<a id="docs-section-11"></a>
 
 ### Import Hangul documents
 
@@ -843,7 +873,7 @@ Hancom acknowledgement:
 
 > 본 제품은 한글과컴퓨터의 글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.
 
-<a id="docs-section-11"></a>
+<a id="docs-section-12"></a>
 
 ### Zotero citations
 
@@ -853,7 +883,7 @@ Place the caret where the citation belongs or inside an existing citation to edi
 
 Turn off Track changes before beginning; existing revisions are retained. This integration supports in-text citations and bibliographies, including Zotero's rich RTF results. Note-based styles, Zotero note HTML insertion, placeholder conversion, document transfer, and nested or cross-cell fields are refused explicitly. Unsafe field replacements that would discard embedded structures are also refused. Closing, navigating away, reloading, canceling, losing the connection or changing the document during the transaction prevents staged changes from being committed. The protocol and document round-trip are covered by controlled local-peer tests; interaction with your installed Zotero application still needs a desktop acceptance check.
 
-<a id="docs-section-12"></a>
+<a id="docs-section-13"></a>
 
 ### Draw with ink
 
@@ -867,9 +897,9 @@ Turn off Track changes before drawing. A page containing only a table needs a bo
 
 ## Spreadsheets
 
-Nawa's spreadsheet editor is a native C# grid with formula calculation, formatting, data tools, charts and pivot tables. Its Office-style ribbon groups commands under **Home**, **Insert**, **Page Layout**, **Formulas**, **Data** and **View**. Home contains clipboard, formatting and cell tools; View contains worksheet management, zoom and freezing. The formula bar and cell address stay above the grid; worksheet tabs stay below it. Compact labeled groups open as dropdowns when space is limited, and the single tab row scrolls horizontally. Use the ribbon arrow or **Ctrl+F1** to collapse or expand the command band. The active tab is retained while the grid updates.
+Nawa's spreadsheet editor is a native C# grid with formula calculation, formatting, data tools, charts and pivot tables. Its Office-style ribbon groups commands under **Home**, **Insert**, **Page Layout**, **Formulas**, **Data** and **View**. Home begins with Nawa AI and contains clipboard, formatting and cell tools; View contains worksheet management, zoom and freezing. The formula bar and cell address stay above the grid; worksheet tabs stay below it. The ribbon offers full, compact and collapsed layouts. Use the compact button or **Ctrl+Alt+K** to switch between full and compact commands, and the ribbon arrow or **Ctrl+F1** to collapse or expand them. Tabs and commands scroll horizontally when needed. The chosen density and active tab survive document refreshes.
 
-The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print** around the document title. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Convert and File chat also have direct controls when space permits; Print and Convert remain available in File at narrow widths.
+**Save**, **Undo**, **Redo** and **Print** sit beside **File** in the same row as the ribbon tabs. Open **File** for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. The document tools also open file chat in the main window's sidebar. Selecting a picture, chart, slicer or pivot output reveals its contextual ribbon commands.
 
 <a id="sheets-section-1"></a>
 
@@ -885,19 +915,23 @@ Changes stay in the open tab until **Save**. **Undo** and **Redo** apply to the 
 
 ### Navigate and edit
 
-Click a cell, use the arrow keys, or enter `B12` or `A1:C20` in the address box. Shift extends the selection. Scrollbars and the mouse wheel move through the sheet; Ctrl+wheel changes zoom. F2 or typing starts editing in the formula bar. Enter moves vertically and Tab horizontally; Shift reverses the direction. Escape restores the value from before the edit. **Apply** commits pending cell entries to the session, and Save applies them before writing the file.
+Click a cell, use the arrow keys, or enter `B12` or `A1:C20` in the address box. Shift extends the selection. Click or drag a row or column heading to select whole rows or columns; the top-left corner selects the sheet. **Ctrl+Space** selects the current column and **Shift+Space** selects the current row. Scrollbars and the mouse wheel move through the sheet; Ctrl+wheel changes zoom.
+
+Double-click, press **F2**, or start typing to edit directly inside the cell with a native text caret, selection and input-method support. The formula bar edits the same draft. **Enter** accepts it and moves vertically; **Tab** accepts it and moves horizontally; Shift reverses the direction. **Ctrl+Enter** accepts without moving, and **Alt+Enter** inserts a line break. **Escape** cancels the draft and restores the original entry. The formula bar's checkmark accepts the entry and its cancel button discards it. Undo/Redo while editing operates on the active text input; after committing, it operates on workbook changes. Save applies pending entries before writing the file.
 
 Start a formula with `=`, for example `=SUM(B2:B20)`. Ordinary numeric and Boolean entries retain their types. The grid displays calculated, formatted results; while you build a formula, its current draft is also visible in the target cell. The formula bar shows the underlying entry. Backspace/Delete while editing remove characters at the cursor, including Arabic text, rather than clearing the whole cell. The footer reports the selection’s count, sum and average where applicable.
 
-Ctrl+C copies selected displayed values as TSV; Ctrl+V imports tabular clipboard data. Clipboard import treats formula-looking strings as text. Use **Data → Clean and transform → Copy range → All cells** to copy formulas and styles with relative references adjusted, or choose Values only/Format only. Delete clears the selected contents. Merged ranges are edited at their upper-left cell.
+**Ctrl+C / Ctrl+V** copy and paste ranges. Nawa-to-Nawa copies retain values, formulas, cell styles and complete merges, adjusting relative formula references at the destination. The clipboard also provides HTML and tab-separated text for other applications. Pasted HTML tables retain supported fonts, colors, borders, number formats and merged cells; plain tab-separated entries beginning with `=` are formulas. **Home → Paste special** offers values, formulas, formatting, transpose and skipping blank cells. **Ctrl+X** followed by an ordinary paste moves cells within the same open workbook as one undoable operation, including supported references. The source is cleared only after a successful move. Pasting a cut range into another workbook copies it and leaves the source intact. Unsupported metadata or ambiguous partial formula-reference moves are refused. Delete clears the selected contents. Merged ranges are edited at their upper-left cell.
+
+Drag the small square at a selected range's lower-right corner to fill down, up, left or right. Two numeric seeds define an arithmetic series; supported dates and numbered text continue their pattern, and formulas adjust relative references. Hold **Ctrl** while releasing the fill handle to repeat the seed cells. A complete fill is one Undo step. Right-click a cell or heading for clipboard, formatting, insert/delete, hide/show and sizing commands. **Ctrl+F** opens the worksheet text search.
 
 <a id="sheets-section-3"></a>
 
 ### Format and arrange
 
-**Home** has Bold, Italic and common number formats. **Home → Format cells** adds font size/family, text and fill colors, alignment, wrapping, borders, merge/unmerge and conditional formatting. Number formats include decimal, currency, percentage, date and custom Excel format strings. Merge refuses to discard populated cells other than the upper-left cell.
+**Home** has Bold, Italic, editable font and size fields, color controls, cell-style galleries and common number formats. **Home → Format cells** adds text and fill colors, alignment, wrapping, borders, merge/unmerge and conditional formatting. Choose **Format painter**, then select a destination range to copy the source's cell formatting; Escape cancels the pending painter. Number formats include decimal, currency, percentage, date and custom Excel format strings. Merge refuses to discard populated cells other than the upper-left cell.
 
-**View → Manage sheets** adds, renames, reorders or deletes worksheets. The same sheet/cell tools are available through **Home → Insert / delete / resize**, including row/column operations at the selection. Row height is in points; column width uses spreadsheet character units. Set a size to zero to hide a row/column, or drag a header boundary to resize it. Restore a positive size to show it again. At least one visible worksheet must remain. Sheet names are unique, 1–31 characters and cannot contain `[]:*?/\`.
+**View → Manage sheets** adds, renames, reorders or deletes worksheets. The same sheet/cell tools are available through **Home → Insert / delete / resize**, including row/column operations at the selection. Row height is in points; column width uses spreadsheet character units. Set a size to zero to hide a row/column, or drag a header boundary to resize it. Double-click the boundary or choose **AutoFit** from the heading's context menu to fit the current formatted text. Restore a positive size to show it again. At least one visible worksheet must remain. Sheet names are unique, 1–31 characters and cannot contain `[]:*?/\`.
 
 Ordinary A1 references, defined names, chart references and supported local table references follow row/column insertion and sheet changes. Shared-formula followers expose their own relative formulas. Structural changes involving unsupported external or three-dimensional references are refused atomically. Fixed-array outputs must be changed as a whole; protected ranges and pivot outputs also reject unsafe writes. Defined names `R` and `C` are reserved, regardless of case.
 
@@ -913,7 +947,7 @@ Ordinary A1 references, defined names, chart references and supported local tabl
 
 **Goal Seek** changes one numeric input to make a formula reach a chosen result within input bounds. It commits only a converged solution. Failed convergence leaves the workbook unchanged, and Undo restores a successful input change.
 
-**Data validation** sets literal lists, integer/decimal bounds or text-length bounds. Invalid cell edits are rejected atomically, including a batch containing other valid edits. Native entry preserves unsupported imported rules and refuses changes when it cannot evaluate them safely. List entries cannot contain commas, quotation marks or newlines. Conditional-format preview supports constant numeric comparisons and text containment; other imported rule types are retained without full native preview.
+**Data validation** sets literal lists, integer/decimal bounds or text-length bounds. A cell with a supported literal-list rule shows a dropdown: click its arrow or press **Alt+Down**, then choose a value. Invalid cell edits are rejected atomically, including a batch containing other valid edits. Native entry preserves unsupported imported rules and refuses changes when it cannot evaluate them safely. List entries cannot contain commas, quotation marks or newlines. Conditional-format preview supports constant numeric comparisons and text containment; other imported rule types are retained without full native preview.
 
 **Recalculate workbook** evaluates supported formulas with the managed ClosedXML engine. It calculates ordinary and shared formulas, supported fixed-array expressions, cross-sheet names and local table structured references while retaining their original formula syntax in the saved file. Fixed arrays have a fixed output rectangle; this is not a claim of complete dynamic-spill or Excel function coverage. What-if data tables, external-data refresh and VBA are not calculated. Unsupported results and dependent calculations are explicitly unavailable rather than fabricated or silently taken from stale caches.
 
@@ -925,6 +959,8 @@ Select a cell, then use **Formulas → Trace precedents** to list its direct sou
 
 **Insert → Pictures → Picture in cell** inserts a PNG/JPEG/GIF into an empty cell using Excel’s native rich-value image metadata. It follows cell size, copies, and safe row/column changes. Typing a new value replaces that cell’s picture. **Picture over cells** creates a normal anchored drawing. In the same menu, choose a drawing’s **Position and crop** to change its cell anchor, pixel offsets, dimensions, rotation, and crop percentages. Cropping keeps the original embedded image bytes. These supported pictures appear in the grid and native PDF output. Linked images are retained but never downloaded. Unsupported formats/effects, grouped pictures and picture-note backgrounds may remain in the source without a complete native preview.
 
+Click a picture over cells to select it and open **Picture Format**. Drag it to move, drag its lower-right handle to resize, or use the arrow keys to nudge it; Shift uses larger keyboard steps and preserves proportions while resizing. Picture Format provides position/crop, quarter-turn rotations, reset crop and delete. Each committed move or resize can be undone. Grouped drawings retain their original metadata but cannot be individually rearranged when that would disturb the group.
+
 Pictures are limited to 16 MiB and 40 megapixels each; a preview loads at most 1,000 images and 64 megapixels in total. CSV/TSV cannot carry pictures.
 
 <a id="sheets-section-6"></a>
@@ -935,13 +971,15 @@ Use **Insert → Chart** to create column, bar, line, pie, doughnut, area, scatt
 
 Use **Insert → Pivot table** with a source range including headers. Enter row-field names, optional column-field names, a value-field name and aggregation, then choose an existing destination sheet and empty start cell. The engine creates standard pivot definitions/caches and a visible summary. After source changes, use **Refresh pivot**. Output cells cannot be overwritten directly, and refresh will not expand across unrelated user data. Delete the pivot to reuse its output area. Imported pivot layouts remain preserved; native refresh is available for pivots created by Nawa.
 
+Charts are visible at their cell anchors in the worksheet. Select a chart to open **Chart Format**; drag its title strip to move it, drag the lower-right handle to resize, or use arrow keys to nudge it. **Size & position** also accepts an anchor cell and dimensions. Moves and resizing update the saved drawing and each form a single Undo step. Selecting a cell in pivot output opens **PivotTable Analyze**, with supported refresh, slicer insertion, selection and removal commands. The object panel below the grid remains available for inspection.
+
 The UI exposes sum, count, average, minimum and maximum. Supported agent operations also expose multiple value fields and additional numeric aggregates. Chart sources support up to 20 series and 10,000 data rows; pivot output is bounded to 100,000 cells.
 
 <a id="sheets-section-7"></a>
 
 ### Slicer controls
 
-After creating a native pivot with a row or column field, use **Insert → Slicer**. Choose the pivot, filter field, caption, and the anchor used by its standard Excel control. Expand **Charts, pivots and slicers** to search its members, select one or more values, and **Apply selection**. Multiple slicers on different fields intersect. **Select all / clear filter** prepares all members; click Apply to clear that field’s filter.
+After creating a native pivot with a row or column field, use **Insert → Slicer**. Choose the pivot, filter field, caption, and the anchor used by its standard Excel control. The slicer appears on the worksheet: click a member to filter immediately, or hold **Ctrl** while clicking to change a multi-selection. At least one member remains selected. Drag its caption to move it or its lower-right handle to resize it. Selection opens the **Slicer** contextual commands for size/position, member selection, clearing the filter and deletion. Expand **Charts, pivots and slicers** to search members, select one or more values, and **Apply selection**. Multiple slicers on different fields intersect. In that panel, **Select all / clear filter** prepares all members; click Apply to clear the field's filter.
 
 Filtering recomputes the visible pivot summary while retaining its complete source cache and standard slicer bindings. **Refresh pivot** incorporates source changes and keeps the cache identity. A selection whose member disappeared is rejected for review instead of silently changing meaning. Deleting a native slicer clears its own filter; delete connected slicers before deleting their pivot or worksheet. Native editable slicers target one Nawa-created pivot’s row/column field. Imported table, OLAP, multi-pivot or other unsupported bindings retain their original state and display a restriction rather than pretending to filter them.
 
@@ -963,6 +1001,8 @@ The shared **Print** command prints a current PDF snapshot, including applied un
 
 **File chat** shares the current applied document snapshot with the agent. The agent can inspect concrete capabilities, read cells and propose supported edits. Review changes and choose Save when you want them written to disk. A chat response by itself is not proof that a workbook changed.
 
+The Nawa AI selection actions open a sidebar conversation for the actual selection. A cell selection supplies its worksheet, range, visible text and document revision, including the current captured entry. Selecting a floating chart, slicer or image supplies that object's identity, anchor and readable description instead of the previously selected cells. Selection chat excludes the rest of the workbook and prior conversation content. Choose at most 10,000 cells and 64,000 text characters; larger selections are rejected so you can choose a smaller scope or use file chat. An image description or object identifier alone does not give the model the image's pixels.
+
 The editor and guide support English, Japanese and Arabic; change the language in Settings. Cell coordinates retain their standard left-to-right order while text uses the appropriate script direction. Formula names and A1 references follow Excel syntax.
 
 Calculation is bounded to one million stored cells, cell-edit batches to 10,000 cells and most range operations to 100,000 cells. Delimited input is limited to 16 MiB; binary/OpenDocument sources to 64 MiB with additional expansion and used-range limits. Protected or signed packages can limit editing. Open the **Format support** information button for the current file's warnings. See [Tabs and windows](#tabs-and-windows) and [Data analytics](#knowledge-analytics).
@@ -971,9 +1011,11 @@ Calculation is bounded to one million stored cells, cell-edit batches to 10,000 
 
 ## Presentations
 
-The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. Its Office-style ribbon groups actions under **Home**, **Insert**, **Draw**, **Design**, **Transitions**, **Animations**, **Slide Show**, **Review** and **View**. Home manages slides and selected objects; Insert includes the DrawingML shape gallery, tables, pictures, charts and media. Review opens presentation-wide replacement and speaker notes. View exports a current PDF or the selected slide as PNG, checking document/draft freshness before writing. The compact command groups open as labeled dropdowns when space is limited; tab headers stay on one scrolling row. Collapse or expand the command band with the arrow or **Ctrl+F1**.
+The native slide editor has rendered slide thumbnails, a visual canvas with in-place text editing, an optional **Format object** pane, and expandable **Speaker notes**. Its Office-style ribbon groups actions under **Home**, **Insert**, **Draw**, **Design**, **Transitions**, **Animations**, **Slide Show**, **Review** and **View**. Selecting an object also exposes **Shape Format**, **Picture Format**, **Table Design**, or **Chart Design** as appropriate. Home manages text, slides and selected objects; Insert includes the DrawingML shape gallery, tables, pictures, charts and media. Review opens presentation-wide replacement and speaker notes. View exports a current PDF or the selected slide as PNG, checking document/draft freshness before writing.
 
-The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print** around the document title. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Convert and File chat also have direct controls when space permits; Print and Convert remain available in File at narrow widths.
+The ribbon has full, compact and collapsed modes. Use the compact button or **Ctrl+Alt+K** to switch command density, and the arrow or **Ctrl+F1** to collapse or expand the command band. The chosen density is remembered. Commands remain in the ribbon, with scrolling when needed; tab headers stay on one scrolling row.
+
+The quick-access controls share the tab row and provide **Save**, **Undo** and **Redo**. Undo and Redo first act on the active text editor's native history; applied object and slide changes use document history. Open **File** at the start of the ribbon for **Save as**, opening/creating documents, print, conversion/export, format support and closing the tab. Conversion, file chat and other document actions remain available from the same ribbon chrome and File menu.
 
 <a id="slides-section-1"></a>
 
@@ -981,7 +1023,9 @@ The compact quick-access bar provides **Save**, **Undo**, **Redo** and **Print**
 
 Open PPTX, PPTM, PPSX, PPSM, POTX, or POTM. ODP and OTP use the native OpenDocument adapter. Legacy PPT, PPS, and POT use Nawa’s native C# MS-PPT/OfficeArt importer; no Office, LibreOffice, Node, or external conversion process is required. Imports open as editable copies that require Save as to PPTX; the original is retained.
 
-Select a slide in the list. Add slide creates a slide; Duplicate copies the selected slide, its notes, and its editable chart data. Delete removes it from the session. **Slide** also moves the slide, changes its background, applies an existing master layout, and configures transitions. **Use the layout’s placeholder positions** resets inherited placeholder placement when applying a layout. Master decorations, layout styles and group transformations are resolved for preview. **Design → Themes** applies real theme colors and font defaults; direct object formatting can override them. **Edit slide master** changes the linked master's background and title/body/other text defaults, inserts shared text, and edits or removes supported top-level text/shape/picture objects. These edits affect every slide using the same master or layout. Use master background on this slide removes its individual background override. Coordinates are inches; nested group members, live-field text and creating arbitrary new masters/layouts remain outside this editor. Undo reverses applied changes before saving.
+Select a slide thumbnail to open it. Use Ctrl/Shift selection to choose several slides, drag the selection to reorder it, or use **Alt+Up/Down**. The thumbnail context menu also provides move, duplicate, delete and presentation actions. **Ctrl+D** duplicates the selected slides with their notes and editable chart data; **Delete** removes the selection while retaining at least one slide. Each batch action is one document edit that can be undone.
+
+**Design → Background / size / order** changes the slide background and dimensions. **Use the layout’s placeholder positions** resets inherited placeholder placement when applying an existing layout. Master decorations, layout styles and group transformations are resolved for preview. **Design → Themes** applies real theme colors and font defaults; direct object formatting can override them. **Edit slide master** changes the linked master's background and title/body/other text defaults, inserts shared text, and edits or removes supported top-level text/shape/picture objects. These edits affect every slide using the same master or layout. Use master background on this slide removes its individual background override. Coordinates are inches. The master editor does not individually edit nested group members or live fields, or create arbitrary new masters/layouts.
 
 <a id="slides-section-2"></a>
 
@@ -989,15 +1033,33 @@ Select a slide in the list. Add slide creates a slide; Duplicate copies the sele
 
 **Draw** provides Pen, Highlighter, Stroke eraser and Select. Choose a color and width, then drag on the slide. A completed gesture becomes an editable vector shape, and the translucent highlighter uses 35% opacity. The eraser removes the whole stroke you touch; Clear slide ink removes only ink. Select returns to ordinary move/resize controls. Each gesture supports document Undo/Redo and is included in saved PowerPoint, PNG and PDF output. A stroke supports up to 4,096 points and 0.25–36 point width; draw shorter strokes if the limit is reached. Pressure variation and handwriting recognition are not supported.
 
-Use **Text**, **Shapes**, **Picture**, **Table**, or **Chart** to insert an object. Shapes include rectangle, ellipse, triangle, arrow, and star. Select an object on the canvas; drag to move it, or drag its lower-right handle to resize. Double-click a text object to focus its text field in the inspector.
+Use **Text box**, **Shapes**, **Picture**, **Table**, or **Chart** to insert an object. Select it on the canvas, drag to move it, use any of its eight handles to resize, or use the upper rotation handle. Hold Shift to constrain movement, preserve resize proportions, or rotate in 15-degree steps. Moving objects snap to slide and object edges/centers; hold Alt to move without snapping. Arrow keys nudge by one canvas pixel, Shift+Arrow by ten, and Alt+Arrow rotates the selection.
 
-The inspector provides text, position and dimensions in inches, fill, text color, font size, and Apply actions. It also contains Bring to front, Send to back, Duplicate object, and Delete object. Imported master/layout objects and unsupported grouped content can appear on the canvas without being individually editable there; use the dedicated master editor for supported shared objects.
+Ctrl/Shift-click adds objects to a selection; Ctrl-click a selected object removes it. Drag a rectangle on empty canvas to select enclosed objects, or use **Ctrl+A**. The context menu and **Arrange** commands copy, cut, paste, duplicate, delete, change stacking order, align and distribute the selected objects. **Ctrl+C/X/V** copies and pastes real objects, including their embedded pictures, charts and media; **Ctrl+D** duplicates and **Delete** removes the selection. With a text caret active, clipboard commands act on the selected rich text instead. Pasting plain text on the canvas creates a new text box.
 
-For a table, paste tab-separated rows into the Table menu. Select the table and use row, column, and Cell text controls to update a cell. The canvas and PDF use the saved column widths, row heights, merged areas, right-to-left column order, cell margins, rich text, fills and borders. Built-in and embedded table styles resolve theme colors and first/last row, column and banding rules. New tables save a standard PowerPoint table style. Cell picture/pattern fills, 3D bevels and complete Office automatic row-height behavior are not reproduced.
+**Ctrl+G** creates a real PowerPoint group and **Ctrl+Shift+G** ungroups it. Move, resize and rotate the selection together, or use the contextual ribbon. Ungrouping preserves editable child identities and supported transforms. An operation that would introduce unsupported shear or unequal text stretching is rejected with an explanation, leaving the group intact. Group children are edited after ungrouping. Shared master/layout objects use the dedicated master editor.
+
+Open **View → Format pane** when you need numeric positions, dimensions, media or advanced object settings. The pane starts closed and moves below the canvas in a narrow workspace. Its object-text field is a summary; direct text editing takes place on the slide.
+
+<a id="slides-section-3"></a>
+
+#### Edit rich text on the slide
+
+Double-click a text object, or select it and press **F2** or Enter. A native rich-text editor opens inside the object with a caret, text selection and input-method support. Select characters and use Home font, size, bold, italic, underline, strikethrough and color controls to format that range. Alignment, lists and indentation act on the active paragraphs. Without a caret, text-format commands apply to the selected text object or selected table cell. Clicking ribbon controls preserves the text selection.
+
+**Escape** leaves the caret while retaining the draft and its visible formatting. **Ctrl+Enter** applies the draft; Apply or Save also writes it. Formatting is saved as actual DrawingML runs and paragraphs, preserving untouched properties, links, theme references and text-body metadata. Live fields are protected against ordinary text replacement or deletion. Their surrounding text remains editable. Native Undo/Redo works while editing; after applying, document Undo/Redo restores the serialized change.
+
+<a id="slides-section-4"></a>
+
+#### Edit table cells and layout
+
+Insert a table from tab-separated rows. Click a cell and double-click or press **F2** to edit its rich text in place. **Tab** commits the cell and opens the next editable cell; **Shift+Tab** moves backward. **Table Design** provides insertion/deletion of rows and columns, distribution of row heights and column widths, merge/split, cell shading and vertical alignment, header rows and banded rows. Structural table changes and cell edits support Undo and saving.
+
+The canvas and PDF use the saved column widths, row heights, merged areas, right-to-left column order, cell margins, rich text, fills and borders. Built-in and embedded table styles resolve theme colors and first/last row, column and banding rules. New tables save a standard PowerPoint table style. Cell picture/pattern fills, 3D bevels and complete Office automatic row-height behavior are not reproduced.
 
 Charts support column, bar, line, pie, doughnut, area, scatter, bubble, radar, stock, surface and combination authoring. The menu explains each data layout and loads the current chart’s data when editing. Supported imported chartEx funnel, waterfall, histogram/Pareto, box-and-whisker, treemap and sunburst data can also render. The shared vector renderer uses source date labels, theme colors, supported rotated axis labels and chart data tables. It retains the original chart parts and does not refresh external workbooks. Secondary pie splitting and full 3D projection have explicit limits.
 
-<a id="slides-section-3"></a>
+<a id="slides-section-5"></a>
 
 ### Notes and presentation mode
 
@@ -1005,7 +1067,7 @@ Expand **Speaker notes** and enter notes for the selected slide. They remain a d
 
 **Present** opens a full-screen native timed slideshow at the selected slide. Right/Down/Space/Page Down or a left click runs the next click-animation group, then advances the slide if click advance is enabled. Previous/Left/Up/Page Up returns to the previous slide. **Pause** or P pauses the timeline and currently playing media; Resume continues. Escape closes the show. Automatic slide advance and per-slide narration are honored when timings/narration are enabled in the presentation.
 
-<a id="slides-section-4"></a>
+<a id="slides-section-6"></a>
 
 ### Transitions and object animation
 
@@ -1013,7 +1075,7 @@ Under **Slide → Transition**, choose none, cut, fade, push, wipe, split, cover
 
 These are standard PowerPoint timing parts with real native playback. Imported effects that require unsupported expressions, triggers or filters remain in the file and produce a limitation notice; some visual filters use a stated fade fallback. This is not full parity with every PowerPoint animation preset.
 
-<a id="slides-section-5"></a>
+<a id="slides-section-7"></a>
 
 ### Embedded audio, video and narration
 
@@ -1021,13 +1083,13 @@ These are standard PowerPoint timing parts with real native playback. Imported e
 
 Use **Narration → Record narration** on Windows to open the recording window. Recording begins only when you press **Record**. Pause excludes that time from the WAV; Resume continues the same take. Stop lets you review it, choose New take or **Use recording**. Recording uses the default microphone and is bounded to about 17 minutes per slide. **Import WAV narration** works on every desktop platform. **Advance after narration** saves automatic slide advance using the WAV’s measured sample duration. Replacing/removing narration changes only that slide’s narration and its playback events; other audio and animations remain. Closing the recording window releases the microphone. PDF and PNG are static snapshots and do not include audio playback.
 
-<a id="slides-section-6"></a>
+<a id="slides-section-8"></a>
 
 ### Picture crop and 3D models
 
 Select a picture and use **Crop** to change edge percentages or reset cropping. The original image bytes remain embedded. **3D model** imports a bounded local `.glb`, renders its geometry with native C#, and stores a PowerPoint-compatible 3D object plus a raster fallback. The object inspector lets you rotate and zoom the view; this updates the fallback while retaining the original GLB. Static geometry, base-color textures, morph weights and skin bind poses are supported. Animation tracks, Draco compression and full PBR effects are not played. Required unsupported extensions are rejected explicitly. Models never fetch external buffers or textures.
 
-<a id="slides-section-7"></a>
+<a id="slides-section-9"></a>
 
 ### Export, print, and save
 
@@ -1037,9 +1099,9 @@ Save writes the presentation; Save as chooses another compatible file. Original 
 
 The renderer resolves theme colors/fonts, master/layout inheritance and nested group transforms, and uses native text shaping for mixed Latin, Japanese and Arabic. All 187 standard DrawingML preset paths and supported custom paths render as geometry. SmartArt uses its saved diagram drawing when present; without one, a clearly identified semantic node-text fallback is shown. The table limits listed above, advanced effects, vertical glyph orientation and font substitution can still differ from PowerPoint. Read the current rendering warnings and review exported output. Nawa does not execute presentation macros.
 
-Use **File chat** to inspect the current presentation or request reviewed slide operations. See [Files](#file-ops), [Tabs and windows](#tabs-and-windows), and [AI panel](#ai-panel).
+Use **File chat** to inspect the current presentation or request reviewed slide operations. Home AI actions and **Chat about selection** open the sidebar composer with the selected objects or the currently edited table cell, including unsaved text. A slide-text capture covers its text object; it does not claim to send only the highlighted character range. Selection chat validates the document revision and draft generation before sending. See [Files](#file-ops), [Tabs and windows](#tabs-and-windows), and [AI panel](#ai-panel).
 
-<a id="slides-section-8"></a>
+<a id="slides-section-10"></a>
 
 ### Import a legacy PowerPoint presentation
 
@@ -1053,7 +1115,18 @@ Encrypted, corrupt, excessively nested, or oversized inputs stop with an explici
 
 Open a PDF in **Files**. Nawa displays the actual page beside its operation inspector. The native ribbon contains **Home**, **Edit**, **Pages**, **Comment**, **Forms**, **Protect** and **OCR**. Choose a ribbon action to open the corresponding page, form, text, redaction, OCR or signature tools in the inspector. Home contains the page control, AI-region selection and Stop. Pages contains rotation, blank-page insertion and merge. Stop cancels an active operation.
 
+
 <a id="pdf-section-1"></a>
+
+### Text objects and page navigation
+
+The **View** ribbon controls zoom, Fit width and the page-thumbnail pane. Click a thumbnail to change the current page. File and quick actions share the tab row; Ctrl+F1 collapses the command band and Ctrl+Alt+K selects its compact density.
+
+With **Edit objects** active, double-click a text object or select it and press **F2/Enter** to edit it in place. Enter applies the edit; Escape cancels it. Save includes the current text draft. The operation changes the existing text object and retains its font, color and transform; it does not reflow a paragraph. Unsupported glyphs, multi-line replacements, unsafe font mappings or spacing that cannot be verified after reopening produce an explicit error and retain the draft. Use the separate Add text workflow with a suitable font when necessary.
+
+A PDF can store a visible line as many separate glyph objects. The selected object is the actual edit scope; this tool does not automatically reconstruct or merge a whole sentence.
+
+<a id="pdf-section-2"></a>
 
 ### Save and review changes
 
@@ -1061,7 +1134,7 @@ Edits change the open document in memory. **Save** writes them to the original f
 
 The **Format support** information button lists warnings and limits for the file. Signed PDFs, PDFs containing signature fields and encrypted PDFs are protected from editing. Password entry for encrypted PDFs is not provided. A page that cannot be rendered reports an error.
 
-<a id="pdf-section-2"></a>
+<a id="pdf-section-3"></a>
 
 ### Pages and annotations
 
@@ -1071,7 +1144,7 @@ The **Pages to export or remove** field accepts page numbers separated by commas
 
 Existing notes appear with **Remove annotation**. Enter a **New page note** and choose **Add note** to create a real PDF note. Notes and highlights remain annotations readable by compatible applications. They do not remove underlying content.
 
-<a id="pdf-section-3"></a>
+<a id="pdf-section-4"></a>
 
 ### Forms
 
@@ -1079,7 +1152,7 @@ Choose **Forms → Fill / create / flatten fields** to list AcroForm fields. Ent
 
 Expand **Add field to selected area** to create a text field or checkbox. Supply a unique name, type and area, then choose **Add field**. XFA forms are not edited by this engine.
 
-<a id="pdf-section-4"></a>
+<a id="pdf-section-5"></a>
 
 ### Text and areas
 
@@ -1087,7 +1160,7 @@ Choose **Edit → Find / replace / add text**. **Find text on this page** and **
 
 Fill **Add text in an area**, select its area and choose **Add text**. Drag a rectangle on the page, or enter X, Y, Width and Height in unrotated PDF points from the bottom-left corner. Page rotation and crop offsets are handled automatically. Area values are shared between tools. Choose a local TTF/OTF font for additions whose characters are unavailable in the default font, including Japanese or Arabic. The font must contain the required glyphs; inspect shaping, fit and alignment.
 
-<a id="pdf-section-5"></a>
+<a id="pdf-section-6"></a>
 
 ### Select, move and resize page objects
 
@@ -1097,7 +1170,7 @@ Right-click a selection to **Copy selected text**, **Bring to front**, **Send to
 
 Each completed move, resize, deletion or stacking operation participates in **Undo**. Stale selections are rejected if the document changes. Turn off **Edit objects** to return to area selection for the other tools.
 
-<a id="pdf-section-6"></a>
+<a id="pdf-section-7"></a>
 
 ### Redaction
 
@@ -1105,7 +1178,7 @@ Each completed move, resize, deletion or stacking operation participates in **Un
 
 Redaction rewrites the PDF and also removes hidden metadata, embedded attachments and active content. It can affect content overlapping the selection. Inspect affected pages, save a reviewed copy and reopen it before sharing. A note, highlight or white rectangle is not redaction. Undo can restore the prior state while it remains in session history.
 
-<a id="pdf-section-7"></a>
+<a id="pdf-section-8"></a>
 
 ### Windows OCR for scanned and mixed pages
 
@@ -1119,13 +1192,13 @@ Mixed pages retain their embedded text once. Nawa detects raster image regions, 
 
 Recognition accepts images up to 40 million pixels, 12,000 pixels per side and 64 MiB of encoded data. Large images are recognized in overlapping tiles where needed; review reading order across tile boundaries. Each recognition request has a 45-second deadline. Use smaller images or fewer pages when a budget is reached.
 
-<a id="pdf-section-8"></a>
+<a id="pdf-section-9"></a>
 
 ### Read text in a standalone image
 
 Open a supported raster image from **Files**. Use **Fit**, **100%**, the zoom slider or **Ctrl/Command + mouse wheel** to inspect it; the middle mouse button pans. Expand **Text recognition**, choose an installed language and run **Recognize text**. Review the result, then use **Copy text**. **Cancel** stops recognition. The image itself stays unchanged. The same Windows package, approval and language requirements apply. Extraction and file chat can also read image text when OCR is ready.
 
-<a id="pdf-section-9"></a>
+<a id="pdf-section-10"></a>
 
 ### Convert a PDF into an editable Office file
 
@@ -1135,7 +1208,7 @@ Word output reconstructs editable paragraphs, inferred tables and pictures. Work
 
 Conversion accepts up to 500 pages and applies image and output-size budgets. OCR is optional; without it, a scanned page's pictures can be retained while its image text remains uneditable. Conversion and document automation run through the native C# engines.
 
-<a id="pdf-section-10"></a>
+<a id="pdf-section-11"></a>
 
 ### Digital signing
 
@@ -1143,7 +1216,7 @@ In **Sign**, choose **Sign and export…**, select a PKCS#12 .pfx or .p12 certif
 
 This creates a cryptographic PDF signature. Certificate and password inputs stay local and are not included in agent operation arguments. Signature details report integrity where it can be checked. Nawa does not validate certificate trust, revocation or the signer's real-world identity; recipients should verify these in their trusted PDF application. A signed export reopens read-only in Nawa.
 
-<a id="pdf-section-11"></a>
+<a id="pdf-section-12"></a>
 
 ### File chat and limits
 
@@ -1157,50 +1230,42 @@ Files and results are limited to 64 MB; merge, page-count, image and OCR budgets
 
 <a id="markdown"></a>
 
-## Markdown: source, native preview and PDF
+## Markdown: native block editing, source and PDF
 
-Nawa edits the actual Markdown text and renders it with a native .NET preview. Headings, lists, tables, links, code highlighting, supported Mermaid diagrams, SVG images and mathematical notation are rendered without a browser page or JavaScript runtime.
+Markdown opens in **Formatted**, a native block editor with rendered headings, lists, tables, code, Mermaid and equations. Choose **Source**, **Preview**, **Split** or **Formatted** from the ribbon. Switching views preserves the source.
 
-Choose **Source**, **Preview**, **Split** or **Formatted** from **View → Document mode** in the ribbon. Home also provides Source, Preview and Split. These are mode buttons inside the compact ribbon; there is no second mode-tab row. Narrow groups open as dropdowns, and **Ctrl+F1** collapses or expands the command band. Save/Undo/Redo/Print stay in quick access; **File** contains Save as and the other document actions. Formatted mode retains its explicit Apply/Discard step.
+**File**, Save, Undo, Redo and Print share the ribbon tab row. **Ctrl+F1** collapses or expands commands; **Ctrl+Alt+K** switches full and compact density. Commands scroll horizontally when space is narrow. **File → Auto save** enables saving existing editable files after the configured idle interval; new files and separate staged drafts still need an explicit save or apply.
 
 <a id="markdown-section-1"></a>
 
-### Open, create and save
+### Edit a block directly
 
-Open a `.md` or `.markdown` file from **Files**, or create a Markdown file with **New document**. It opens in a document tab. **Save** writes the current source; **Save as** creates another Markdown file. Changing a filename extension is not a format conversion.
+Select a block and press **Enter**, or double-click it, to edit supported prose with the native rich editor. Home formatting applies to that active block. Changes immediately join the normal document draft: use Undo/Redo and Save without a separate formatting-activation or Apply step.
 
-The **Home**, **Insert** and **View** ribbon tabs group source formatting, find/replace, inserts and display/export controls. A formatting or insert action wraps the actual source selection and uses the source editor's Undo/Redo history. Insert includes tables, links, image references, code, Mermaid, equations and task lists. The separate Formatted view keeps its explicit Apply/Discard workflow.
+Press **F2** to edit a block's exact Markdown. Complex blocks, such as code, Mermaid, equations, front matter or syntax that cannot round-trip through rich formatting, use this source editor within the block. Other blocks remain rendered. **Escape** leaves editing; use Undo to reverse a change.
 
-Pending source edits stay in memory until saved. If another program changes the source file, Nawa stops the conflicting save and keeps your edits. Use Save as to preserve a separate copy or reopen the external version. Closing unsaved work offers Save, Discard and Cancel. See [Files and formats](#file-ops) and [Tabs and windows](#tabs-and-windows).
+Rich editing can normalize markup inside the edited block. The source before and after that block is preserved exactly, including neighboring diagrams and metadata. An advanced block no longer prevents ordinary paragraphs elsewhere in the document from being edited visually.
 
 <a id="markdown-section-2"></a>
 
-### The four editing views
+### Views and insertion
 
-| View | What it does |
+| View | Use |
 | --- | --- |
-| **Source** | Edit the exact Markdown, including code, metadata, formulas and diagram definitions. |
-| **Preview** | Read the current source draft with Nawa's native renderer. Saving is not required to preview changes. |
-| **Split** | Edit the source beside its live preview. Drag the divider to adjust the two panes. |
-| **Formatted** | Review and explicitly edit simple content. Advanced source constructs are protected from conversion. |
+| **Formatted** | Default native block editor; edit prose visually or a complex block as source. |
+| **Source** | Edit the complete exact Markdown text. |
+| **Preview** | Read the current in-memory source with the native renderer. |
+| **Split** | Edit source beside preview and resize the two panes. |
 
-Switching views never rewrites the source. **Source** and **Split** are the appropriate editing views for documents containing diagrams, mathematics, code blocks, images, reference definitions, front matter, comments or other advanced syntax.
+**Insert** provides real link, image and table choices, together with code, Mermaid, equations and task lists. Images may use a reference or an explicitly chosen local file; the local embed option is bounded to 1 MB. **Outline** jumps to a heading. Source formatting operates on the actual selected characters; formatted operations use the active block.
 
 <a id="markdown-section-3"></a>
 
-### Simple formatted editing
+### Open, save and chat
 
-The simple formatter supports ordinary text, headings, bold, italic, lists, quotations, links and basic tables. It is deliberately limited to content that can be represented by its conversion pipeline.
+Open `.md` or `.markdown` from **Files**, or use **New document**. Save writes current source; Save as creates a separate file. A changed file on disk stops a conflicting save while preserving your draft. Closing unsaved work offers Save, Discard and Cancel. See [Files and formats](#file-ops) and [Tabs and windows](#tabs-and-windows).
 
-1. Open **Formatted**. If the document contains unsupported constructs, the view explains the restriction and shows the unchanged source.
-2. For eligible content, choose **Enable simple formatting**. Use the native formatting buttons or type in the editor.
-3. The changes form a separate draft. The original source remains unchanged while you work.
-4. Expand **Review generated source** to inspect the markup that will be written.
-5. Choose **Apply formatted edits** to update the source, then Save. **Discard formatted edits** keeps the original source.
-
-Applying formatted edits can normalize whitespace, Markdown delimiters and simple markup. Source mode preserves exact markup. Save, export and file-chat snapshot operations require a formatted draft to be applied or discarded first.
-
-If the source changes while a formatted draft exists, Nawa retains the draft for review and prevents it from overwriting the newer source. Discard the old formatted draft before starting again from the current source.
+**Nawa AI**, **Summarize** and **Polish** prepare a request in the file-chat sidebar for review and sending. Focused chat receives the active formatted block or the selected source characters, including unsaved changes. It labels block scope explicitly; it does not claim that only a character subset of a rich block was captured. **File chat** opens whole-file context separately.
 
 <a id="markdown-section-4"></a>
 
@@ -1243,7 +1308,7 @@ Use the document **Print** command or **Ctrl+P** to send this rendering through 
 
 ### Convert Markdown to Word or HTML
 
-Choose **Convert → Word document (.docx)**, or use **View → DOCX**, then choose an output file. Nawa converts supported headings, inline formatting, lists, tables and links to editable Word content. The current in-memory source is captured, including ordinary unsaved edits; a pending formatted draft must first be applied or discarded. Conversion creates a separate file and does not save over the Markdown source.
+Choose **Convert → Word document (.docx)**, or use **View → DOCX**, then choose an output file. Nawa converts supported headings, inline formatting, lists, tables and links to editable Word content. The current in-memory source is captured, including current unsaved block or source edits. Conversion creates a separate file and does not save over the Markdown source.
 
 The Convert menu's **Include relative images inside this source folder** option is off by default. Enable it to include supported pictures from that folder or its subfolders. Embedded base64 bitmap pictures are supported. Remote resources are not downloaded by DOCX conversion. Browser layout and embedded raw HTML are not reproduced; Mermaid and mathematical source remain text. Choose PDF to preserve their supported rendered appearance. **Convert → HTML** produces static HTML with script execution blocked. Review conversion warnings and the output before sharing.
 
@@ -1251,7 +1316,7 @@ The Convert menu's **Include relative images inside this source folder** option 
 
 ### File chat and language
 
-**File chat** opens an agent conversation for the current file. Ordinary source edits are applied to the in-memory document before its snapshot is shared; a separate formatted draft must be applied or discarded first. Review proposed source changes before saving them to disk.
+**File chat** opens an agent conversation for the current file. Current source and block edits are included before its snapshot is shared. Review proposed source changes before saving them to disk.
 
 The interface and guide support English, Japanese and Arabic. Change the interface language in **Settings**. See [AI models](#ai-models) and [HTML](#html).
 
@@ -1271,7 +1336,7 @@ Scanning is bounded to 400 Markdown files, 10,000 directory entries, 16 MiB of t
 
 Nawa edits the actual source of `.html` and `.htm` files. Source editing is native C#. The optional live HTML preview uses the operating system web component, with document scripts and remote requests disabled by default.
 
-Choose **Source**, **Preview**, **Split** or **Formatted** from **View → Document mode** in the ribbon. Home also provides Source, Preview and Split. These are mode buttons inside the compact ribbon; there is no second mode-tab row. Narrow groups open as dropdowns, and **Ctrl+F1** collapses or expands the command band. Save/Undo/Redo/Print stay in quick access; **File** contains Save as and the other document actions. Formatted mode retains its explicit Apply/Discard step.
+Choose Source, Preview, Split or Formatted from the ribbon. Save/Undo/Redo/Print share its tab row. Ctrl+F1 collapses commands, Ctrl+Alt+K switches full/compact density, and narrow commands scroll horizontally. File includes Save as and Auto save. Simple whole-body Formatted mode keeps its explicit Apply/Discard step; the element inspector below edits complex pages without whole-body conversion.
 
 <a id="html-section-1"></a>
 
@@ -1324,6 +1389,16 @@ Save and Save as retain the source's paths. They do not copy assets, download de
 
 <a id="html-section-5"></a>
 
+### Select and edit an element
+
+Choose **Insert → Select element**, then click an element in Preview or choose it in the native inspector list. The inspector edits that element's inner HTML and inline CSS. **Apply content** and **Apply style** update the exact source span while retaining surrounding CSS, scripts, siblings and document structure. Undo/Redo works for these edits. Save writes the resulting source. Source changes invalidate stale selections.
+
+Only elements mapped to the original source can be applied; script-created preview DOM is not silently saved. Use Source for element attributes and empty elements. The inspector remains a source editor, not a full browser page-design application.
+
+**Ask Nawa about element** captures only the selected element, including unsaved changes. **AI theme** prepares a whole-page redesign request using Minimal, Editorial, Technology, Playful or Dark; review the request before sending it. **Present** opens a presentation window; F11 toggles full screen and Escape closes it. The same preview permissions apply.
+
+<a id="html-section-6"></a>
+
 ### Formatted editing without losing the original page
 
 **Formatted** supports an explicitly enabled simple-content editor for ordinary text, headings, bold, italic, lists, quotes, links and basic tables.
@@ -1341,7 +1416,7 @@ Applying normalizes the simple body markup. For a complete HTML document, Nawa r
 
 Save, export and file-chat snapshots require a formatted draft to be applied or discarded first. If the original source changes while that draft is open, it cannot overwrite the newer source.
 
-<a id="html-section-6"></a>
+<a id="html-section-7"></a>
 
 ### Export PDF and print
 
@@ -1355,7 +1430,7 @@ The preview has a 30-second readiness/print deadline and a 64 MB PDF bound. Some
 
 Use the document **Print** command or **Ctrl+P** for native printing of the same freshly rendered PDF workflow.
 
-<a id="html-section-7"></a>
+<a id="html-section-8"></a>
 
 ### Convert HTML to Word
 
@@ -1363,7 +1438,7 @@ Choose **Convert → Word document (.docx)**, or **View → DOCX**, to create an
 
 This conversion reads HTML source without running it. CSS page layout, scripted DOM changes, interactive controls and browser print styling are not equivalent Word features. Complex table row spans are flattened with a warning. Use the fresh-preview PDF workflow when the browser-rendered appearance matters, and retain the HTML original and its assets. A changed source revision or destination conflict blocks an outdated export.
 
-<a id="html-section-8"></a>
+<a id="html-section-9"></a>
 
 ### File chat, encoding and languages
 
