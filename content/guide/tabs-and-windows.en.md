@@ -1,6 +1,6 @@
 # Tabs, windows, and unsaved changes
 
-Nawa has one main desktop window and one reusable Settings window. Documents are tabs inside the main window. These are native controls and managed document sessions.
+Nawa keeps files, document tabs, conversations, and Settings in one main desktop window. The editors use native controls and managed document sessions. Folder and file conversations open in a resizable right sidebar; General Agent occupies the main content panel.
 
 
 ## Folder tabs
@@ -9,7 +9,7 @@ Folder tabs are separate from editable document sessions. **New tab** or Ctrl+T 
 
 ## Open and switch documents
 
-Use **Open file**, Ctrl+O, or double-click a file in Files. The document appears in the top tab row. Opening a file that is already open selects its existing session. Choose another tab to switch documents.
+Use **Open file**, Ctrl+O, or click a file once in Files. Use Ctrl or Shift when selecting files for an operation, and use the separate checkboxes to choose sources for the next folder-chat message. The document appears in the top tab row. Opening a file that is already open selects its existing session. Choose another tab to switch documents.
 
 Moving to Agent, History, Knowledge, or the guide does not discard document changes. Each tab retains its in-memory content. The dot beside its title means the file has changed or contains an unapplied local edit.
 
@@ -27,9 +27,9 @@ Use its tab close button. A changed document offers **Save**, **Discard changes*
 
 Closing the main window checks document drafts and Settings drafts. If an agent is running, it asks whether to stop those tasks. Completed actions remain even when later work is canceled.
 
-## Settings window
+## Settings panel
 
-Open the gear or press Ctrl+,. Reopening Settings focuses the same window. A contextual settings action selects the relevant section. Edit one section and use Save or Discard; changing sections or closing with an edited form asks how to proceed.
+Open the gear or press Ctrl+, to show Settings in the main content panel. A contextual settings action selects the relevant section. Each section retains its draft while you move between sections or return to your work. Use Save to apply a section or Discard to reload its saved values. The close button returns to the previous page. Closing the application still checks all unsaved Settings drafts and offers Save, Discard, or Cancel.
 
 ## Recovery after an interrupted session
 

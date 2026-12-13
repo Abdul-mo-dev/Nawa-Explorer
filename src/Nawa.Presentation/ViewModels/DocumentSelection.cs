@@ -12,7 +12,7 @@ public sealed partial class DocumentTabViewModel
     {
         var captured = CaptureSelectionAsync is null ? null : await CaptureSelectionAsync(CancellationToken.None);
         if (captured is null) throw new InvalidOperationException(Text.Language switch { "ja" => "Word のテキスト、または PDF の「AI 用の範囲を選択」で範囲を選択してください。", "ar" => "حدد نصًا في Word أو منطقة في PDF باستخدام تحديد منطقة للذكاء الاصطناعي.", _ => "Highlight Word text or select a PDF region with Select region for AI first." });
-        var chat = Shell.CreateChat("file", filePath: Path); chat.DocumentId = Id; chat.SetCapturedSelection(captured);
+        var chat = Shell.ShowFileChat(this, newConversation: true); chat.SetCapturedSelection(captured);
     }
 }
 

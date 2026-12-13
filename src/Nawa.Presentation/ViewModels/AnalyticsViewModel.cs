@@ -86,7 +86,7 @@ public sealed class AnalyticsViewModel : FeatureViewModel
         Refresh = Work(async ct => await LoadAsync(ct));
         ChooseImport = Work(async ct =>
         {
-            var paths = await Dialogs.OpenFilesAsync(new(Text["analyticsImport"], Filters: [new(Text["analyticsTables"], ["csv", "tsv", "xlsx"])]), cancellationToken: ct);
+            var paths = await Dialogs.OpenFilesAsync(new(Text["analyticsImport"], Filters: [new(Text["analyticsTables"], ["csv", "tsv", "xlsx", "xlsm", "json", "jsonl", "ndjson"])]), cancellationToken: ct);
             if (paths.Count == 0) return; ImportPath = paths[0]; Sheet = ""; HeaderRow = 1; FirstDataRow = 2; await PreviewAsync(ct);
         });
         PreviewImport = Work(PreviewAsync, () => ImportPath.Trim().Length > 0);

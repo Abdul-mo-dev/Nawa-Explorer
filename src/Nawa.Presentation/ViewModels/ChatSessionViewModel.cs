@@ -14,6 +14,7 @@ public sealed partial class ChatSessionViewModel : FeatureViewModel
     private string _conversationId = "", _title = "", _draft = "", _modelId = "", _mode = "agent", _workspaceId = "", _filePath = "", _documentId = "", _runId = "", _status = "", _error = "";
     private readonly HashSet<string> _completed = [];
     private string _pendingSaveRunId = "";
+    private long _attachmentVersion;
     public ChatSessionViewModel(ShellViewModel shell) : base(shell)
     {
         Send = Command(SendAsync, () => !IsRunning && !HasPendingSave && (!string.IsNullOrWhiteSpace(Draft) || Attachments.Count > 0) && ModelId.Length > 0);
@@ -23,16 +24,26 @@ public sealed partial class ChatSessionViewModel : FeatureViewModel
         CopyConversation = Command(() => Dialogs.CopyTextAsync(ExportText()));
         ExportConversation = Command(async () => { var path = await Dialogs.SaveFileAsync(new(Text["export"], "nawa-conversation.md")); if (path is not null) await File.WriteAllTextAsync(path, ExportText()); });
         RetryPersistence = Command(async () => { await CallAsync("chat.retrySave", new() { ["runId"] = PendingSaveRunId }); PendingSaveRunId = ""; Error = ""; await RefreshTranscriptAsync(); }, () => HasPendingSave && !IsRunning);
-        Attachments.CollectionChanged += (_, _) => Send.Refresh();
+        Attachments.CollectionChanged += (_, _) => { Interlocked.Increment(ref _attachmentVersion); Send.Refresh(); };
         InitializeTaskOptions();
         InitializeSelectionCommands();
+        InitializeDraft();
     }
     public string ConversationId { get => _conversationId; private set => Set(ref _conversationId, value); }
     public string Title { get => _title.Length == 0 ? Text["newChat"] : _title; private set => Set(ref _title, value); }
-    public string Draft { get => _draft; set { if (Set(ref _draft, value)) Send.Refresh(); } }
+    public string Draft { get => _draft; set { if (Set(ref _draft, value)) { Send.Refresh(); QueueDraftSave(); } } }
     public string ModelId { get => _modelId; set { if (Set(ref _modelId, value)) Send.Refresh(); } }
     public string Mode { get => _mode; set { if (Set(ref _mode, value is "workspace" or "file" ? value : "agent")) SetDefaultTaskMode(); } }
-    public string WorkspaceId { get => _workspaceId; set => Set(ref _workspaceId, value); }
+    public string WorkspaceId
+    {
+        get => _workspaceId;
+        set
+        {
+            if (!Set(ref _workspaceId, value) || _loadingDraft) return;
+            WorkingDirectory = Workspaces.FirstOrDefault(item => item.Id == value)?.Path ?? "";
+            Shell.WorkspaceChatContextChanged(this);
+        }
+    }
     public string FilePath { get => _filePath; set => Set(ref _filePath, value); }
     public string DocumentId { get => _documentId; set => Set(ref _documentId, value); }
     public string RunId { get => _runId; private set { if (Set(ref _runId, value)) { Raise(nameof(IsRunning)); Send.Refresh(); Stop.Refresh(); RetryPersistence.Refresh(); ReplaceSelection?.Refresh(); } } }
@@ -56,35 +67,54 @@ public sealed partial class ChatSessionViewModel : FeatureViewModel
     public AsyncCommand ExportConversation { get; }
     public AsyncCommand RetryPersistence { get; }
 
-    public async Task LoadAsync(string id)
+    public async Task LoadAsync(string id, bool preserveComposer = false)
     {
         var value = await CallAsync("conversations.get", new() { ["id"] = id }) ?? throw new KeyNotFoundException(Text["notFound"]);
-        ConversationId = id; Title = value.Text("title"); Mode = value.Text("mode"); WorkspaceId = value.Text("workspaceId");
-        FilePath = value["metadata"].Text("filePath", value.Text("filePath"));
+        ConversationId = id; Title = value.Text("title");
+        if (!preserveComposer)
+        {
+            Mode = value.Text("mode"); WorkspaceId = value.Text("workspaceId");
+            FilePath = value["metadata"].Text("filePath", value.Text("filePath"));
+            var lastRequest = value["messages"].Objects().LastOrDefault(message => message.Text("role") == "user")?["metadata"];
+            var directory = lastRequest.Text("workspacePath", lastRequest?["taskContext"].Text("cwd", value["metadata"].Text("workspacePath")) ?? "");
+            if (directory.Length > 0) WorkingDirectory = directory;
+            else if (Mode == "file" && FilePath.Length > 0) WorkingDirectory = System.IO.Path.GetDirectoryName(FilePath) ?? WorkingDirectory;
+            var savedModel = lastRequest.Text("modelId", value["metadata"].Text("modelId"));
+            ModelId = Models.Any(model => model.Id == savedModel) ? savedModel : Shell.PreferredChatModelId();
+        }
         var savedDocumentId = value["metadata"].Text("documentId");
         DocumentId = Shell.Documents.FirstOrDefault(item => item.Id == savedDocumentId || FilePath.Length > 0 && string.Equals(item.Path, FilePath, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))?.Id ?? "";
-        if (value["metadata"].Bool("selectionOnly"))
+        if (!preserveComposer && value["metadata"].Bool("selectionOnly"))
             SetCapturedSelection(new JsonObject { ["documentId"] = DocumentId, ["kind"] = "captured", ["revision"] = -1, ["draftGeneration"] = -1, ["text"] = "" });
-        ModelId = Shell.PreferredChatModelId();
         ReplaceMessages(value["messages"]);
         var statuses = (await CallAsync("chat.status", new() { ["conversationId"] = id })).Objects().ToArray();
         var active = statuses.LastOrDefault(item => item.Text("status") is "running" or "awaiting-approval");
         RunId = active.Text("runId");
         PendingSaveRunId = statuses.LastOrDefault(item => item.Text("status") == "save-failed").Text("runId");
         Approvals.ReplaceWith((await CallAsync("approvals.list")).Objects().Where(item => item.Text("conversationId") == id).Select(CreateApproval));
-        ApplyTaskOptions(value["metadata"]?["agentOptions"]);
+        if (!preserveComposer) ApplyTaskOptions(value["metadata"]?["agentOptions"]);
         await RefreshArtifactsAsync();
     }
     public async Task SendAsync()
     {
         if (IsRunning || HasPendingSave) return;
+        await EnsureRestoredHistoryAsync();
+        if (IsRunning || HasPendingSave) return;
         await FlushTaskOptionsAsync();
-        var message = Draft.Trim(); var attachments = Attachments.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        await FlushDraftAsync();
+        var acceptedDraft = Draft;
+        var message = Draft.Trim(); var attachments = Attachments.Distinct(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal).ToList();
+        var attachmentsVersion = _attachmentVersion;
         if (message.Length == 0 && attachments.Count == 0) return;
         if (message.Length == 0) message = Text["examineAttachments"];
         if (!Models.Any(model => model.Id == ModelId)) throw new InvalidOperationException(Text["noModel"]);
         var workspace = Workspaces.FirstOrDefault(item => item.Id == WorkspaceId);
-        if (Mode == "workspace" && workspace is null) throw new InvalidOperationException(Text["selectWorkspaceFirst"]);
+        if (Mode == "workspace")
+        {
+            var directory = WorkingDirectory.Length > 0 ? WorkingDirectory : workspace?.Path ?? "";
+            if (directory.Length == 0) throw new InvalidOperationException(Text["selectWorkspaceFirst"]);
+            if (!Directory.Exists(directory)) throw new DirectoryNotFoundException(Text["notFound"] + ": " + directory);
+        }
         if (Mode == "file" && !IsSelectionOnly)
         {
             var document = Shell.Documents.FirstOrDefault(item => item.Id == DocumentId || FilePath.Length > 0 && string.Equals(item.Path, FilePath, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal));
@@ -109,12 +139,16 @@ public sealed partial class ChatSessionViewModel : FeatureViewModel
             var result = await CallAsync("chat.send", new()
             {
                 ["conversationId"] = ConversationId, ["message"] = message, ["mode"] = Mode, ["modelId"] = ModelId,
-                ["workspaceId"] = workspace?.Id, ["workspacePath"] = workspace?.Path, ["filePath"] = FilePath, ["documentId"] = DocumentId,
+                ["workspaceId"] = workspace?.Id, ["workspacePath"] = WorkingDirectory.Length > 0 ? WorkingDirectory : workspace?.Path, ["filePath"] = FilePath, ["documentId"] = DocumentId,
                 ["attachments"] = new JsonArray(attachments.Select(path => (JsonNode)new JsonObject { ["path"] = path }).ToArray()),
                 ["options"] = TaskOptionsSnapshot(), ["selection"] = IsSelectionOnly ? CapturedSelection?.DeepClone() : null
             });
             var run = result.Text("runId"); RunId = _completed.Contains(run) ? "" : run;
-            Draft = ""; Attachments.Clear();
+            // Typing or changing sources during acceptance belongs to the following message.
+            if (Draft == acceptedDraft) Draft = "";
+            if (_attachmentVersion == attachmentsVersion) foreach (var path in attachments) Attachments.Remove(path);
+            QueueDraftSave();
+            try { await FlushDraftAsync(); } catch (Exception error) { DraftSaveError = error.Message; }
         }
         catch
         {

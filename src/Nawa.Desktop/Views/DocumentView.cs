@@ -76,7 +76,7 @@ public sealed partial class DocumentView : UserControl, IDisposable
         var print = new Button { Content = NativeUi.Icon("print", 16), Width = 32, Height = 32, Padding = new(6) };
         print.Classes.Add("quiet"); AutomationProperties.SetName(print, vm.Text["print"]); ToolTip.SetTip(print, vm.Text["print"] + " · Ctrl+P");
         print.Click += async (_, _) => await PrintAsync(); actions.Children.Add(print);
-        if (vm.Kind == "pdf") actions.Children.Add(PdfConversionMenu());
+        if (vm.Kind is "docs" or "sheets" or "slides" or "pdf" or "markdown" or "html") actions.Children.Add(ConversionMenu());
         toolbar.Children.Add(actions);
         var supportTitle = L("Format support", "対応する機能", "دعم التنسيق");
         var support = new Button { Content = NativeUi.Icon("info", 17), Width = 32, Height = 32, MinHeight = 32, Padding = new(6) };

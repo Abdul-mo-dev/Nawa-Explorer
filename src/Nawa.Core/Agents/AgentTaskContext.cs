@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
 using Nawa.Core.Models;
+using Nawa.Core.Security;
 
 namespace Nawa.Core.Agents;
 
@@ -46,7 +47,7 @@ internal sealed record AgentTaskContext(AgentTaskOptions Options, JsonObject Sna
     private static string Digest(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text))).ToLowerInvariant();
 
     public static async Task<AgentTaskContext> CaptureAsync(string runId, string? workspace, JsonArray attachments, AgentTaskOptions options, ModelProfile model,
-        Func<string, JsonObject, CancellationToken, Task<JsonNode?>>? host, string[] connections, CancellationToken ct)
+        Func<string, JsonObject, CancellationToken, Task<JsonNode?>>? host, string[] connections, CancellationToken ct, AgentSecurityScope? security = null)
     {
         var instructions = new List<TaskInstruction>();
         var skills = new List<TaskSkill>();
@@ -75,6 +76,7 @@ internal sealed record AgentTaskContext(AgentTaskOptions Options, JsonObject Sna
                 {
                     var path = Path.Combine(directory, name);
                     if (!File.Exists(path)) continue;
+                    security?.RequirePath(path);
                     if (instructions.Count >= 24) throw new IOException("Too many project instruction files. Select fewer scopes.");
                     var resolved = AgentTools.PhysicalPath(path);
                     if (!Within(physicalRoot, resolved)) throw new UnauthorizedAccessException("A project instruction file points outside the selected workspace.");

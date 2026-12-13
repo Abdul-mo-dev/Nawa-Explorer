@@ -994,22 +994,14 @@ public static class DocumentFieldUpdater
                 var author = source.GetField("Author");
                 var year = source.GetField("Year");
                 var title = source.GetField("Title");
-                if (!string.IsNullOrWhiteSpace(author) && !string.IsNullOrWhiteSpace(year))
-                {
-                    entries.Add(string.Format(CultureInfo.CurrentCulture, "{0} ({1})", author, year));
-                }
-                else if (!string.IsNullOrWhiteSpace(author) && !string.IsNullOrWhiteSpace(title))
-                {
-                    entries.Add(string.Format(CultureInfo.CurrentCulture, "{0}. {1}.", author, title));
-                }
-                else if (!string.IsNullOrWhiteSpace(title))
-                {
-                    entries.Add(title);
-                }
-                else if (!string.IsNullOrWhiteSpace(source.Tag))
-                {
-                    entries.Add(source.Tag);
-                }
+                var parts = new List<string>();
+                if (!string.IsNullOrWhiteSpace(author)) parts.Add(author.Trim());
+                if (!string.IsNullOrWhiteSpace(year)) parts.Add("(" + year.Trim() + ")");
+                if (!string.IsNullOrWhiteSpace(title)) parts.Add(title.Trim());
+                foreach (var key in new[] { "JournalName", "Publisher", "URL" })
+                { var value = source.GetField(key); if (!string.IsNullOrWhiteSpace(value)) parts.Add(value.Trim()); }
+                if (parts.Count == 0 && !string.IsNullOrWhiteSpace(source.Tag)) parts.Add(source.Tag);
+                if (parts.Count > 0) entries.Add(string.Join(". ", parts));
             }
 
             return entries.Count == 0 ? "Bibliography" : string.Join("; ", entries);

@@ -1,4 +1,11 @@
-# Native C# Explorer validation and release scope
+# Validation records
+
+The current Git-based Copilot/MXC and workspace-parity implementation is documented in [Copilot and workspace update](COPILOT-WORKSPACE-UPDATE.md). Its verification and outstanding platform checks supersede the archived baseline counts below.
+
+## Archived Explorer baseline before the Copilot update
+
+The following report is retained as a historical record of the supplied Explorer baseline. References to ZIP-only provenance, separate Settings windows and native-only agent orchestration describe that earlier snapshot, not the current branch.
+
 
 Release work date: **2026-12-13**. This report covers Nawa's native Avalonia Explorer redesign and the Office, agent and service functionality retained in the C# application. It supersedes the Office update's test totals and former icon-rail layout description.
 

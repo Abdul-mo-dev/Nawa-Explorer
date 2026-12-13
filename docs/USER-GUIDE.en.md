@@ -41,11 +41,11 @@ Nawa is a native desktop workspace for conversations, local files, visual docume
 
 ### Set up your workspace
 
-Open **Settings** from the navigation pane. Settings opens in a separate window with seven sections. In **General**, choose English, Japanese, or Arabic and a light, dark, or system appearance, then select **Save**. Arabic changes the direction of the interface. It does not translate your files.
+Open **Settings** from the navigation pane. Settings opens in the main content panel with seven sections; section drafts remain available when you navigate away and return. In **General**, choose English, Japanese, or Arabic and a light, dark, or system appearance, then select **Save**. Arabic changes the direction of the interface. It does not translate your files.
 
 Open **AI models**, select **Add model**, and enter a name, API protocol, base URL, exact model identifier, and any API key. Choose only capabilities the model supports. Save the form and use **Test connection**. A chat-capable profile appears in the conversation composer; image and embedding profiles have their own settings.
 
-Start in **Home** or **This PC**, or use **Pin a folder** to register a working directory. Files stay in their original location. The address/search row sits above the command bar. Single-click selects an item; double-click opens it. Use **New** for a folder or document. Folder tabs keep independent navigation history and view state. File selection for an operation is separate from chat attachments; **Index workspace** still targets the selected workspace folder.
+Start in **Home** or **This PC**, or use **Pin a folder** to register a working directory. Files stay in their original location. The address/search row sits above the command bar. Single-click opens a file and its right chat sidebar; double-click opens a folder. Use Ctrl or Shift to select files for file operations. Use **New** for a folder or document. Folder tabs keep independent navigation history and view state. Each row has a separate source checkbox for the next folder-chat message, plus search-index and analytical-readiness status. **Index selected sources** uses the checked sources; **Index workspace** targets the registered workspace folder.
 
 <a id="getting-started-section-2"></a>
 
@@ -95,7 +95,7 @@ The address row contains Back, Forward, Up, Refresh, a folder breadcrumb, and a 
 
 Click the empty area of the address field, or press Ctrl+L, to type a path. Its drop-down lists recent folder locations. Right-click a folder tab to duplicate or close it.
 
-The navigation pane uses names and icons. **Home** shows pinned folders and recent files; **This PC** shows available local drives. **Pin a folder** registers a folder for quick access and workspace use. Unpinning removes the registration, not the folder or its contents. Nawa's Agent, History, Knowledge, Analytics, Media, Settings, and User guide remain accessible from this navigation area. **View → Navigation pane** changes its visibility when more room is needed.
+The navigation pane shows Home, This PC, familiar locations, pinned folders and Nawa tools. **Pin a folder** registers its location for quick access and knowledge indexing without moving its files. Use the collapse button or **View → Navigation pane** to switch between names with icons and a thin icon rail. The choice and expanded width are saved; tooltips identify collapsed destinations.
 
 <a id="home-screen-section-2"></a>
 
@@ -103,13 +103,13 @@ The navigation pane uses names and icons. **Home** shows pinned folders and rece
 
 The command bar groups New, Cut, Copy, Paste, Rename, Delete, Sort, View, and additional actions. File actions use the selected item and the active folder. Unavailable actions are disabled. Cut/Copy/Paste transfers files within Nawa; the file clipboard is separate from Windows Explorer's system file clipboard.
 
-In **Details** view, the columns are Name, Date modified, Type, and Size. Select a heading to sort; folders stay before files. **Large icons** provides an icon grid. A single click selects an item; double-click or Enter opens it. The status bar shows the current item count and selection. The optional right pane shows metadata and supported native previews; open a file to use the full Office, PDF, image, or source editor.
+The Details table shows individual source checkboxes, Name, Index status, Analysis readiness, Modified, Type and Size. Index and Analysis reflect actual index/dataset checks; hover for warnings. Name/date/type/size headings sort the rows. Single-click a supported file to open its editor and File chat; double-click a folder to navigate. Ctrl/Shift-click selects for file operations. Checkboxes only choose sources for the next workspace message and do not open files. Large icons also retains source selection. Optional file Details/Preview remains separate from the right chat sidebar.
 
 <a id="home-screen-section-3"></a>
 
 ### Conversations and documents
 
-**Nawa Agent** opens the shared conversation interface. General agent handles broad tasks; Workspace chat uses the selected working folder. Switching modes preserves each conversation and its draft. File chat begins from an open document and retains its current in-memory context. Tool activity stays in one expandable summary above the response, with approval cards beside the task that requested them.
+**General Agent** uses the main panel. Workspace chat stays beside the actual opened directory, and File chat stays beside its editor. Drag the right divider to resize chat; its width is saved. Folder and file conversations keep independent drafts, models, sources and history. The composer shows the captured working folder or file. Tool activity remains in one expandable group, and **Jump to latest** returns to the newest message after scrolling up.
 
 An open document retains its own format tools: paginated Word editing, a spreadsheet grid, a slide canvas, PDF pages, or a source editor. The Explorer command bar does not replace those tools. Save and tab-close behavior continue to protect unsaved work. See [Tabs and windows](#tabs-and-windows) and the format-specific guides.
 
@@ -117,7 +117,7 @@ An open document retains its own format tools: paginated Word editing, a spreads
 
 ### Settings, tools, and feedback
 
-Settings opens in a separate reusable native window with General, Connections, AI models, Search & media, Knowledge, Integrations, and About Nawa. Save or Discard applies to that settings draft; switching sections or closing a changed draft asks how to handle it.
+Settings opens in the main content panel with its section tabs. Returning to another page or settings section preserves each draft. **Save** and **Discard changes** apply to the selected section. Closing the application asks how to handle remaining settings drafts. Local and remote model forms retain their independent changes.
 
 Knowledge manages source indexes. Analytics provides reviewed CSV/TSV/XLSX datasets, filters, grouping, joins, statistics, read-only SQL, and export. Indexing a workspace is distinct from attaching a selected file to the next chat message. History continues saved conversations. Recovery reviews unsaved document drafts after interruption. See [Knowledge and analytics](#knowledge-analytics) and [General agent](#general-agent).
 
@@ -127,7 +127,7 @@ Errors and completion notices appear above the active content. Read them before 
 
 ## Tabs, windows, and unsaved changes
 
-Nawa has one main desktop window and one reusable Settings window. Documents are tabs inside the main window. These are native controls and managed document sessions.
+Nawa keeps files, document tabs, conversations, and Settings in one main desktop window. The editors use native controls and managed document sessions. Folder and file conversations open in a resizable right sidebar; General Agent occupies the main content panel.
 
 
 <a id="tabs-and-windows-section-1"></a>
@@ -140,7 +140,7 @@ Folder tabs are separate from editable document sessions. **New tab** or Ctrl+T 
 
 ### Open and switch documents
 
-Use **Open file**, Ctrl+O, or double-click a file in Files. The document appears in the top tab row. Opening a file that is already open selects its existing session. Choose another tab to switch documents.
+Use **Open file**, Ctrl+O, or click a file once in Files. Use Ctrl or Shift when selecting files for an operation, and use the separate checkboxes to choose sources for the next folder-chat message. The document appears in the top tab row. Opening a file that is already open selects its existing session. Choose another tab to switch documents.
 
 Moving to Agent, History, Knowledge, or the guide does not discard document changes. Each tab retains its in-memory content. The dot beside its title means the file has changed or contains an unapplied local edit.
 
@@ -164,9 +164,9 @@ Closing the main window checks document drafts and Settings drafts. If an agent 
 
 <a id="tabs-and-windows-section-5"></a>
 
-### Settings window
+### Settings panel
 
-Open the gear or press Ctrl+,. Reopening Settings focuses the same window. A contextual settings action selects the relevant section. Edit one section and use Save or Discard; changing sections or closing with an edited form asks how to proceed.
+Open the gear or press Ctrl+, to show Settings in the main content panel. A contextual settings action selects the relevant section. Each section retains its draft while you move between sections or return to your work. Use Save to apply a section or Discard to reload its saved values. The close button returns to the previous page. Closing the application still checks all unsaved Settings drafts and offers Save, Discard, or Cancel.
 
 <a id="tabs-and-windows-section-6"></a>
 
@@ -195,7 +195,7 @@ The native main window provides the following application shortcuts. Controls ke
 | Ctrl+N | Start a new main conversation |
 | Ctrl+O | Open one or more local files |
 | Ctrl+S | Save the selected document |
-| Ctrl+, | Open or focus Settings |
+| Ctrl+, | Open Settings in the main content panel |
 | F1 | Open User Guide |
 | Enter or Ctrl+Enter in the composer | Send the current message |
 | Shift+Enter in the composer | Insert a new line |
@@ -224,7 +224,7 @@ The **Stop** button and Esc in the composer cancel further work in that conversa
 
 ### Window behavior
 
-Closing a changed document or Settings window still presents the relevant save/discard/cancel choice, regardless of whether the close action came from the keyboard or pointer. Cancel returns to the existing content.
+Closing a changed document or exiting the application still presents the relevant Save, Discard, or Cancel choice for document and Settings drafts. Leaving the Settings panel retains its drafts. Cancel returns to the existing content.
 
 This guide lists shortcuts implemented by the native shell. It does not promise the earlier web editors' ribbon, command palette, browser devtools, or all Office shortcuts. Consult the current editor's visible controls and [Tabs and windows](#tabs-and-windows).
 
@@ -371,13 +371,13 @@ Open **Settings → About Nawa** for diagnostics. Include the exact action, form
 
 ## Workspace chat
 
-Workspace chat ties the native agent to a registered working folder. It uses the same composer, task options, output cards and approvals as General agent.
+Workspace chat follows the actual opened directory, including subfolders and folders that are not pinned. It uses the same composer, task options, output cards and approvals as General Agent, in the right sidebar beside the file browser.
 
 <a id="workspace-chat-section-1"></a>
 
 ### Choose the workspace
 
-Add a folder in **Files → Add folder**. Open Agent, select **Workspace chat**, choose that workspace and a chat model, then describe your task. Selecting a folder does not upload every file. Attach the specific files needed immediately, or let the agent request relevant reads.
+Open a folder in Files, choose a model in the right sidebar, and describe the task. Each directory keeps an independent conversation and draft. The folder control shows the working directory; **Use opened folder** explicitly changes the next task’s context. Pinning is optional for chat and required for knowledge indexing. Check individual file rows to include those files in the next message. These source checkboxes do not select a file for Cut/Copy/Delete or open its editor. Opening a file keeps the folder chat’s source choices; an accepted send clears the sources it used.
 
 In **Task options → File access**, allow reads within the selected workspace or ask before local file access. A path that escapes through a symbolic link does not inherit the workspace's read grant. File modifications, commands and connected-service writes always need their own review.
 
@@ -393,7 +393,7 @@ Choose up to four installed skills in Task options. Their selection, reasoning o
 
 ### Index and search project knowledge
 
-Use the **Index** menu in Files or open **Knowledge**. You can index the whole workspace, choose individual files, or select inventory rows and refresh only those files. Selecting a folder for chat and indexing it are separate actions.
+The file table’s **Search** column reflects current knowledge index/source checks, and **Analysis** reflects reviewed dataset fingerprints. Hover for extraction warnings and details. **Index selected sources** indexes the checked message sources in their registered workspace; **Review table data** opens the actual CSV/TSV/XLSX import review. The separate Knowledge inventory can still select and index its own files. Files are not ready merely because their extension is supported.
 
 Keyword retrieval works without an embedding model. An enabled embedding profile adds semantic search; changing its model/revision or chunk settings requires reindexing. Knowledge can also use a configured MyAgent service. See [Knowledge](#knowledge-analytics) for setup, OCR languages, source statuses and the service's selected-file scope.
 
@@ -423,7 +423,7 @@ Open **Agent**, choose **General agent**, a model, and enter the result you want
 
 Select **Send message**. Replies stream into the transcript. Expand an activity entry to inspect tool arguments, results and approvals. One task runs at a time in a conversation; other conversations are independent. **Stop** replaces Send while the task is active. Navigating to another page keeps the task running.
 
-Native chat renders Markdown, tables, highlighted code, Mermaid diagrams and mathematical notation. HTML and JavaScript are inert. Use the message's existing copy controls to copy text or a code block. Save and open a document when the output must be reviewed as a file.
+Native chat renders Markdown, tables, highlighted code, Mermaid, SVG and mathematical notation. Completed HTML code blocks and adjacent CSS have a static preview with **Source** and **Open in editor**. The preview removes executable content and navigation, blocks scripts and network requests, and does not read local assets. If the operating system web component is unavailable, source remains visible. Open in editor creates an unsaved HTML document for inspection and explicit saving. Output-file cards retain their **Open** and **Check** actions; parser/hash checks are separate from reviewing rendered pages and data.
 
 <a id="general-agent-section-2"></a>
 
@@ -488,7 +488,7 @@ Document drafts use separate recovery checkpoints. On the next startup, explicit
 
 ## File chat and document editing
 
-Use **File chat** in an open document to discuss or change that document. Nawa opens its conversation on the Agent page while the document stays in its tab. Select a model with Chat and, for editing, Tool calls capabilities.
+Single-click a supported file to open its editor and File chat in the right sidebar. **File chat** in the editor returns to the same conversation. Resize the sidebar with its divider or hide/show it without losing the draft. Each file keeps its own text, model, sources and history, while General Agent stays in the main content panel. Select a Chat model and enable Tool calls for edits.
 
 <a id="ai-panel-section-1"></a>
 
@@ -526,7 +526,7 @@ Successful saves and reviewed normal closes clean up their checkpoints. A source
 
 ### Transcript and stopping
 
-Native chat renders Markdown, highlighted code, Mermaid diagrams and mathematical notation. HTML/JavaScript is inert. Expand activity for operation details and output-file **Open**/**Check** controls. A parser/hash check is separate from reviewing rendered pages and data.
+Native chat renders Markdown, tables, highlighted code, Mermaid, SVG and mathematical notation. Completed HTML code blocks and adjacent CSS have a static preview with **Source** and **Open in editor**. The preview removes executable content and navigation, blocks scripts and network requests, and does not read local assets. If the operating system web component is unavailable, source remains visible. Open in editor creates an unsaved HTML document for inspection and explicit saving. Output-file cards retain their **Open** and **Check** actions; parser/hash checks are separate from reviewing rendered pages and data.
 
 **Stop** ends further agent work; completed in-memory edits or exports remain. If receipt persistence fails, use Retry save rather than replaying a completed operation. See [Word](#docs), [Sheets](#sheets), [Slides](#slides), [PDF](#pdf), [Markdown](#markdown) and [HTML](#html) for the document's actual controls.
 
@@ -540,17 +540,17 @@ History lists conversations stored by the native C# runtime. It covers General a
 
 ### Find and continue a conversation
 
-Open **History** in the navigation pane. Its floating menu appears beside navigation while the current conversation or document remains visible. Use the search field to filter titles and file paths. Choose All conversations, a mode, or Starred conversations to narrow the list. Refresh reloads the stored records.
+Open **History** in navigation. Its panel spans the full main-content height without moving the editor or conversation beneath it. Rows show only a title, a folder/file-type/agent icon and an ellipsis button. Hover for the folder, file and time, or choose **Details** in the ellipsis menu. Search filters titles and file paths; mode and Starred filters remain available.
 
 Select a conversation title to open it. Nawa reuses its active session when one already exists. Otherwise it loads the saved messages. Switching pages does not stop a running conversation.
 
-Workspace conversations retain their workspace reference. File conversations retain their file path and use a matching live document session when available. If the live session no longer exists, file chat uses the saved file; unsaved changes from a closed session cannot be reconstructed from its identifier.
+Folder conversations retain their working directory, including an opened subfolder or unregistered directory. Opening a saved conversation keeps that scope until folder navigation changes it. File conversations retain their file path and use a matching live document session when available. If the live session no longer exists, file chat uses the saved file; unsaved changes from a closed session cannot be reconstructed from its identifier.
 
 <a id="conversation-history-section-2"></a>
 
 ### Rename, star, and delete
 
-Open the conversation row’s ellipsis menu, edit its title field, and choose **Rename**. This changes its display title without altering messages. **Star** toggles its favorite state so the Starred filter can find it later.
+For a saved conversation, open the row’s ellipsis menu, edit its title field, and choose **Rename**. This changes its display title without altering messages. **Star** toggles its favorite state so the Starred filter can find it later.
 
 Delete asks for confirmation and removes the conversation record. Stop an active conversation before deleting it. Deleting history does not undo files, messages, or other actions that the conversation completed.
 
@@ -563,6 +563,12 @@ The conversation header’s **Conversation options → Export** action writes a 
 If a completed tool/model result cannot be saved, a Retry save control remains associated with that run. Use it after resolving the storage problem. Starting the task again may repeat a real action and is not the recovery step.
 
 Earlier supported conversations can be imported through Settings → About Nawa. Imported records remain readable transcripts; reconnect services and rebuild indexes. See [Settings](#settings-integrations) and [Tabs and windows](#tabs-and-windows).
+
+<a id="conversation-history-section-4"></a>
+
+### Composer drafts
+
+Unsent drafts use their text as a title; Rename and Star become available after a transcript is created. Unsent text, selected sources, model, task options and working directory are saved separately for each conversation and restored after restarting. History includes unsent drafts; their title is taken from the draft text. A saved transcript and its current draft reopen together. Deleting a draft/conversation prevents a late autosave from restoring it. Save errors remain visible in the composer with a retry action; keep the current text when resolving a conflict. Document recovery is separate. A selection-only file chat requires a fresh selection after restart.
 
 <a id="file-ops"></a>
 
@@ -578,7 +584,7 @@ Use **Home** for pinned folders and recent files, **This PC** for local drives, 
 
 Use the separate search field to find items in the current location. Clear the query to return from the results. File-name browsing/search does not replace the full document-content index in Knowledge. **Index workspace** targets the selected workspace folder, independently of file attachments chosen for chat.
 
-Single-click a row or icon to select it; double-click or Enter opens a folder or supported file. **Details** shows Name, Date modified, Type, and Size; headings or **Sort** change ordering. Folders remain before files. **View → Large icons** changes the center to an icon grid. The right details/preview pane shows metadata and supported previews without opening an editable session; open the file for its full native editor.
+The Details table shows individual source checkboxes, Name, Index status, Analysis readiness, Modified, Type and Size. Index and Analysis reflect actual index/dataset checks; hover for warnings. Name/date/type/size headings sort the rows. Single-click a supported file to open its editor and File chat; double-click a folder to navigate. Ctrl/Shift-click selects for file operations. Checkboxes only choose sources for the next workspace message and do not open files. Large icons also retains source selection. Optional file Details/Preview remains separate from the right chat sidebar.
 
 An item's context menu contains its available actions, including open, open location, favorites, copying its path, and file operations. **Open file location** uses the operating system. Favorites is Nawa's saved collection. Nawa chat attachment selection is separate from the row selected for a file operation. Audio/video files open in an appropriate external application; supported raster images also have a native read-only viewer.
 
@@ -700,7 +706,7 @@ Open **Data analytics** from the main navigation. Its left catalog lists reviewe
 
 #### Import and review a dataset
 
-Choose **Import**, select a CSV, TSV or XLSX source, and set its worksheet, delimiter, header row and first data row. Use **Preview** to inspect sample rows. Preview does not add the source to the catalog.
+Choose **Import** and select CSV, TSV, XLSX, XLSM, JSON, JSONL or NDJSON. For spreadsheets and delimited files, set the applicable worksheet, delimiter, header row and first data row. XLSM reads stored values without executing macros. JSON accepts an object or an array of objects; JSONL/NDJSON accepts one object per nonempty line. Object property names become columns. Nested objects and arrays remain JSON text with a warning; they are not silently flattened. JSON uses a fixed synthetic header and one-based record locations. Use **Preview** to inspect sample rows. Preview does not add the source to the catalog.
 
 Review each column's name, type, unit, inclusion and key status. Types include text, integer, decimal, real, Boolean, date and date/time. Describe the **grain**: what one row represents, such as one invoice line or one daily measurement. Select the culture used to parse numbers and dates, then choose whether invalid values reject the import or become null. Mark the review complete and choose **Commit import**. Changing source options or column definitions clears the review so stale assumptions are not committed.
 
@@ -730,7 +736,7 @@ Under **Combine datasets**, select compatible reviewed datasets for a union, or 
 
 ## Word documents
 
-Nawa opens Word documents in a native, paginated editor. Type directly on the page, select text, and use the **Home**, **Insert**, **Layout**, **Table**, **Mailings**, and **Review** tabs above it. The document toolbar contains Save, Save as, Undo, Redo, Print, and File chat. All edits stay in the document session until saved.
+Nawa opens Word documents in a native, paginated editor. Type directly on the page, select text, and use the **Home**, **Insert**, **Design**, **Layout**, **References**, **Mailings**, **Review**, **View** and **Table** tabs above it. The arrow at the right collapses or expands the ribbon groups. The document toolbar contains Save, Save as, Undo, Redo, Print, Convert and File chat. All edits stay in the document session until saved.
 
 <a id="docs-section-1"></a>
 
@@ -742,7 +748,7 @@ Open DOCX, DOCM, DOTX, or DOTM from Files or Ctrl+O. Create a document through *
 
 ### Write and format
 
-Place the caret on the page and type. Select text before applying font family, size, bold, italic, or underline. The style selector offers Normal, Title, Heading 1–3, and Quote. Home also provides bullets, numbering, and left, center, and right alignment. Use Copy and Paste, or your platform's clipboard shortcuts. Text pasted from another application is accepted as plain text; copying within the editor can retain its local rich selection.
+Place the caret on the page and type. Select text before applying font family, size, bold, italic, underline, strikethrough, subscript or superscript. **Text color / highlight** accepts a hex color. The style selector offers Normal, Title, Heading 1–6 and Quote; a missing built-in style is created when applied. Home also provides bullets, numbering, indentation, alignment and paragraph spacing. Use Cut, Copy and Paste, or your platform's clipboard shortcuts. Text pasted from another application is accepted as plain text; copying within the editor can retain its local rich selection.
 
 **Undo typing** and **Redo typing** undo local editor changes. The document-level Undo and Redo controls operate on applied session revisions. Saving or starting File chat first captures the current editor content; you do not need to retype a draft into another panel.
 
@@ -753,6 +759,14 @@ Place the caret on the page and type. Select text before applying font family, s
 In **Insert**, choose Table and enter its row and column count, or choose Picture and select a local image. Images are bounded to 16 MB and 40 million pixels. GIF, WebP, TIFF, and other accepted raster images are normalized when necessary for Word compatibility. Link accepts HTTP, HTTPS, or email addresses. Page break, Page number, Header, and Footer are in the same tab; Header and Footer open a text field and an Apply action.
 
 Select a table cell before using **Table** to insert or delete rows and columns, merge or split cells, fit the contents, or repeat header rows. A command that needs a selection reports that requirement instead of modifying an unrelated object.
+
+**Design → Themes** applies an Office, Facet, Ion or Retrospect palette and font pair. Choose Colors only to keep the font choices, or edit the heading, body and East Asian families and choose Apply font pair. Directly formatted text can override the theme. Design also contains page color, Watermark and Page borders. Watermark inserts a behind-text header shape across the document; choose a preset or enter text, size, color and diagonal orientation. Remove Nawa watermark keeps other header content. Page borders apply to all sections and can be removed with the same menu.
+
+**References** inserts or refreshes a native table of contents from heading styles, inserts footnotes/endnotes and numbered captions, and updates supported fields/page numbers. Native contents are saved as an editable content control and refreshed by Nawa; this is not a guarantee of Word's automatic field-refresh behavior.
+
+In **Sources / citation**, add a source tag, type, author, title, year, publisher and URL, then Save source. Select an existing source to update its metadata. Insert citation adds a real reference field at the current selection; Bibliography inserts the stored source list. The native display uses basic author/year formatting, so review the bibliography's final scholarly style. **Index** marks an entry after the selection without replacing its text, then inserts an index from marked entries. **Cross-reference** can wrap the selected text in a named bookmark and insert a text or page-number reference to it. These are editable document fields with undo support.
+
+**View** provides formatting marks, zoom/page-fit controls and PDF, Markdown or HTML export. Markdown/HTML export retains supported main-body text and tables and reports the richer structures it cannot reproduce; use PDF when the page appearance is the intended result.
 
 <a id="docs-section-4"></a>
 
@@ -772,7 +786,7 @@ Arabic and mixed-direction paragraphs use native bidirectional layout. Pointer s
 
 **Insert → Equation** inserts a new equation or edits a chosen existing equation. The native palette builds fractions, roots, scripts, operators, brackets and structured expressions with a live preview. Apply stores real Word math; it does not paste a screenshot of the formula.
 
-**Insert → Content controls** provides supported text, checkbox, date and list controls with their labels/tags and values. Select the target control before changing its properties. Locked or unsupported controls report their restrictions. **Table → Shading and borders** applies a fill and border color/width to selected cells, with separate Clear shading and Remove borders choices. **Layout → Formatting marks** toggles invisible paragraph/spacing marks in the editor without printing them.
+**Insert → Content controls** provides supported text, checkbox, date and list controls with their labels/tags and values. Select the target control before changing its properties. Locked or unsupported controls report their restrictions. **Table → Shading and borders** applies a fill and border color/width to selected cells, with separate Clear shading and Remove borders choices. **View → Formatting marks** toggles invisible paragraph/spacing marks in the editor without printing them.
 
 <a id="docs-section-6"></a>
 
@@ -824,11 +838,31 @@ Hancom acknowledgement:
 
 > 본 제품은 한글과컴퓨터의 글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.
 
+<a id="docs-section-11"></a>
+
+### Zotero citations
+
+With the Zotero desktop application running locally, open **References → Zotero**. The menu provides **Add/edit citation**, **Add/edit bibliography**, **Refresh**, **Document preferences** and **Unlink citations**. Nawa connects to Zotero's local integration endpoint at `127.0.0.1:23116` only when you choose an action. If it is unavailable, the document is left unchanged.
+
+Place the caret where the citation belongs or inside an existing citation to edit it. Complete the Zotero dialog. Changes are staged until Zotero completes the operation, then applied as one native undo step. Use the document's normal **Save** command to persist them. Document citation preferences and real field codes/results survive DOCX saving and reopening. Unlink keeps the displayed citation text while removing its live field code.
+
+Turn off Track changes before beginning; existing revisions are retained. This integration supports in-text citations and bibliographies, including Zotero's rich RTF results. Note-based styles, Zotero note HTML insertion, placeholder conversion, document transfer, and nested or cross-cell fields are refused explicitly. Unsafe field replacements that would discard embedded structures are also refused. Closing, navigating away, reloading, canceling, losing the connection or changing the document during the transaction prevents staged changes from being committed. The protocol and document round-trip are covered by controlled local-peer tests; interaction with your installed Zotero application still needs a desktop acceptance check.
+
+<a id="docs-section-12"></a>
+
+### Draw with ink
+
+Open **Draw** to choose Pen, Highlighter, Stroke eraser or Clear ink. Choose a color swatch or enter `#RRGGBB`, then set a width from 0.25 to 36 points. Draw with the mouse or pen pointer. Escape cancels the current gesture. A stroke remains on the page where it started; scrolling, zooming, navigating, reloading or editing while a gesture is active cancels that unfinished gesture.
+
+Each completed gesture is one native undoable edit. The eraser and Clear ink affect Nawa ink only, preserving unrelated pictures and document content. Save through the document tab. DOCX stores the actual vector SVG stroke and a PNG fallback, with anchor metadata so reopening retains its position even in long paragraphs spanning pages. No sidecar file is required.
+
+Turn off Track changes before drawing. A page containing only a table needs a body paragraph for the stroke anchor. Limits are 4,096 points per stroke, 1,000 strokes or 16 MiB of SVG stroke data per document; fallback images add size. Width is uniform; pressure variation and handwriting recognition are not provided. DOCX retains editable ink; PDF is a visual export. If a Zotero citation rewrite is blocked because its paragraph also contains ink, clear that paragraph's ink before retrying.
+
 <a id="sheets"></a>
 
 ## Spreadsheets
 
-Nawa's spreadsheet editor is a native C# grid with formula calculation, formatting, data tools, charts and pivot tables. Its menus group commands under **Format**, **Data**, **Formulas**, **Insert**, **Sheet** and **View**. The formula bar and cell address stay above the grid; worksheet tabs stay below it.
+Nawa's spreadsheet editor is a native C# grid with formula calculation, formatting, data tools, charts and pivot tables. Its native ribbon groups commands under **Home**, **Insert**, **Page Layout**, **Formulas**, **Data** and **View**. Home contains clipboard, formatting and cell tools; View contains worksheet management, zoom and freezing. The formula bar and cell address stay above the grid; worksheet tabs stay below it. The ribbon can be collapsed, and its active tab is retained while the grid updates.
 
 <a id="sheets-section-1"></a>
 
@@ -854,9 +888,9 @@ Ctrl+C copies selected displayed values as TSV; Ctrl+V imports tabular clipboard
 
 ### Format and arrange
 
-The toolbar has Bold, Italic and common number formats. **Format** adds font size/family, text and fill colors, alignment, wrapping, borders, merge/unmerge and conditional formatting. Number formats include decimal, currency, percentage, date and custom Excel format strings. Merge refuses to discard populated cells other than the upper-left cell.
+**Home** has Bold, Italic and common number formats. **Home → Format cells** adds font size/family, text and fill colors, alignment, wrapping, borders, merge/unmerge and conditional formatting. Number formats include decimal, currency, percentage, date and custom Excel format strings. Merge refuses to discard populated cells other than the upper-left cell.
 
-**Sheet** adds, renames, reorders or deletes worksheets and inserts/deletes rows and columns at the selection. Row height is in points; column width uses spreadsheet character units. Set a size to zero to hide a row/column, or drag a header boundary to resize it. Restore a positive size to show it again. At least one visible worksheet must remain. Sheet names are unique, 1–31 characters and cannot contain `[]:*?/\`.
+**View → Manage sheets** adds, renames, reorders or deletes worksheets. The same sheet/cell tools are available through **Home → Insert / delete / resize**, including row/column operations at the selection. Row height is in points; column width uses spreadsheet character units. Set a size to zero to hide a row/column, or drag a header boundary to resize it. Restore a positive size to show it again. At least one visible worksheet must remain. Sheet names are unique, 1–31 characters and cannot contain `[]:*?/\`.
 
 Ordinary A1 references, defined names, chart references and supported local table references follow row/column insertion and sheet changes. Shared-formula followers expose their own relative formulas. Structural changes involving unsupported external or three-dimensional references are refused atomically. Fixed-array outputs must be changed as a whole; protected ranges and pivot outputs also reject unsafe writes. Defined names `R` and `C` are reserved, regardless of case.
 
@@ -908,11 +942,11 @@ Filtering recomputes the visible pivot summary while retaining its complete sour
 
 ### CSV, TSV, PDF and printing
 
-**Data → Import CSV / TSV** accepts a file or pasted quoted data, delimiter and starting cell. Replacing occupied cells requires the overwrite option. Leading-zero identifiers and formula-like strings remain text. **Export CSV/TSV** exports the current worksheet's formatted values; it does not preserve workbook styles, multiple sheets or chart objects. Formula-like text receives an apostrophe to reduce accidental formula interpretation in another spreadsheet application.
+The **Data → Sort / filter** menu includes **Import CSV / TSV**, which accepts a file or pasted quoted data, delimiter and starting cell. Replacing occupied cells requires the overwrite option. Leading-zero identifiers and formula-like strings remain text. Its **Export CSV/TSV** actions, also available through the common **Convert** menu, export the current worksheet's formatted values; they do not preserve workbook styles, multiple sheets or chart objects. Formula-like text receives an apostrophe to reduce accidental formula interpretation in another spreadsheet application.
 
-**View → Page layout** uses the workbook’s saved print setup by default: print areas, repeated row/column titles, paper, margins, orientation, scale/fit, centering, manual breaks, page order, and text header/footer fields. Turn that option off to preview custom A4, Letter, Legal, Tabloid, A3, A5 or B5 settings, range, scale, repeated leading rows and optional grid/headings/charts. **Apply page layout** changes the current session’s output options; **Save page setup in workbook** writes them into the workbook. Header/footer fields include `&L`, `&C`, `&R`, `&P` (page), `&N` (pages) and `&A` (sheet). Header pictures and some complex drawing effects remain outside native print coverage.
+**Page Layout → Paper / margins / print area** uses the workbook’s saved print setup by default: print areas, repeated row/column titles, paper, margins, orientation, scale/fit, centering, manual breaks, page order, and text header/footer fields. Turn that option off to preview custom A4, Letter, Legal, Tabloid, A3, A5 or B5 settings, range, scale, repeated leading rows and optional grid/headings/charts. **Apply page layout** changes the current session’s output options; **Save page setup in workbook** writes them into the workbook. Header/footer fields include `&L`, `&C`, `&R`, `&P` (page), `&N` (pages) and `&A` (sheet). Header pictures and some complex drawing effects remain outside native print coverage.
 
-**Data → Export PDF** creates paginated sheets with formatted values and cell styles. Hidden/filtered rows and columns are omitted. Supported charts receive separate pages. Review merged cells crossing page boundaries, unusually large cells, font substitution and complex imported drawings. Unsupported formula results print as `#UNAVAILABLE`; unsupported charts receive a notice instead of a misleading partial drawing. A worksheet PDF range is limited to 250,000 cells and 500 pages.
+**Page Layout → Export PDF** creates paginated sheets with formatted values and cell styles. Hidden/filtered rows and columns are omitted. Supported charts receive separate pages. Review merged cells crossing page boundaries, unusually large cells, font substitution and complex imported drawings. Unsupported formula results print as `#UNAVAILABLE`; unsupported charts receive a notice instead of a misleading partial drawing. A worksheet PDF range is limited to 250,000 cells and 500 pages.
 
 The shared **Print** command prints a current PDF snapshot, including applied unsaved cell edits. Windows opens its native printer dialog. Linux and macOS use configured CUPS queues with printer, page range, copies and duplex choices. A submitted receipt means the operating system accepted the job; it does not confirm physical output. No Node, npm, Rust or Python runtime is required for these workflows.
 
@@ -930,7 +964,7 @@ Calculation is bounded to one million stored cells, cell-edit batches to 10,000 
 
 ## Presentations
 
-The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. The document toolbar handles Save, Save as, Undo, Redo, Print, and File chat. Slide editing actions sit above the canvas.
+The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. The document toolbar handles Save, Save as, Undo, Redo, Print, Convert and File chat. Its collapsible native ribbon groups actions under **Home**, **Insert**, **Draw**, **Design**, **Transitions**, **Animations**, **Slide Show**, **Review** and **View**. Home manages slides and selected objects; Insert includes the DrawingML shape gallery, tables, pictures, charts and media. Review opens presentation-wide replacement and speaker notes. View exports a current PDF or the selected slide as PNG, checking document/draft freshness before writing.
 
 <a id="slides-section-1"></a>
 
@@ -938,15 +972,17 @@ The native slide editor has a slide list, a visual canvas, an object inspector, 
 
 Open PPTX, PPTM, PPSX, PPSM, POTX, or POTM. ODP and OTP use the native OpenDocument adapter. Legacy PPT, PPS, and POT use Nawa’s native C# MS-PPT/OfficeArt importer; no Office, LibreOffice, Node, or external conversion process is required. Imports open as editable copies that require Save as to PPTX; the original is retained.
 
-Select a slide in the list. Add slide creates a slide; Duplicate copies the selected slide, its notes, and its editable chart data. Delete removes it from the session. **Slide** also moves the slide, changes its background, applies an existing master layout, and configures transitions. **Use the layout’s placeholder positions** resets inherited placeholder placement when applying a layout. Master decorations, layout styles and group transformations are resolved for preview; grouped/master objects are not all individually editable. Undo can reverse applied changes before saving.
+Select a slide in the list. Add slide creates a slide; Duplicate copies the selected slide, its notes, and its editable chart data. Delete removes it from the session. **Slide** also moves the slide, changes its background, applies an existing master layout, and configures transitions. **Use the layout’s placeholder positions** resets inherited placeholder placement when applying a layout. Master decorations, layout styles and group transformations are resolved for preview. **Design → Themes** applies real theme colors and font defaults; direct object formatting can override them. **Edit slide master** changes the linked master's background and title/body/other text defaults, inserts shared text, and edits or removes supported top-level text/shape/picture objects. These edits affect every slide using the same master or layout. Use master background on this slide removes its individual background override. Coordinates are inches; nested group members, live-field text and creating arbitrary new masters/layouts remain outside this editor. Undo reverses applied changes before saving.
 
 <a id="slides-section-2"></a>
 
 ### Edit objects on the canvas
 
+**Draw** provides Pen, Highlighter, Stroke eraser and Select. Choose a color and width, then drag on the slide. A completed gesture becomes an editable vector shape, and the translucent highlighter uses 35% opacity. The eraser removes the whole stroke you touch; Clear slide ink removes only ink. Select returns to ordinary move/resize controls. Each gesture supports document Undo/Redo and is included in saved PowerPoint, PNG and PDF output. A stroke supports up to 4,096 points and 0.25–36 point width; draw shorter strokes if the limit is reached. Pressure variation and handwriting recognition are not supported.
+
 Use **Text**, **Shapes**, **Picture**, **Table**, or **Chart** to insert an object. Shapes include rectangle, ellipse, triangle, arrow, and star. Select an object on the canvas; drag to move it, or drag its lower-right handle to resize. Double-click a text object to focus its text field in the inspector.
 
-The inspector provides text, position and dimensions in inches, fill, text color, font size, and Apply actions. It also contains Bring to front, Send to back, Duplicate object, and Delete object. Imported master/layout objects and unsupported grouped content can appear on the canvas without being individually editable.
+The inspector provides text, position and dimensions in inches, fill, text color, font size, and Apply actions. It also contains Bring to front, Send to back, Duplicate object, and Delete object. Imported master/layout objects and unsupported grouped content can appear on the canvas without being individually editable there; use the dedicated master editor for supported shared objects.
 
 For a table, paste tab-separated rows into the Table menu. Select the table and use row, column, and Cell text controls to update a cell. The canvas and PDF use the saved column widths, row heights, merged areas, right-to-left column order, cell margins, rich text, fills and borders. Built-in and embedded table styles resolve theme colors and first/last row, column and banding rules. New tables save a standard PowerPoint table style. Cell picture/pattern fills, 3D bevels and complete Office automatic row-height behavior are not reproduced.
 
@@ -1006,7 +1042,7 @@ Encrypted, corrupt, excessively nested, or oversized inputs stop with an explici
 
 ## PDF pages, forms, text, OCR and signatures
 
-Open a PDF in **Files**. Nawa displays the actual page beside **Pages**, **Forms**, **Text**, **Redact**, **OCR** and **Sign** tools. Choose the page using the number control. **Rotate 90°** changes its orientation; **Add blank page** appends an A4 page. **Stop** cancels an active OCR operation.
+Open a PDF in **Files**. Nawa displays the actual page beside its operation inspector. The native ribbon contains **Home**, **Edit**, **Pages**, **Comment**, **Forms**, **Protect** and **OCR**. Choose a ribbon action to open the corresponding page, form, text, redaction, OCR or signature tools in the inspector. Home contains the page control, AI-region selection and Stop. Pages contains rotation, blank-page insertion and merge. Stop cancels an active operation.
 
 <a id="pdf-section-1"></a>
 
@@ -1020,7 +1056,7 @@ The **Format support** information button lists warnings and limits for the file
 
 ### Pages and annotations
 
-In **Pages**, enter the complete page order, such as 3, 1, 2, and choose **Apply order**. Every current page must appear exactly once. **Merge another PDF…** selects a PDF and appends its pages. Sources whose encryption or signatures would be lost are refused.
+Choose **Pages → Reorder / extract / remove**, enter the complete page order, such as 3, 1, 2, and choose **Apply order**. Every current page must appear exactly once. **Merge PDFs** selects a PDF and appends its pages. Sources whose encryption or signatures would be lost are refused. **Comment → Page notes** opens the same inspector's annotation controls.
 
 The **Pages to export or remove** field accepts page numbers separated by commas, spaces or semicolons. **Export selected pages…** writes a new PDF in that order. **Remove selected pages** changes the current document; at least one page must remain.
 
@@ -1030,7 +1066,7 @@ Existing notes appear with **Remove annotation**. Enter a **New page note** and 
 
 ### Forms
 
-The **Forms** tab lists AcroForm fields. Enter values and use **Apply** or **Save**; field edits participate in the normal unsaved-document workflow. Choice fields show accepted options. Required, read-only and length restrictions are validated. **Flatten all form fields** makes the field appearances permanent page content and removes their editable controls.
+Choose **Forms → Fill / create / flatten fields** to list AcroForm fields. Enter values and use **Apply** or **Save**; field edits participate in the normal unsaved-document workflow. Choice fields show accepted options. Required, read-only and length restrictions are validated. **Flatten all form fields** makes the field appearances permanent page content and removes their editable controls.
 
 Expand **Add field to selected area** to create a text field or checkbox. Supply a unique name, type and area, then choose **Add field**. XFA forms are not edited by this engine.
 
@@ -1038,7 +1074,7 @@ Expand **Add field to selected area** to create a text field or checkbox. Supply
 
 ### Text and areas
 
-In **Text**, **Find text on this page** and **Replace with** perform a real content replacement on the selected page. Matching old glyphs are removed and replacement text is fitted into their area. The tool does not reflow complete paragraphs. **Highlight matches** adds highlights on that page. Entering a Find query alone does not change the document or mark it as unsaved.
+Choose **Edit → Find / replace / add text**. **Find text on this page** and **Replace with** perform a real content replacement on the selected page. Matching old glyphs are removed and replacement text is fitted into their area. The tool does not reflow complete paragraphs. **Highlight matches**, also reached from **Comment → Highlight text**, adds highlights on that page. Entering a Find query alone does not change the document or mark it as unsaved.
 
 Fill **Add text in an area**, select its area and choose **Add text**. Drag a rectangle on the page, or enter X, Y, Width and Height in unrotated PDF points from the bottom-left corner. Page rotation and crop offsets are handled automatically. Area values are shared between tools. Choose a local TTF/OTF font for additions whose characters are unavailable in the default font, including Japanese or Arabic. The font must contain the required glyphs; inspect shaping, fit and alignment.
 
@@ -1122,6 +1158,8 @@ Nawa edits the actual Markdown text and renders it with a native .NET preview. H
 
 Open a `.md` or `.markdown` file from **Files**, or create a Markdown file with **New document**. It opens in a document tab. **Save** writes the current source; **Save as** creates another Markdown file. Changing a filename extension is not a format conversion.
 
+The **Home**, **Insert** and **View** ribbon tabs group source formatting, find/replace, inserts and display/export controls. A formatting or insert action wraps the actual source selection and uses the source editor's Undo/Redo history. Insert includes tables, links, image references, code, Mermaid, equations and task lists. The separate Formatted view keeps its explicit Apply/Discard workflow.
+
 Pending source edits stay in memory until saved. If another program changes the source file, Nawa stops the conflicting save and keeps your edits. Use Save as to preserve a separate copy or reopen the external version. Closing unsaved work offers Save, Discard and Cancel. See [Files and formats](#file-ops) and [Tabs and windows](#tabs-and-windows).
 
 <a id="markdown-section-2"></a>
@@ -1192,11 +1230,29 @@ Use the document **Print** command or **Ctrl+P** to send this rendering through 
 
 <a id="markdown-section-7"></a>
 
+### Convert Markdown to Word or HTML
+
+Choose **Convert → Word document (.docx)**, or use **View → DOCX**, then choose an output file. Nawa converts supported headings, inline formatting, lists, tables and links to editable Word content. The current in-memory source is captured, including ordinary unsaved edits; a pending formatted draft must first be applied or discarded. Conversion creates a separate file and does not save over the Markdown source.
+
+The Convert menu's **Include relative images inside this source folder** option is off by default. Enable it to include supported pictures from that folder or its subfolders. Embedded base64 bitmap pictures are supported. Remote resources are not downloaded by DOCX conversion. Browser layout and embedded raw HTML are not reproduced; Mermaid and mathematical source remain text. Choose PDF to preserve their supported rendered appearance. **Convert → HTML** produces static HTML with script execution blocked. Review conversion warnings and the output before sharing.
+
+<a id="markdown-section-8"></a>
+
 ### File chat and language
 
 **File chat** opens an agent conversation for the current file. Ordinary source edits are applied to the in-memory document before its snapshot is shared; a separate formatted draft must be applied or discarded first. Review proposed source changes before saving them to disk.
 
 The interface and guide support English, Japanese and Arabic. Change the interface language in **Settings**. See [AI models](#ai-models) and [HTML](#html).
+
+<a id="markdown-section-9"></a>
+
+### Graph and backlinks
+
+Use **View → Graph** or **View → Backlinks** in the ribbon to open **Links**. The graph shows local Markdown connections; **Backlinks**, **Outgoing links** and **Unresolved** list the corresponding documents or missing targets. Select a document in a list to open its editor and file chat.
+
+The scan uses the closest registered workspace containing the document, or its containing folder when there is no registration. Save a new document first. Its current unsaved Markdown participates in the scan; other files are read from disk. Ordinary Markdown links, reference links and `[[wiki links]]` are supported. Ambiguous wiki names remain unresolved. Code examples, external URLs and paths outside the scanned root do not become document connections. **Refresh links** updates the view after source or external changes.
+
+Scanning is bounded to 400 Markdown files, 10,000 directory entries, 16 MiB of text and 8,000 links, with a 1 MiB limit per file and a depth limit. Dependency/build folders and detected symbolic links/junctions are skipped. The drawing shows at most 60 documents and 160 edges; lists use the complete bounded scan. Limits and inaccessible files produce a visible warning, so an empty backlink list does not prove that no larger workspace document links here. This view does not rewrite or save source files.
 
 <a id="html"></a>
 
@@ -1209,6 +1265,8 @@ Nawa edits the actual source of `.html` and `.htm` files. Source editing is nati
 ### Open, create and save
 
 Open HTML from **Files**, or create it with **New document**. A new file starts with a small HTML skeleton. **Save** writes the source; **Save as** creates a separate file. Changing an extension does not convert the file.
+
+The native **Home**, **Insert** and **View** ribbon tabs provide source formatting, find/replace, undo/redo, markup snippets and mode/export controls. Insert adds supported tables, links, image references, code, sections or buttons at the source selection. **Page skeleton** is restricted to an empty document so it cannot replace an existing page silently.
 
 Unsaved source remains in the tab. If another application changes the file on disk, Nawa stops a conflicting save and keeps your work. Closing unsaved work offers Save, Discard and Cancel. See [Files and formats](#file-ops) and [Tabs and windows](#tabs-and-windows).
 
@@ -1286,6 +1344,14 @@ Use the document **Print** command or **Ctrl+P** for native printing of the same
 
 <a id="html-section-7"></a>
 
+### Convert HTML to Word
+
+Choose **Convert → Word document (.docx)**, or **View → DOCX**, to create an editable Word copy of the current source. Supported paragraphs, headings, inline formatting, lists, hyperlinks, tables and pictures become document content. The Convert menu offers an explicit option for relative pictures inside the source folder; it is off by default, and remote pictures/styles/scripts are never fetched by this conversion.
+
+This conversion reads HTML source without running it. CSS page layout, scripted DOM changes, interactive controls and browser print styling are not equivalent Word features. Complex table row spans are flattened with a warning. Use the fresh-preview PDF workflow when the browser-rendered appearance matters, and retain the HTML original and its assets. A changed source revision or destination conflict blocks an outdated export.
+
+<a id="html-section-8"></a>
+
 ### File chat, encoding and languages
 
 **File chat** can explain source or propose edits. Ordinary text drafts are applied to the in-memory document before sharing its snapshot. Apply or discard separate formatted edits first. Review generated source and save only the changes you intend to keep.
@@ -1298,9 +1364,9 @@ The interface and guide support English, Japanese and Arabic. Change language in
 
 ## AI models
 
-Open **Settings → AI models**. Settings opens in its own window, so you can keep a document or conversation visible while configuring a model. A model profile tells Nawa which service to contact, which model to request and which capabilities that model supports.
+Open **Settings → AI models** in the main content panel. **Local models** manages server profiles, downloads and binaries; **Remote APIs** manages endpoints and credentials. Model edits remain drafts until Save. Switching settings sections retains drafts, and closing the application checks unsaved changes. Conversations use the official Copilot SDK and its bundled runtime.
 
-Model edits are drafts until you select **Save**. **Discard changes** leaves the saved profile unchanged. Switching settings tabs or closing the settings window asks how to handle unsaved edits. These are native desktop controls; no browser or script runtime is needed for Nawa itself.
+Gemini chat now uses the Copilot adapter for Google Interactions. Confirm that your endpoint and model support Interactions using the checkbox in the model form. Earlier GenerateContent profiles are not silently migrated; the model-list connection test does not establish this compatibility.
 
 <a id="ai-models-section-1"></a>
 
@@ -1317,7 +1383,7 @@ Model edits are drafts until you select **Save**. **Discard changes** leaves the
 | `openai` — OpenAI-compatible Chat Completions | `https://api.openai.com/v1` or your compatible server's `/v1` URL | Chat Completions services and local compatible servers |
 | `responses` — OpenAI Responses | `https://api.openai.com/v1` | The Responses API, including supported reasoning and tool models |
 | `anthropic` — Anthropic Messages | `https://api.anthropic.com` | Anthropic's native Messages API |
-| `gemini` — Google GenerateContent | `https://generativelanguage.googleapis.com/v1beta` | Google's native Gemini API |
+| `gemini` — Google Interactions | `https://generativelanguage.googleapis.com/v1beta` | Google's native Gemini API |
 
 Use the model identifier supplied by your provider. A profile name is only a label. A subscription to a chat website does not supply an API key or API billing automatically. For a gateway, use the protocol and URL that the gateway documents.
 
@@ -1329,7 +1395,7 @@ Use the model identifier supplied by your provider. A profile name is only a lab
 
 Enable **Chat** for conversation profiles and **Tool calls** when the model supports function calls. **Image input** allows image attachments to be sent as images. **Embeddings** identifies a profile suitable for semantic knowledge search. **Generate images** identifies a profile for the image-generation controls; those controls require an OpenAI-compatible image API. These switches describe capabilities; they cannot add capabilities to a model.
 
-Temperature controls variation when the provider accepts it. Maximum output tokens limits a response. Context window describes the model's available input and output budget. Use limits supported by the model. Nawa can omit older complete turns from a request to fit the context while retaining them in visible history.
+Temperature controls variation when the provider accepts it. Maximum output tokens limits a response. Context window describes the model's available input and output budget. Use limits supported by the model. The Copilot SDK manages live conversation compaction and session resumption. Importing a conversation created by an earlier runtime uses a bounded history snapshot; Nawa retains the full visible conversation in SQLite even when only part of it enters model context.
 
 Under the reasoning settings, leave **Reasoning effort** at its default unless the provider supports your chosen value. **Use the provider’s default temperature** is useful for models that reject that parameter. An explicit Anthropic thinking budget must be at least 1,024 tokens and smaller than maximum output tokens. Thinking budgets and reasoning levels are provider-specific; unsupported combinations return a provider error.
 
@@ -1361,58 +1427,50 @@ For a model running on this computer, see [Local models](#local-models).
 
 ## Local models
 
-Nawa can use an installed model server through an OpenAI-compatible API. The same model profile works whether you launch the server yourself or let Nawa start its executable. Local model files and server software must already be installed; this version does not download a runtime or model weights for you.
-
-Nawa's interface and agent run natively in C#/.NET. Your chosen model server is a separate service. Its runtime requirements depend on that server and do not become a requirement for Nawa when you use a hosted model.
+Open **Settings → AI models → Local models** in the main panel. Three tabs manage **Profiles**, **Model files**, and **Binaries**. Nawa uses llama.cpp through an OpenAI-compatible local API and the same Copilot SDK harness used for hosted models.
 
 <a id="local-models-section-1"></a>
 
-### Connect to a running server
+### Start with the recommended model
 
-1. Start your model server with a model that fits the computer's memory. Note the address, port and model identifier it exposes.
-2. Open **Settings → AI models → Add model**.
-3. Choose **OpenAI-compatible Chat Completions**, enter the model identifier, and set the base URL, for example `http://localhost:8080/v1`.
-4. Supply an API key only if your local server requires it. Select **Chat**, and select **Tool calls** or **Image input** only when the loaded model and server support them.
-5. Save, test the connection, and choose the profile in the chat composer.
+The recommended chat preset is **NVIDIA Nemotron 3.5 Bolt E4B — UD-IQ3_XXS**, from `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF`. Its file is `NVIDIA-Nemotron-3.5-Bolt-E4B-UD-IQ3_XXS.gguf`. Nawa does not download model weights when it opens.
 
-The base URL must point to the API root, not a web dashboard. Match the configured port and API path exactly. The model identifier may be a server alias rather than the model file's filename.
+1. In **Model files**, choose **Download recommended model**. Review the download size and progress. You can cancel the transfer.
+2. In **Binaries**, choose **Find llama.cpp releases**, then a complete archive matching your operating system, processor, and GPU backend. Select **Download and install**. The runtime libraries stay together with the server executable.
+3. In **Profiles**, choose **Create recommended profile**. Select the downloaded GGUF and installed `llama-server` executable. You can also browse files installed elsewhere.
+4. Set the local port, context size, GPU layers and CPU thread count. `auto` GPU layers uses the server's default; `0` uses the CPU. One argument per line in Advanced options is passed directly to the executable, without a shell. Managed flags such as host, port and model must be changed through their fields.
+5. Save, then **Start**. Nawa waits for the server's health endpoint before showing it as running. Startup errors and retained logs appear with the profile. **Stop** ends the process Nawa owns; **Restart** stops it before launching it again.
+6. Choose **Use as default** or select the profile in a conversation. The first saved local chat profile becomes the default only if a default was not already configured.
+
+The preset does not guarantee that every llama.cpp release supports this model architecture. Choose a suitable current server build and inspect its startup logs if loading fails. Memory use depends on the model, context size and backend. The model's actual tool-calling behavior determines how reliably it can carry out agent tasks.
 
 <a id="local-models-section-2"></a>
 
-### Let Nawa start and stop the server
+### Download and manage files
 
-Edit the profile and use the **Local runtime** fields. Enter the full path to the installed server executable. Enter **one argument per line**. For a server that accepts these options, the arguments could be:
+Search Hugging Face by name, open an `owner/repository`, and choose a GGUF file from its catalog. Downloads are pinned to the repository revision shown by the catalog. Installation checks the published SHA-256, byte count and GGUF header. A mismatched or cancelled download is not installed. The recommended shortcut also checks its recorded publisher hash; a changed publisher file must be reviewed in the repository list.
 
-```text
---model
-C:\Models\my-model.gguf
---port
-8080
-```
+Binary downloads come from official llama.cpp releases and require a published SHA-256. Archives are extracted into their own package directories; traversal, external links and special entries are rejected. In-package Unix library links are materialized from the verified included files. Complete packages can be removed through Binaries. Model files can be removed through Model files. A file in use by a saved profile must first be detached from that profile. Removing a profile keeps its downloaded files.
 
-Use the arguments required by your actual server. A path containing spaces still occupies one line; do not add shell quotes around it. These are executable arguments, not a shell script.
-
-Select **Save** to apply the profile draft; **Discard changes** leaves the existing settings unchanged. **Start** launches the saved executable and arguments; **Stop** ends the process and its child processes. **Logs** shows the retained startup and diagnostic output. Nawa manages only processes it starts. A server you started elsewhere continues running independently. Closing Nawa also stops model processes that it owns.
-
-The running indicator means the process exists, not that model loading has finished. Allow time for loading, then test the connection. If startup fails, check the executable path, model path, available memory and whether another process already uses the port. Changing the profile does not restart an already running server; stop and start it to apply runtime argument changes.
+A download begins only after you select its action. Remote model API credentials are not sent to the model or binary download hosts.
 
 <a id="local-models-section-3"></a>
 
-### Choose capabilities and limits
+### Chat and embedding profiles
 
-Tool use requires both a suitable model and the server's correct tool-calling template. If a model answers in prose instead of calling tools, verify those two settings. The capability checkbox cannot fix an incompatible chat template. Vision requires a vision model and any extra components required by its server.
+Choose **Chat** or **Embedding** as the profile's purpose. Embedding profiles can specify pooling and have a separate default used by Knowledge. Changing an embedding model requires reindexing existing sources. The chosen server and GGUF must support that purpose; a checkbox cannot add model capabilities.
 
-Set a context window supported by the loaded model and your available memory. A larger context consumes more resources; it does not improve every answer. Set an output limit that fits inside it. If the server rejects temperature for your model, use **Use the provider’s default temperature** in the profile's reasoning settings.
+Enable **Start this server when Nawa opens** only for profiles you want started automatically by the desktop. Startup does not delay the main window. Each profile uses a distinct port. A running profile must be stopped before its launch settings are changed. Closing Nawa stops servers it owns; servers launched elsewhere are independent.
 
-For local semantic search, configure a compatible embedding endpoint and select the embedding profile in **Settings → Knowledge**. Reindex after changing the embedding model. When its identifier stays unchanged, also change **Embedding model revision**.
+To connect to an existing local service without managing its files or process, use **Remote APIs → Add model**, select its API protocol, and enter its endpoint, for example `http://127.0.0.1:8080/v1`.
 
 <a id="local-models-section-4"></a>
 
-### What stays local
+### Network and protection
 
-Prompts go to the configured model endpoint. Choosing a local model does not disable other network features: web search, connected Gmail/Drive/Microsoft services, remote MCP servers and cloud image generation contact their configured services when used. The agent asks for approval before file changes, shell commands and other operations that require review.
+Choosing a local model routes model requests to that endpoint. Web tools, cloud accounts and remote MCP servers remain separate connections. **Settings → General → MXC protection** can block agent-tool network access and restrict agent file/process access while retaining the explicitly configured model connection. The model server itself is an administrator-managed application process, not an agent command sandbox.
 
-For the profile fields and supported API protocols, see [AI models](#ai-models).
+See [AI models](#ai-models) for provider settings and [Settings](#settings-integrations) for protection controls.
 
 <a id="connections"></a>
 
@@ -1551,9 +1609,21 @@ This server does not expose unrestricted application APIs, a network HTTP endpoi
 
 ## Settings, media, skills, and profile import
 
-Open Settings from the navigation pane or with Ctrl+,. One separate native window contains General, Connections, AI models, Search & media, Knowledge, Integrations, and About Nawa. Reopening it focuses that window. Forms use the shared **Save** and **Discard changes** controls; changing sections or closing an edited form asks whether to save, discard, or cancel.
+Open Settings from the navigation pane or with Ctrl+,. Settings occupies the main content panel and has General, Connections, AI models, Search & media, Knowledge, Integrations, and About Nawa sections. Section changes retain drafts. Use Save or Discard changes; closing the application checks unsaved settings. Documents and conversations remain available in their tabs.
 
 <a id="settings-integrations-section-1"></a>
+
+### MXC protection
+
+In General, enable **MXC protection** to apply a captured policy to new agent tasks. Protection is initially disabled to preserve existing workflows. The setting controls the actual execution boundary, not just whether approval cards are shown.
+
+The active workspace and selected files become read grants. Add explicit read-only or writable folders as needed. Denied folders take precedence, and Nawa's credentials, approval records and runtime profile remain inaccessible through agent file tools. A write still requires its normal approval; approving a tool does not expand its filesystem grants. Commands and stdio MCP servers run through the real MXC backend: ProcessContainer on Windows, Bubblewrap on Linux, and Seatbelt on supported macOS hosts. C# host tools independently enforce the same file/network policy.
+
+Choose blocked or allowed network access for agent tools. Allowed access includes local-network destinations. The explicitly configured model API is a separate host connection, so it remains usable while tool networking is blocked. This does not sandbox the entire desktop application or the administrator-managed local model server.
+
+Set the command deadline and UTF-8 output limit. The limit applies separately to stdout, stderr and each MCP response. Desktop/clipboard isolation is requested on Windows and macOS; the Linux backend does not support that policy. The selected process API does not expose CPU or memory quotas; those are not claimed by this setting. **Check availability** inspects the native backend, while **Save and test isolation** saves the settings and attempts a contained no-network probe. A successful launch probe is not a complete filesystem/network escape test. If enabled protection cannot be enforced, the operation fails with a diagnostic; it never retries without containment. Changes apply to the next task.
+
+<a id="settings-integrations-section-2"></a>
 
 ### General
 
@@ -1561,7 +1631,7 @@ Choose English, Japanese, or Arabic; light, dark, or system appearance; the base
 
 Expand **Agent preferences** to edit instructions and tool-round limits. Agent instructions guide new C# agent runs. Maximum tool rounds bounds their tool loop. These preferences do not grant unsupported model features or bypass per-action approvals. The selected composer still identifies the model used for its task.
 
-<a id="settings-integrations-section-2"></a>
+<a id="settings-integrations-section-3"></a>
 
 ### Connections and models
 
@@ -1569,7 +1639,7 @@ Connections holds Google/Microsoft application registration and connected accoun
 
 AI models manages named profiles, protocols, identifiers, credentials, capabilities, limits, reasoning settings, embeddings, and optional local runtime commands. Save before Test connection. Blank saved-secret fields retain stored credentials. An image-only or embedding-only profile does not appear as a chat model. See [AI models](#ai-models) and [Local models](#local-models).
 
-<a id="settings-integrations-section-3"></a>
+<a id="settings-integrations-section-4"></a>
 
 ### Search & media settings
 
@@ -1581,7 +1651,7 @@ Generate images accepts a prompt, image model, and size. You can choose up to fo
 
 Transparent background requests send `background=transparent`. The selected provider/model determines whether it supports the parameter and actually returns transparency. Inspect the result before using it as a cutout. Sizes, edits, quality, costs, and account access are provider-dependent. Save writes the generated image to a chosen path.
 
-<a id="settings-integrations-section-4"></a>
+<a id="settings-integrations-section-5"></a>
 
 ### Knowledge
 
@@ -1591,7 +1661,7 @@ For MyAgent, enter its server URL and API key, timeout and, when needed, explici
 
 The main Knowledge page owns the source inventory, whole-workspace or selected-file indexing, Stop, Search, Verify and index removal. Removing local records leaves original files and remote source data intact. See [Knowledge](#knowledge-analytics).
 
-<a id="settings-integrations-section-5"></a>
+<a id="settings-integrations-section-6"></a>
 
 ### Integrations: MCP and skills
 
@@ -1599,7 +1669,7 @@ MCP uses a stdio command with one argument per line, or an HTTP server URL. Supp
 
 Add a local folder containing `SKILL.md`, or enter that file's path, then choose Add skill folder. Enabled skills are available in the composer’s **Task options**. Select up to four for each conversation; enabling a registration does not apply every skill to every task. Toggle enablement or remove a registration from its card. Removing it leaves the original source files. Installation does not automatically download every dependency mentioned by a skill; review its content first.
 
-<a id="settings-integrations-section-6"></a>
+<a id="settings-integrations-section-7"></a>
 
 ### Task settings and recovery
 
@@ -1607,7 +1677,7 @@ Per-conversation reasoning, project instructions, local-read policy and selected
 
 **Recover documents** is available from the application menu and, after an interruption, at startup when drafts exist. Select what to restore or discard. Recovery uses separate bounded checkpoints of actual dirty documents and editor drafts, normally every 30 seconds. Restoring opens a draft without overwriting its source. Changed or imported originals require Save As. See [File chat](#ai-panel).
 
-<a id="settings-integrations-section-7"></a>
+<a id="settings-integrations-section-8"></a>
 
 ### About Nawa and migration
 

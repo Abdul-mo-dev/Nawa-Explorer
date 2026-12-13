@@ -72,7 +72,7 @@ public sealed partial class FilesViewModel
         _ => CurrentPath.Length == 0 ? ExplorerCopy.Get(Text, "home") : FolderName(CurrentPath)
     };
     public string SearchPlaceholder => ExplorerCopy.Format(Text, "searchLocation", LocationTitle);
-    public string StatusText => ExplorerCopy.Format(Text, "itemCount", DisplayEntries.Count) + (SelectedEntry is { } selected ? "  |  " + ExplorerCopy.Get(Text, "oneSelected") + (selected.IsDirectory ? "" : "  " + (Text.IsRightToLeft ? "\u2066" + selected.SizeLabel + "\u2069" : selected.SizeLabel)) : "");
+    public string StatusText => ExplorerCopy.Format(Text, "itemCount", DisplayEntries.Count) + (SelectedSourceCount > 0 ? "  ·  " + SelectedSourceLabel : "") + (SelectedEntry is { } selected ? "  |  " + ExplorerCopy.Get(Text, "oneSelected") + (selected.IsDirectory ? "" : "  " + (Text.IsRightToLeft ? "\u2066" + selected.SizeLabel + "\u2069" : selected.SizeLabel)) : "");
     public string ViewMode { get => _viewMode; set { var normalized = value == "icons" ? "icons" : "details"; if (Set(ref _viewMode, normalized)) { Raise(nameof(IsDetailsView)); Raise(nameof(IsIconsView)); } } }
     public bool IsDetailsView => ViewMode == "details";
     public bool IsIconsView => ViewMode == "icons";

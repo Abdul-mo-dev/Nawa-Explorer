@@ -8,20 +8,20 @@ using Nawa.Presentation.ViewModels;
 
 namespace Nawa.Desktop.Views;
 
-public sealed class SettingsWindow : Window
+public sealed class SettingsView : UserControl, IDisposable
 {
     private readonly SettingsViewModel _vm;
     private readonly Dictionary<string, Control> _views = [];
     private readonly Dictionary<string, Button> _tabs = [];
-    public SettingsWindow(SettingsViewModel vm)
+    public SettingsView(SettingsViewModel vm, System.Windows.Input.ICommand? closeSettings = null)
     {
-        _vm = vm; DataContext = vm; Title = vm.Text["settings"] + " · Nawa"; Width = 1000; Height = 760; MinWidth = 720; MinHeight = 560;
-        Classes.Add("settings-window"); NativeUi.Theme(this);
+        _vm = vm; DataContext = vm; Name = "NawaSettingsPanel"; MinWidth = 0;
+        Classes.Add("settings-panel");
         var grid = new Grid { RowDefinitions = new("Auto,Auto,Auto,*,Auto") };
         var title = NativeUi.Key(vm.Text, "settings"); title.FontSize = 20; title.FontWeight = Avalonia.Media.FontWeight.SemiBold;
         var header = new Grid { ColumnDefinitions = new("*,Auto") };
         header.Children.Add(title);
-        var close = NativeUi.IconButton(vm.Text, "closeSettings", "close", new RelayCommand(() => Close())); Grid.SetColumn(close, 1); header.Children.Add(close);
+        var close = NativeUi.IconButton(vm.Text, "closeSettings", "close", closeSettings ?? new RelayCommand(() => { })); Grid.SetColumn(close, 1); header.Children.Add(close);
         var headerBorder = new Border { Child = header }; headerBorder.Classes.Add("settings-header"); grid.Children.Add(headerBorder);
         var tabbar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Margin = new(18, 0, 18, 0) };
         foreach (var section in vm.Sections)
@@ -46,7 +46,7 @@ public sealed class SettingsWindow : Window
         var actions = NativeUi.Row(NativeUi.Action(vm.Text, "discardChanges", vm.Discard, css: "quiet"), NativeUi.Action(vm.Text, "save", vm.Save, css: "primary")); Grid.SetColumn(actions, 1); footer.Children.Add(actions);
         var footerBorder = new Border { Child = footer }; footerBorder.Classes.Add("settings-footer"); Grid.SetRow(footerBorder, 4); grid.Children.Add(footerBorder);
         Content = grid;
-        vm.PropertyChanged += Changed; vm.Text.Changed += LanguageChanged; Closed += (_, _) => { vm.PropertyChanged -= Changed; vm.Text.Changed -= LanguageChanged; };
+        vm.PropertyChanged += Changed; vm.Text.Changed += LanguageChanged;
         UpdateTabs(); LanguageChanged();
     }
     private Border Banner(string property, RelayCommand dismiss, string css)
@@ -57,5 +57,6 @@ public sealed class SettingsWindow : Window
     }
     private void Changed(object? sender, System.ComponentModel.PropertyChangedEventArgs e) { if (e.PropertyName is nameof(SettingsViewModel.Current) or nameof(SettingsViewModel.SelectedSection)) UpdateTabs(); }
     private void UpdateTabs() { foreach (var (key, tab) in _tabs) tab.Classes.Set("active", key == _vm.SelectedSection); }
-    private void LanguageChanged() { Title = _vm.Text["settings"] + " · Nawa"; FlowDirection = _vm.Text.IsRightToLeft ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight; }
+    public void Dispose() { _vm.PropertyChanged -= Changed; _vm.Text.Changed -= LanguageChanged; foreach (var item in _views.Values.OfType<IDisposable>()) item.Dispose(); }
+    private void LanguageChanged() { FlowDirection = _vm.Text.IsRightToLeft ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight; }
 }

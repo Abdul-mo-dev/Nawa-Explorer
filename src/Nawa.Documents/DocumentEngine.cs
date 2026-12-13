@@ -153,17 +153,20 @@ public sealed partial class DocumentSession : IAsyncDisposable
     private readonly SemaphoreSlim gate = new(1, 1);
     private readonly LinkedList<State> undo = new(); private readonly Stack<State> redo = new();
     private State state; private string diskRevision; private long revision; private string path; private bool closed, requiresSaveAs;
+    private readonly string draftName;
     private readonly string? importedFrom;
-    internal DocumentSession(string path, IDocumentFormat format, byte[] bytes, DocumentContent content, bool requiresSaveAs = false, string? importedSourcePath = null, string? sourceFileRevision = null)
+    internal DocumentSession(string path, IDocumentFormat format, byte[] bytes, DocumentContent content, bool requiresSaveAs = false, string? importedSourcePath = null, string? sourceFileRevision = null, string? suggestedName = null)
     {
-        this.path = path; sourcePhysicalPath = DocumentRecoveryStore.ResolvePhysicalPath(path); this.format = format; this.requiresSaveAs = requiresSaveAs; importedFrom = importedSourcePath ?? (requiresSaveAs ? path : null); diskRevision = DocumentEngine.Fingerprint(bytes); sourceOriginalRevision = sourceFileRevision ?? diskRevision; state = new(bytes, content, diskRevision);
+        this.path = path; sourcePhysicalPath = path.Length == 0 ? "" : DocumentRecoveryStore.ResolvePhysicalPath(path); this.format = format; this.requiresSaveAs = requiresSaveAs || path.Length == 0;
+        draftName = path.Length == 0 ? DocumentEngine.DraftName(suggestedName, format.Kind) : "";
+        importedFrom = importedSourcePath ?? (requiresSaveAs && path.Length > 0 ? path : null); diskRevision = DocumentEngine.Fingerprint(bytes); sourceOriginalRevision = path.Length == 0 ? "" : sourceFileRevision ?? diskRevision; state = new(bytes, content, diskRevision);
     }
     public string Id { get; } = Guid.NewGuid().ToString("N");
     public string Path => path;
     public string Kind => format.Kind;
-    public bool Dirty => recoveredDirty || state.ContentHash != diskRevision;
+    public bool Dirty => path.Length == 0 || recoveredDirty || state.ContentHash != diskRevision;
     private void RequireOpen() { if (closed) throw new DocumentOperationException("DOCUMENT_CLOSED", "This document session is closed."); }
-    public JsonObject Descriptor() => new() { ["id"] = Id, ["path"] = path, ["title"] = System.IO.Path.GetFileName(path), ["kind"] = Kind, ["dirty"] = Dirty, ["revision"] = revision, ["fileRevision"] = sourceOriginalRevision, ["canSave"] = !state.Content.ReadOnly, ["canUndo"] = undo.Count > 0, ["canRedo"] = redo.Count > 0, ["requiresSaveAs"] = requiresSaveAs, ["importedFrom"] = importedFrom, ["suggestedName"] = requiresSaveAs ? System.IO.Path.GetFileNameWithoutExtension(path) + DocumentCapabilities.Extension(Kind) : System.IO.Path.GetFileName(path) };
+    public JsonObject Descriptor() => new() { ["id"] = Id, ["path"] = path, ["title"] = path.Length == 0 ? draftName : System.IO.Path.GetFileName(path), ["kind"] = Kind, ["dirty"] = Dirty, ["revision"] = revision, ["fileRevision"] = sourceOriginalRevision, ["canSave"] = !state.Content.ReadOnly, ["canUndo"] = undo.Count > 0, ["canRedo"] = redo.Count > 0, ["requiresSaveAs"] = requiresSaveAs, ["importedFrom"] = importedFrom, ["suggestedName"] = path.Length == 0 ? draftName : requiresSaveAs ? System.IO.Path.GetFileNameWithoutExtension(path) + DocumentCapabilities.Extension(Kind) : System.IO.Path.GetFileName(path) };
     public async Task<JsonObject> ReadAsync(CancellationToken ct = default)
     {
         await gate.WaitAsync(ct);
@@ -234,6 +237,7 @@ public sealed partial class DocumentSession : IAsyncDisposable
         try
         {
             RequireOpen(); if (state.Content.ReadOnly) throw new DocumentOperationException("READ_ONLY", "This document is read-only and cannot be saved by the editor.");
+            if (path.Length == 0 && string.IsNullOrWhiteSpace(destination)) throw new DocumentOperationException("SAVE_AS_REQUIRED", "Choose a Save As destination for this unsaved document.");
             var target = System.IO.Path.GetFullPath(destination ?? path); if (DocumentEngine.KindForPath(target) != Kind) throw new ArgumentException("Save As must keep the same document format; changing an extension does not convert a document.");
             var same = string.Equals(target, path, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
             if (requiresSaveAs && same || importedFrom is not null && string.Equals(target, importedFrom, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal)) throw new DocumentOperationException("IMPORT_SOURCE_READ_ONLY", "Save the imported document as a new native-format copy. The original import source is never overwritten.");

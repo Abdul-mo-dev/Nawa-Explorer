@@ -1,8 +1,8 @@
-# Nawa — native C# desktop
+# Nawa-Explorer — native desktop with Copilot SDK
 
-Nawa is a **.NET 10 / C# / Avalonia** application with its own desktop UI, agent runtime, document engines, storage, cloud clients, CLI, and MCP server. This directory is an independent solution. Copy it to a new folder and build it there; no source or binary from the older Electron edition is required.
+Nawa is a **.NET 10 / C# / Avalonia** application with a native desktop UI, the official Copilot SDK agent harness, native document engines, storage, cloud clients, CLI, and MCP server. This directory is an independent solution. Copy it to a new folder and build it there; no source or binary from the older Electron edition is required.
 
-**Start here.** This README is the build and distribution entry point. Open **User Guide** in the app for searchable instructions, or read the complete single-file manual in [English](docs/USER-GUIDE.en.md), [日本語](docs/USER-GUIDE.ja.md), or [العربية](docs/USER-GUIDE.ar.md). [Document capabilities](docs/DOCUMENT-CAPABILITIES.md) explains format support and preservation rules. [Validation](docs/VALIDATION.md) records actual test evidence and the target-machine checks still required.
+**Start here.** This README is the build and distribution entry point. [Copilot and workspace update](docs/COPILOT-WORKSPACE-UPDATE.md) describes the current runtime, MXC protection, workspace/editor chat, ribbons, local model management, validation and target-machine checks. Open **User Guide** in the app for searchable instructions, or read the complete single-file manual in [English](docs/USER-GUIDE.en.md), [日本語](docs/USER-GUIDE.ja.md), or [العربية](docs/USER-GUIDE.ar.md). [Document capabilities](docs/DOCUMENT-CAPABILITIES.md) explains format support and preservation rules. The [archived baseline validation](docs/VALIDATION.md) records the earlier Explorer release.
 
 ## Build and launch
 
@@ -14,7 +14,7 @@ dotnet build .\Nawa.slnx --no-restore -m:1 /p:UseSharedCompilation=false
 dotnet run --project .\src\Nawa.Desktop\Nawa.Desktop.csproj --no-build
 ```
 
-The build requires NuGet access on its first restore. It does not require Node.js, npm, pnpm, Rust, Cargo, Python, Electron, or Microsoft Office. A source Debug run uses the development policy. Windows Release distributions retain Nawa's signed PC-approval requirement.
+The first restore requires NuGet access. The official `Microsoft.Copilot.SDK` 2.0.12 build target also downloads and verifies its pinned Copilot runtime 1.0.125 from GitHub. Keep that complete platform-specific bundle with the application. No separate Node.js, npm, pnpm, Rust, Cargo, Python, Electron, or Microsoft Office installation is required to build the native shell and editors. A source Debug run uses the development policy. Windows Release distributions retain Nawa's signed PC-approval requirement.
 
 Use the helper to run the automated checks:
 
@@ -39,7 +39,7 @@ The helpers also accept win-arm64, linux-arm64, osx-x64, and osx-arm64. A cross-
 
 ## What is native
 
-The main window, navigation, document controls, conversations, settings, history, analytics, recovery, account management, and help are Avalonia controls. The agent loop and tools are C#. Office editing/calculation and PDF/OCR orchestration run in C#. SQLite stores conversations and knowledge. None of these uses the old application, a Node worker, a Rust process, or an embedded web shell.
+The main window, navigation, document controls, conversations, settings, history, analytics, recovery, account management, and help are Avalonia controls. The agent loop runs through the official Copilot SDK and its bundled runtime; the application owns tool execution, approvals, credentials, and persistence in C#. Office editing/calculation and PDF/OCR orchestration remain native C#. SQLite stores conversations, composer drafts, and knowledge. No Pi harness or earlier Electron application is used. The Copilot bundle includes its own native and JavaScript implementation assets; they are distinct from the native UI and document engines.
 
 C# applications still use libraries. Avalonia, Skia, HarfBuzz, SQLite, PDFium and LibVLC include native graphics, font, database, PDF or media components. They are supplied through the .NET dependency graph. OCR uses a typed C# helper that calls `Windows.Media.Ocr`. The distribution contains no Tesseract engine or trained-data files. Office parsing, conversion, calculation and editor orchestration are C#; no GenOffice JavaScript or Rust engine is executed.
 
@@ -47,7 +47,7 @@ There are explicit optional integrations:
 
 | Feature | Additional component |
 | --- | --- |
-| Interactive HTML/CSS preview | The operating system web component: WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS. Created only when HTML preview is opened; no privileged Nawa bridge is exposed. |
+| HTML/CSS preview | The operating system web component: WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS. Used by editor previews and bounded static HTML/CSS chat replies; no privileged Nawa bridge is exposed. Scripts require a separate editor permission and remain disabled in chat previews. |
 | Office import | Native C# importers handle legacy Word, PowerPoint, RTF, binary spreadsheet and OpenDocument formats, with explicit format/fidelity limits. No external Office installation or converter is required. |
 | OCR | Windows 10 build 19041 or later, installed Nawa package identity, and the selected Windows OCR language capability. Available languages are read from Windows. English, Japanese and Arabic are supported when their recognizers are installed; no alternate OCR backend is launched. |
 | Slide media and narration | Bundled in-process LibVLC on Windows; optional compatible system LibVLC on other platforms. Recording uses the Windows audio capture API. Media remains separate from the C# Office engines. |
@@ -59,13 +59,13 @@ The native Markdown renderer handles code, tables, Mermaid, equations, SVG, and 
 
 ## Nawa layout and daily workflow
 
-The main window follows modern Windows 11 File Explorer: folder/document tabs, an address/search row above the command bar, a named navigation pane, the main file/editor area, an optional right details/preview pane, and a bottom status bar. Home, This PC, familiar folders and pinned workspace folders provide local navigation. Folder tabs retain independent Back/Forward history, search, sort, and view state. Details and Large icons views use native controls; selection, opening, navigation, sort, and file commands perform real operations. Cut/Copy/Paste is an app-local file transfer clipboard, separate from the Windows system file clipboard. Nawa Agent, History, Knowledge, Analytics, Media, recovery, and User Guide remain available. Settings opens in one reusable separate window with seven sections: General, Connections, AI models, Search & media, Knowledge, Integrations, and About Nawa. See [Explorer layout and shortcuts](docs/EXPLORER-UI.md).
+The main window follows modern Windows 11 File Explorer: folder/document tabs, an address/search row above the command bar, a named navigation pane, the main file/editor area, an optional right details/preview pane, and a bottom status bar. Home, This PC, familiar folders and pinned workspace folders provide local navigation. Folder tabs retain independent Back/Forward history, search, sort, and view state. Details and Large icons views use native controls; selection, opening, navigation, sort, and file commands perform real operations. Cut/Copy/Paste is an app-local file transfer clipboard, separate from the Windows system file clipboard. Nawa Agent, History, Knowledge, Analytics, Media, recovery, and User Guide remain available. Settings occupies the main content panel with seven sections: General, Connections, AI models, Search & media, Knowledge, Integrations, and About Nawa. The navigation pane collapses into an icon rail. History uses the full content height with title/type rows and metadata in tooltips and More details. See [Explorer layout and shortcuts](docs/EXPLORER-UI.md).
 
-General agent and Workspace chat share the same UI while keeping separate sessions and drafts. File chat begins from the current document and captures its in-memory edits. The composer places mode/context controls on the left and model selection on the right. Tool activity appears in an expandable summary. Task context, selected skills, reasoning/approval choices, and artifact results stay with the task that used them.
+General agent, Workspace chat, and File chat share the same composer, streaming renderer, approvals, activity, and output receipts while keeping separate sessions and persistent drafts. General agent chat occupies the main area. Workspace and File chat appear in a resizable right sidebar beside the folder or editor. File chat captures the current document’s in-memory edits. The composer places mode/context controls on the left and model selection on the right. Tool activity appears in an expandable summary. Task context, selected skills, reasoning/approval choices, and artifact results stay with the task that used them.
 
-1. Add and test a model in **Settings → AI models**. Set its protocol, endpoint, exact identifier, capabilities, and optional API key.
+1. Configure **Settings → AI models → Local models** or **Remote APIs**. Local models offers managed profiles, verified model downloads, and llama.cpp binary installation. The recommended preset is NVIDIA Nemotron 3.5 Bolt E4B `UD-IQ3_XXS`; downloads begin only when requested.
 2. Choose defaults in **General**. Set an embedding model in **Knowledge** when semantic retrieval is wanted; keyword retrieval remains available.
-3. Browse **Home** or **This PC**, pin a working folder, then open/create a document or start a general task. Selected file-operation rows are separate from next-message chat attachments; indexing commands state their own source scope.
+3. Browse **Home** or **This PC**, pin a working folder, then open/create a document or start a general task. The file-list checkboxes select next-message chat sources. A single click on a supported file opens its editor and File chat; Ctrl-click selects a row for file commands. Search/index readiness and Analysis readiness come from the actual services.
 4. Review approval cards for writes, commands, connected-service changes, and exports. A saved response is not proof that every proposed operation succeeded; inspect its receipts and resulting artifacts.
 5. Use Save for documents and settings. Tabs retain drafts. On interrupted sessions, review unsaved recovery copies before restoring or discarding them.
 
@@ -76,8 +76,8 @@ English, Japanese, and Arabic UI copy and all guide topics are included. Arabic 
 | Area | Implemented in the standalone solution |
 | --- | --- |
 | Conversations | Streaming; General, Workspace and File contexts; attachments; model selection; cancellation; approvals; tool activity; history search/star/rename/export/delete; retryable receipt persistence |
-| Agent runtime | Native tool loop; selected skills; project instructions; explicit task context; context summaries/checkpoints; local files; reviewed shell commands; web requests; MCP; document operations and exports; knowledge; connected accounts; artifact verification |
-| Models | OpenAI-compatible Chat Completions, Responses, Anthropic Messages, Gemini; model capability configuration/testing; managed optional local processes |
+| Agent runtime | Official Copilot SDK sessions, streaming, resume and compaction; selected skills and project instructions; explicit task context; reviewed host tools for files, shell, web, MCP, documents, knowledge, accounts and artifacts; optional MXC policy enforcement |
+| Models | Configured OpenAI-compatible, Responses, Anthropic and Gemini Interactions providers through Copilot; explicit Gemini migration confirmation; managed local chat/embedding profiles; Hugging Face model catalog; verified llama.cpp binaries and GGUF downloads; health-checked start/stop/restart, logs and opt-in startup |
 | Files | Explorer-style folder tabs with independent history; Home/This PC/pinned folders; address/breadcrumb/search; Details/Large icons; sort; metadata/preview pane; app-local cut/copy/paste; favorites; new documents; rename; protected-root guards; private trash/restore; supported file opening |
 | Word | Native paginated editing with bidirectional caret/selection; formatting/styles/lists; tables with shading/borders; pictures/crop/rotation; structured equations and content controls; comments/replies; tracked changes; recipient preview and mail merge; selected-content AI; PDF/print |
 | Sheets | Virtual native grid; supported shared/array/table formulas and tracing; styles/number formats; structural edits; sort/filter; 12 authored chart types and additional imported chart previews; pivot refresh and persisted slicers; drawing and in-cell images; validation/names/conditional formatting; Goal Seek; native imports; stored print areas/setup and PDF/print |
@@ -86,7 +86,7 @@ English, Japanese, and Arabic UI copy and all guide topics are included. Arabic 
 | Markdown/HTML | Native Markdown diagrams/math/code/image preview; source and split editing; bounded formatted editing; optional HTML/CSS/script preview with separate opt-ins and no native bridge; export/print |
 | Email | Read-only EML/MSG headers/body, native compressed-RTF decoding, attachment inventory/save and bounded extraction with attachment provenance |
 | Knowledge | Source fingerprints and integrity checks; selected-file or workspace indexing; structured page/sheet/slide/attachment locators; keyword/embedding search; filters/status; optional configured MyAgent backend |
-| Analytics | Reviewed CSV/TSV/XLSX imports with schema/types/units/grain; filters, groups, joins, unions, statistics, read-only SQL, reviewed dataset exports and cancellation. Correlation and linear regression are available through the agent/API statistics operation. |
+| Analytics | Reviewed CSV/TSV/XLSX/XLSM/JSON/JSONL/NDJSON imports with schema/types/units/grain; filters, groups, joins, unions, statistics, read-only SQL, reviewed dataset exports and cancellation. XLSM imports stored values without executing macros. Correlation and linear regression are available through the agent/API statistics operation. |
 | Connections | Google/Microsoft OAuth PKCE; selective service grants; refresh; Gmail/Outlook mail and attachments; Drive/OneDrive reads/uploads; Teams channel/chat/thread operations |
 | Integrations | Native MCP stdio/HTTP clients, skill discovery/install; C# CLI and guarded MCP stdio server for automation |
 | Resilience | Atomic saves; external-change/revision checks; per-document draft preservation; bounded recovery snapshots; profile process lock; protected credentials |
@@ -138,4 +138,4 @@ The [native administrator utility](docs/APPROVAL-ADMIN.md) issues approvals usin
 
 Lock files pin the resolved packages. Development uses `packages.lock.json`; runtime publications use separate `packages.<runtime>.lock.json`. The first publication for a different runtime generates its lock. Do not substitute incompatible Skia major versions or change PDFsharp's intentionally pinned MIT-licensed 6.2.4 release without review.
 
-Run `Nawa.Verify audit` for source/build dependency checks and `notices` for the actual restored package graph, native components, copied source licenses, and published .NET runtime notices. These are architecture/license inventory checks, not a proof of feature parity or a substitute for OS and service acceptance testing. See [Validation](docs/VALIDATION.md) for the tested revision and evidence.
+Run `Nawa.Verify audit` for source/build dependency checks and `notices` for the actual restored package graph, native components, copied source licenses, and published .NET runtime notices. These are architecture/license inventory checks, not a proof of feature parity or a substitute for OS and service acceptance testing. See the [current update validation](docs/COPILOT-WORKSPACE-UPDATE.md#build-and-verification) for this branch's evidence.

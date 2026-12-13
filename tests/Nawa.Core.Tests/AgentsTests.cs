@@ -20,15 +20,18 @@ public sealed class AgentsTests
         await using var module = new AgentModule(scope.Environment,new AgentTestSecrets(),store,events);
         module.HostInvoke = (_,_,_) => Task.FromResult<JsonNode?>(new JsonObject());
         await AddModel(module,server.Url);
-        var deltas = new ConcurrentQueue<string>(); events.Published += item => { if(item.Type == "chat.delta") deltas.Enqueue(item.Data!["text"]!.GetValue<string>()); };
+        var deltas = new ConcurrentQueue<string>(); var errors = new ConcurrentQueue<string>();
+        events.Published += item => { if(item.Type == "chat.delta") deltas.Enqueue(item.Data!["text"]!.GetValue<string>()); if(item.Type == "chat.error") errors.Enqueue(item.Data!.ToJsonString()); };
         var finished = WaitFor(events,"chat.completed");
         var first = await module.InvokeAsync("chat.send",new JsonObject { ["message"] = "Hello" });
-        Assert.Equal("completed",(await finished)["status"]!.GetValue<string>());
+        var completion = await finished;
+        Assert.True(completion["status"]!.GetValue<string>() == "completed", completion.ToJsonString() + string.Join("\n",errors));
         Assert.Equal("Hello world",string.Concat(deltas));
         var conversationId = first!["conversationId"]!.GetValue<string>();
         var saved = await store.GetAsync(conversationId); Assert.Equal(2,((JsonArray)saved!["messages"]!).Count);
         var resumed = WaitFor(events,"chat.completed");
-        await module.InvokeAsync("chat.send",new JsonObject { ["conversationId"] = conversationId,["message"] = "Continue" });
+        var attachment = Path.Combine(scope.Directory, "new-context.txt"); await File.WriteAllTextAsync(attachment, "Additional selected context");
+        await module.InvokeAsync("chat.send",new JsonObject { ["conversationId"] = conversationId,["message"] = "Continue", ["attachments"] = new JsonArray(new JsonObject { ["path"] = attachment }) });
         await resumed;
         Assert.Equal(2,server.Requests.Count);
         var context = (JsonArray)server.Requests.Last()["messages"]!;
@@ -106,8 +109,9 @@ public sealed class AgentsTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => module.InvokeAsync("chat.send",input));
         await module.InvokeAsync("models.save",new JsonObject { ["id"] = "test",["name"] = "Vision test",["baseUrl"] = server.Url,["model"] = "fixture",["capabilities"] = new JsonArray("chat","tools","vision") });
         var finished = WaitFor(events,"chat.completed"); await module.InvokeAsync("chat.send",input); await finished;
-        var parts = (JsonArray)server.Requests.Single()["messages"]![1]!["content"]!;
-        Assert.StartsWith("data:image/png;base64,",parts[1]!["image_url"]!["url"]!.GetValue<string>());
+        var image = server.Requests.Single()["messages"]!.AsArray().OfType<JsonObject>()
+            .SelectMany(x => x["content"] as JsonArray ?? []).OfType<JsonObject>().Single(x => x["type"]?.GetValue<string>() == "image_url");
+        Assert.StartsWith("data:image/png;base64,",image["image_url"]!["url"]!.GetValue<string>());
     }
 
     [Fact]
@@ -129,7 +133,7 @@ public sealed class AgentsTests
         };
         await AddModel(module,server.Url); var finished = WaitFor(events,"chat.completed");
         await module.InvokeAsync("chat.send",new JsonObject { ["message"] = "Read the report",["mode"] = "workspace",["workspacePath"] = scope.Directory,["workspaceId"] = "workspace-1" });
-        Assert.Equal("completed",(await finished)["status"]!.GetValue<string>());
+        var completion = await finished; Assert.True(completion["status"]!.GetValue<string>() == "completed", completion.ToJsonString());
         Assert.Equal(document,calls.Single(x => x.Method == "documents.extract").Args["path"]!.GetValue<string>());
         Assert.Equal("workspace-1",calls.Single(x => x.Method == "knowledge.search").Args["workspaceId"]!.GetValue<string>());
         Assert.Empty((JsonArray)(await module.InvokeAsync("approvals.list",new JsonObject()))!);
@@ -152,11 +156,69 @@ public sealed class AgentsTests
         Assert.Single(server.Requests);
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public async Task CancellationCompletionWaitsForTheToolReceiptAndPreservesSaveFailure(bool failReceipt, bool disposeWhileSaving)
+    {
+        using var scope = new AgentTestScope();
+        await using var server = new AgentTestServer((_, _) => AgentTestServer.SseTool("run_command", new JsonObject
+        { ["command"] = OperatingSystem.IsWindows() ? "Start-Sleep -Seconds 30" : "sleep 30", ["workingDirectory"] = scope.Directory, ["timeoutSeconds"] = 60 }));
+        var events = new NawaEventBus(); var stored = new ConversationStore(scope.Environment); var store = new AgentGatedToolStore(stored, failReceipt);
+        await using var module = new AgentModule(scope.Environment, new AgentTestSecrets(), store, events); await AddModel(module, server.Url);
+        var approval = WaitFor(events, "approval.requested"); var running = WaitFor(events, "chat.tool", value => value["status"]?.GetValue<string>() == "running");
+        var finished = WaitFor(events, "chat.completed");
+        var prematureCompletion = false; Task? disposing = null;
+        events.Published += item => { if (item.Type == "chat.completed" && !store.Released) prematureCompletion = true; };
+        var started = (await module.InvokeAsync("chat.send", new JsonObject { ["message"] = "Run, then stop the approved command" }))!;
+        try
+        {
+            var pending = await approval;
+            await module.InvokeAsync("approvals.decide", new JsonObject { ["id"] = pending["id"]!.GetValue<string>(), ["approved"] = true });
+            await running; await module.InvokeAsync("chat.cancel", new JsonObject { ["runId"] = started["runId"]!.GetValue<string>() });
+            // This is the actual SDK callback's durable receipt, deliberately held
+            // after the child is stopped. The completion event must not bypass it.
+            await store.Entered.Task.WaitAsync(TimeSpan.FromSeconds(20));
+            Assert.False(store.ReceiptTokenCanBeCancelled);
+            if (disposeWhileSaving) disposing = module.DisposeAsync().AsTask();
+            await Task.WhenAny(finished, Task.Delay(250));
+            Assert.False(finished.IsCompleted, "chat.completed was published while the cancelled tool receipt was still blocked in storage.");
+            Assert.False(disposing?.IsCompleted == true, "Shutdown disposed tool resources before their receipt completed.");
+        }
+        finally { store.Release(); }
+        var completion = await finished;
+        if (disposing is not null) await disposing;
+        Assert.False(prematureCompletion);
+        Assert.Equal(failReceipt ? "save-failed" : "cancelled", completion["status"]!.GetValue<string>());
+        if (failReceipt)
+        {
+            var recovered = await module.InvokeAsync("chat.retrySave", new JsonObject { ["runId"] = started["runId"]!.GetValue<string>() });
+            Assert.Equal(1, recovered!["saved"]!.GetValue<int>());
+        }
+        var history = (JsonArray)(await stored.GetAsync(started["conversationId"]!.GetValue<string>()))!["messages"]!;
+        var receipt = Assert.Single(history, message => message?["role"]?.GetValue<string>() == "tool");
+        Assert.Equal("cancelled", receipt!["metadata"]!["status"]!.GetValue<string>());
+        Assert.Single(server.Requests); // Recovery persists the outcome; it never reruns the command.
+    }
+
     internal static Task<JsonNode?> AddModel(AgentModule module,string url) => module.InvokeAsync("models.save",new JsonObject { ["id"] = "test",["name"] = "Fixture model",["baseUrl"] = url,["model"] = "fixture",["apiKey"] = "secret-never-in-model-metadata" });
     internal static async Task<JsonObject> WaitFor(NawaEventBus events,string type,Func<JsonObject,bool>? predicate = null)
     {
         var completion = new TaskCompletionSource<JsonObject>(TaskCreationOptions.RunContinuationsAsynchronously);
-        void Handler(NawaEvent item) { if(item.Type == type && item.Data is JsonObject data && (predicate is null || predicate(data))) completion.TrySetResult((JsonObject)data.DeepClone()); }
+        string? error = null;
+        void Handler(NawaEvent item)
+        {
+            if (item.Type == "chat.error")
+            {
+                error = item.Data?.ToJsonString();
+                if (type is not ("chat.completed" or "chat.error")) completion.TrySetException(new InvalidOperationException(error));
+            }
+            if(item.Type == type && item.Data is JsonObject data && (predicate is null || predicate(data)))
+            {
+                var captured = (JsonObject)data.DeepClone(); if (error is not null) captured["testRuntimeError"] = error; completion.TrySetResult(captured);
+            }
+        }
         events.Published += Handler;
         try { return await completion.Task.WaitAsync(TimeSpan.FromSeconds(20)); }
         finally { events.Published -= Handler; }
@@ -176,6 +238,29 @@ internal sealed class AgentTestSecrets : ISecretStore
     public Task<string?> GetAsync(string key,CancellationToken ct = default) => Task.FromResult(values.TryGetValue(key,out var value) ? value : null);
     public Task SetAsync(string key,string value,CancellationToken ct = default) { values[key] = value; return Task.CompletedTask; }
     public Task RemoveAsync(string key,CancellationToken ct = default) { values.TryRemove(key,out _); return Task.CompletedTask; }
+}
+internal sealed class AgentGatedToolStore(IConversationStore inner, bool failReceipt) : IConversationStore
+{
+    public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource released = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private int entered;
+    public bool Released => released.Task.IsCompleted;
+    public bool ReceiptTokenCanBeCancelled { get; private set; }
+    public void Release() => released.TrySetResult();
+    public Task<JsonArray> ListAsync(CancellationToken ct = default) => inner.ListAsync(ct);
+    public Task<JsonObject> CreateAsync(string title, string mode, string? workspaceId = null, CancellationToken ct = default) => inner.CreateAsync(title, mode, workspaceId, ct);
+    public Task<JsonObject?> GetAsync(string id, CancellationToken ct = default) => inner.GetAsync(id, ct);
+    public async Task<JsonObject> AppendAsync(string id, string role, string content, JsonNode? metadata = null, CancellationToken ct = default)
+    {
+        if (role == "tool" && Interlocked.Exchange(ref entered, 1) == 0)
+        {
+            ReceiptTokenCanBeCancelled = ct.CanBeCanceled; Entered.TrySetResult(); await released.Task;
+            if (failReceipt) throw new IOException("Injected receipt outage after cancellation.");
+        }
+        return await inner.AppendAsync(id, role, content, metadata, ct);
+    }
+    public Task UpdateAsync(string id, JsonObject patch, CancellationToken ct = default) => inner.UpdateAsync(id, patch, ct);
+    public Task DeleteAsync(string id, CancellationToken ct = default) => inner.DeleteAsync(id, ct);
 }
 internal sealed class AgentFailingStore(IConversationStore inner) : IConversationStore
 {
@@ -198,6 +283,7 @@ internal sealed class AgentTestServer : IAsyncDisposable
     private readonly Func<JsonObject,int,(string Body,string Mime,int Status)> respond;
     private readonly Task accepting;
     public ConcurrentQueue<JsonObject> Requests { get; } = new();
+    public ConcurrentQueue<string> RequestHeaders { get; } = new();
     public string Url { get; }
     public AgentTestServer(Func<JsonObject,int,(string Body,string Mime,int Status)> respond)
     {
@@ -220,6 +306,7 @@ internal sealed class AgentTestServer : IAsyncDisposable
                     headers.WriteByte(one[0]); if(headers.Length >= 4 && Encoding.ASCII.GetString(headers.GetBuffer(),(int)headers.Length-4,4) == "\r\n\r\n") break;
                 }
                 var headerText = Encoding.ASCII.GetString(headers.ToArray());
+                RequestHeaders.Enqueue(headerText);
                 var lengthLine = headerText.Split("\r\n").FirstOrDefault(x => x.StartsWith("Content-Length:",StringComparison.OrdinalIgnoreCase));
                 var length = lengthLine is null ? 0 : int.Parse(lengthLine[(lengthLine.IndexOf(':')+1)..].Trim());
                 var body = new byte[length]; await stream.ReadExactlyAsync(body,lifetime.Token);
@@ -239,7 +326,7 @@ internal sealed class AgentTestServer : IAsyncDisposable
     }
     public static (string,string,int) SseTool(string name,JsonObject arguments)
     {
-        var value = new JsonObject { ["choices"] = new JsonArray(new JsonObject { ["delta"] = new JsonObject { ["tool_calls"] = new JsonArray(new JsonObject { ["index"] = 0,["id"] = "call_fixture",["function"] = new JsonObject { ["name"] = name,["arguments"] = arguments.ToJsonString() } }) },["finish_reason"] = "tool_calls" }) };
+        var value = new JsonObject { ["id"] = "chatcmpl_fixture", ["object"] = "chat.completion.chunk", ["choices"] = new JsonArray(new JsonObject { ["index"] = 0, ["delta"] = new JsonObject { ["role"] = "assistant", ["tool_calls"] = new JsonArray(new JsonObject { ["index"] = 0,["id"] = "call_" + Guid.NewGuid().ToString("N"),["type"] = "function",["function"] = new JsonObject { ["name"] = name,["arguments"] = arguments.ToJsonString() } }) },["finish_reason"] = "tool_calls" }) };
         return("data: " + value.ToJsonString() + "\n\ndata: [DONE]\n\n","text/event-stream",200);
     }
     public async ValueTask DisposeAsync() { lifetime.Cancel(); listener.Stop(); try { await accepting; } catch(SocketException) { } lifetime.Dispose(); }

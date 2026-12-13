@@ -4,11 +4,11 @@ Nawa is a native desktop workspace for conversations, local files, visual docume
 
 ## Set up your workspace
 
-Open **Settings** from the navigation pane. Settings opens in a separate window with seven sections. In **General**, choose English, Japanese, or Arabic and a light, dark, or system appearance, then select **Save**. Arabic changes the direction of the interface. It does not translate your files.
+Open **Settings** from the navigation pane. Settings opens in the main content panel with seven sections; section drafts remain available when you navigate away and return. In **General**, choose English, Japanese, or Arabic and a light, dark, or system appearance, then select **Save**. Arabic changes the direction of the interface. It does not translate your files.
 
 Open **AI models**, select **Add model**, and enter a name, API protocol, base URL, exact model identifier, and any API key. Choose only capabilities the model supports. Save the form and use **Test connection**. A chat-capable profile appears in the conversation composer; image and embedding profiles have their own settings.
 
-Start in **Home** or **This PC**, or use **Pin a folder** to register a working directory. Files stay in their original location. The address/search row sits above the command bar. Single-click selects an item; double-click opens it. Use **New** for a folder or document. Folder tabs keep independent navigation history and view state. File selection for an operation is separate from chat attachments; **Index workspace** still targets the selected workspace folder.
+Start in **Home** or **This PC**, or use **Pin a folder** to register a working directory. Files stay in their original location. The address/search row sits above the command bar. Single-click opens a file and its right chat sidebar; double-click opens a folder. Use Ctrl or Shift to select files for file operations. Use **New** for a folder or document. Folder tabs keep independent navigation history and view state. Each row has a separate source checkbox for the next folder-chat message, plus search-index and analytical-readiness status. **Index selected sources** uses the checked sources; **Index workspace** targets the registered workspace folder.
 
 ## Start a conversation
 

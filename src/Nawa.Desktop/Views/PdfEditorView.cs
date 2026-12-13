@@ -24,6 +24,7 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
     public async Task<byte[]> GetPdfAsync(CancellationToken cancellationToken = default) { if (vm.HasLocalDraft) await vm.ApplyDraftsAsync(); return await vm.ReadBytesAsync(cancellationToken); }
     private sealed class ViewState
     {
+        public readonly NativeRibbon.State Ribbon = new();
         public int Page = 1, Tab; public double X = 36, Y = 600, Width = 180, Height = 50; public byte[]? Font; public string FontName = "Helvetica"; public OcrResult? Ocr; public long OcrRevision = -1; public int OcrPage; public string Language = "auto";
         public PdfOcrBounds? RegionBounds; public JsonObject? RegionSnapshot; public int RegionPage; public long RegionRevision = -1, RegionGeneration = -1; public bool EditObjects;
         public int[] SelectedObjectIndices = []; public long SelectedObjectRevision = -1; public string FindText = "";
@@ -51,11 +52,17 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
         objectMode.IsCheckedChanged += async (_, _) => { state.EditObjects = objectMode.IsChecked == true; if (state.EditObjects) { if (regionMode is not null) regionMode.IsChecked = false; state.Tab = 2; } else ClearObjectSelection(); BuildTools(); await RefreshObjectsAsync(); };
         regionMode = new ToggleButton { Content = L("Select region for AI", "AI に渡す範囲を選択", "تحديد منطقة للذكاء الاصطناعي") };
         regionMode.IsCheckedChanged += (_, _) => { if (regionMode.IsChecked == true) { objectMode.IsChecked = false; status.Text = L("Drag a region on the page. Only its text or cropped picture will be prepared for chat.", "ページ上で範囲をドラッグしてください。その範囲の文字または切り抜いた画像だけを会話用に準備します。", "اسحب لتحديد منطقة في الصفحة. سيُجهّز نصها أو صورتها المقصوصة فقط للمحادثة."); } };
-        var actions = NativeUi.Wrap(Label(L("Page", "ページ", "الصفحة")), pager, Label("/ " + pages.Length),
-            Edit(L("Rotate 90°", "90° 回転", "تدوير 90°"), () => vm.ExecuteAsync("rotate_page", new() { ["page"] = state.Page, ["degrees"] = (Page.Int("rotation") + 90) % 360 })),
-            Edit(L("Add blank page", "空白ページを追加", "إضافة صفحة فارغة"), () => vm.ExecuteAsync("add_blank_page", new())),
-            objectMode, regionMode,
-            ReadAction(L("Stop", "停止", "إيقاف"), () => { operationCancellation?.Cancel(); return Task.CompletedTask; }));
+        var actions = NativeRibbon.Create("NawaPdfRibbon", L("Collapse / expand ribbon", "リボンを折りたたむ／展開", "طي الشريط أو توسيعه"), state.Ribbon,
+            NativeRibbon.Tab(L("Home", "ホーム", "الصفحة الرئيسية"), NativeRibbon.Group(L("Navigation", "移動", "التنقل"), Label(L("Page", "ページ", "الصفحة")), pager, Label("/ " + pages.Length)),
+                NativeRibbon.Group(L("Selection", "選択", "التحديد"), regionMode), NativeRibbon.Group(L("Operation", "操作", "العملية"), ReadAction(L("Stop", "停止", "إيقاف"), () => { operationCancellation?.Cancel(); return Task.CompletedTask; }))),
+            NativeRibbon.Tab(L("Edit", "編集", "تحرير"), NativeRibbon.Group(L("Text and objects", "文字とオブジェクト", "النص والعناصر"), objectMode, ReadAction(L("Find / replace / add text", "検索／置換／文字を追加", "بحث واستبدال وإضافة نص"), () => SelectToolPanel(2)))),
+            NativeRibbon.Tab(L("Pages", "ページ", "الصفحات"), NativeRibbon.Group(L("Organize pages", "ページを整理", "تنظيم الصفحات"),
+                Edit(L("Rotate 90°", "90° 回転", "تدوير 90°"), () => vm.ExecuteAsync("rotate_page", new() { ["page"] = state.Page, ["degrees"] = (Page.Int("rotation") + 90) % 360 })),
+                Edit(L("Add blank page", "空白ページを追加", "إضافة صفحة فارغة"), () => vm.ExecuteAsync("add_blank_page", new())), ReadAction(L("Reorder / extract / remove", "順序／抽出／削除", "ترتيب واستخراج وإزالة"), () => SelectToolPanel(0)), Edit(L("Merge PDFs", "PDF を結合", "دمج ملفات PDF"), MergeAsync))),
+            NativeRibbon.Tab(L("Comment", "注釈", "تعليق"), NativeRibbon.Group(L("Annotations", "注釈", "التعليقات"), ReadAction(L("Page notes", "ページの注釈", "ملاحظات الصفحة"), () => SelectToolPanel(0)), ReadAction(L("Highlight text", "文字列を強調", "تمييز النص"), () => SelectToolPanel(2)))),
+            NativeRibbon.Tab(L("Forms", "フォーム", "النماذج"), NativeRibbon.Group(L("Form fields", "フォームのフィールド", "حقول النماذج"), ReadAction(L("Fill / create / flatten fields", "入力／作成／フラット化", "ملء وإنشاء وتسطيح الحقول"), () => SelectToolPanel(1)))),
+            NativeRibbon.Tab(L("Protect", "保護", "حماية"), NativeRibbon.Group(L("Redaction", "墨消し", "تنقيح"), ReadAction(L("Review and redact", "確認して墨消し", "مراجعة وتنقيح"), () => SelectToolPanel(3))), NativeRibbon.Group(L("Digital signature", "電子署名", "التوقيع الرقمي"), ReadAction(L("Sign / inspect signatures", "署名／署名の確認", "توقيع وفحص التوقيعات"), () => SelectToolPanel(5)))),
+            NativeRibbon.Tab("OCR", NativeRibbon.Group(L("Text recognition", "文字認識", "التعرف على النص"), ReadAction(L("Recognize / searchable layer", "認識／検索用テキスト層", "التعرف وطبقة النص القابلة للبحث"), () => SelectToolPanel(4)))));
         var main = new Grid { ColumnDefinitions = new("*,330"), ColumnSpacing = 14 };
         var scroll = new ScrollViewer { Content = preview, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }; main.Children.Add(scroll); Grid.SetColumn(toolContent, 1); main.Children.Add(toolContent);
         var layout = new Grid { RowDefinitions = new("Auto,*,Auto"), RowSpacing = 10 }; layout.Children.Add(actions); Grid.SetRow(main, 1); layout.Children.Add(main); Grid.SetRow(status, 2); layout.Children.Add(status); Content = layout;
@@ -93,14 +100,13 @@ public sealed partial class PdfEditorView : UserControl, IPdfDocumentEditor
         catch (OperationCanceledException) when (operationCancellation?.IsCancellationRequested == true || lifetime.IsCancellationRequested) { status.Text = vm.Text["stopped"]; }
         finally { busy = false; toolContent.IsEnabled = true; }
     }
-    private TabItem Tab(string header, Control content) => new() { Header = header, Content = NativeUi.Scroll(content) };
+    private Task SelectToolPanel(int index) { state.Tab = Math.Clamp(index, 0, 5); BuildTools(); return Task.CompletedTask; }
     private void BuildTools()
     {
         areaInputs.Clear();
-        var tabs = new TabControl { Margin = new(0, 0, 0, 8) };
-        tabs.Items.Add(Tab(L("Pages", "ページ", "الصفحات"), PageTools())); tabs.Items.Add(Tab(L("Forms", "フォーム", "النماذج"), FormTools())); tabs.Items.Add(Tab(L("Text", "テキスト", "النص"), TextTools())); tabs.Items.Add(Tab(L("Redact", "墨消し", "تنقيح"), RedactTools())); tabs.Items.Add(Tab("OCR", OcrTools())); tabs.Items.Add(Tab(L("Sign", "署名", "التوقيع"), SignTools()));
-        tabs.SelectedIndex = Math.Clamp(state.Tab, 0, 5); tabs.SelectionChanged += (_, e) => { if (e.Source == tabs && tabs.SelectedIndex >= 0) state.Tab = tabs.SelectedIndex; };
-        toolContent.Children.Clear(); toolContent.Children.Add(tabs);
+        var title = state.Tab switch { 1 => L("Forms", "フォーム", "النماذج"), 2 => L("Text and objects", "文字とオブジェクト", "النص والعناصر"), 3 => L("Redact", "墨消し", "تنقيح"), 4 => "OCR", 5 => L("Digital signatures", "電子署名", "التوقيعات الرقمية"), _ => L("Pages and notes", "ページと注釈", "الصفحات والملاحظات") };
+        var content = state.Tab switch { 1 => FormTools(), 2 => TextTools(), 3 => RedactTools(), 4 => OcrTools(), 5 => SignTools(), _ => PageTools() };
+        toolContent.Children.Clear(); toolContent.Children.Add(NativeUi.Scroll(NativeUi.Stack(new TextBlock { Text = title, FontWeight = FontWeight.SemiBold, FontSize = 16, Margin = new(0, 0, 0, 8) }, content)));
     }
     private Control PageTools()
     {

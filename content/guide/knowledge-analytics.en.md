@@ -48,7 +48,7 @@ Open **Data analytics** from the main navigation. Its left catalog lists reviewe
 
 ### Import and review a dataset
 
-Choose **Import**, select a CSV, TSV or XLSX source, and set its worksheet, delimiter, header row and first data row. Use **Preview** to inspect sample rows. Preview does not add the source to the catalog.
+Choose **Import** and select CSV, TSV, XLSX, XLSM, JSON, JSONL or NDJSON. For spreadsheets and delimited files, set the applicable worksheet, delimiter, header row and first data row. XLSM reads stored values without executing macros. JSON accepts an object or an array of objects; JSONL/NDJSON accepts one object per nonempty line. Object property names become columns. Nested objects and arrays remain JSON text with a warning; they are not silently flattened. JSON uses a fixed synthetic header and one-based record locations. Use **Preview** to inspect sample rows. Preview does not add the source to the catalog.
 
 Review each column's name, type, unit, inclusion and key status. Types include text, integer, decimal, real, Boolean, date and date/time. Describe the **grain**: what one row represents, such as one invoice line or one daily measurement. Select the culture used to parse numbers and dates, then choose whether invalid values reject the import or become null. Mark the review complete and choose **Commit import**. Changing source options or column definitions clears the review so stale assumptions are not committed.
 

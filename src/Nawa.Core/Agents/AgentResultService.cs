@@ -7,6 +7,7 @@ using System.Xml;
 using Nawa.Core.Contracts;
 using Nawa.Core.Models;
 using Nawa.Core.Storage;
+using Nawa.Core.Security;
 
 namespace Nawa.Core.Agents;
 
@@ -57,19 +58,21 @@ internal sealed class AgentResultService
         return Current(receipt);
     }
 
-    public async Task<JsonArray> ListAsync(string conversationId, string? runId, CancellationToken ct)
+    public async Task<JsonArray> ListAsync(string conversationId, string? runId, CancellationToken ct, AgentSecurityScope? scope = null)
     {
         await EnsureConversationAsync(conversationId, ct);
         var records = (await store.ReadAsync(ct))["artifacts"]!.AsArray().OfType<JsonObject>()
-            .Where(x => x.Text("conversationId") == conversationId && (string.IsNullOrEmpty(runId) || x.Text("runId") == runId));
+            .Where(x => x.Text("conversationId") == conversationId && (string.IsNullOrEmpty(runId) || x.Text("runId") == runId))
+            .Where(x => scope is null || scope.CanRead(x.Required("path")));
         return new JsonArray(records.Select(x => (JsonNode?)Current(x)).ToArray());
     }
 
-    public async Task<JsonObject> CheckAsync(string conversationId, string artifactId, CancellationToken ct)
+    public async Task<JsonObject> CheckAsync(string conversationId, string artifactId, CancellationToken ct, AgentSecurityScope? scope = null)
     {
         await EnsureConversationAsync(conversationId, ct);
         var receipt = (await store.ReadAsync(ct))["artifacts"]!.AsArray().OfType<JsonObject>().FirstOrDefault(x => x.Text("conversationId") == conversationId && x.Text("id") == artifactId)?.Copy()
             ?? throw new KeyNotFoundException("This output is no longer available in the conversation.");
+        scope?.RequirePath(receipt.Required("path"));
         await checks.WaitAsync(ct);
         try
         {
@@ -77,6 +80,7 @@ internal sealed class AgentResultService
             try
             {
                 AssertSamePath(receipt);
+                scope?.RequirePath(path);
                 var before = Info(path); stamp = Stamp(before);
                 if (before.Length > MaximumBytes) throw new OutputCheckLimitException("Output checks are limited to 64 MiB. The file can still be opened in an appropriate application.");
                 var bytes = await ReadBoundedAsync(path, ct); fingerprint = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();

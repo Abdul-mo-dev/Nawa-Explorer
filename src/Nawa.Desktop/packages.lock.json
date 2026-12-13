@@ -437,6 +437,15 @@
         "resolved": "0.11.7",
         "contentHash": "zCwrbHqXE77aR5+fMh+WVDBfnAFSqwsC69pM9iutyuuxGWXAB0KeAhhX7akWsqRcXSbgRNvRsVweXP2zVeVaEg=="
       },
+      "Microsoft.Copilot.SDK": {
+        "type": "Transitive",
+        "resolved": "2.0.12",
+        "contentHash": "oPz2aLt8VktEeZjecnzMuS8H49xN83kheeJlje94LzhjFCCc+jw//Lxmr2wYTjv6C39D0Zt0AxcDBH/Zx4Xz7A==",
+        "dependencies": {
+          "Microsoft.Extensions.AI.Abstractions": "11.0.1",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0"
+        }
+      },
       "Microsoft.Data.Sqlite": {
         "type": "Transitive",
         "resolved": "10.0.16",
@@ -455,23 +464,34 @@
           "SQLitePCLRaw.core": "2.1.14"
         }
       },
+      "Microsoft.Extensions.AI.Abstractions": {
+        "type": "Transitive",
+        "resolved": "11.0.1",
+        "contentHash": "pG3n1nHRnVcYuMAiqhDPuKefXTtUGAhAtqhBUKpNsZXYef9Vm51iZhUAVfQ2EzYhechFaA5hCcgQgK18jTzuiw=="
+      },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
         "type": "Transitive",
-        "resolved": "8.0.2",
-        "contentHash": "3iE7UF7MQkCv1cxzCahz+Y/guQbTqieyxyaWKhrRO91itI9cOKO76OHeQDahqG4MmW5umr3CcCvGmK92lWNlbg=="
+        "resolved": "11.0.0",
+        "contentHash": "a2c4Kp55miXT6G+DSb75pczXQJHgNMzPyZEyMxrrKxuQrgvctcDWJWD9fVe/uGbQdu4Z0c3B7AVKp1DXmD64nQ=="
       },
       "Microsoft.Extensions.Logging.Abstractions": {
         "type": "Transitive",
-        "resolved": "8.0.3",
-        "contentHash": "dL0QGToTxggRLMYY4ZYX5AMwBb+byQBd/5dMiZE07Nv73o6I5Are3C7eQTh7K2+A4ct0PVISSr7TZANbiNb2yQ==",
+        "resolved": "11.0.0",
+        "contentHash": "MTMO2V1eT9Dm5VIpJGLNwIjAjoBErUlfuB+DEaZ0tb8J+Nf/Xlj8he5AztK9p1iOJPIyuBeOrVy2u/CSdsfzPw==",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0",
+          "System.Diagnostics.DiagnosticSource": "11.0.0"
         }
       },
       "Microsoft.Extensions.ObjectPool": {
         "type": "Transitive",
         "resolved": "11.0.0",
         "contentHash": "RdBrj+XP4290tK/fegTdMQQkHLflX6ir2NagnjOGbi8T4QF+Vsz8To11xp2zy6sjp7eQVv/XXYGH2hZ43FED/w=="
+      },
+      "Microsoft.Mxc.Sdk": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "fD1Di4o6hirdXIGqj62L75c4KEHly38g+6L+D+xmj+2NwajHESHZGrXj3qGdDtXRuHc/JDfKPp+JkR6+VnzdnA=="
       },
       "MimeKit": {
         "type": "Transitive",
@@ -781,6 +801,11 @@
         "resolved": "11.0.1",
         "contentHash": "HmNWjxIvpzEZk4vURHjoR2bEEGRrwBuHxAvFpvIqM/2piBGAXa09667DVyMEAFwQ5iq7C5U995VvD1VG0W0ApQ=="
       },
+      "System.Diagnostics.DiagnosticSource": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "+boRR9uSKiIPtFeRLGwO5xylhDF80xpwM+dmk5jgIqqeUKLbujGkGICMTKqQrBzKO6fIp8BU8DV6YZkQukqo3A=="
+      },
       "System.IO.Packaging": {
         "type": "Transitive",
         "resolved": "10.0.2",
@@ -856,7 +881,9 @@
       "nawa.core": {
         "type": "Project",
         "dependencies": {
+          "Microsoft.Copilot.SDK": "[2.0.12, 2.0.12]",
           "Microsoft.Data.Sqlite": "[10.0.16, )",
+          "Microsoft.Mxc.Sdk": "[1.2.0, 1.2.0]",
           "SQLitePCLRaw.bundle_e_sqlite3": "[3.0.5, )"
         }
       },
@@ -867,6 +894,8 @@
           "DocumentFormat.OpenXml": "[3.5.1, 3.5.1]",
           "ExcelDataReader": "[3.9.0, 3.9.0]",
           "HarfBuzzSharp.NativeAssets.Linux": "[8.3.1.5, 8.3.1.5]",
+          "HtmlAgilityPack": "[1.12.4, 1.12.4]",
+          "Markdig": "[1.6.0, 1.6.0]",
           "MimeKit": "[5.1.0, 5.1.0]",
           "Nawa.Core": "[1.0.0, )",
           "OpenMcdf": "[3.4.0, 3.4.0]",

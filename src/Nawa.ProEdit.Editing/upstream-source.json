@@ -5,7 +5,8 @@
   "version": "0.1.0",
   "changes": [
     "Build visual caret stops with the renderer's logical-boundary affinity; use the same physical stops for pointer hit testing, keyboard arrows, selection collapse and RTL paragraph transitions.",
-    "Preserve an existing table-cell selection on a secondary click inside that selected region, including nested tables."
+    "Preserve an existing table-cell selection on a secondary click inside that selected region, including nested tables.",
+    "Include title, publisher/journal and URL in basic bibliography display instead of omitting the source identifying information."
   ],
   "files": [
     {
@@ -90,7 +91,7 @@
       "path": "DocumentFieldUpdater.cs",
       "upstreamPath": "src/ProEdit.Editing/DocumentFieldUpdater.cs",
       "upstreamSha256": "ed931f63102755ec9cd5de9d669b22d990abd1a63b338c3bec5c50f20004955d",
-      "sha256": "ed931f63102755ec9cd5de9d669b22d990abd1a63b338c3bec5c50f20004955d"
+      "sha256": "05d94964f8cc1fda4dfcc3ac7d791ef1f810bbe305d3768c5676303ac2c6f844"
     },
     {
       "path": "EditorBasicCommandHandlers.cs",

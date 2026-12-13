@@ -6,6 +6,10 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Official Copilot agent harness and MXC containment; exact versions keep
+         the managed protocol and native runtime assets reproducible. -->
+    <PackageReference Include="Microsoft.Copilot.SDK" Version="[2.0.12]" />
+    <PackageReference Include="Microsoft.Mxc.Sdk" Version="[1.2.0]" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
   </ItemGroup>

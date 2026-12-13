@@ -56,8 +56,9 @@ public static class ExplorerShellSmoke
         check(shell.Files.TreeRoots.Count >= 2 && shell.Files.TreeRoots.All(root => root.Children.Count > 0),
             "Workspace sources still contain actual local files");
         var source = shell.Files.TreeRoots.SelectMany(root => root.Children).First(node => node.Path == notes);
-        source.IsIncluded = true; await flush(); check(chat.Attachments.Contains(notes), "Including a file supplies actual next-message context");
-        source.IsIncluded = false; await flush(); check(!chat.Attachments.Contains(notes), "Removing a file source clears its next-message context");
+        var workspaceChat = shell.WorkspaceChatForCurrentFolder();
+        source.IsIncluded = true; await flush(); check(workspaceChat.Attachments.Contains(notes) && !chat.Attachments.Contains(notes), "Including a file supplies only workspace next-message context");
+        source.IsIncluded = false; await flush(); check(!workspaceChat.Attachments.Contains(notes), "Removing a file source clears its next-message context");
         Capture(window, output, "10-explorer-home-en-light");
 
         Click(window, Named(window, "NawaExplorerNavThisPc"));
@@ -66,13 +67,30 @@ public static class ExplorerShellSmoke
         await NavigateAddressAsync(window, shell, workspace, flush);
         check(shell.Files.DisplayEntries.Count == 6 && shell.Files.DisplayEntries[0].IsDirectory, "Folder contents reflect disk with directories first");
         check(window.GetVisualDescendants().OfType<ExplorerFilesView>().Count() == 1, "One native file browser owns the center content surface");
-        check(new[] { "name", "modified", "type", "size" }.All(key => Named(window, "ExplorerSort" + key).IsEffectivelyVisible),
-            "Details view presents Name, Date modified, Type and Size columns");
+        check(new[] { "name", "searchReadiness", "analysisReadiness", "modified", "type", "size" }.All(key => Named(window, "ExplorerSort" + key).IsEffectivelyVisible),
+            "Details view presents name, search readiness, analysis readiness, modification, type and size");
 
         var documentsBeforeSelection = shell.Documents.Count;
-        Click(window, FileRow(window, notes)); await flush();
-        check(shell.Files.SelectedEntry?.Path == notes && shell.Documents.Count == documentsBeforeSelection,
-            "A real single click selects the file without opening an editor");
+        var row = FileRow(window, notes);
+        var sourceCheck = row.GetVisualDescendants().OfType<CheckBox>().Single(box => box.Name == "NawaFileSourceCheck");
+        Click(window, sourceCheck); await flush();
+        check(shell.IsFilesPage && shell.Documents.Count == documentsBeforeSelection && shell.WorkspaceChatForCurrentFolder().Attachments.Contains(notes), "Source checkbox remains usable without opening or selecting a file for operations");
+        foreach (var file in shell.Files.Entries.Where(item => !item.IsDirectory)) shell.Files.SourceFor(file).IsIncluded = true;
+        window.Width = 1366; window.Height = 768; await flush();
+        check(Named(window, "NawaChatSources").Bounds.Height <= 91 && RectInWindow(Named(window, "NawaChatComposer"), window).Bottom <= window.Bounds.Height - 24,
+            "Five selected folder sources remain bounded while the composer stays visible at 1366 by 768");
+        Capture(window, output, "11-folder-sidebar-1366x768");
+        foreach (var file in shell.Files.Entries.Where(item => !item.IsDirectory && item.Path != notes)) shell.Files.SourceFor(file).IsIncluded = false;
+        window.Width = 1320; window.Height = 860; await flush();
+        Click(window, row);
+        await WaitForAsync(() => shell.IsDocumentPage && shell.SelectedDocument?.Path == notes, flush, "single-click file open");
+        check(shell.SidebarChat?.Mode == "file" && Named(window, "NawaChatSidebar").IsVisible, "A single file click opens its native editor and file chat sidebar");
+        var editorBounds = RectInWindow(Named(window, "NawaMainContent"), window); var chatBounds = RectInWindow(Named(window, "NawaChatSidebar"), window);
+        check(editorBounds.Right <= chatBounds.Left + 1, "The resizable file chat occupies its own column without covering the editor");
+        check(shell.WorkspaceChatForCurrentFolder().Attachments.Contains(notes), "Opening the editor preserves selected workspace sources");
+        await shell.CloseDocumentAsync(shell.SelectedDocument!); await flush();
+        shell.WorkspaceChatForCurrentFolder().Attachments.Remove(notes);
+        SelectRow(window, FileRow(window, notes)); await flush();
         Click(window, Named(window, "NawaExplorerDetailsToggle"));
         await WaitForAsync(() => Named(window, "ExplorerDetailsPane").IsVisible && Named(window, "ExplorerDetailsPane").GetVisualDescendants().OfType<TextBlock>().Any(label => label.Text?.Contains("Revenue and expenses.", StringComparison.Ordinal) == true), flush, "text Details preview");
         check(shell.Files.DetailsVisible && shell.Documents.Count == documentsBeforeSelection, "Details renders the selected text preview without creating a document tab");
@@ -84,6 +102,7 @@ public static class ExplorerShellSmoke
             "Details is a bounded panel inside the file browser");
         Capture(window, output, "11-explorer-folder-details-en-light");
 
+        Click(window, Named(window, "NawaExplorerDetailsToggle")); await flush();
         var modified = Named(window, "ExplorerSortmodified"); Click(window, modified); await flush();
         check(shell.Files.SortColumn == "modified" && !shell.Files.SortDescending && shell.Files.DisplayEntries[0].IsDirectory,
             "Clicking the date column selects ascending sort and keeps folders first");
@@ -91,7 +110,6 @@ public static class ExplorerShellSmoke
         check(shell.Files.SortDescending && shell.Files.DisplayEntries[0].IsDirectory, "Clicking the same column reverses direction without mixing folders into files");
         Click(window, Named(window, "ExplorerSortname")); await flush();
 
-        Click(window, Named(window, "NawaExplorerDetailsToggle")); await flush();
         DoubleClick(window, FileRow(window, archive));
         await WaitForAsync(() => shell.Files.CurrentDirectoryPath == archive && shell.Files.DisplayEntries.Any(item => item.Name == "previous.txt"), flush, "folder double click");
         check(shell.Documents.Count == documentsBeforeSelection, "A real double click enters a folder without opening a document");
@@ -114,7 +132,7 @@ public static class ExplorerShellSmoke
         await CheckFileCommandsAsync(shell, window, workspace, archive, notes, check, flush);
 
         // Enter opens the same file the user selected; closing its tab returns to browsing.
-        Click(window, FileRow(window, notes)); Named(window, "ExplorerFileList").Focus(); Press(window, Key.Enter, physical: PhysicalKey.Enter);
+        SelectRow(window, FileRow(window, notes)); Named(window, "ExplorerFileList").Focus(); Press(window, Key.Enter, physical: PhysicalKey.Enter);
         await WaitForAsync(() => shell.IsDocumentPage && shell.SelectedDocument?.Path == notes, flush, "open selected file");
         check(window.GetVisualDescendants().OfType<SourceDocumentView>().Any(), "Enter opens the selected Markdown file in its native editor");
         Press(window, Key.W, RawInputModifiers.Control, PhysicalKey.W);
@@ -132,12 +150,18 @@ public static class ExplorerShellSmoke
         check(shell.IsHistoryOpen && ReferenceEquals(shell.CurrentPage, chat), "History still opens over the current conversation");
         check(RectInWindow(Named(window, "NawaMainContent"), window) == previousBounds, "History does not resize or move the underlying content");
         check(Named(window, "NawaHistoryPanel").IsVisible, "Saved conversation history is visibly rendered");
+        check(Math.Abs(Named(window, "NawaHistoryPanel").Bounds.Height - Named(window, "NawaWorkspaceSurface").Bounds.Height) < 3, "History uses the full content-panel height");
         Capture(window, output, "14-explorer-chat-history"); await shell.NavigateAsync("history");
 
         await runtime.InvokeAsync("settings.update", new() { ["pattern"] = "none" }); await shell.RefreshPreferencesAsync(); await flush();
         check(window.GetVisualDescendants().OfType<NawaPattern>().All(pattern => !pattern.IsVisible || pattern.Pattern == "none"), "Pattern setting still removes chat ornaments");
         await runtime.InvokeAsync("settings.update", new() { ["pattern"] = "arabesque" }); await shell.RefreshPreferencesAsync();
         chat.Draft = ""; await flush();
+        Click(window, Named(window, "NawaNavigationCollapse")); await WaitForAsync(() => shell.IsNavigationCollapsed, flush, "collapse navigation");
+        check(Named(window, "NawaExplorerNavigation").Bounds.Width <= 54 && Named(window, "NawaExplorerNavAgent").IsVisible, "Collapsed navigation retains an accessible thin icon rail");
+        await shell.RefreshPreferencesAsync(); check(shell.IsNavigationCollapsed, "Collapsed navigation preference persists");
+        Capture(window, output, "15-icon-rail");
+        Click(window, Named(window, "NawaNavigationCollapse")); await WaitForAsync(() => !shell.IsNavigationCollapsed, flush, "expand navigation");
         check(!shell.HasError, "Explorer interactions complete without a shell error");
     }
 
@@ -148,6 +172,8 @@ public static class ExplorerShellSmoke
         shell.SwitchChatMode("workspace"); shell.Chat.Draft = "Workspace draft stays here"; var scoped = shell.Chat;
         shell.SwitchChatMode("agent");
         check(ReferenceEquals(shell.Chat, general) && shell.Chat.Draft == "General draft stays here", "General mode restores its own draft and session");
+        await flush();
+        check(Named(window, "NawaChatComposer").Bounds.Width > 500 && Named(window, "NawaChatComposer").Bounds.Width <= 801, "General Agent uses the main-panel bounded composer");
         shell.SwitchChatMode("workspace");
         check(ReferenceEquals(shell.Chat, scoped) && shell.Chat.Draft == "Workspace draft stays here", "Workspace mode restores its own draft and session");
         check(!ReferenceEquals(general, scoped), "Chat modes retain independent conversations");
@@ -158,16 +184,17 @@ public static class ExplorerShellSmoke
         shell.Chat.Activity.Add(new(new JsonObject { ["id"] = "visual-read", ["tool"] = "documents.read", ["status"] = "completed", ["result"] = new JsonObject { ["summary"] = "Read the local review document." } }));
         await flush();
         var composer = Named(window, "NawaChatComposer");
-        check(composer.Bounds.Width > 500 && composer.Bounds.Width <= 801, "Chat preserves its bounded reading and composition width");
+        check(shell.IsFilesPage && ReferenceEquals(shell.SidebarChat, shell.Chat) && composer.Bounds.Width >= 250 && composer.Bounds.Width <= 600, "Workspace chat keeps a usable composer beside the file browser");
         check(RectInWindow(Named(window, "NawaChatModelPicker"), window).Bottom <= RectInWindow(composer, window).Top + 2, "The model selector remains above the composer");
         check(window.GetVisualDescendants().OfType<Control>().Count(control => control.Name == "NawaToolActivity" && control.IsVisible) == 1, "Tool activity remains one expandable group");
         Capture(window, output, "09-explorer-chat-en");
+        await shell.NavigateAsync("agent"); await flush();
     }
 
     private static async Task CheckFolderTabsAsync(ShellViewModel shell, MainWindow window, string workspace,
         string reference, string notes, Action<bool, string> check, Func<Task> flush)
     {
-        Click(window, FileRow(window, notes));
+        SelectRow(window, FileRow(window, notes));
         Click(window, StatusViewButton(window, shell.Files, "icons")); await flush();
         var original = shell.SelectedFileTab ?? throw new InvalidOperationException("No folder tab is selected.");
         var originalState = shell.Files.CaptureNavigationState(); var count = shell.FileTabs.Count;
@@ -197,7 +224,7 @@ public static class ExplorerShellSmoke
         await WaitForAsync(() => shell.Files.DisplayEntries.Any(item => item.Path == fresh), flush, "refresh folder");
         check(shell.Files.DisplayEntries.Any(item => item.Path == fresh), "F5 discovers a real file created after the previous directory listing");
 
-        Click(window, FileRow(window, notes)); Named(window, "ExplorerFileList").Focus(); Press(window, Key.C, RawInputModifiers.Control, PhysicalKey.C); await flush();
+        SelectRow(window, FileRow(window, notes)); Named(window, "ExplorerFileList").Focus(); Press(window, Key.C, RawInputModifiers.Control, PhysicalKey.C); await flush();
         check(shell.Files.TransferSourcePath == notes, "Ctrl+C captures the actual selected file for a Nawa transfer");
         await NavigateAddressAsync(window, shell, archive, flush);
         var fileListFocused = Named(window, "ExplorerFileList").Focus();
@@ -242,7 +269,7 @@ public static class ExplorerShellSmoke
             await shell.RefreshPreferencesAsync();
             if (Application.Current is { } application) application.RequestedThemeVariant = theme == "dark" ? ThemeVariant.Dark : ThemeVariant.Light;
             await shell.Files.NavigateToFolderAsync(workspace); shell.Files.ViewMode = "details"; shell.Files.DetailsVisible = false; await flush();
-            Click(window, FileRow(window, notes)); Click(window, Named(window, "NawaExplorerDetailsToggle")); await flush();
+            SelectRow(window, FileRow(window, notes)); Click(window, Named(window, "NawaExplorerDetailsToggle")); await flush();
             Capture(window, output, $"12-explorer-details-{language}-{theme}");
             CheckGeometry(window, check, language + " " + theme);
             check((window.FlowDirection == FlowDirection.RightToLeft) == (language == "ar"), $"Explorer {language} {theme} uses the expected reading direction");
@@ -256,7 +283,7 @@ public static class ExplorerShellSmoke
             window.Width = 780; window.Height = 600; await flush();
             CheckGeometry(window, check, language + " " + theme + " compact");
             var navigation = Named(window, "NawaExplorerNavigation");
-            check(navigation.Bounds.Width >= 180 && navigation.Bounds.Width <= 201 && Named(window, "NawaMainContent").Bounds.Width >= 560,
+            check(navigation.Bounds.Width >= 180 && navigation.Bounds.Width <= 201 && Named(window, "NawaWorkspaceSurface").Bounds.Width >= 560 && Named(window, "NawaMainContent").Bounds.Width >= 180 && Named(window, "NawaChatSidebar").Bounds.Width >= 280,
                 $"Explorer {language} {theme} compact navigation leaves a separate usable file viewport");
             Capture(window, output, $"13-explorer-compact-{language}-{theme}");
         }
@@ -276,7 +303,7 @@ public static class ExplorerShellSmoke
         var status = RectInWindow(Named(window, "NawaExplorerStatusBar"), window);
         check(title.Height >= 34 && title.Bottom <= address.Top + 1 && address.Bottom <= command.Top + 1 && command.Bottom <= content.Top + 1 && content.Bottom <= status.Top + 1,
             $"Explorer {state} orders tabs, address/search, commands, contents and status without overlap");
-        check(HorizontalOverlap(navigation, content) <= 1 && Math.Abs(navigation.Top - content.Top) <= 1 && content.Width > 400,
+        check(HorizontalOverlap(navigation, content) <= 1 && Math.Abs(navigation.Top - content.Top) <= 1 && content.Width >= 180,
             $"Explorer {state} keeps the navigation pane beside the file/document viewport");
         check(HorizontalOverlap(RectInWindow(Named(window, "NawaExplorerBreadcrumbs"), window), RectInWindow(Named(window, "NawaExplorerSearch"), window)) <= 1,
             $"Explorer {state} keeps address and search fields separate");
@@ -320,6 +347,12 @@ public static class ExplorerShellSmoke
     private static void Click(Window window, Control control)
     {
         var point = ClickPoint(window, control); window.MouseMove(point); window.MouseDown(point, MouseButton.Left); window.MouseUp(point, MouseButton.Left);
+    }
+    private static void SelectRow(Window window, Control control)
+    {
+        var point = ClickPoint(window, control); window.MouseMove(point);
+        window.MouseDown(point, MouseButton.Left, RawInputModifiers.Shift);
+        window.MouseUp(point, MouseButton.Left, RawInputModifiers.Shift);
     }
     private static void DoubleClick(Window window, Control control)
     {

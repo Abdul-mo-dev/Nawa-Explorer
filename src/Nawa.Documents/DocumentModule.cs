@@ -34,7 +34,7 @@ public sealed partial class DocumentModule(INativeHost native, NawaEventBus even
     private async Task<JsonObject> AddAsync(DocumentSession session, CancellationToken ct)
     {
         sessions[session.Id] = session;
-        if (recordRecent is not null) await recordRecent(session.Path, ct);
+        if (recordRecent is not null && session.Path.Length > 0) await recordRecent(session.Path, ct);
         Changed(session); return await session.ReadAsync(ct);
     }
     public async Task<JsonNode?> InvokeAsync(string method, JsonObject args, CancellationToken ct = default)
@@ -54,6 +54,12 @@ public sealed partial class DocumentModule(INativeHost native, NawaEventBus even
                 return existing is null ? await AddAsync(await engine.OpenAsync(path, ct), ct) : await existing.ReadAsync(ct);
             }
             finally { openGate.Release(); }
+        }
+        if (method == "documents.draft")
+        {
+            if (Input.Text(args, "path").Length > 0) throw new ArgumentException("A source draft has no destination path. Use Save As after reviewing it.");
+            var kind = Input.Required(args, "kind", 32); var content = Input.Required(args, "content", DocumentEngine.MaximumSourceDraftBytes);
+            return await AddAsync(await engine.CreateDraftAsync(kind, content, Input.Text(args, "name", Input.Text(args, "title", "Untitled")), ct), ct);
         }
         if (method is "documents.new" or "documents.generate")
         {
@@ -102,7 +108,7 @@ public sealed partial class DocumentModule(INativeHost native, NawaEventBus even
                 try
                 {
                     var physical = DocumentRecoveryStore.ResolvePhysicalPath(path);
-                    if (sessions.Values.Any(open => string.Equals(DocumentRecoveryStore.ResolvePhysicalPath(open.Path), physical, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal)))
+                    if (sessions.Values.Any(open => open.Path.Length > 0 && string.Equals(DocumentRecoveryStore.ResolvePhysicalPath(open.Path), physical, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal)))
                         throw new IOException("The export destination is an open document. Choose a different path so no open session is overwritten.");
                     return await session.ExportAsync(path, (JsonObject)args.DeepClone(), ExpectedRevision(args), ct);
                 }
@@ -125,7 +131,7 @@ public sealed partial class DocumentModule(INativeHost native, NawaEventBus even
                 var path = Input.Text(args, "path"); var overwrite = Input.Flag(args, "overwrite");
                 if (method == "documents.saveAs" && path.Length == 0)
                 {
-                    var picked = await native.InvokeAsync("dialog.save", new JsonObject { ["title"] = "Save document as", ["defaultPath"] = session.Path }, ct);
+                    var picked = await native.InvokeAsync("dialog.save", new JsonObject { ["title"] = "Save document as", ["defaultPath"] = session.Path.Length > 0 ? session.Path : session.Descriptor()["suggestedName"]!.GetValue<string>() }, ct);
                     path = picked?["filePath"]?.GetValue<string>() ?? ""; overwrite = picked?["overwrite"]?.GetValue<bool>() ?? false;
                     if (path.Length == 0) return new JsonObject { ["saved"] = false, ["cancelled"] = true };
                 }

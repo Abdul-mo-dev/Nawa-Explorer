@@ -7,7 +7,7 @@ The native main window provides the following application shortcuts. Controls ke
 | Ctrl+N | Start a new main conversation |
 | Ctrl+O | Open one or more local files |
 | Ctrl+S | Save the selected document |
-| Ctrl+, | Open or focus Settings |
+| Ctrl+, | Open Settings in the main content panel |
 | F1 | Open User Guide |
 | Enter or Ctrl+Enter in the composer | Send the current message |
 | Shift+Enter in the composer | Insert a new line |
@@ -30,6 +30,6 @@ The **Stop** button and Esc in the composer cancel further work in that conversa
 
 ## Window behavior
 
-Closing a changed document or Settings window still presents the relevant save/discard/cancel choice, regardless of whether the close action came from the keyboard or pointer. Cancel returns to the existing content.
+Closing a changed document or exiting the application still presents the relevant Save, Discard, or Cancel choice for document and Settings drafts. Leaving the Settings panel retains its drafts. Cancel returns to the existing content.
 
 This guide lists shortcuts implemented by the native shell. It does not promise the earlier web editors' ribbon, command palette, browser devtools, or all Office shortcuts. Consult the current editor's visible controls and [Tabs and windows](tabs-and-windows).

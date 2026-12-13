@@ -1,6 +1,6 @@
 # Word documents
 
-Nawa opens Word documents in a native, paginated editor. Type directly on the page, select text, and use the **Home**, **Insert**, **Layout**, **Table**, **Mailings**, and **Review** tabs above it. The document toolbar contains Save, Save as, Undo, Redo, Print, and File chat. All edits stay in the document session until saved.
+Nawa opens Word documents in a native, paginated editor. Type directly on the page, select text, and use the **Home**, **Insert**, **Design**, **Layout**, **References**, **Mailings**, **Review**, **View** and **Table** tabs above it. The arrow at the right collapses or expands the ribbon groups. The document toolbar contains Save, Save as, Undo, Redo, Print, Convert and File chat. All edits stay in the document session until saved.
 
 ## Open or create
 
@@ -8,7 +8,7 @@ Open DOCX, DOCM, DOTX, or DOTM from Files or Ctrl+O. Create a document through *
 
 ## Write and format
 
-Place the caret on the page and type. Select text before applying font family, size, bold, italic, or underline. The style selector offers Normal, Title, Heading 1–3, and Quote. Home also provides bullets, numbering, and left, center, and right alignment. Use Copy and Paste, or your platform's clipboard shortcuts. Text pasted from another application is accepted as plain text; copying within the editor can retain its local rich selection.
+Place the caret on the page and type. Select text before applying font family, size, bold, italic, underline, strikethrough, subscript or superscript. **Text color / highlight** accepts a hex color. The style selector offers Normal, Title, Heading 1–6 and Quote; a missing built-in style is created when applied. Home also provides bullets, numbering, indentation, alignment and paragraph spacing. Use Cut, Copy and Paste, or your platform's clipboard shortcuts. Text pasted from another application is accepted as plain text; copying within the editor can retain its local rich selection.
 
 **Undo typing** and **Redo typing** undo local editor changes. The document-level Undo and Redo controls operate on applied session revisions. Saving or starting File chat first captures the current editor content; you do not need to retype a draft into another panel.
 
@@ -17,6 +17,14 @@ Place the caret on the page and type. Select text before applying font family, s
 In **Insert**, choose Table and enter its row and column count, or choose Picture and select a local image. Images are bounded to 16 MB and 40 million pixels. GIF, WebP, TIFF, and other accepted raster images are normalized when necessary for Word compatibility. Link accepts HTTP, HTTPS, or email addresses. Page break, Page number, Header, and Footer are in the same tab; Header and Footer open a text field and an Apply action.
 
 Select a table cell before using **Table** to insert or delete rows and columns, merge or split cells, fit the contents, or repeat header rows. A command that needs a selection reports that requirement instead of modifying an unrelated object.
+
+**Design → Themes** applies an Office, Facet, Ion or Retrospect palette and font pair. Choose Colors only to keep the font choices, or edit the heading, body and East Asian families and choose Apply font pair. Directly formatted text can override the theme. Design also contains page color, Watermark and Page borders. Watermark inserts a behind-text header shape across the document; choose a preset or enter text, size, color and diagonal orientation. Remove Nawa watermark keeps other header content. Page borders apply to all sections and can be removed with the same menu.
+
+**References** inserts or refreshes a native table of contents from heading styles, inserts footnotes/endnotes and numbered captions, and updates supported fields/page numbers. Native contents are saved as an editable content control and refreshed by Nawa; this is not a guarantee of Word's automatic field-refresh behavior.
+
+In **Sources / citation**, add a source tag, type, author, title, year, publisher and URL, then Save source. Select an existing source to update its metadata. Insert citation adds a real reference field at the current selection; Bibliography inserts the stored source list. The native display uses basic author/year formatting, so review the bibliography's final scholarly style. **Index** marks an entry after the selection without replacing its text, then inserts an index from marked entries. **Cross-reference** can wrap the selected text in a named bookmark and insert a text or page-number reference to it. These are editable document fields with undo support.
+
+**View** provides formatting marks, zoom/page-fit controls and PDF, Markdown or HTML export. Markdown/HTML export retains supported main-body text and tables and reports the richer structures it cannot reproduce; use PDF when the page appearance is the intended result.
 
 ## Page layout and output
 
@@ -32,7 +40,7 @@ Arabic and mixed-direction paragraphs use native bidirectional layout. Pointer s
 
 **Insert → Equation** inserts a new equation or edits a chosen existing equation. The native palette builds fractions, roots, scripts, operators, brackets and structured expressions with a live preview. Apply stores real Word math; it does not paste a screenshot of the formula.
 
-**Insert → Content controls** provides supported text, checkbox, date and list controls with their labels/tags and values. Select the target control before changing its properties. Locked or unsupported controls report their restrictions. **Table → Shading and borders** applies a fill and border color/width to selected cells, with separate Clear shading and Remove borders choices. **Layout → Formatting marks** toggles invisible paragraph/spacing marks in the editor without printing them.
+**Insert → Content controls** provides supported text, checkbox, date and list controls with their labels/tags and values. Select the target control before changing its properties. Locked or unsupported controls report their restrictions. **Table → Shading and borders** applies a fill and border color/width to selected cells, with separate Clear shading and Remove borders choices. **View → Formatting marks** toggles invisible paragraph/spacing marks in the editor without printing them.
 
 ## Mail merge
 
@@ -60,7 +68,7 @@ Save writes the current document. Save as selects a new destination. If the disk
 
 Recovery snapshots retain unsaved native editor content. After an interrupted session, review available copies from the recovery prompt or **See more → Recover unsaved documents**. Restore opens a copy for review; changed or missing originals require Save as. Recovery is separate from saving your document.
 
-**File chat** captures the current in-memory version for the agent. Review proposed document operations, inspect the result in the editor, and save when satisfied. See [Files](file-ops), [Tabs and windows](tabs-and-windows), and [Fonts](fonts).
+**File chat** captures the current in-memory version for the agent. Review proposed document operations, inspect the result in the editor, and save when satisfied. See [Files](help://file-ops), [Tabs and windows](help://tabs-and-windows), and [Fonts](help://fonts).
 
 ## Import Hangul documents
 
@@ -73,3 +81,19 @@ Some Hangul structures have a different result in Word: automatic numbering beco
 Hancom acknowledgement:
 
 > 본 제품은 한글과컴퓨터의 글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.
+
+## Zotero citations
+
+With the Zotero desktop application running locally, open **References → Zotero**. The menu provides **Add/edit citation**, **Add/edit bibliography**, **Refresh**, **Document preferences** and **Unlink citations**. Nawa connects to Zotero's local integration endpoint at `127.0.0.1:23116` only when you choose an action. If it is unavailable, the document is left unchanged.
+
+Place the caret where the citation belongs or inside an existing citation to edit it. Complete the Zotero dialog. Changes are staged until Zotero completes the operation, then applied as one native undo step. Use the document's normal **Save** command to persist them. Document citation preferences and real field codes/results survive DOCX saving and reopening. Unlink keeps the displayed citation text while removing its live field code.
+
+Turn off Track changes before beginning; existing revisions are retained. This integration supports in-text citations and bibliographies, including Zotero's rich RTF results. Note-based styles, Zotero note HTML insertion, placeholder conversion, document transfer, and nested or cross-cell fields are refused explicitly. Unsafe field replacements that would discard embedded structures are also refused. Closing, navigating away, reloading, canceling, losing the connection or changing the document during the transaction prevents staged changes from being committed. The protocol and document round-trip are covered by controlled local-peer tests; interaction with your installed Zotero application still needs a desktop acceptance check.
+
+## Draw with ink
+
+Open **Draw** to choose Pen, Highlighter, Stroke eraser or Clear ink. Choose a color swatch or enter `#RRGGBB`, then set a width from 0.25 to 36 points. Draw with the mouse or pen pointer. Escape cancels the current gesture. A stroke remains on the page where it started; scrolling, zooming, navigating, reloading or editing while a gesture is active cancels that unfinished gesture.
+
+Each completed gesture is one native undoable edit. The eraser and Clear ink affect Nawa ink only, preserving unrelated pictures and document content. Save through the document tab. DOCX stores the actual vector SVG stroke and a PNG fallback, with anchor metadata so reopening retains its position even in long paragraphs spanning pages. No sidecar file is required.
+
+Turn off Track changes before drawing. A page containing only a table needs a body paragraph for the stroke anchor. Limits are 4,096 points per stroke, 1,000 strokes or 16 MiB of SVG stroke data per document; fallback images add size. Width is uniform; pressure variation and handwriting recognition are not provided. DOCX retains editable ink; PDF is a visual export. If a Zotero citation rewrite is blocked because its paragraph also contains ink, clear that paragraph's ink before retrying.

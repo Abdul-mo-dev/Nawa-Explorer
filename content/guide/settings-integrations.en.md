@@ -1,6 +1,16 @@
 # Settings, media, skills, and profile import
 
-Open Settings from the navigation pane or with Ctrl+,. One separate native window contains General, Connections, AI models, Search & media, Knowledge, Integrations, and About Nawa. Reopening it focuses that window. Forms use the shared **Save** and **Discard changes** controls; changing sections or closing an edited form asks whether to save, discard, or cancel.
+Open Settings from the navigation pane or with Ctrl+,. Settings occupies the main content panel and has General, Connections, AI models, Search & media, Knowledge, Integrations, and About Nawa sections. Section changes retain drafts. Use Save or Discard changes; closing the application checks unsaved settings. Documents and conversations remain available in their tabs.
+
+## MXC protection
+
+In General, enable **MXC protection** to apply a captured policy to new agent tasks. Protection is initially disabled to preserve existing workflows. The setting controls the actual execution boundary, not just whether approval cards are shown.
+
+The active workspace and selected files become read grants. Add explicit read-only or writable folders as needed. Denied folders take precedence, and Nawa's credentials, approval records and runtime profile remain inaccessible through agent file tools. A write still requires its normal approval; approving a tool does not expand its filesystem grants. Commands and stdio MCP servers run through the real MXC backend: ProcessContainer on Windows, Bubblewrap on Linux, and Seatbelt on supported macOS hosts. C# host tools independently enforce the same file/network policy.
+
+Choose blocked or allowed network access for agent tools. Allowed access includes local-network destinations. The explicitly configured model API is a separate host connection, so it remains usable while tool networking is blocked. This does not sandbox the entire desktop application or the administrator-managed local model server.
+
+Set the command deadline and UTF-8 output limit. The limit applies separately to stdout, stderr and each MCP response. Desktop/clipboard isolation is requested on Windows and macOS; the Linux backend does not support that policy. The selected process API does not expose CPU or memory quotas; those are not claimed by this setting. **Check availability** inspects the native backend, while **Save and test isolation** saves the settings and attempts a contained no-network probe. A successful launch probe is not a complete filesystem/network escape test. If enabled protection cannot be enforced, the operation fails with a diagnostic; it never retries without containment. Changes apply to the next task.
 
 ## General
 

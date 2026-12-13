@@ -1,10 +1,10 @@
 # Workspace chat
 
-Workspace chat ties the native agent to a registered working folder. It uses the same composer, task options, output cards and approvals as General agent.
+Workspace chat follows the actual opened directory, including subfolders and folders that are not pinned. It uses the same composer, task options, output cards and approvals as General Agent, in the right sidebar beside the file browser.
 
 ## Choose the workspace
 
-Add a folder in **Files → Add folder**. Open Agent, select **Workspace chat**, choose that workspace and a chat model, then describe your task. Selecting a folder does not upload every file. Attach the specific files needed immediately, or let the agent request relevant reads.
+Open a folder in Files, choose a model in the right sidebar, and describe the task. Each directory keeps an independent conversation and draft. The folder control shows the working directory; **Use opened folder** explicitly changes the next task’s context. Pinning is optional for chat and required for knowledge indexing. Check individual file rows to include those files in the next message. These source checkboxes do not select a file for Cut/Copy/Delete or open its editor. Opening a file keeps the folder chat’s source choices; an accepted send clears the sources it used.
 
 In **Task options → File access**, allow reads within the selected workspace or ask before local file access. A path that escapes through a symbolic link does not inherit the workspace's read grant. File modifications, commands and connected-service writes always need their own review.
 
@@ -16,7 +16,7 @@ Choose up to four installed skills in Task options. Their selection, reasoning o
 
 ## Index and search project knowledge
 
-Use the **Index** menu in Files or open **Knowledge**. You can index the whole workspace, choose individual files, or select inventory rows and refresh only those files. Selecting a folder for chat and indexing it are separate actions.
+The file table’s **Search** column reflects current knowledge index/source checks, and **Analysis** reflects reviewed dataset fingerprints. Hover for extraction warnings and details. **Index selected sources** indexes the checked message sources in their registered workspace; **Review table data** opens the actual CSV/TSV/XLSX import review. The separate Knowledge inventory can still select and index its own files. Files are not ready merely because their extension is supported.
 
 Keyword retrieval works without an embedding model. An enabled embedding profile adds semantic search; changing its model/revision or chunk settings requires reindexing. Knowledge can also use a configured MyAgent service. See [Knowledge](knowledge-analytics) for setup, OCR languages, source statuses and the service's selected-file scope.
 

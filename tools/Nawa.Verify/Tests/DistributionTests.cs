@@ -40,6 +40,34 @@ public sealed class DistributionTests : IDisposable
         Assert.Contains(report.Findings,x => x.Code == "NON_WINDOWS_OCR_PAYLOAD");
     }
 
+    [Theory]
+    [InlineData("win-x64")]
+    [InlineData("win-arm64")]
+    [InlineData("linux-x64")]
+    public void CopilotAndMxcRequireTheirNativeBundleAndRedistributionLicense(string runtime)
+    {
+        CreateDistribution(runtime);
+        var graph = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "Nawa.deps.json")))!;
+        graph["libraries"]!["Microsoft.Copilot.SDK/2.0.12"] = new JsonObject { ["type"] = "package" };
+        graph["libraries"]!["Microsoft.Mxc.Sdk/1.2.0"] = new JsonObject { ["type"] = "package" };
+        Write("Nawa.deps.json", graph.ToJsonString());
+        var missing = DistributionAudit.Run(root, runtime);
+        Assert.Contains(missing.Findings, x => x.Code == "COPILOT_RUNTIME");
+        Assert.Contains(missing.Findings, x => x.Code == "MXC_NATIVE_RUNTIME");
+        var windows = runtime.StartsWith("win-", StringComparison.Ordinal); var native = "runtimes/" + runtime + "/native/";
+        foreach (var path in new[] { native + (windows ? "copilot.exe" : "copilot"), native + (windows ? "copilot-runtime.exe" : "copilot-runtime"), native + "runtime.node", windows ? "mxc_ffi.dll" : "libmxc_ffi.so" })
+        {
+            var file = Path.Combine(root, path); Directory.CreateDirectory(Path.GetDirectoryName(file)!); File.WriteAllBytes(file, NativeHeader(runtime));
+        }
+        foreach (var path in new[] { "Microsoft.Copilot.SDK.dll", "Microsoft.Mxc.Sdk.dll", native + "copilot-sdk/index.js", "licenses/upstream/supplements/Copilot-Runtime-1.0.125/LICENSE.md" }) Write(path, "fixture");
+        Assert.True(DistributionAudit.Run(root, runtime).Passed);
+        File.Delete(Path.Combine(root, native, "runtime.node"));
+        File.Delete(Path.Combine(root, "licenses/upstream/supplements/Copilot-Runtime-1.0.125/LICENSE.md"));
+        var incomplete = DistributionAudit.Run(root, runtime);
+        Assert.Contains(incomplete.Findings, x => x.Code == "COPILOT_RUNTIME_LIBRARY");
+        Assert.Contains(incomplete.Findings, x => x.Code == "COPILOT_RUNTIME_LICENSE");
+    }
+
     [Fact]
     public void CliMustBeAuditedSeparatelyAndFrameworkDependentOutputIsRejected()
     {

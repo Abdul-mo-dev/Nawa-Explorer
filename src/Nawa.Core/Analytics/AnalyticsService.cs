@@ -52,7 +52,7 @@ public sealed partial class AnalyticsService : INawaModule, IAsyncDisposable
             {
                 "analytics.previewImport" => await PreviewImportAsync(args, cancellation.Token),
                 "analytics.commitImport" => await CommitImportAsync(args, cancellation.Token),
-                "analytics.catalog" => await CatalogAsync(cancellation.Token),
+                "analytics.catalog" => await CatalogAsync(cancellation.Token, AnalyticsJson.Flag(args, "verifySources", true)),
                 "analytics.dataset" => await DatasetAsync(args, cancellation.Token),
                 "analytics.query" => await QueryAsync(args, cancellation.Token),
                 "analytics.statistics" => await StatisticsAsync(args, cancellation.Token),
@@ -85,12 +85,15 @@ public sealed partial class AnalyticsService : INawaModule, IAsyncDisposable
         return result.ToArray();
     }
     private AnalyticsDataset ReadDataset(string id) => ReadCatalog().FirstOrDefault(x => x.Id == id) ?? throw new KeyNotFoundException("The requested dataset is not in the catalog.");
-    private async Task<JsonNode?> CatalogAsync(CancellationToken ct)
+    private async Task<JsonNode?> CatalogAsync(CancellationToken ct, bool verifySources = true)
     {
         var result = new JsonArray();
         foreach (var dataset in ReadCatalog())
         {
             ct.ThrowIfCancellationRequested(); var node = Describe(dataset); string status = "ready";
+            // A trusted broker first needs stored provenance to authorize sources.
+            // Metadata-only listing must not touch every source before authorization.
+            if (!verifySources) { node["status"] = "not-checked"; result.Add(node); continue; }
             try { if (await FingerprintAsync(dataset.Path, ct) != dataset.Hash) status = "changed"; }
             catch (IOException) { status = "unavailable"; } catch (UnauthorizedAccessException) { status = "unavailable"; }
             node["status"] = status; result.Add(node);

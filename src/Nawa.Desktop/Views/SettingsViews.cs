@@ -36,8 +36,22 @@ internal static class SettingsViews
             SettingRow(vm, "pattern", NativeUi.Options(vm.Text, "Pattern", ["arabesque", "floral", "lattice", "none"], ["arabesque", "floral", "lattice", "none"])), chat,
             SettingRow(vm, "chatFontSize", NativeUi.Number("FontSize", 10, 32)),
             SettingRow(vm, "defaultModel", NativeUi.Items("ChatModels", "DefaultModelId", "Name", true)), files,
-            SettingRow(vm, "defaultSaveFolder", folder), agent);
+            SettingRow(vm, "defaultSaveFolder", folder), agent, Protection(vm));
         layout.Spacing = 0; agent.Margin = new(0, 20, 0, 0); return NativeUi.Scroll(layout);
+    }
+    private static Control Protection(GeneralSettingsViewModel vm)
+    {
+        var diagnostics = new Expander { Header = NativeUi.Key(vm.Text, "mxcDiagnostics"), Content = NativeUi.Bound("MxcStatus", "muted"), HorizontalAlignment = HorizontalAlignment.Stretch };
+        return NativeUi.Card(NativeUi.Stack(NativeUi.Key(vm.Text, "mxcTitle", "subtitle"), NativeUi.Check(vm.Text, "mxcEnable", "MxcEnabled"),
+            NativeUi.Key(vm.Text, "mxcHint", "muted"),
+            NativeUi.Field(vm.Text, "mxcNetwork", NativeUi.Options(vm.Text, "MxcNetworkAccess", ["none", "allowed"], ["mxcNetworkBlocked", "mxcNetworkAllowed"]), "mxcModelConnectionHint"),
+            NativeUi.Key(vm.Text, "mxcPathsHint", "muted"),
+            NativeUi.Field(vm.Text, "mxcReadFolders", NativeUi.Input("MxcReadOnlyPaths", true)), NativeUi.Action(vm.Text, "browse", vm.AddMxcReadFolder),
+            NativeUi.Field(vm.Text, "mxcWriteFolders", NativeUi.Input("MxcReadWritePaths", true)), NativeUi.Action(vm.Text, "browse", vm.AddMxcWriteFolder),
+            NativeUi.Field(vm.Text, "mxcDeniedFolders", NativeUi.Input("MxcDeniedPaths", true)), NativeUi.Action(vm.Text, "browse", vm.AddMxcDeniedFolder),
+            Columns(NativeUi.Field(vm.Text, "mxcTimeout", NativeUi.Number("MxcMaxCommandSeconds", 1, 600)), NativeUi.Field(vm.Text, "mxcOutput", NativeUi.Number("MxcMaxOutputKiB", 4, 1024))),
+            NativeUi.Key(vm.Text, "mxcLimits", "muted"),
+            NativeUi.Wrap(NativeUi.Action(vm.Text, "mxcCheck", vm.CheckMxc), NativeUi.Action(vm.Text, "mxcProbe", vm.ProbeMxc)), diagnostics));
     }
     private static Control Models(ModelSettingsViewModel vm)
     {
@@ -48,22 +62,27 @@ internal static class SettingsViews
         var list = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = 14 }; list.Children.Add(NativeUi.Action(vm.Text, "addModel", vm.AddModel, css: "primary", icon: "plus")); var scrollList = NativeUi.Scroll(cards); Grid.SetRow(scrollList, 1); list.Children.Add(scrollList);
         var advanced = new Expander { Header = NativeUi.Key(vm.Text, "reasoningSettings"), HorizontalAlignment = HorizontalAlignment.Stretch, Content = NativeUi.Stack(NativeUi.Check(vm.Text, "omitTemperature", "OmitTemperature"), NativeUi.Field(vm.Text, "reasoningEffort", NativeUi.Choices("ReasoningEffort", vm.ReasoningOptions)), NativeUi.Field(vm.Text, "thinkingBudget", NativeUi.Number("ThinkingBudgetTokens", 0, 1000000)), NativeUi.Field(vm.Text, "embeddingRevision", NativeUi.Input("EmbeddingRevision"))) };
         var local = new Expander { Header = NativeUi.Key(vm.Text, "localRuntime"), HorizontalAlignment = HorizontalAlignment.Stretch, Content = NativeUi.Stack(NativeUi.Field(vm.Text, "executable", NativeUi.Input("LocalExecutable")), NativeUi.Action(vm.Text, "browse", vm.BrowseExecutable), NativeUi.Field(vm.Text, "arguments", NativeUi.Input("LocalArguments", true), "oneArgumentPerLine")) };
+        var geminiConfirmation = NativeUi.Check(vm.Text, "geminiInteractionsConfirm", "CopilotGeminiInteractionsConfirmed"); geminiConfirmation.Name = "NawaGeminiInteractions";
+        var gemini = NativeUi.Stack(NativeUi.Key(vm.Text, "geminiInteractionsHint", "muted"), geminiConfirmation); NativeUi.Visible(gemini, "IsGemini");
         var form = NativeUi.Card(NativeUi.Stack(
             NativeUi.Key(vm.Text, "modelConfiguration", "subtitle"),
             NativeUi.Field(vm.Text, "name", NativeUi.Input("Name")),
             Columns(NativeUi.Field(vm.Text, "apiProtocol", NativeUi.Choices("Protocol", vm.Protocols)), NativeUi.Field(vm.Text, "modelId", NativeUi.Input("Model"))),
-            NativeUi.Field(vm.Text, "baseUrl", NativeUi.Input("BaseUrl")), NativeUi.Field(vm.Text, "apiKey", NativeUi.Input("ApiKey", secret: true), "keyPreserved"),
+            NativeUi.Field(vm.Text, "baseUrl", NativeUi.Input("BaseUrl")), NativeUi.Field(vm.Text, "apiKey", NativeUi.Input("ApiKey", secret: true), "apiKeyHint"), gemini,
             NativeUi.Check(vm.Text, "enabled", "Enabled"),
             NativeUi.Wrap(NativeUi.Check(vm.Text, "chatCapability", "CanChat"), NativeUi.Check(vm.Text, "toolCapability", "CanUseTools"), NativeUi.Check(vm.Text, "visionCapability", "CanSeeImages"), NativeUi.Check(vm.Text, "embeddingCapability", "CanEmbed"), NativeUi.Check(vm.Text, "imageGeneration", "CanGenerateImages")),
             Columns(NativeUi.Field(vm.Text, "temperature", NativeUi.Number("Temperature", 0, 2, .1m)), NativeUi.Field(vm.Text, "maxOutputTokens", NativeUi.Number("MaximumOutputTokens", 1, 1000000))),
             NativeUi.Field(vm.Text, "contextWindow", NativeUi.Number("ContextWindow", 128, 10000000)), NativeUi.Field(vm.Text, "embeddingModel", NativeUi.Input("EmbeddingModel")), advanced, local)); NativeUi.Visible(form, "IsEditing");
         var right = NativeUi.Stack(form, NativeUi.Key(vm.Text, "selectModelToEdit", "muted"), NativeUi.Bound("Status", "muted"));
-        return TwoPanels(list, NativeUi.Scroll(right), 270);
+        return new TabControl { Name = "NawaModelSettingsTabs", Items = {
+            new TabItem { Header = NativeUi.Key(vm.Text, "localModels"), Content = new LocalModelsView(vm.LocalManager) },
+            new TabItem { Header = NativeUi.Key(vm.Text, "remoteModels"), Content = TwoPanels(list, NativeUi.Scroll(right), 270) }
+        }};
     }
     private static Control Connections(ConnectionSettingsViewModel vm)
     {
         var registrations = NativeUi.Card(NativeUi.Stack(NativeUi.Key(vm.Text, "applicationRegistration", "subtitle"), NativeUi.Key(vm.Text, "oauthSetupHint", "muted"), NativeUi.Wrap(NativeUi.Action(vm.Text, "google", vm.Configure, "google"), NativeUi.Action(vm.Text, "microsoft", vm.Configure, "microsoft"))));
-        var form = NativeUi.Card(NativeUi.Stack(NativeUi.Bound("EditingProvider", "label"), NativeUi.Field(vm.Text, "clientId", NativeUi.Input("ClientId")), NativeUi.Field(vm.Text, "tenant", NativeUi.Input("Tenant")), NativeUi.Field(vm.Text, "clientSecret", NativeUi.Input("ClientSecret", secret: true), "keyPreserved"))); NativeUi.Visible(form, "IsEditing");
+        var form = NativeUi.Card(NativeUi.Stack(NativeUi.Bound("EditingProvider", "label"), NativeUi.Field(vm.Text, "clientId", NativeUi.Input("ClientId")), NativeUi.Field(vm.Text, "tenant", NativeUi.Input("Tenant")), NativeUi.Field(vm.Text, "clientSecret", NativeUi.Input("ClientSecret", secret: true), "apiKeyHint"))); NativeUi.Visible(form, "IsEditing");
         var services = NativeUi.Repeater<SelectableService>("Services", service =>
         {
             var selected = new CheckBox { Content = service.Name }; selected.Bind(Avalonia.Controls.Primitives.ToggleButton.IsCheckedProperty, new Binding("Selected") { Mode = BindingMode.TwoWay });
@@ -90,7 +109,7 @@ internal static class SettingsViews
         {
             var card = NativeUi.Card(NativeUi.Stack(NativeUi.Bound("Name", "label"), NativeUi.Bound("Transport", "muted"), NativeUi.Bound("Command", "muted"), NativeUi.Bound("Url", "muted"), NativeUi.Wrap(NativeUi.Action(vm.Text, "edit", vm.EditServer, server), NativeUi.Action(vm.Text, "discoverTools", vm.TestServer, server), NativeUi.Action(vm.Text, "delete", vm.DeleteServer, server)))); card.Margin = new(0, 0, 0, 10); return card;
         });
-        var editor = NativeUi.Card(NativeUi.Stack(NativeUi.Key(vm.Text, "serverConfiguration", "subtitle"), NativeUi.Field(vm.Text, "name", NativeUi.Input("Name")), NativeUi.Field(vm.Text, "transport", NativeUi.Choices("Transport", vm.Transports)), NativeUi.Field(vm.Text, "command", NativeUi.Input("CommandLine")), NativeUi.Field(vm.Text, "arguments", NativeUi.Input("Arguments", true), "oneArgumentPerLine"), NativeUi.Field(vm.Text, "serverUrl", NativeUi.Input("Url")), NativeUi.Field(vm.Text, "bearerToken", NativeUi.Input("BearerToken", secret: true), "keyPreserved"), NativeUi.Field(vm.Text, "environmentVariables", NativeUi.Input("EnvironmentVariables", true), "environmentHint"), NativeUi.Check(vm.Text, "clearEnvironment", "ClearEnvironment"), NativeUi.Check(vm.Text, "enabled", "Enabled"))); NativeUi.Visible(editor, "IsEditing");
+        var editor = NativeUi.Card(NativeUi.Stack(NativeUi.Key(vm.Text, "serverConfiguration", "subtitle"), NativeUi.Field(vm.Text, "name", NativeUi.Input("Name")), NativeUi.Field(vm.Text, "transport", NativeUi.Choices("Transport", vm.Transports)), NativeUi.Field(vm.Text, "command", NativeUi.Input("CommandLine")), NativeUi.Field(vm.Text, "arguments", NativeUi.Input("Arguments", true), "oneArgumentPerLine"), NativeUi.Field(vm.Text, "serverUrl", NativeUi.Input("Url")), NativeUi.Field(vm.Text, "bearerToken", NativeUi.Input("BearerToken", secret: true), "apiKeyHint"), NativeUi.Field(vm.Text, "environmentVariables", NativeUi.Input("EnvironmentVariables", true), "environmentHint"), NativeUi.Check(vm.Text, "clearEnvironment", "ClearEnvironment"), NativeUi.Check(vm.Text, "enabled", "Enabled"))); NativeUi.Visible(editor, "IsEditing");
         var skillRows = NativeUi.Repeater<SkillItem>("Skills", item =>
         {
             var card = NativeUi.Card(NativeUi.Stack(NativeUi.Bound("Name", "label"), NativeUi.Bound("Description", "muted"), NativeUi.Bound("Path", "muted"), NativeUi.Wrap(NativeUi.Action(vm.Text, item.Enabled ? "disable" : "enable", vm.ToggleSkill, item), NativeUi.Action(vm.Text, "remove", vm.RemoveSkill, item)))); card.Margin = new(0, 0, 0, 10); return card;

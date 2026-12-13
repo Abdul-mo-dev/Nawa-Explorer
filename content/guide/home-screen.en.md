@@ -10,23 +10,23 @@ The address row contains Back, Forward, Up, Refresh, a folder breadcrumb, and a 
 
 Click the empty area of the address field, or press Ctrl+L, to type a path. Its drop-down lists recent folder locations. Right-click a folder tab to duplicate or close it.
 
-The navigation pane uses names and icons. **Home** shows pinned folders and recent files; **This PC** shows available local drives. **Pin a folder** registers a folder for quick access and workspace use. Unpinning removes the registration, not the folder or its contents. Nawa's Agent, History, Knowledge, Analytics, Media, Settings, and User guide remain accessible from this navigation area. **View → Navigation pane** changes its visibility when more room is needed.
+The navigation pane shows Home, This PC, familiar locations, pinned folders and Nawa tools. **Pin a folder** registers its location for quick access and knowledge indexing without moving its files. Use the collapse button or **View → Navigation pane** to switch between names with icons and a thin icon rail. The choice and expanded width are saved; tooltips identify collapsed destinations.
 
 ## Command bar and file area
 
 The command bar groups New, Cut, Copy, Paste, Rename, Delete, Sort, View, and additional actions. File actions use the selected item and the active folder. Unavailable actions are disabled. Cut/Copy/Paste transfers files within Nawa; the file clipboard is separate from Windows Explorer's system file clipboard.
 
-In **Details** view, the columns are Name, Date modified, Type, and Size. Select a heading to sort; folders stay before files. **Large icons** provides an icon grid. A single click selects an item; double-click or Enter opens it. The status bar shows the current item count and selection. The optional right pane shows metadata and supported native previews; open a file to use the full Office, PDF, image, or source editor.
+The Details table shows individual source checkboxes, Name, Index status, Analysis readiness, Modified, Type and Size. Index and Analysis reflect actual index/dataset checks; hover for warnings. Name/date/type/size headings sort the rows. Single-click a supported file to open its editor and File chat; double-click a folder to navigate. Ctrl/Shift-click selects for file operations. Checkboxes only choose sources for the next workspace message and do not open files. Large icons also retains source selection. Optional file Details/Preview remains separate from the right chat sidebar.
 
 ## Conversations and documents
 
-**Nawa Agent** opens the shared conversation interface. General agent handles broad tasks; Workspace chat uses the selected working folder. Switching modes preserves each conversation and its draft. File chat begins from an open document and retains its current in-memory context. Tool activity stays in one expandable summary above the response, with approval cards beside the task that requested them.
+**General Agent** uses the main panel. Workspace chat stays beside the actual opened directory, and File chat stays beside its editor. Drag the right divider to resize chat; its width is saved. Folder and file conversations keep independent drafts, models, sources and history. The composer shows the captured working folder or file. Tool activity remains in one expandable group, and **Jump to latest** returns to the newest message after scrolling up.
 
 An open document retains its own format tools: paginated Word editing, a spreadsheet grid, a slide canvas, PDF pages, or a source editor. The Explorer command bar does not replace those tools. Save and tab-close behavior continue to protect unsaved work. See [Tabs and windows](tabs-and-windows) and the format-specific guides.
 
 ## Settings, tools, and feedback
 
-Settings opens in a separate reusable native window with General, Connections, AI models, Search & media, Knowledge, Integrations, and About Nawa. Save or Discard applies to that settings draft; switching sections or closing a changed draft asks how to handle it.
+Settings opens in the main content panel with its section tabs. Returning to another page or settings section preserves each draft. **Save** and **Discard changes** apply to the selected section. Closing the application asks how to handle remaining settings drafts. Local and remote model forms retain their independent changes.
 
 Knowledge manages source indexes. Analytics provides reviewed CSV/TSV/XLSX datasets, filters, grouping, joins, statistics, read-only SQL, and export. Indexing a workspace is distinct from attaching a selected file to the next chat message. History continues saved conversations. Recovery reviews unsaved document drafts after interruption. See [Knowledge and analytics](knowledge-analytics) and [General agent](general-agent).
 

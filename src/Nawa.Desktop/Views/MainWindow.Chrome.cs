@@ -25,7 +25,7 @@ public sealed partial class MainWindow
     private ScrollViewer _breadcrumbScroller = null!, _tabsScroller = null!;
     private TextBox _addressEditor = null!, _searchBox = null!;
     private ColumnDefinition _searchColumn = null!;
-    private Button _maximizeButton = null!, _detailsButton = null!, _saveButton = null!, _sortButton = null!, _viewButton = null!;
+    private Button _maximizeButton = null!, _detailsButton = null!, _saveButton = null!, _sortButton = null!, _viewButton = null!, _chatToggleButton = null!, _indexSourcesButton = null!;
     private Border _addressBorder = null!;
     private readonly List<Control> _locationControls = [];
     private readonly List<MenuItem> _fileMenuItems = [];
@@ -243,6 +243,7 @@ public sealed partial class MainWindow
         }
         newMenu.Items.Add(new Separator()); newMenu.Items.Add(ExplorerMenu("newChat", "chat", _vm.NewChat)); newMenu.Items.Add(ExplorerMenu("openFile", "folder-open", _vm.OpenFile));
         create.Flyout = newMenu; commands.Children.Add(create); commands.Children.Add(VerticalSeparator());
+        _indexSourcesButton = ExplorerButton("indexSelectedSources", "library", _vm.Files.IndexSelectedSources); commands.Children.Add(_indexSourcesButton);
         _fileCommands = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
         _fileCommands.Children.Add(ExplorerButton("cut", "cut", _vm.Files.CutSelection));
         _fileCommands.Children.Add(ExplorerButton("copy", "copy", _vm.Files.CopySelection));
@@ -272,7 +273,8 @@ public sealed partial class MainWindow
         more.Flyout = menu; commands.Children.Add(more);
         var scroller = new ScrollViewer { Content = commands, HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled }; row.Children.Add(scroller);
         _detailsButton = ExplorerButton("details", "details", _vm.Files.ToggleDetails, text: true); _detailsButton.Name = "NawaExplorerDetailsToggle"; _detailsButton.Margin = new(8, 0, 0, 0);
-        Grid.SetColumn(_detailsButton, 1); row.Children.Add(_detailsButton);
+        _chatToggleButton = ExplorerButton("showChatSidebar", "chat", _vm.ToggleChatSidebar); _chatToggleButton.Name = "NawaChatSidebarToggle";
+        var panelActions = NativeUi.Row(_chatToggleButton, _detailsButton); panelActions.Spacing = 3; Grid.SetColumn(panelActions, 1); row.Children.Add(panelActions);
         var border = new Border { Child = row }; border.Classes.Add("explorer-toolbar"); return border;
     }
     private Control CreateExplorerStatusBar(TextBlock status)
@@ -293,6 +295,8 @@ public sealed partial class MainWindow
         _sortButton.IsVisible = _vm.IsFilesPage; _sortButton.IsEnabled = !_vm.IsHistoryOpen; _detailsButton.IsEnabled = _vm.IsFilesPage && !_vm.IsHistoryOpen;
         _detailsButton.Classes.Set("active", _vm.IsFilesPage && _vm.Files.DetailsVisible);
         _statusViews.IsVisible = _vm.IsFilesPage;
+        _indexSourcesButton.IsVisible = _vm.IsFilesPage;
+        _chatToggleButton.IsVisible = _vm.IsFilesPage || _vm.IsDocumentPage; _chatToggleButton.Classes.Set("active", _vm.IsChatSidebarOpen);
         foreach (var item in _fileMenuItems) item.IsVisible = _vm.IsFilesPage;
         foreach (var control in _locationControls) control.IsEnabled = _vm.IsFilesPage && !_vm.IsHistoryOpen;
         UpdateAddress(); UpdateNavigationSelection(); UpdateStatus();

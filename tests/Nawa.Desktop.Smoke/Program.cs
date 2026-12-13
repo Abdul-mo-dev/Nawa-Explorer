@@ -33,7 +33,7 @@ public static class Program
         try
         {
             session = HeadlessUnitTestSession.StartNew(typeof(SmokeBootstrap));
-            await session.Dispatch<bool>(async () => { await RunAsync(output); return true; }, timeout.Token).ConfigureAwait(false);
+            await session.Dispatch<bool>(async () => { if (args.Contains("--word-ink", StringComparer.Ordinal)) { phase = "native Word ink"; await WordInkSmoke.RunFocusedAsync(output, Check, Flush); } else await RunAsync(output); return true; }, timeout.Token).ConfigureAwait(false);
             if (checks == 0) throw new InvalidOperationException("No native checks executed.");
             Console.WriteLine($"PASS: {checks} native integration checks. Captures: {output}"); return 0;
         }
@@ -53,8 +53,8 @@ public static class Program
             await shell.InitializeAsync();
             var window = new MainWindow(shell); window.Show(); await Flush();
             var info = await runtime.InvokeAsync("system.info");
-            Check(info?["agentRuntime"]?.GetValue<string>() == "C#" && info?["documentRuntime"]?.GetValue<string>() == "C#", "C# composition");
-            Check(info?["externalRuntimes"] is JsonArray { Count: 0 }, "No required external language runtimes");
+            Check(info?["agentRuntime"]?.GetValue<string>().StartsWith("Microsoft.Copilot.SDK ", StringComparison.Ordinal) == true && info?["documentRuntime"]?.GetValue<string>() == "C#", "Official Copilot SDK with native C# document runtime");
+            Check(info?["externalRuntimes"] is JsonArray runtimes && runtimes.Any(value => value?.GetValue<string>() == "SDK-pinned Copilot runtime"), "SDK-pinned Copilot runtime is declared");
             Check(window.GetVisualDescendants().OfType<Button>().Any(), "Native shell controls created");
             Capture(window, output, "01-explorer-home-en");
 
@@ -67,10 +67,10 @@ public static class Program
             }
             Check(shell.Guide.Topics.Count >= 15, "Packaged guide topics loaded without repository paths");
 
-            phase = "separate settings window";
-            await shell.Settings.SelectSectionAsync("general");
-            var settings = new SettingsWindow(shell.Settings); settings.Show(window); await Flush();
-            Check(!ReferenceEquals(settings, window) && settings.IsVisible && window.IsVisible, "Settings is a separate native window");
+            phase = "embedded settings panel";
+            await shell.OpenSettingsAsync("general"); await Flush();
+            var settings = window.GetVisualDescendants().OfType<SettingsView>().Single();
+            Check(shell.IsSettingsPage && ReferenceEquals(shell.CurrentPage, shell.Settings) && settings.IsVisible, "Settings occupies the native main content panel");
             Check(!shell.Settings.General.HasUnsavedChanges, "Rendering General with no model does not create a settings draft");
             foreach (var section in shell.Settings.Sections)
             {
@@ -82,10 +82,13 @@ public static class Program
                 Check(!shell.HasError && shell.Settings.Current == section, $"Native settings section {section.Key}");
                 Check(!section.HasUnsavedChanges, $"Initial native {section.Key} controls preserve saved values");
             }
+            phase = "native model manager interactions";
+            await ModelSettingsSmoke.CheckAsync(shell, window, output, Check, Flush);
             foreach (var language in new[] { "en", "ja", "ar" })
             {
                 await runtime.InvokeAsync("settings.update", new() { ["language"] = language });
                 await shell.RefreshPreferencesAsync(); await shell.Guide.ReloadLanguageAsync();
+                await shell.Settings.SelectSectionAsync("models"); await Flush(); ModelSettingsSmoke.CheckLabels(shell, window, Check);
                 await shell.Settings.SelectSectionAsync("general"); await Flush();
                 Check(shell.Text.Language == language, $"Apply {language} UI language");
                 Check((window.FlowDirection == FlowDirection.RightToLeft) == (language == "ar"), $"Main {language} reading direction");
@@ -93,13 +96,16 @@ public static class Program
                 Check(settings.GetVisualDescendants().OfType<TextBlock>().Any(label => label.Text == shell.Text["settings"]), $"Settings {language} heading translation updates in place");
                 Check(settings.GetVisualDescendants().OfType<TextBlock>().Any(label => label.Text == shell.Text["defaultSaveFolder"]), $"Settings {language} field labels update in place");
                 Check(shell.Guide.Markdown.Length > 100 && shell.Guide.Title.Length > 0, $"Load {language} guide content");
-                Capture(settings, output, "02-settings-" + language);
+                Capture(window, output, "02-settings-" + language);
             }
-            settings.Close();
+            await shell.CloseSettings.ExecuteAsync();
             await runtime.InvokeAsync("settings.update", new() { ["language"] = "en" }); await shell.RefreshPreferencesAsync(); await Flush();
 
             phase = "Explorer layout and native interactions";
             await ExplorerShellSmoke.CheckAsync(runtime, shell, window, directory, output, Check, Flush);
+
+            phase = "static chat visuals";
+            await ChatVisualSmoke.CheckAsync(shell, window, output, Check, Flush);
 
             phase = "native Markdown and source editing";
             var markdown = await shell.CreateDocumentAsync("markdown", Path.Combine(directory, "review.md")) ?? throw new Exception("No Markdown session");
@@ -142,6 +148,7 @@ public static class Program
 
             await WordRtlInteractionSmoke.CheckAsync(window, output, Check, Flush);
             await WordAdvancedInteractionSmoke.CheckAsync(word, window, output, Check, Flush);
+            await WordInkSmoke.CheckAsync(word, window, output, Check, Flush);
 
             phase = "native spreadsheet editing";
             var detachedLabel = new TextBlock { Text = "Detached editor toolbar" };

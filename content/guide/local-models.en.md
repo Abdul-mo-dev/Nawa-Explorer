@@ -1,46 +1,38 @@
 # Local models
 
-Nawa can use an installed model server through an OpenAI-compatible API. The same model profile works whether you launch the server yourself or let Nawa start its executable. Local model files and server software must already be installed; this version does not download a runtime or model weights for you.
+Open **Settings → AI models → Local models** in the main panel. Three tabs manage **Profiles**, **Model files**, and **Binaries**. Nawa uses llama.cpp through an OpenAI-compatible local API and the same Copilot SDK harness used for hosted models.
 
-Nawa's interface and agent run natively in C#/.NET. Your chosen model server is a separate service. Its runtime requirements depend on that server and do not become a requirement for Nawa when you use a hosted model.
+## Start with the recommended model
 
-## Connect to a running server
+The recommended chat preset is **NVIDIA Nemotron 3.5 Bolt E4B — UD-IQ3_XXS**, from `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF`. Its file is `NVIDIA-Nemotron-3.5-Bolt-E4B-UD-IQ3_XXS.gguf`. Nawa does not download model weights when it opens.
 
-1. Start your model server with a model that fits the computer's memory. Note the address, port and model identifier it exposes.
-2. Open **Settings → AI models → Add model**.
-3. Choose **OpenAI-compatible Chat Completions**, enter the model identifier, and set the base URL, for example `http://localhost:8080/v1`.
-4. Supply an API key only if your local server requires it. Select **Chat**, and select **Tool calls** or **Image input** only when the loaded model and server support them.
-5. Save, test the connection, and choose the profile in the chat composer.
+1. In **Model files**, choose **Download recommended model**. Review the download size and progress. You can cancel the transfer.
+2. In **Binaries**, choose **Find llama.cpp releases**, then a complete archive matching your operating system, processor, and GPU backend. Select **Download and install**. The runtime libraries stay together with the server executable.
+3. In **Profiles**, choose **Create recommended profile**. Select the downloaded GGUF and installed `llama-server` executable. You can also browse files installed elsewhere.
+4. Set the local port, context size, GPU layers and CPU thread count. `auto` GPU layers uses the server's default; `0` uses the CPU. One argument per line in Advanced options is passed directly to the executable, without a shell. Managed flags such as host, port and model must be changed through their fields.
+5. Save, then **Start**. Nawa waits for the server's health endpoint before showing it as running. Startup errors and retained logs appear with the profile. **Stop** ends the process Nawa owns; **Restart** stops it before launching it again.
+6. Choose **Use as default** or select the profile in a conversation. The first saved local chat profile becomes the default only if a default was not already configured.
 
-The base URL must point to the API root, not a web dashboard. Match the configured port and API path exactly. The model identifier may be a server alias rather than the model file's filename.
+The preset does not guarantee that every llama.cpp release supports this model architecture. Choose a suitable current server build and inspect its startup logs if loading fails. Memory use depends on the model, context size and backend. The model's actual tool-calling behavior determines how reliably it can carry out agent tasks.
 
-## Let Nawa start and stop the server
+## Download and manage files
 
-Edit the profile and use the **Local runtime** fields. Enter the full path to the installed server executable. Enter **one argument per line**. For a server that accepts these options, the arguments could be:
+Search Hugging Face by name, open an `owner/repository`, and choose a GGUF file from its catalog. Downloads are pinned to the repository revision shown by the catalog. Installation checks the published SHA-256, byte count and GGUF header. A mismatched or cancelled download is not installed. The recommended shortcut also checks its recorded publisher hash; a changed publisher file must be reviewed in the repository list.
 
-```text
---model
-C:\Models\my-model.gguf
---port
-8080
-```
+Binary downloads come from official llama.cpp releases and require a published SHA-256. Archives are extracted into their own package directories; traversal, external links and special entries are rejected. In-package Unix library links are materialized from the verified included files. Complete packages can be removed through Binaries. Model files can be removed through Model files. A file in use by a saved profile must first be detached from that profile. Removing a profile keeps its downloaded files.
 
-Use the arguments required by your actual server. A path containing spaces still occupies one line; do not add shell quotes around it. These are executable arguments, not a shell script.
+A download begins only after you select its action. Remote model API credentials are not sent to the model or binary download hosts.
 
-Select **Save** to apply the profile draft; **Discard changes** leaves the existing settings unchanged. **Start** launches the saved executable and arguments; **Stop** ends the process and its child processes. **Logs** shows the retained startup and diagnostic output. Nawa manages only processes it starts. A server you started elsewhere continues running independently. Closing Nawa also stops model processes that it owns.
+## Chat and embedding profiles
 
-The running indicator means the process exists, not that model loading has finished. Allow time for loading, then test the connection. If startup fails, check the executable path, model path, available memory and whether another process already uses the port. Changing the profile does not restart an already running server; stop and start it to apply runtime argument changes.
+Choose **Chat** or **Embedding** as the profile's purpose. Embedding profiles can specify pooling and have a separate default used by Knowledge. Changing an embedding model requires reindexing existing sources. The chosen server and GGUF must support that purpose; a checkbox cannot add model capabilities.
 
-## Choose capabilities and limits
+Enable **Start this server when Nawa opens** only for profiles you want started automatically by the desktop. Startup does not delay the main window. Each profile uses a distinct port. A running profile must be stopped before its launch settings are changed. Closing Nawa stops servers it owns; servers launched elsewhere are independent.
 
-Tool use requires both a suitable model and the server's correct tool-calling template. If a model answers in prose instead of calling tools, verify those two settings. The capability checkbox cannot fix an incompatible chat template. Vision requires a vision model and any extra components required by its server.
+To connect to an existing local service without managing its files or process, use **Remote APIs → Add model**, select its API protocol, and enter its endpoint, for example `http://127.0.0.1:8080/v1`.
 
-Set a context window supported by the loaded model and your available memory. A larger context consumes more resources; it does not improve every answer. Set an output limit that fits inside it. If the server rejects temperature for your model, use **Use the provider’s default temperature** in the profile's reasoning settings.
+## Network and protection
 
-For local semantic search, configure a compatible embedding endpoint and select the embedding profile in **Settings → Knowledge**. Reindex after changing the embedding model. When its identifier stays unchanged, also change **Embedding model revision**.
+Choosing a local model routes model requests to that endpoint. Web tools, cloud accounts and remote MCP servers remain separate connections. **Settings → General → MXC protection** can block agent-tool network access and restrict agent file/process access while retaining the explicitly configured model connection. The model server itself is an administrator-managed application process, not an agent command sandbox.
 
-## What stays local
-
-Prompts go to the configured model endpoint. Choosing a local model does not disable other network features: web search, connected Gmail/Drive/Microsoft services, remote MCP servers and cloud image generation contact their configured services when used. The agent asks for approval before file changes, shell commands and other operations that require review.
-
-For the profile fields and supported API protocols, see [AI models](help://ai-models).
+See [AI models](help://ai-models) for provider settings and [Settings](help://settings-integrations) for protection controls.

@@ -10,7 +10,7 @@ public static class AnalyticsCopy
         ["analyticsCatalog"] = ["Reviewed tables", "確認済みの表", "الجداول المُراجَعة"],
         ["analyticsChooseDataset"] = ["Import a table or choose one from the catalog.", "表を読み込むか、一覧から選んでください。", "استورد جدولًا أو اختر جدولًا من القائمة."],
         ["analyticsImport"] = ["Import table", "表を読み込む", "استيراد جدول"],
-        ["analyticsTables"] = ["Tables (CSV, TSV, XLSX)", "表（CSV・TSV・XLSX）", "جداول (CSV وTSV وXLSX)"],
+        ["analyticsTables"] = ["Tables (CSV, TSV, XLSX, XLSM, JSON, JSONL, NDJSON)", "表（CSV・TSV・XLSX・XLSM・JSON・JSONL・NDJSON）", "جداول (CSV وTSV وXLSX وXLSM وJSON وJSONL وNDJSON)"],
         ["analyticsData"] = ["Data", "データ", "البيانات"],
         ["analyticsQuery"] = ["Query", "集計・抽出", "استعلام"],
         ["analyticsStatistics"] = ["Statistics", "統計", "الإحصاءات"],

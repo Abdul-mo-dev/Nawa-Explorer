@@ -133,6 +133,8 @@ internal static partial class PresentationScene
             var geometry = chain.Select(s => s.Element(s.Name.Namespace + "spPr")?.Elements().FirstOrDefault(e => e.Name == A + "prstGeom" || e.Name == A + "custGeom")).FirstOrDefault(g => g is not null)
                 ?? new XElement(A + "prstGeom", new XAttribute("prst", shape.Name.LocalName == "cxnSp" ? "line" : "rect"));
             item["geometry"] = geometry.Name.LocalName == "custGeom" ? "custom" : geometry.Attribute("prst")?.Value ?? "";
+            item["strokeCap"] = line?.Attribute("cap")?.Value ?? "flat"; item["strokeJoin"] = line?.Element(A + "round") is not null ? "round" : line?.Element(A + "bevel") is not null ? "bevel" : "miter";
+            if (identity?.Descendants(PresentationDocumentFormat.InkNamespace + "stroke").FirstOrDefault() is { } ink) { item["ink"] = true; item["inkTool"] = (string?)ink.Attribute("tool") ?? "pen"; }
             try { item["paths"] = DrawingMlGeometry.Read(geometry, Math.Max(.001, width * 96), Math.Max(.001, height * 96)); }
             catch (Exception error) when (error is NotSupportedException or InvalidDataException or ArgumentException)
             { item["paths"] = new JsonArray(); item["geometryUnavailable"] = true; warnings.Add($"Shape '{identity?.Attribute("name")?.Value ?? id}' could not be drawn: {error.Message} Its source geometry is preserved."); }

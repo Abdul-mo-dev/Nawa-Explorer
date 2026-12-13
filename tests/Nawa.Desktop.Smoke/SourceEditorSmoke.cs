@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -23,6 +24,16 @@ public static class SourceEditorSmoke
         var original = vm.Content;
         try
         {
+            var ribbon = view.GetVisualDescendants().OfType<TabControl>().Single(control => control.Name == "NawaMarkdownRibbon");
+            check(ribbon.Items.OfType<TabItem>().Select(item => item.Header?.ToString()).SequenceEqual(new[] { "Home", "Insert", "View" }), "Markdown has native grouped Home, Insert and View ribbon tabs");
+            tabs.SelectedIndex = 0; ribbon.SelectedIndex = 0; await flush();
+            var source = view.GetVisualDescendants().OfType<TextBox>().First(control => control.Name == "NawaSourceEditor");
+            var target = original.IndexOf("Native review", StringComparison.Ordinal); source.SelectionStart = target; source.SelectionEnd = target + "Native review".Length;
+            ClickRibbon("Bold"); await flush();
+            check(vm.Content == original.Insert(target + "Native review".Length, "**").Insert(target, "**"), "The native Markdown ribbon wraps the real source selection without replacing surrounding content");
+            ClickRibbon("Undo source"); await flush(); check(vm.Content == original, "Source ribbon insertions use the native TextBox undo history");
+            ClickRibbon("Redo source"); await flush(); check(vm.Content.Contains("**Native review**", StringComparison.Ordinal), "Source ribbon edits can be redone");
+            ClickRibbon("Undo source"); await flush();
             tabs.SelectedIndex = 3; await flush();
             check(vm.Content == original && !vm.HasStagedDrafts, "Switching to Formatted preserves all Markdown source exactly");
             check(view.GetVisualDescendants().OfType<TextBox>().Any(control => control.Name == "NawaSourceReadOnly" && control.IsVisible), "Math, Mermaid and code cannot be erased by simple formatted editing");
@@ -69,10 +80,58 @@ public static class SourceEditorSmoke
             Click(view, "NawaEnableFormatting"); await flush(); rich.Focus(); window.KeyTextInput(" discard me"); await flush();
             var applied = vm.Content; Click(view, "NawaDiscardFormatting"); await flush();
             check(!vm.HasStagedDrafts && vm.Content == applied, "Discard formatted edits retains the prior source");
+            await CheckMarkdownLinksAsync(vm, view, tabs, ribbon, window, output, check, flush);
+
+            void ClickRibbon(string label) => ribbon.GetVisualDescendants().OfType<Button>().First(button => button.Content?.ToString() == label).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         }
         finally
         {
             vm.ClearEditorDraft("source.formatted"); vm.Content = original; tabs.SelectedIndex = 1; await flush();
+        }
+    }
+
+    private static async Task CheckMarkdownLinksAsync(DocumentTabViewModel vm, SourceDocumentView view, TabControl tabs, TabControl ribbon,
+        Window window, string output, Action<bool, string> check, Func<Task> flush)
+    {
+        var directory = Path.GetDirectoryName(vm.Path)!;
+        var outgoingPath = Path.Combine(directory, "linked-target.md");
+        var incomingPath = Path.Combine(directory, "incoming-reference.md");
+        await File.WriteAllTextAsync(outgoingPath, "# Linked target\n\nA linked document.");
+        await File.WriteAllTextAsync(incomingPath, "# Incoming reference\n\n[Review](" + Path.GetFileName(vm.Path) + ")");
+        vm.Content = "# Unsaved link graph\n\n[Target](linked-target.md)\n\n[Unresolved](missing-target.md)\n";
+        check(!File.ReadAllText(vm.Path).Contains("linked-target", StringComparison.Ordinal), "Markdown graph fixture exists only in the unsaved editor source");
+        ribbon.SelectedIndex = 2; await flush();
+        var graphButton = ribbon.GetVisualDescendants().OfType<Button>().Single(button => button.Content?.ToString() == "Graph");
+        graphButton.BringIntoView(); await flush(); PointerClick(graphButton);
+        await flush();
+        var links = view.GetVisualDescendants().OfType<Control>().Single(control => control.Name == "NawaMarkdownLinks");
+        var modes = links.GetVisualDescendants().OfType<TabControl>().Single(control => control.Name == "NawaMarkdownLinkModes");
+        for (var attempt = 0; attempt < 100 && !links.GetVisualDescendants().OfType<MarkdownPresenter>().Any(item => item.Text?.Contains("Linked target", StringComparison.Ordinal) == true); attempt++) await flush();
+        check(tabs.SelectedIndex == 4 && modes.SelectedIndex == 0 && modes.Items.Count == 4, "The native View ribbon opens the Markdown Links tab with Graph, Backlinks, Outgoing and Unresolved modes");
+        check(links.GetVisualDescendants().OfType<MarkdownPresenter>().Any(item => item.Text?.Contains("Unsaved link graph", StringComparison.Ordinal) == true && item.Text.Contains(" --> ", StringComparison.Ordinal)), "Markdown graph includes the unsaved title and real resolved links");
+        bool GraphRendered() => links.GetVisualDescendants().OfType<Border>().Any(border => border.Classes.Contains("markdown-mermaid") && border.GetVisualDescendants().OfType<Image>().Any(image => image.Source is not null));
+        for (var attempt = 0; attempt < 100 && !GraphRendered(); attempt++) await flush();
+        check(GraphRendered(), "The Markdown workspace graph renders its real Mermaid diagram in the native view");
+        await flush();
+        using (var frame = window.CaptureRenderedFrame()) frame?.Save(Path.Combine(output, "17-markdown-link-graph.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+        modes.SelectedIndex = 2; await flush();
+        check(links.GetVisualDescendants().OfType<Button>().Any(button => button.Content?.ToString() == "linked-target.md"), "Outgoing links use the current unsaved Markdown source");
+        modes.SelectedIndex = 3; await flush();
+        check(links.GetVisualDescendants().OfType<TextBlock>().Any(label => label.Text == "missing-target.md"), "Unresolved local Markdown targets remain visible");
+        var backlinksButton = ribbon.GetVisualDescendants().OfType<Button>().Single(button => button.Content?.ToString() == "Backlinks");
+        backlinksButton.BringIntoView(); await flush(); PointerClick(backlinksButton); await flush();
+        check(modes.SelectedIndex == 1, "The native Backlinks ribbon button selects incoming links");
+        var incoming = links.GetVisualDescendants().OfType<Button>().Single(button => button.Content?.ToString() == "incoming-reference.md");
+        incoming.BringIntoView(); await flush(); PointerClick(incoming);
+        for (var attempt = 0; attempt < 100 && !window.GetVisualDescendants().OfType<TextBox>().Any(box => box.Name == "NawaSourceEditor" && box.Text?.Contains("# Incoming reference", StringComparison.Ordinal) == true); attempt++) await flush();
+        check(window.GetVisualDescendants().OfType<TextBox>().Any(box => box.Name == "NawaSourceEditor" && box.Text?.Contains("# Incoming reference", StringComparison.Ordinal) == true), "A backlink opens its real referenced Markdown document");
+        await vm.OpenRelatedDocumentAsync(vm.Path); await flush();
+
+        void PointerClick(Control control)
+        {
+            if (!control.IsEffectivelyVisible || !control.IsEffectivelyEnabled || control.Bounds.Width <= 0 || control.Bounds.Height <= 0) throw new InvalidOperationException("Unavailable Markdown links control: " + control.Name);
+            var point = control.TranslatePoint(new Avalonia.Point(Math.Min(70, control.Bounds.Width / 2), control.Bounds.Height / 2), window) ?? throw new InvalidOperationException("Detached Markdown links control");
+            window.MouseMove(point); window.MouseDown(point, MouseButton.Left); window.MouseUp(point, MouseButton.Left);
         }
     }
 
@@ -114,6 +173,10 @@ public static class SourceEditorSmoke
             var css = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(cssData[(cssData.IndexOf(',') + 1)..]));
             check(css.Contains("data:image/png;base64,", StringComparison.Ordinal) && !css.Contains("secret.png", StringComparison.Ordinal) && !css.Contains("@import", StringComparison.Ordinal), "Local stylesheet assets resolve from their own folder while remaining confined");
             check(!prepared.Contains(Convert.ToBase64String(File.ReadAllBytes(outside)), StringComparison.Ordinal), "Private bytes outside the source folder never enter the prepared page");
+            var draftSource = "<img src='" + new Uri(inside).AbsoluteUri + "'><link rel='stylesheet' href='assets/site.css'><style>body{background:url('" + new Uri(inside).AbsoluteUri + "')}</style><p style=\"background:url('inside.png')\">Unsaved</p>";
+            var draft = new HtmlDocument(); draft.LoadHtml(HtmlPreviewPolicy.Prepare(draftSource, null, false, false));
+            check(draft.DocumentNode.SelectSingleNode("//img")!.Attributes["src"] is null && draft.DocumentNode.SelectSingleNode("//link")!.Attributes["href"] is null && !draft.DocumentNode.OuterHtml.Contains("data:image", StringComparison.Ordinal) && !draft.DocumentNode.OuterHtml.Contains("inside.png", StringComparison.Ordinal), "Unsaved HTML has no local asset base, including absolute file URLs and CSS images");
+            check(HtmlPreviewPolicy.ResolveLocalFile(null, inside) is null && HtmlPreviewPolicy.ResolveLocalFile("", inside) is null, "An empty source path cannot inherit the process working directory as an asset grant");
             foreach (var fragment in new[] { "", "Plain text", "<p>Preview</p>", "<p>One</p><p>Two</p>" })
             {
                 var normalized = new HtmlDocument(); normalized.LoadHtml(HtmlPreviewPolicy.Prepare(fragment, root, false, false));

@@ -24,7 +24,7 @@ public sealed class UiText : System.ComponentModel.INotifyPropertyChanged
     public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
     public string this[string key] => T(key);
     public bool IsRightToLeft => Language == "ar";
-    public string T(string key) => (Copy.TryGetValue(key, out var values) || AnalyticsCopy.Entries.TryGetValue(key, out values) || AgentCopy.Entries.TryGetValue(key, out values) || KnowledgeCopy.Entries.TryGetValue(key, out values) || RecoveryCopy.Entries.TryGetValue(key, out values)) ? values[Language == "ja" ? 1 : Language == "ar" ? 2 : 0] : key;
+    public string T(string key) => (Copy.TryGetValue(key, out var values) || AnalyticsCopy.Entries.TryGetValue(key, out values) || AgentCopy.Entries.TryGetValue(key, out values) || KnowledgeCopy.Entries.TryGetValue(key, out values) || RecoveryCopy.Entries.TryGetValue(key, out values) || ExplorerChatCopy.Entries.TryGetValue(key, out values) || LocalModelsCopy.Entries.TryGetValue(key, out values) || SecurityCopy.Entries.TryGetValue(key, out values)) ? values[Language == "ja" ? 1 : Language == "ar" ? 2 : 0] : key;
     public string Format(string key, params object[] args) => string.Format(System.Globalization.CultureInfo.CurrentCulture, T(key), args);
     private static readonly IReadOnlyDictionary<string, string[]> Copy = new Dictionary<string, string[]>
     {

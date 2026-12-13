@@ -63,14 +63,25 @@ public sealed partial class DocumentTabViewModel : FeatureViewModel
         Undo = Command(() => UndoRedoAsync(false), () => CanUndo || HasLocalDraft);
         Redo = Command(() => UndoRedoAsync(true), () => CanRedo && !HasLocalDraft);
         ExecuteOperation = Command(ExecuteSelectedOperationAsync, () => CanSave && SelectedOperation is not null);
-        OpenFileChat = Command(async () => { await PrepareChatSnapshotAsync(); var chat = Shell.CreateChat("file", filePath: Path); chat.DocumentId = Id; });
+        OpenFileChat = Command(async () => { await PrepareChatSnapshotAsync(); Shell.ShowFileChat(this); });
         OpenSelectionChat = Command(OpenSelectionChatAsync, () => Kind is "docs" or "pdf" && !IsClosing);
         OpenLink = Command(async (value, cancellationToken) => { if (Uri.TryCreate(value?.ToString(), UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https" or "mailto") await Dialogs.OpenExternalAsync(uri, cancellationToken); });
     }
     public string Id { get; }
     public string Title { get => _title; private set { if (Set(ref _title, value)) Raise(nameof(TabTitle)); } }
     public string TabTitle => IsDirty ? Title + " •" : Title;
-    public string Path { get => _path; private set => Set(ref _path, value); }
+    public string Path { get => _path; private set { if (Set(ref _path, value)) Raise(nameof(MarkdownWorkspaceRoot)); } }
+    public string MarkdownWorkspaceRoot
+    {
+        get
+        {
+            if (Path.Length == 0) return "";
+            return Shell.Workspaces.Where(workspace => ShellViewModel.Within(Path, workspace.Path))
+                .OrderByDescending(workspace => workspace.Path.Length).FirstOrDefault()?.Path
+                ?? System.IO.Path.GetDirectoryName(Path) ?? "";
+        }
+    }
+    public Task<DocumentTabViewModel> OpenRelatedDocumentAsync(string path) => Shell.OpenDocumentAsync(path);
     public string Kind { get => _kind; private set { if (Set(ref _kind, value)) Raise(nameof(IsText)); } }
     public bool IsText => Kind is "text" or "markdown" or "html";
     public string Content { get => _content; set { if (Set(ref _content, value)) { _draftGeneration++; RefreshDirty(); } } }

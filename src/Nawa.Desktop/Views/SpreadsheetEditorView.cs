@@ -48,6 +48,7 @@ public sealed class SpreadsheetEditorView : UserControl, IPdfDocumentEditor
 internal sealed partial class SpreadsheetEditorSurface : UserControl
 {
     private static readonly ConditionalWeakTable<DocumentTabViewModel, Dictionary<string, SpreadsheetViewState>> SavedStates = new();
+    private static readonly ConditionalWeakTable<DocumentTabViewModel, NativeRibbon.State> RibbonStates = new();
     internal static SpreadsheetViewState StateFor(DocumentTabViewModel vm, string id)
     { var states = SavedStates.GetOrCreateValue(vm); if (!states.TryGetValue(id, out var state)) states[id] = state = new(); return state; }
     private readonly DocumentTabViewModel vm;
@@ -131,9 +132,17 @@ internal sealed partial class SpreadsheetEditorSurface : UserControl
         var italic = Action("I", () => Format(new() { ["italic"] = !Flag(grid.CellStyle, "italic") })); italic.FontStyle = FontStyle.Italic; ToolTip.SetTip(italic, L("Italic · Ctrl+I", "斜体 · Ctrl+I", "مائل · Ctrl+I"));
         var formats = new ComboBox { ItemsSource = new[] { L("General", "標準", "عام"), L("Number", "数値", "رقم"), L("Currency", "通貨", "عملة"), L("Percentage", "パーセント", "نسبة مئوية"), L("Date", "日付", "تاريخ"), L("Text", "文字列", "نص") }, SelectedIndex = 0, Width = 125, MinHeight = 30 };
         formats.SelectionChanged += async (_, _) => { if (formats.SelectedIndex >= 0) await Guard(() => Format(new() { ["numberFormat"] = new[] { "General", "#,##0.00", "$#,##0.00", "0.00%", "yyyy-mm-dd", "@" }[formats.SelectedIndex] })); };
-        return NativeUi.Wrap(bold, italic, formats,
-            Menu(L("Format", "書式", "تنسيق"), FormatMenu), Menu(L("Data", "データ", "بيانات"), DataMenu), Menu(L("Formulas", "数式", "صيغ"), TraceMenu),
-            Menu(L("Insert", "挿入", "إدراج"), InsertMenu), Menu(L("Sheet", "シート", "ورقة"), SheetMenu), Menu(L("View", "表示", "عرض"), ViewMenu));
+        return NativeRibbon.Create("NawaSheetsRibbon", L("Collapse / expand ribbon", "リボンを折りたたむ／展開", "طي الشريط أو توسيعه"), RibbonStates.GetOrCreateValue(vm),
+            NativeRibbon.Tab(L("Home", "ホーム", "الصفحة الرئيسية"),
+                NativeRibbon.Group(L("Clipboard", "クリップボード", "الحافظة"), ViewAction(L("Copy", "コピー", "نسخ"), () => Clipboard(Key.C)), Action(L("Cut", "切り取り", "قص"), () => Clipboard(Key.X)), Action(L("Paste", "貼り付け", "لصق"), () => Clipboard(Key.V))),
+                NativeRibbon.Group(L("Font and number", "フォントと表示形式", "الخط والأرقام"), bold, italic, formats, Menu(L("Format cells", "セルの書式設定", "تنسيق الخلايا"), FormatMenu)),
+                NativeRibbon.Group(L("Alignment", "配置", "المحاذاة"), Action(L("Left", "左揃え", "يسار"), () => Format(new() { ["horizontalAlignment"] = "left" })), Action(L("Center", "中央揃え", "وسط"), () => Format(new() { ["horizontalAlignment"] = "center" })), Action(L("Right", "右揃え", "يمين"), () => Format(new() { ["horizontalAlignment"] = "right" })), Action(L("Wrap text", "折り返す", "التفاف النص"), () => Format(new() { ["wrapText"] = !Flag(grid.CellStyle, "wrapText") }))),
+                NativeRibbon.Group(L("Cells", "セル", "الخلايا"), Menu(L("Insert / delete / resize", "挿入／削除／サイズ", "إدراج وحذف وحجم"), SheetMenu), Action(L("Clear contents", "内容をクリア", "مسح المحتوى"), () => Run("clear_cells", new() { ["range"] = grid.Selection })))),
+            NativeRibbon.Tab(L("Insert", "挿入", "إدراج"), NativeRibbon.Group(L("Tables and illustrations", "表と図", "الجداول والرسومات"), Menu(L("Insert", "挿入", "إدراج"), InsertMenu), Menu(L("Chart", "グラフ", "مخطط"), ChartMenu), Menu(L("Pivot table", "ピボットテーブル", "جدول محوري"), PivotMenu))),
+            NativeRibbon.Tab(L("Page Layout", "ページレイアウト", "تخطيط الصفحة"), NativeRibbon.Group(L("Page setup", "ページ設定", "إعداد الصفحة"), Menu(L("Paper / margins / print area", "用紙／余白／印刷範囲", "الورق والهوامش ومنطقة الطباعة"), PageLayoutMenu), ViewAction(L("Export PDF", "PDF を出力", "تصدير PDF"), ExportPdf))),
+            NativeRibbon.Tab(L("Formulas", "数式", "صيغ"), NativeRibbon.Group(L("Calculation", "計算", "الحساب"), Action(L("Recalculate workbook", "ブックを再計算", "إعادة حساب المصنف"), () => Run("recalculate", new())), Menu(L("Array formulas", "配列数式", "صيغ المصفوفة"), ArrayFormulaMenu)), NativeRibbon.Group(L("Defined names and auditing", "名前と検証", "الأسماء والتدقيق"), Menu(L("Named ranges", "名前付き範囲", "نطاقات مسماة"), NamedRangeMenu), Menu(L("Trace precedents / dependents", "参照元／参照先を追跡", "تتبع السوابق والتوابع"), TraceMenu))),
+            NativeRibbon.Tab(L("Data", "データ", "بيانات"), NativeRibbon.Group(L("Sort and filter", "並べ替えとフィルター", "الفرز والتصفية"), Menu(L("Sort / filter", "並べ替え／フィルター", "فرز وتصفية"), DataMenu)), NativeRibbon.Group(L("Data tools", "データツール", "أدوات البيانات"), Menu(L("Clean and transform", "整理と変換", "تنظيف وتحويل"), ExtraDataTools), Menu(L("Validation", "入力規則", "التحقق"), ValidationMenu), Menu(L("Goal Seek", "ゴールシーク", "البحث عن الهدف"), GoalSeekMenu))),
+            NativeRibbon.Tab(L("View", "表示", "عرض"), NativeRibbon.Group(L("Window and zoom", "ウィンドウとズーム", "النافذة والتكبير"), Menu(L("Zoom / freeze panes", "ズーム／枠の固定", "تكبير وتثبيت الأجزاء"), ViewMenu)), NativeRibbon.Group(L("Worksheet", "ワークシート", "ورقة العمل"), Menu(L("Manage sheets", "シートを管理", "إدارة الأوراق"), SheetMenu))));
     }
     private Control FormatMenu()
     {

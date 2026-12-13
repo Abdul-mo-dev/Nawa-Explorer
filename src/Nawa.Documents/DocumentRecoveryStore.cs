@@ -7,7 +7,7 @@ using System.Text.Json.Nodes;
 namespace Nawa.Documents;
 
 /// <summary>A bounded, atomic recovery snapshot. Source documents are never written by this store.</summary>
-public sealed record DocumentRecoverySnapshot(string Id, string Path, string Kind, byte[] Bytes, string FileRevision, string SourcePhysicalPath, long Revision, long DraftGeneration, bool RequiresSaveAs, string? ImportedFrom, JsonObject EditorState, DateTimeOffset CapturedAt);
+public sealed record DocumentRecoverySnapshot(string Id, string Path, string Kind, byte[] Bytes, string FileRevision, string SourcePhysicalPath, long Revision, long DraftGeneration, bool RequiresSaveAs, string? ImportedFrom, JsonObject EditorState, DateTimeOffset CapturedAt, string? SuggestedName = null);
 
 public sealed class DocumentRecoveryStore
 {
@@ -30,7 +30,7 @@ public sealed class DocumentRecoveryStore
     public async Task<JsonObject> CheckpointAsync(DocumentRecoverySnapshot snapshot, long epoch, CancellationToken ct = default)
     {
         ValidateId(snapshot.Id); if (snapshot.Bytes.LongLength > DocumentEngine.MaximumDocumentBytes) throw new InvalidDataException("The recovery document exceeds 64 MiB.");
-        ValidateEditorState(snapshot.EditorState); await gate.WaitAsync(ct);
+        ValidateEditorState(snapshot.EditorState); ValidateSourceSnapshot(snapshot); await gate.WaitAsync(ct);
         try
         {
             if (epochs.GetOrAdd(snapshot.Id, 0) != epoch) return new() { ["saved"] = false, ["superseded"] = true };
@@ -43,7 +43,8 @@ public sealed class DocumentRecoveryStore
             if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
             var blob = Guid.NewGuid().ToString("N"); var manifest = new JsonObject
             {
-                ["version"] = 1, ["id"] = snapshot.Id, ["path"] = snapshot.Path, ["title"] = Path.GetFileName(snapshot.Path), ["kind"] = snapshot.Kind, ["blob"] = blob,
+                ["version"] = 1, ["id"] = snapshot.Id, ["path"] = snapshot.Path, ["title"] = snapshot.Path.Length == 0 ? snapshot.SuggestedName : Path.GetFileName(snapshot.Path), ["kind"] = snapshot.Kind, ["blob"] = blob,
+                ["unsaved"] = snapshot.Path.Length == 0, ["suggestedName"] = snapshot.SuggestedName,
                 ["contentHash"] = DocumentEngine.Fingerprint(snapshot.Bytes), ["fileRevision"] = snapshot.FileRevision, ["sourcePhysicalPath"] = snapshot.SourcePhysicalPath, ["bytes"] = snapshot.Bytes.Length,
                 ["revision"] = snapshot.Revision, ["draftGeneration"] = snapshot.DraftGeneration, ["requiresSaveAs"] = snapshot.RequiresSaveAs, ["importedFrom"] = snapshot.ImportedFrom,
                 ["editorState"] = snapshot.EditorState.DeepClone(), ["capturedAt"] = snapshot.CapturedAt.ToString("O")
@@ -71,9 +72,9 @@ public sealed class DocumentRecoveryStore
                 try
                 {
                     var snapshot = await ReadUnlockedAsync(id, generation, ct); var source = await SourceStatusAsync(snapshot, ct);
-                    entries.Add(new JsonObject { ["id"] = id, ["generation"] = generation, ["path"] = snapshot.Path, ["title"] = Path.GetFileName(snapshot.Path), ["kind"] = snapshot.Kind, ["bytes"] = snapshot.Bytes.Length,
+                    entries.Add(new JsonObject { ["id"] = id, ["generation"] = generation, ["path"] = snapshot.Path, ["title"] = snapshot.Path.Length == 0 ? snapshot.SuggestedName : Path.GetFileName(snapshot.Path), ["kind"] = snapshot.Kind, ["bytes"] = snapshot.Bytes.Length,
                         ["capturedAt"] = snapshot.CapturedAt.ToString("O"), ["revision"] = snapshot.Revision, ["draftGeneration"] = snapshot.DraftGeneration, ["requiresSaveAs"] = snapshot.RequiresSaveAs || source != "unchanged", ["importedFrom"] = snapshot.ImportedFrom,
-                        ["status"] = source == "unchanged" ? "available" : source, ["canRestore"] = true });
+                        ["status"] = source is "unchanged" or "unsaved" ? "available" : source, ["unsaved"] = snapshot.Path.Length == 0, ["canRestore"] = true });
                 }
                 catch (OperationCanceledException) { throw; }
                 catch (Exception error) when (error is IOException or InvalidDataException or JsonException or ArgumentException or InvalidOperationException or UnauthorizedAccessException)
@@ -92,14 +93,15 @@ public sealed class DocumentRecoveryStore
         if (DocumentEngine.Fingerprint(raw) != expectedGeneration) throw new DocumentOperationException("RECOVERY_CHANGED", "The recovery entry changed after review. Refresh the recovery list before continuing.");
         var value = JsonNode.Parse(raw, documentOptions: new() { MaxDepth = 64 })?.AsObject() ?? throw new InvalidDataException("Invalid recovery metadata.");
         if (Input.Number(value, "version") != 1 || Input.Text(value, "id") != id) throw new InvalidDataException("Unsupported recovery format.");
-        var blob = Input.Required(value, "blob", 32); ValidateId(blob); var path = Input.Required(value, "path"); if (!Path.IsPathFullyQualified(path)) throw new InvalidDataException("Recovery source path is invalid.");
+        var blob = Input.Required(value, "blob", 32); ValidateId(blob); var path = Input.Required(value, "path");
+        if ((path.Length == 0) != Input.Flag(value, "unsaved")) throw new InvalidDataException("Recovery source path is invalid.");
         var blobPath = Path.Combine(folder, blob + ".bin"); if (new FileInfo(blobPath).LinkTarget is not null) throw new IOException("The recovery data was redirected.");
         var bytes = await DocumentEngine.ReadBoundedAsync(blobPath, ct); if (bytes.LongLength != value["bytes"]?.GetValue<long>() || DocumentEngine.Fingerprint(bytes) != Input.Text(value, "contentHash")) throw new InvalidDataException("Recovery checksum mismatch.");
         var state = value["editorState"] as JsonObject ?? new(); ValidateEditorState(state); var kind = DocumentCapabilities.NormalizeKind(Input.Required(value, "kind", 32));
         if (!DateTimeOffset.TryParse(Input.Text(value, "capturedAt"), out var captured)) throw new InvalidDataException("Invalid recovery date.");
         var fileRevision = Input.Required(value, "fileRevision", 64); var physical = Input.Required(value, "sourcePhysicalPath"); var revision = value["revision"]!.GetValue<long>(); var draft = value["draftGeneration"]!.GetValue<long>();
-        if (fileRevision.Length != 64 || fileRevision.Any(character => !Uri.IsHexDigit(character)) || !Path.IsPathFullyQualified(physical) || revision < 0 || revision == long.MaxValue || draft < 0 || draft == long.MaxValue) throw new InvalidDataException("Invalid recovery source snapshot.");
-        return new(id, path, kind, bytes, fileRevision, physical, revision, draft, Input.Flag(value, "requiresSaveAs"), value["importedFrom"]?.GetValue<string>(), (JsonObject)state.DeepClone(), captured);
+        var snapshot = new DocumentRecoverySnapshot(id, path, kind, bytes, fileRevision, physical, revision, draft, Input.Flag(value, "requiresSaveAs"), value["importedFrom"]?.GetValue<string>(), (JsonObject)state.DeepClone(), captured, value["suggestedName"]?.GetValue<string>());
+        ValidateSourceSnapshot(snapshot); return snapshot;
     }
     public async Task ClearAsync(string id, CancellationToken ct = default)
     {
@@ -124,6 +126,7 @@ public sealed class DocumentRecoveryStore
     }
     public static async Task<string> SourceStatusAsync(DocumentRecoverySnapshot snapshot, CancellationToken ct = default)
     {
+        if (snapshot.Path.Length == 0) { ct.ThrowIfCancellationRequested(); return "unsaved"; }
         try
         {
             if (!File.Exists(snapshot.Path)) return "source-missing";
@@ -132,6 +135,19 @@ public sealed class DocumentRecoveryStore
         }
         catch (OperationCanceledException) { throw; }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException) { return "source-unavailable"; }
+    }
+    internal static void ValidateSourceSnapshot(DocumentRecoverySnapshot snapshot)
+    {
+        if (snapshot.Revision < 0 || snapshot.Revision == long.MaxValue || snapshot.DraftGeneration < 0 || snapshot.DraftGeneration == long.MaxValue)
+            throw new InvalidDataException("Invalid recovery source revision.");
+        if (snapshot.Path.Length == 0)
+        {
+            if (snapshot.Kind is not ("text" or "markdown" or "html") || !snapshot.RequiresSaveAs || snapshot.ImportedFrom is not null || snapshot.FileRevision.Length != 0 || snapshot.SourcePhysicalPath.Length != 0
+                || snapshot.SuggestedName is null || snapshot.SuggestedName != DocumentEngine.DraftName(snapshot.SuggestedName, snapshot.Kind))
+                throw new InvalidDataException("Invalid unsaved source recovery snapshot.");
+        }
+        else if (!Path.IsPathFullyQualified(snapshot.Path) || !Path.IsPathFullyQualified(snapshot.SourcePhysicalPath) || snapshot.FileRevision.Length != 64 || snapshot.FileRevision.Any(character => !Uri.IsHexDigit(character)))
+            throw new InvalidDataException("Invalid recovery source snapshot.");
     }
     internal static void ValidateEditorState(JsonObject state)
     {

@@ -15,8 +15,9 @@ public sealed class ApplicationCompositionTests
         var environment = EnvironmentFor(scope); CompositionDocuments? documents = null;
         await using var app = await NawaApplication.CreateAsync(environment,native,secrets,context => documents = new(context));
         var info = (await app.InvokeAsync("system.info"))!.AsObject();
-        Assert.Equal("C#",info["agentRuntime"]!.GetValue<string>()); Assert.Equal("C#",info["documentRuntime"]!.GetValue<string>());
-        Assert.Empty(info["externalRuntimes"]!.AsArray()); Assert.True(info["desktop"]!.GetValue<bool>());
+        Assert.Equal("Microsoft.Copilot.SDK 2.0.12",info["agentRuntime"]!.GetValue<string>()); Assert.Equal("C#",info["documentRuntime"]!.GetValue<string>());
+        Assert.Equal("SDK-pinned Copilot runtime", Assert.Single(info["externalRuntimes"]!.AsArray())!.GetValue<string>());
+        Assert.Equal("Microsoft.Mxc.Sdk 1.2.0", info["containmentSdk"]!.GetValue<string>()); Assert.True(info["desktop"]!.GetValue<bool>());
         var changed = AgentsTests.WaitFor(app.Events,"settings.changed");
         await app.InvokeAsync("settings.update",new JsonObject { ["language"] = "ar" }); Assert.Equal("ar",(await changed)["language"]!.GetValue<string>());
         var root = Path.Combine(scope.Directory,"workspace"); Directory.CreateDirectory(root);

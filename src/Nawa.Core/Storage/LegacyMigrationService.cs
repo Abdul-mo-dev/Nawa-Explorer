@@ -10,7 +10,7 @@ namespace Nawa.Core.Storage;
 public sealed class LegacyMigrationService(NawaEnvironment environment, SettingsService settings, NawaEventBus events) : INawaModule
 {
     private readonly SemaphoreSlim gate = new(1, 1);
-    private const string Notice = "Visible conversations are copied into the .NET profile. The original profile is unchanged. Pi runtime context is not converted; continued chats use the C# runtime. Reconnect accounts and re-enter model credentials, then rebuild indexes. Close the old Nawa application before importing.";
+    private const string Notice = "Visible conversations are copied into the .NET profile. The original profile is unchanged. Legacy runtime context is not converted; continued chats use the Copilot SDK. Reconnect accounts and re-enter model credentials, then rebuild indexes. Close the old Nawa application before importing.";
     public bool CanHandle(string method) => method.StartsWith("migration.", StringComparison.Ordinal);
     // The current shared database is authoritative. Older databases may contain stale copies,
     // including conversations subsequently deleted or moved to trash in the shared database.

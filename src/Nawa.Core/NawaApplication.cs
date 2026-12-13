@@ -5,6 +5,7 @@ using Nawa.Core.Contracts;
 using Nawa.Core.Guide;
 using Nawa.Core.Knowledge;
 using Nawa.Core.Media;
+using Nawa.Core.Models;
 using Nawa.Core.Skills;
 using Nawa.Core.Storage;
 using Nawa.Core.Workspace;
@@ -44,6 +45,8 @@ public sealed class NawaApplication : INawaApi, IAsyncDisposable
     public MediaService Media { get; }
     public GuideService Guide { get; }
     public LegacyMigrationService Migration { get; }
+    public ChatDraftStore Drafts { get; }
+    public LocalModelsService LocalModels { get; }
     public INawaModule Documents { get; private set; } = null!;
 
     private NawaApplication(NawaEnvironment environment,INativeHost native,ISecretStore secrets,INawaAccessPolicy? accessPolicy)
@@ -51,6 +54,7 @@ public sealed class NawaApplication : INawaApi, IAsyncDisposable
         Environment = environment;
         Conversations = new(environment); Settings = new(environment,Events); Workspace = new(environment,Events);
         Agents = new(environment,secrets,Conversations,Events,accessPolicy); Knowledge = new(environment,Workspace,Settings,Events,secrets);
+        Drafts = new(environment); LocalModels = new(environment, Agents.Models, Settings, Events);
         Analytics = new(environment,Events);
         Skills = new(environment); Media = new(Agents,Settings); Guide = new(environment); Migration = new(environment,Settings,Events);
         Agents.HostInvoke = InvokeModuleAsync; Knowledge.HostInvoke = InvokeModuleAsync;
@@ -77,9 +81,10 @@ public sealed class NawaApplication : INawaApi, IAsyncDisposable
             var context = new NawaModuleContext(environment,native,secrets,application.Events,application.Settings,application.Workspace,application.Conversations,application.InvokeModuleAsync);
             application.Documents = documentFactory(context) ?? throw new InvalidOperationException("The document module factory returned no document module.");
             if (!application.Documents.CanHandle("documents.extract")) throw new InvalidOperationException("The document module must provide document extraction.");
-            application.api = new NawaApi([application.Settings,application.Workspace,application.Documents,application.Knowledge,application.Analytics,application.Guide,application.Agents,application.Skills,application.Media,application.Migration],application.Conversations,native,application.Events,environment,accessPolicy);
+            application.api = new NawaApi([application.Settings,application.Workspace,application.Documents,application.Knowledge,application.Analytics,application.Guide,application.Agents,application.Skills,application.Media,application.Migration,application.Drafts,application.LocalModels],application.Conversations,native,application.Events,environment,accessPolicy);
             // Surface an unreadable or corrupt profile before opening UI, rather than resetting it.
             await application.Settings.InvokeAsync("settings.get",new JsonObject(),ct);
+            if (native.IsDesktop) application.LocalModels.BeginAutomaticStartup();
             return application;
         }
         catch
@@ -98,7 +103,7 @@ public sealed class NawaApplication : INawaApi, IAsyncDisposable
         if (Interlocked.Exchange(ref disposalStarted,1) != 0) return;
         api?.BeginShutdown(); var failures = new List<Exception>();
         // Stop jobs before releasing document sessions that may still be in use by those jobs.
-        await Finish(Agents.DisposeAsync); await Finish(Knowledge.DisposeAsync); await Finish(Analytics.DisposeAsync);
+        await Finish(LocalModels.DisposeAsync); await Finish(Agents.DisposeAsync); await Finish(Knowledge.DisposeAsync); await Finish(Analytics.DisposeAsync);
         if (Documents is IAsyncDisposable asyncDocuments) await Finish(asyncDocuments.DisposeAsync);
         else if (Documents is IDisposable documents) { try { documents.Dispose(); } catch (Exception ex) { failures.Add(ex); } }
         try { Media.Dispose(); } catch (Exception ex) { failures.Add(ex); }

@@ -8,7 +8,7 @@ Open **Agent**, choose **General agent**, a model, and enter the result you want
 
 Select **Send message**. Replies stream into the transcript. Expand an activity entry to inspect tool arguments, results and approvals. One task runs at a time in a conversation; other conversations are independent. **Stop** replaces Send while the task is active. Navigating to another page keeps the task running.
 
-Native chat renders Markdown, tables, highlighted code, Mermaid diagrams and mathematical notation. HTML and JavaScript are inert. Use the message's existing copy controls to copy text or a code block. Save and open a document when the output must be reviewed as a file.
+Native chat renders Markdown, tables, highlighted code, Mermaid, SVG and mathematical notation. Completed HTML code blocks and adjacent CSS have a static preview with **Source** and **Open in editor**. The preview removes executable content and navigation, blocks scripts and network requests, and does not read local assets. If the operating system web component is unavailable, source remains visible. Open in editor creates an unsaved HTML document for inspection and explicit saving. Output-file cards retain their **Open** and **Check** actions; parser/hash checks are separate from reviewing rendered pages and data.
 
 ## Task options and instructions
 

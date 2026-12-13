@@ -1,6 +1,6 @@
 # File chat and document editing
 
-Use **File chat** in an open document to discuss or change that document. Nawa opens its conversation on the Agent page while the document stays in its tab. Select a model with Chat and, for editing, Tool calls capabilities.
+Single-click a supported file to open its editor and File chat in the right sidebar. **File chat** in the editor returns to the same conversation. Resize the sidebar with its divider or hide/show it without losing the draft. Each file keeps its own text, model, sources and history, while General Agent stays in the main content panel. Select a Chat model and enable Tool calls for edits.
 
 ## What the model sees
 
@@ -30,6 +30,6 @@ Successful saves and reviewed normal closes clean up their checkpoints. A source
 
 ## Transcript and stopping
 
-Native chat renders Markdown, highlighted code, Mermaid diagrams and mathematical notation. HTML/JavaScript is inert. Expand activity for operation details and output-file **Open**/**Check** controls. A parser/hash check is separate from reviewing rendered pages and data.
+Native chat renders Markdown, tables, highlighted code, Mermaid, SVG and mathematical notation. Completed HTML code blocks and adjacent CSS have a static preview with **Source** and **Open in editor**. The preview removes executable content and navigation, blocks scripts and network requests, and does not read local assets. If the operating system web component is unavailable, source remains visible. Open in editor creates an unsaved HTML document for inspection and explicit saving. Output-file cards retain their **Open** and **Check** actions; parser/hash checks are separate from reviewing rendered pages and data.
 
 **Stop** ends further agent work; completed in-memory edits or exports remain. If receipt persistence fails, use Retry save rather than replaying a completed operation. See [Word](docs), [Sheets](sheets), [Slides](slides), [PDF](pdf), [Markdown](markdown) and [HTML](html) for the document's actual controls.

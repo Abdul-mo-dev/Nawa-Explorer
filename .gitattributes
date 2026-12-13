@@ -1,2 +1,9 @@
 # Retain upstream notice bytes so provenance hashes survive Windows checkouts.
 licenses/** -text
+content/licenses/** -text
+# These retained-source files have exact byte hashes in the provenance manifest.
+src/Nawa.ProEdit.Layout/** -text
+src/Nawa.ProEdit.Editing/** -text
+src/Nawa.ProEdit.Rendering.Skia/** -text
+src/Nawa.Desktop/Controls/Equation/** -text
+src/Nawa.Documents/DrawingML/presetShapeDefinitions.xml -text

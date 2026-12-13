@@ -23,7 +23,9 @@ public sealed partial class MainWindow : Window
     private readonly Dictionary<object, Control> _pages = [];
     private readonly Grid _body;
     private readonly Border _navigation, _historyPanel;
-    private readonly GridSplitter _splitter;
+    private readonly GridSplitter _splitter, _chatSplitter;
+    private readonly ContentControl _chatSidebar;
+    private readonly Grid _mainSurface;
     private readonly Grid _historyLayer;
     private readonly ContentControl _content;
     private readonly TextBlock _status;
@@ -47,17 +49,23 @@ public sealed partial class MainWindow : Window
         var commands = CreateExplorerCommandBar(); Grid.SetRow(commands, 2); root.Children.Add(commands);
         var error = new Border { Padding = new(12, 6), Child = ErrorBanner() }; error.Classes.Add("error"); NativeUi.Visible(error, "HasError"); Grid.SetRow(error, 3); root.Children.Add(error);
         _body = new Grid { ColumnDefinitions = new("230,1,*"), ClipToBounds = true };
+        _navigationWidth = vm.NavigationWidth;
         Grid.SetRow(_body, 4); root.Children.Add(_body);
         _navigation = new Border { Name = "NawaExplorerNavigation", Child = CreateExplorerNavigation(), ClipToBounds = true };
         _navigation.Classes.Add("explorer-navigation"); _body.Children.Add(_navigation);
         _splitter = new GridSplitter { Width = 3, HorizontalAlignment = HorizontalAlignment.Stretch, ResizeDirection = GridResizeDirection.Columns,
             ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = Brushes.Transparent };
         Grid.SetColumn(_splitter, 1); _body.Children.Add(_splitter);
-        _splitter.DragCompleted += (_, _) => _navigationWidth = Math.Clamp(_body.ColumnDefinitions[0].ActualWidth, 180, 360);
+        _splitter.DragCompleted += async (_, _) => { _navigationWidth = Math.Clamp(_body.ColumnDefinitions[0].ActualWidth, 180, 360); try { await vm.SaveNavigationWidthAsync(_navigationWidth); } catch (Exception error) { vm.ShowError(error); } };
         _content = new ContentControl { Name = "NawaMainContent", MinWidth = 0, ClipToBounds = true,
-            HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch,
-            ContentTemplate = new FuncDataTemplate<object>((value, _) => value is null ? new Border() : PageFor(value)) };
-        _content.Bind(ContentControl.ContentProperty, new Binding("CurrentPage")); Grid.SetColumn(_content, 2); _body.Children.Add(_content);
+            HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
+        _mainSurface = new Grid { Name = "NawaWorkspaceSurface", FlowDirection = FlowDirection.LeftToRight, ColumnDefinitions = new("*,4,420"), MinWidth = 0, ClipToBounds = true };
+        _mainSurface.Children.Add(_content); Grid.SetColumn(_mainSurface, 2); _body.Children.Add(_mainSurface);
+        _chatSplitter = new GridSplitter { Name = "NawaChatSplitter", Width = 4, HorizontalAlignment = HorizontalAlignment.Stretch, ResizeDirection = GridResizeDirection.Columns, ResizeBehavior = GridResizeBehavior.PreviousAndNext, Background = Brushes.Transparent };
+        Grid.SetColumn(_chatSplitter, 1); _mainSurface.Children.Add(_chatSplitter);
+        _chatSidebar = new ContentControl { Name = "NawaChatSidebar", MinWidth = 0, ClipToBounds = true, HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
+        _chatSidebar.Classes.Add("chat-sidebar"); Grid.SetColumn(_chatSidebar, 2); _mainSurface.Children.Add(_chatSidebar);
+        _chatSplitter.DragCompleted += async (_, _) => { try { await vm.SaveChatSidebarWidthAsync(_mainSurface.ColumnDefinitions[2].ActualWidth); } catch (Exception error) { vm.ShowError(error); } };
         _historyLayer = new Grid { IsVisible = false }; Grid.SetColumnSpan(_historyLayer, 3); _historyLayer.ZIndex = 40; _body.Children.Add(_historyLayer);
         var dismissHistory = new Button { Background = Brushes.Transparent, BorderThickness = new(0), Padding = new(0),
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch, Command = vm.CloseHistory };
@@ -68,7 +76,7 @@ public sealed partial class MainWindow : Window
         var closeHistory = ExplorerButton("close", "close", vm.CloseHistory); Grid.SetColumn(closeHistory, 1); heading.Children.Add(closeHistory); history.Children.Add(heading);
         var historyView = new HistoryView(vm.History); Grid.SetRow(historyView, 1); history.Children.Add(historyView);
         _historyPanel = new Border { Name = "NawaHistoryPanel", Child = history, Width = 420, MaxWidth = 520,
-            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new(238, 8, 8, 8) };
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Stretch, Margin = new(238, 0, 0, 0) };
         _historyPanel.Classes.Add("history-popup"); _historyLayer.Children.Add(_historyPanel);
         KeyboardNavigation.SetTabNavigation(_historyPanel, KeyboardNavigationMode.Cycle);
         _status = new TextBlock { Name = "NawaExplorerStatusText", FontSize = 12, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new(12, 0) };
@@ -101,20 +109,23 @@ public sealed partial class MainWindow : Window
         view = page switch
         {
             FilesViewModel files => new ExplorerFilesView(files),
-            ChatSessionViewModel chat => new ChatView(chat, _vm),
+            ChatSessionViewModel chat => new ChatView(chat, _vm, sidebar: chat.Mode != "agent"),
             KnowledgeViewModel knowledge => new KnowledgeView(knowledge),
             AnalyticsViewModel analytics => new AnalyticsView(analytics),
             MediaViewModel media => new MediaView(media),
             GuideViewModel guide => new GuideView(guide),
             DocumentTabViewModel document => new DocumentView(document),
+            SettingsViewModel settings => new SettingsView(settings, _vm.CloseSettings),
             _ => new Border()
         };
         _pages.Add(page, view); return view;
     }
     private void OnShellChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(ShellViewModel.SelectedPageKey) or nameof(ShellViewModel.SelectedDocument) or nameof(ShellViewModel.SelectedFileTab)) { RebuildTabs(); UpdateChrome(); }
-        if (e.PropertyName is nameof(ShellViewModel.IsFilesPanelOpen) or nameof(ShellViewModel.IsHistoryOpen)) { UpdateShellLayout(); UpdateChrome(); }
+        if (e.PropertyName is nameof(ShellViewModel.SelectedPageKey) or nameof(ShellViewModel.SelectedDocument) or nameof(ShellViewModel.SelectedFileTab)) { RebuildTabs(); UpdateChrome(); UpdateShellLayout(); }
+        if (e.PropertyName == nameof(ShellViewModel.CurrentPage)) UpdateShellLayout();
+        if (e.PropertyName is nameof(ShellViewModel.IsFilesPanelOpen) or nameof(ShellViewModel.IsHistoryOpen) or nameof(ShellViewModel.SidebarChat) or nameof(ShellViewModel.IsChatSidebarOpen) or nameof(ShellViewModel.ChatSidebarWidth)) { UpdateShellLayout(); UpdateChrome(); }
+        if (e.PropertyName is nameof(ShellViewModel.IsNavigationCollapsed) or nameof(ShellViewModel.NavigationWidth)) { _navigationWidth = _vm.NavigationWidth; RebuildNavigation(); UpdateShellLayout(); }
         if (e.PropertyName is nameof(ShellViewModel.Theme) or nameof(ShellViewModel.FontSize) or nameof(ShellViewModel.IsRightToLeft)) ApplyAppearance();
         if (e.PropertyName is nameof(ShellViewModel.Notice) or nameof(ShellViewModel.RecoveryStatus)) UpdateStatus();
     }
@@ -127,19 +138,38 @@ public sealed partial class MainWindow : Window
     private void LanguageChanged() { ApplyAppearance(); RebuildNavigation(); RebuildTabs(); UpdateChrome(); }
     private void UpdateShellLayout()
     {
-        var shown = _vm.IsFilesPanelOpen;
-        _body.ColumnDefinitions[0].MinWidth = shown ? 180 : 0;
-        _body.ColumnDefinitions[0].MaxWidth = shown ? 360 : double.PositiveInfinity;
-        _body.ColumnDefinitions[0].Width = new GridLength(shown ? Math.Min(_navigationWidth, Bounds.Width > 0 && Bounds.Width < 950 ? 200 : 360) : 0);
-        _body.ColumnDefinitions[1].Width = new GridLength(shown ? 1 : 0);
-        _navigation.IsVisible = shown; _splitter.IsVisible = shown;
+        var collapsed = _vm.IsNavigationCollapsed;
+        var navigationWidth = collapsed ? 52 : Math.Min(_navigationWidth, Bounds.Width > 0 && Bounds.Width < 950 ? 200 : 360);
+        _body.ColumnDefinitions[0].MinWidth = collapsed ? 52 : 180;
+        _body.ColumnDefinitions[0].MaxWidth = collapsed ? 52 : 360;
+        _body.ColumnDefinitions[0].Width = new GridLength(navigationWidth);
+        _body.ColumnDefinitions[1].Width = new GridLength(collapsed ? 0 : 1);
+        _navigation.IsVisible = true; _splitter.IsVisible = !collapsed;
+        var sidebar = _vm.IsChatSidebarOpen;
+        var available = Math.Max(0, (Bounds.Width > 0 ? Bounds.Width : Width) - navigationWidth - 1);
+        var chatWidth = Math.Min(_vm.ChatSidebarWidth, Math.Max(300, available * .55));
+        _mainSurface.ColumnDefinitions[0].MinWidth = sidebar ? Math.Min(260, Math.Max(180, available - 304)) : 0;
+        _mainSurface.ColumnDefinitions[1].Width = new GridLength(sidebar ? 4 : 0);
+        _mainSurface.ColumnDefinitions[2].Width = new GridLength(sidebar ? chatWidth : 0);
+        _mainSurface.ColumnDefinitions[2].MinWidth = sidebar ? 280 : 0;
+        _mainSurface.ColumnDefinitions[2].MaxWidth = sidebar ? Math.Max(280, available - _mainSurface.ColumnDefinitions[0].MinWidth - 4) : double.PositiveInfinity;
+        _chatSplitter.IsVisible = _chatSidebar.IsVisible = sidebar;
+        var mainPage = PageFor(_vm.CurrentPage);
+        var session = sidebar ? _vm.SidebarChat : null;
+        var sidePage = session is null ? null : PageFor(session);
+        // Mode and page notifications can arrive separately. Detach both old hosts
+        // before moving a cached conversation control between the main panel and sidebar.
+        if (!ReferenceEquals(_content.Content, mainPage)) _content.Content = null;
+        if (!ReferenceEquals(_chatSidebar.Content, sidePage)) _chatSidebar.Content = null;
+        _content.Content = mainPage;
+        _chatSidebar.DataContext = session; _chatSidebar.Content = sidePage;
         _historyLayer.IsVisible = _vm.IsHistoryOpen;
-        _content.IsEnabled = !_vm.IsHistoryOpen;
+        _mainSurface.IsEnabled = !_vm.IsHistoryOpen;
         if (_vm.IsHistoryOpen && !_historyShown)
             Dispatcher.UIThread.Post(() => _historyPanel.GetVisualDescendants().OfType<TextBox>().FirstOrDefault()?.Focus(), DispatcherPriority.Loaded);
         _historyShown = _vm.IsHistoryOpen;
-        _historyPanel.Margin = new(shown && Bounds.Width >= 950 ? _navigationWidth + 8 : 8, 8, 8, 8);
-        _historyPanel.Height = Math.Min(Math.Clamp(_vm.History.Items.Count * 66 + 162, 230, 520), Math.Max(220, Bounds.Height - 180));
+        _historyPanel.Margin = new(navigationWidth + 1, 0, 0, 0);
+        _historyPanel.Height = double.NaN;
         _searchColumn.Width = new GridLength(Bounds.Width > 0 && Bounds.Width < 1000 ? 210 : 280);
         _tabsScroller.MaxWidth = Math.Max(180, (Bounds.Width > 0 ? Bounds.Width : Width) - 34 - 138 - 38);
         _detailsButton.Content = Bounds.Width > 0 && Bounds.Width < 930 ? Controls.ExplorerIcon.Create("details") : NativeUi.Row(Controls.ExplorerIcon.Create("details"), ExplorerLabel("details"));
@@ -153,7 +183,7 @@ public sealed partial class MainWindow : Window
     private void DocumentsChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         foreach (var closed in _pages.Keys.OfType<DocumentTabViewModel>().Where(item => !_vm.Documents.Contains(item)).ToArray())
-            if (_pages.Remove(closed, out var view) && view is IDisposable disposable) disposable.Dispose();
+            if (_pages.Remove(closed, out var view)) ReleasePage(view);
         RebuildTabs(); UpdateChrome();
     }
     private void FileTabsChanged(object? sender, NotifyCollectionChangedEventArgs e) => RebuildTabs();
@@ -163,7 +193,14 @@ public sealed partial class MainWindow : Window
     private void ChatSessionsChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         foreach (var closed in _pages.Keys.OfType<ChatSessionViewModel>().Where(item => !_vm.ChatSessions.Contains(item)).ToArray())
-            if (_pages.Remove(closed, out var view) && view is IDisposable disposable) disposable.Dispose();
+            if (_pages.Remove(closed, out var view)) ReleasePage(view);
+    }
+    private void ReleasePage(Control view)
+    {
+        // Native editor detach handlers cancel live work before their disposal releases tokens.
+        if (ReferenceEquals(_content.Content, view)) _content.Content = null;
+        if (ReferenceEquals(_chatSidebar.Content, view)) { _chatSidebar.Content = null; _chatSidebar.DataContext = null; }
+        if (view is IDisposable disposable) disposable.Dispose();
     }
     private void CloseRequested() => Close();
     private void DisposeShell()
@@ -175,11 +212,12 @@ public sealed partial class MainWindow : Window
         _vm.Files.TreeRoots.CollectionChanged -= WorkspacesChanged; _vm.History.Items.CollectionChanged -= HistoryChanged;
         _vm.Files.Breadcrumbs.CollectionChanged -= BreadcrumbsChanged;
         _vm.CloseWindowRequested -= CloseRequested;
-        foreach (var view in _pages.Values.OfType<IDisposable>()) view.Dispose(); _pages.Clear();
+        foreach (var view in _pages.Values) ReleasePage(view); _pages.Clear();
     }
     private void ApplyAppearance()
     {
         FlowDirection = _vm.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        _content.FlowDirection = _chatSidebar.FlowDirection = FlowDirection;
         RequestedThemeVariant = _vm.Theme switch { "dark" => ThemeVariant.Dark, "light" => ThemeVariant.Light, _ => ThemeVariant.Default };
         FontSize = _vm.FontSize;
     }

@@ -533,7 +533,7 @@
         },
         {
           "path": "src/Nawa.ProEdit.Editing/DocumentFieldUpdater.cs",
-          "sha256": "ed931f63102755ec9cd5de9d669b22d990abd1a63b338c3bec5c50f20004955d"
+          "sha256": "05d94964f8cc1fda4dfcc3ac7d791ef1f810bbe305d3768c5676303ac2c6f844"
         },
         {
           "path": "src/Nawa.ProEdit.Editing/EditorBasicCommandHandlers.cs",
@@ -917,7 +917,7 @@
         },
         {
           "path": "src/Nawa.ProEdit.Editing/upstream-source.json",
-          "sha256": "40d25bd482eca11e18c7f7b1c3aa4a6458f90000997255baf37ce71a192f9a59"
+          "sha256": "015a684acf21cb66e5b08399d51da8d786515f45f3b4120bbafbf601e739f991"
         }
       ],
       "files": [
@@ -979,7 +979,7 @@
       "sourceFiles": [
         {
           "path": "src/Nawa.Documents/DrawingML/presetShapeDefinitions.xml",
-          "sha256": "a7dad593d27bd70536b41da9b761fa16409536cc0c25ef2b6c7a61c5d9b3e738"
+          "sha256": "4a762444d8d85876881c02a5b1dedf6f73006fcd8acb7b4e393435615b37c780"
         }
       ],
       "files": [
@@ -991,7 +991,9 @@
           "path": "Apache-POI/NOTICE",
           "sha256": "8e41ec916a59981a28397e2b46d7fb851eea02f7d179d75f030eb248916a4a09"
         }
-      ]
+      ],
+      "upstreamSha256": "a7dad593d27bd70536b41da9b761fa16409536cc0c25ef2b6c7a61c5d9b3e738",
+      "localChanges": "XML formatting was normalized in the initial repository; element names, attributes, text and order are equivalent to the pinned upstream source."
     },
     {
       "name": "GenOffice C# adaptations",

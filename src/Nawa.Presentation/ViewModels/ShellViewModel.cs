@@ -44,6 +44,7 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
         CloseFilesPanel = new(() => IsFilesPanelOpen = false);
         CloseHistory = new(() => IsHistoryOpen = false);
         InitializeExplorerShell();
+        InitializeChatLayout();
         Text.Changed += LanguageChanged;
         Api.Event += OnApiEvent;
         _eventPump = ProcessEventsAsync();
@@ -72,9 +73,9 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
     public bool HasNotice => Notice.Length > 0;
     public bool IsFilesPanelOpen { get => _filesPanelOpen; private set => Set(ref _filesPanelOpen, value); }
     public bool IsHistoryOpen { get => _historyOpen; private set => Set(ref _historyOpen, value); }
-    public string SelectedPageKey { get => _page; private set { if (Set(ref _page, value)) { Raise(nameof(CurrentPage)); Raise(nameof(IsDocumentPage)); } } }
+    public string SelectedPageKey { get => _page; private set { if (Set(ref _page, value)) { Raise(nameof(CurrentPage)); Raise(nameof(IsDocumentPage)); NotifyChatLayout(); } } }
     public bool IsDocumentPage => SelectedPageKey == "document";
-    public object CurrentPage => SelectedPageKey switch { "files" => Files, "history" => History, "knowledge" => Knowledge, "analytics" => Analytics, "media" => Media, "guide" => Guide, "document" when SelectedDocument is not null => SelectedDocument, _ => Chat };
+    public object CurrentPage => SelectedPageKey switch { "files" => Files, "settings" => Settings, "history" => History, "knowledge" => Knowledge, "analytics" => Analytics, "media" => Media, "guide" => Guide, "document" when SelectedDocument is not null => SelectedDocument, _ => Chat };
     public WorkspaceItem? SelectedWorkspace
     {
         get => _workspace;
@@ -84,7 +85,7 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
     public DocumentTabViewModel? SelectedDocument
     {
         get => _document;
-        set { if (Set(ref _document, value)) SaveDocument.Refresh(); if (value is not null) SelectedPageKey = "document"; Raise(nameof(CurrentPage)); }
+        set { if (Set(ref _document, value)) SaveDocument.Refresh(); if (value is not null) SelectedPageKey = "document"; Raise(nameof(CurrentPage)); NotifyChatLayout(); }
     }
     public FilesViewModel Files { get; }
     public HistoryViewModel History { get; }
@@ -102,7 +103,6 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
     public RelayCommand DismissNotice { get; }
     public RelayCommand CloseFilesPanel { get; }
     public RelayCommand CloseHistory { get; }
-    public event Action<SettingsViewModel>? SettingsRequested;
 
     public async Task InitializeAsync(CancellationToken cancellationToken = default)
     {
@@ -120,6 +120,7 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
             await Settings.InitializeAsync();
             await Files.ShowHomeAsync();
             RememberFileLocation();
+            await RestoreChatDraftsAsync();
             _initialized = true;
         }
         catch (Exception error) { ShowError(error); }
@@ -130,7 +131,7 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
     public async Task RefreshPreferencesAsync(CancellationToken cancellationToken = default)
     {
         _preferences = (await Api.InvokeAsync("settings.get", ct: cancellationToken)).Copy();
-        Text.Language = Preferences.Text("language", "en"); Raise(nameof(Preferences)); Raise(nameof(Theme)); Raise(nameof(Pattern)); Raise(nameof(FontSize));
+        Text.Language = Preferences.Text("language", "en"); Raise(nameof(Preferences)); Raise(nameof(Theme)); Raise(nameof(Pattern)); Raise(nameof(FontSize)); NotifySavedLayout();
     }
     public async Task UpdatePreferencesAsync(JsonObject patch, CancellationToken cancellationToken = default)
     {
@@ -196,7 +197,7 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
     }
     public async Task NavigateAsync(string page)
     {
-        if (page is not ("agent" or "files" or "history" or "knowledge" or "analytics" or "media" or "guide" or "document")) return;
+        if (page is not ("agent" or "files" or "history" or "knowledge" or "analytics" or "media" or "guide" or "document" or "settings")) return;
         if (page == "document" && SelectedDocument is null) return;
         // The Explorer file browser occupies its own tab. Open conversations
         // and document sessions keep their drafts when the user changes tabs.
@@ -212,6 +213,11 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
             return;
         }
         IsHistoryOpen = false;
+        if (page == "agent" && Chat.Mode != "agent")
+        {
+            if (_modeSessions.TryGetValue("agent", out var agent) && ChatSessions.Contains(agent)) Chat = agent;
+            else { CreateChat(); return; }
+        }
         SelectedPageKey = page;
         switch (page)
         {
@@ -223,10 +229,16 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
     public ChatSessionViewModel CreateChat(string mode = "agent", string? workspaceId = null, string? filePath = null)
     {
         var session = new ChatSessionViewModel(this) { Mode = mode, WorkspaceId = workspaceId ?? SelectedWorkspace?.Id ?? "", ModelId = PreferredChatModelId(), FilePath = filePath ?? "" };
-        ChatSessions.Add(session); Chat = session; IsHistoryOpen = false; SelectedPageKey = "agent"; return session;
+        var root = Workspaces.FirstOrDefault(item => item.Id == session.WorkspaceId);
+        var directory = Files.CurrentDirectoryPath;
+        session.WorkingDirectory = mode == "file" ? System.IO.Path.GetDirectoryName(filePath ?? "") ?? ""
+            : mode == "workspace" && root is not null && (directory.Length == 0 || !Within(directory, root.Path)) ? root.Path
+            : directory.Length > 0 ? directory : root?.Path ?? "";
+        ChatSessions.Add(session); RegisterSidebarSession(session); SelectChat(session); return session;
     }
-    public ChatSessionViewModel SwitchChatMode(string mode)
+    public ChatSessionViewModel SwitchChatMode(string mode, ChatSessionViewModel? origin = null)
     {
+        if (origin is not null && ChatSessions.Contains(origin) && !ReferenceEquals(Chat, origin)) SelectChat(origin);
         if (mode is not ("agent" or "workspace") || Chat.Mode == mode) return Chat;
         if (_modeSessions.TryGetValue(mode, out var existing) && ChatSessions.Contains(existing)) { SelectChat(existing); return existing; }
         var modelId = Chat.ModelId;
@@ -239,6 +251,8 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
     {
         var existing = ChatSessions.FirstOrDefault(item => item.ConversationId == id);
         if (existing is null) { existing = new(this); await existing.LoadAsync(id); ChatSessions.Add(existing); }
+        if (existing.Mode == "file" && existing.FilePath.Length > 0 && !Documents.Any(item => item.Path == existing.FilePath) && File.Exists(existing.FilePath))
+            await OpenDocumentAsync(existing.FilePath);
         SelectChat(existing);
     }
     public void SelectChat(ChatSessionViewModel session)
@@ -249,12 +263,17 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
         // conversation when its former workspace registration is unavailable.
         var workspace = Workspaces.FirstOrDefault(item => item.Id == session.WorkspaceId);
         if (Set(ref _workspace, workspace, nameof(SelectedWorkspace))) Knowledge.SelectedWorkspace = workspace;
-        IsHistoryOpen = false; SelectedPageKey = "agent";
+        RegisterSidebarSession(session); _chatSidebarOpen = true; IsHistoryOpen = false;
+        if (session.Mode == "workspace") _selectedWorkspaceChat = session;
+        if (session.Mode == "file" && Documents.FirstOrDefault(item => item.Id == session.DocumentId || session.FilePath.Length > 0 && item.Path == session.FilePath) is { } document) SelectedDocument = document;
+        else SelectedPageKey = session.Mode == "workspace" ? "files" : "agent";
+        NotifyChatLayout();
     }
     public async Task OpenSettingsAsync(string section = "general")
     {
         if (!await Settings.SelectSectionAsync(section)) return;
-        SettingsRequested?.Invoke(Settings);
+        if (!IsSettingsPage) _beforeSettings = SelectedPageKey;
+        IsHistoryOpen = false; SelectedPageKey = "settings";
     }
     private async Task PickAndOpenAsync()
     {
@@ -265,7 +284,9 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
         var snapshot = (await Api.InvokeAsync("documents.open", new() { ["path"] = path })).Object();
         await RefreshDocumentsAsync();
         var document = Documents.FirstOrDefault(item => item.Id == snapshot.Text("id")) ?? throw new InvalidOperationException(Text["notFound"]);
-        await document.LoadAsync(); SelectedDocument = document; return document;
+        await document.LoadAsync(); SelectedDocument = document;
+        if (Preferences.Bool("openChatInNewDocuments", true)) ShowFileChat(document);
+        return document;
     }
     public async Task<DocumentTabViewModel?> CreateDocumentAsync(string kind, string? path = null)
     {
@@ -274,6 +295,13 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
         var doc = Documents.FirstOrDefault(item => item.Id == descriptor.Text("id"));
         if (doc is not null) { await doc.LoadAsync(); SelectedDocument = doc; }
         return doc;
+    }
+    public async Task<DocumentTabViewModel> OpenSourceDraftAsync(string kind, string content, string suggestedName)
+    {
+        var descriptor = (await Api.InvokeAsync("documents.draft", new() { ["kind"] = kind, ["content"] = content, ["name"] = suggestedName })).Object();
+        await RefreshDocumentsAsync();
+        var document = Documents.FirstOrDefault(item => item.Id == descriptor.Text("id")) ?? throw new InvalidOperationException(Text["notFound"]);
+        await document.LoadAsync(); SelectedDocument = document; return document;
     }
     public async Task<bool> CloseDocumentAsync(DocumentTabViewModel document)
     {
@@ -314,6 +342,7 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
                 await Task.Delay(25);
             }
         }
+        await FlushChatDraftsAsync();
         if (!await Settings.CanCloseAsync()) return false;
         var decisions = new List<(DocumentTabViewModel Document, DocumentCloseDecision Decision)>();
         foreach (var document in Documents.ToArray())
@@ -355,6 +384,7 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
         {
             case "settings.changed": await RefreshPreferencesAsync(); Settings.RefreshSavedPreferences(); break;
             case "models.changed": await RefreshModelsAsync(); break;
+            case "localModels.changed": await Settings.Models.LocalManager.RefreshAsync(); break;
             case "workspaces.changed": await RefreshWorkspacesAsync(); break;
             case "files.changed": if (IsFilesPanelOpen || IsFilesPage) await Files.RefreshFromExternalAsync(); break;
             case "documents.changed": await RefreshDocumentsAsync(); break;
@@ -363,11 +393,12 @@ public sealed partial class ShellViewModel : ObservableObject, IAsyncDisposable
                 if (doc is not null && !doc.HasLocalDraft) await doc.LoadAsync(); break;
             case "connections.changed": await Settings.Connections.ApplyEventAsync(value); break;
             case "knowledge.settings.changed": Knowledge.Results.Clear(); if (SelectedPageKey == "knowledge") await Knowledge.LoadAsync(); break;
-            case "knowledge.changed": case "knowledge.progress": case "knowledge.complete": case "knowledge.completed": await Knowledge.ApplyEventAsync(value); break;
+            case "knowledge.changed": case "knowledge.progress": case "knowledge.complete": case "knowledge.completed": await Knowledge.ApplyEventAsync(value); if (value.Type != "knowledge.progress" && IsFilesPage) await Files.RefreshSourceStatusSafelyAsync(); break;
         }
     }
     public async ValueTask DisposeAsync()
     {
+        await FlushChatDraftsAsync();
         await StopRecoveryAsync();
         Api.Event -= OnApiEvent; Text.Changed -= LanguageChanged; _events.Writer.TryComplete(); await _lifetime.CancelAsync();
         await _eventPump; _lifetime.Dispose(); _initialize.Dispose();

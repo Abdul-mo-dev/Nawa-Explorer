@@ -10,8 +10,10 @@ public abstract class SettingsSectionViewModel(ShellViewModel shell, string key,
     private bool _dirty, _loading;
     public string Key { get; } = key;
     public string Title => Text[titleKey];
-    public bool HasUnsavedChanges { get => _dirty; protected set { if (Set(ref _dirty, value)) DirtyChanged?.Invoke(); } }
+    protected virtual bool AdditionalUnsavedChanges => false;
+    public bool HasUnsavedChanges { get => _dirty || AdditionalUnsavedChanges; protected set { if (Set(ref _dirty, value)) DirtyChanged?.Invoke(); } }
     public event Action? DirtyChanged;
+    protected void NotifyUnsavedChanges() { Raise(nameof(HasUnsavedChanges)); DirtyChanged?.Invoke(); }
     protected bool Draft<T>(ref T field, T value, [CallerMemberName] string? property = null)
     {
         // Native TextBox and selector controls can publish null while they attach.
@@ -31,6 +33,7 @@ public abstract class SettingsSectionViewModel(ShellViewModel shell, string key,
 public sealed class SettingsViewModel : FeatureViewModel
 {
     private SettingsSectionViewModel _current;
+    private readonly HashSet<string> _loaded = ["general"];
     public SettingsViewModel(ShellViewModel shell) : base(shell)
     {
         General = new(shell); Models = new(shell); Connections = new(shell); Media = new(shell); Knowledge = new(shell); Integrations = new(shell); About = new(shell);
@@ -64,9 +67,13 @@ public sealed class SettingsViewModel : FeatureViewModel
     public async Task<bool> SelectSectionAsync(string key)
     {
         var section = Sections.FirstOrDefault(item => item.Key == key) ?? General;
-        if (section == Current) return true;
-        if (!await ResolveDraftAsync(Current)) return false;
-        Current = section; await Current.LoadAsync(); return true;
+        Current = section;
+        if (!_loaded.Contains(section.Key))
+        {
+            await section.LoadAsync();
+            _loaded.Add(section.Key);
+        }
+        return true;
     }
     public async Task<bool> CanCloseAsync()
     {

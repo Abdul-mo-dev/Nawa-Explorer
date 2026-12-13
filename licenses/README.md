@@ -35,3 +35,9 @@ The build copies reviewed content notices into `licenses/content` for relevant p
 A license expression or a wrapper package declaration is not a substitute for bundled component notices. New native libraries, fonts, changed package versions, or a different publishing process require a fresh review and updated manifest. The manifest checks verify the retained evidence and applicable dependency graph; they do not replace a review of upstream license terms.
 
 Collected and checked on 2026-12-12. Source URLs and exact hashes are in `manifest.json`.
+
+## Copilot SDK and MXC update
+
+The exact `Microsoft.Copilot.SDK` 2.0.12 and `Microsoft.Mxc.Sdk` 1.2.0 dependencies are included in the restored graph. The SDK's MIT publisher notice is retained separately from the bundled Copilot runtime 1.0.125 redistribution license. The runtime's license, Unicode and Windows OneAuthInterop notices, and official release checksum list are retained in `supplements/Copilot-Runtime-1.0.125`. The SDK build target verifies the selected runtime archive before extraction. `Microsoft.Extensions.AI.Abstractions` 11.0.1 has its publisher license from the exact source commit in the NuGet package metadata.
+
+The initial repository had normalized line endings in six VLC notice files while keeping upstream byte hashes. Their exact CRLF bytes have been restored and `content/licenses/**` is now marked `-text` in Git attributes, so future checkouts preserve those receipts. The DrawingML geometry XML was also reformatted in the initial repository: its element names, attributes, text and element order were checked against the pinned Apache POI source, and the manifest records both the upstream hash and the actual equivalent source hash. No publisher terms were edited.

@@ -20,17 +20,17 @@ public sealed class PresentationInvariantsTests
     }
 
     [Fact]
-    public async Task CancelledSettingsNavigationKeepsSectionAndDraftThenSavePersistsIt()
+    public async Task EmbeddedSettingsNavigationPreservesDraftUntilExplicitSave()
     {
         await using var fixture = await Fixture.CreateAsync();
         fixture.Shell.Settings.General.AgentInstructions = "Use Japanese and retain sources.";
-        fixture.Dialogs.Decisions.Enqueue(SaveChangesDecision.Cancel);
-        Assert.False(await fixture.Shell.Settings.SelectSectionAsync("models"));
-        Assert.Equal("general", fixture.Shell.Settings.SelectedSection);
+        Assert.True(await fixture.Shell.Settings.SelectSectionAsync("models"));
+        Assert.Equal("models", fixture.Shell.Settings.SelectedSection);
         Assert.Equal("Use Japanese and retain sources.", fixture.Shell.Settings.General.AgentInstructions);
         Assert.DoesNotContain(fixture.Api.Calls, call => call.Method == "settings.update");
-        fixture.Dialogs.Decisions.Enqueue(SaveChangesDecision.Save);
-        Assert.True(await fixture.Shell.Settings.SelectSectionAsync("models"));
+        Assert.True(await fixture.Shell.Settings.SelectSectionAsync("general"));
+        Assert.Equal("Use Japanese and retain sources.", fixture.Shell.Settings.General.AgentInstructions);
+        await fixture.Shell.Settings.Save.ExecuteAsync();
         Assert.Equal("Use Japanese and retain sources.", fixture.Api.Preferences["systemPrompt"]!.GetValue<string>());
         Assert.False(fixture.Shell.Settings.HasUnsavedChanges);
     }
@@ -307,15 +307,18 @@ internal sealed class TestApi : INawaApi, IAsyncDisposable
     private readonly DocumentModule documents;
     public TestApi(string? recoveryDirectory = null) { documents = new(new TestNativeHost(), new(), recoveryDirectory: recoveryDirectory); }
     private readonly Dictionary<string, JsonObject> conversations = [];
+    private readonly Dictionary<string, JsonObject> drafts = [];
     public List<(string Method, JsonObject Arguments)> Calls { get; } = [];
     public JsonObject Preferences { get; } = new() { ["language"] = "en", ["defaultModelId"] = "embedding" };
     public JsonArray SkillEntries { get; } = new();
     public JsonArray ArtifactEntries { get; } = new();
     public JsonObject KnowledgeConfiguration { get; } = new() { ["backend"] = "native", ["serverUrl"] = "http://127.0.0.1:5187", ["timeoutMs"] = 60000, ["ocrLanguage"] = "eng", ["hasKey"] = false };
     public JsonArray KnowledgeSources { get; } = new();
+    public JsonArray AnalyticsSources { get; } = new();
     public JsonArray KnowledgeHits { get; } = new();
     public event Action<NawaEvent>? Event;
     public Func<string, JsonObject, Task>? BeforeDocumentCall { get; set; }
+    public Func<string, JsonObject, Task>? BeforeCall { get; set; }
     public Func<string, JsonObject, JsonNode?, Task>? AfterDocumentCall { get; set; }
     public void Publish(NawaEvent value) => Event?.Invoke(value);
     public string AddConversation(string mode, JsonObject? metadata = null)
@@ -325,6 +328,7 @@ internal sealed class TestApi : INawaApi, IAsyncDisposable
     public async Task<JsonNode?> InvokeAsync(string method, JsonObject? args = null, CancellationToken ct = default)
     {
         args ??= new(); Calls.Add((method, (JsonObject)args.DeepClone()));
+        if (BeforeCall is not null) await BeforeCall(method, args);
         if (documents.CanHandle(method))
         {
             if (BeforeDocumentCall is not null) await BeforeDocumentCall(method, args);
@@ -334,6 +338,15 @@ internal sealed class TestApi : INawaApi, IAsyncDisposable
         }
         switch (method)
         {
+            case "drafts.list": return new JsonArray(drafts.Values.Where(item => !item.Bool("deleted")).Select(item => (JsonNode)item.DeepClone()).ToArray());
+            case "drafts.get": return drafts.GetValueOrDefault(args.Text("id") ?? "")?.DeepClone();
+            case "drafts.save": case "drafts.delete":
+                var draftId = args.Text("id") ?? ""; var old = drafts.GetValueOrDefault(draftId); var revision = old.Long("revision");
+                if (args.Long("expectedRevision") != revision || old.Bool("deleted")) throw new InvalidOperationException("Draft conflict");
+                var record = new JsonObject { ["id"] = draftId, ["revision"] = revision + 1, ["updatedAt"] = DateTimeOffset.UtcNow.ToString("O"), ["deleted"] = method == "drafts.delete", ["state"] = args["state"]?.DeepClone() };
+                drafts[draftId] = record; return record.DeepClone();
+            case "localModels.inspect": return new JsonObject { ["revision"] = 0, ["profiles"] = new JsonArray(), ["models"] = new JsonArray(), ["binaries"] = new JsonArray(), ["directory"] = Path.Combine(Path.GetTempPath(), "local-models"), ["download"] = new JsonObject { ["state"] = "idle", ["received"] = 0, ["total"] = 0 } };
+            case "analytics.catalog": return AnalyticsSources.DeepClone();
             case "settings.get": return Preferences.DeepClone();
             case "settings.update": foreach (var (key, value) in args["patch"]!.AsObject()) Preferences[key] = value?.DeepClone(); return Preferences.DeepClone();
             case "knowledge.settings": return KnowledgeConfiguration.DeepClone();
@@ -364,6 +377,8 @@ internal sealed class TestApi : INawaApi, IAsyncDisposable
                 var result = ArtifactEntries.OfType<JsonObject>().Single(item => item["id"]?.ToString() == args["artifactId"]?.ToString());
                 result["verificationStatus"] = "passed"; result["checks"] = new JsonArray(new JsonObject { ["kind"] = "json-syntax", ["status"] = "passed", ["fingerprint"] = "fixture-hash" }); return result.DeepClone();
             case "guide.get": return new JsonObject { ["title"] = "Guide", ["markdown"] = "# Guide" };
+            case "conversations.list": return new JsonArray(conversations.Values.Select(item => (JsonNode)item.DeepClone()).ToArray());
+            case "conversations.delete": conversations.Remove(args.Text("id") ?? ""); return JsonValue.Create(true);
             case "conversations.create": return conversations[AddConversation(args["mode"]?.ToString() ?? "agent")].DeepClone();
             case "conversations.get": return conversations.GetValueOrDefault(args["id"]!.ToString())?.DeepClone();
             case "conversations.update": foreach (var (key, value) in args["patch"]!.AsObject()) conversations[args["id"]!.ToString()][key] = value?.DeepClone(); return JsonValue.Create(true);

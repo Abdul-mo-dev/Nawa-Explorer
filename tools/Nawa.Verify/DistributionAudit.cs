@@ -44,7 +44,7 @@ public static class DistributionAudit
         { Add(report,"error","APPLICATION_MANIFEST",directory,"Each distribution directory must contain exactly one application runtimeconfig. Publish the CLI and administrator tool in their separate cli/admin directories."); return report; }
         var name = Path.GetFileName(configurations[0])[..^".runtimeconfig.json".Length]; report.Application = name;
         var administrator = name == "nawa-approval";
-        var ocrHelper = name == "nawa-ocr"; var hasVlc = false;
+        var ocrHelper = name == "nawa-ocr"; var hasVlc = false; var hasCopilot = false; var hasMxc = false;
         if (name is not ("Nawa" or "nawa" or "nawa-approval" or "nawa-ocr")) Add(report,"error","APPLICATION_IDENTITY",configurations[0],"This is not a recognized native Desktop, CLI, Windows OCR helper or administrator publication.");
         if (ocrHelper && !runtime.StartsWith("win-",StringComparison.Ordinal)) Add(report,"error","OCR_PLATFORM",configurations[0],"The Windows.Media.Ocr helper must only be published for Windows.");
         if (administrator && !runtime.StartsWith("win-",StringComparison.Ordinal)) Add(report,"error","ADMIN_PLATFORM",configurations[0],"The existing administrator authority uses Windows DPAPI/CNG and must only be published for Windows.");
@@ -63,6 +63,8 @@ public static class DistributionAudit
             if (!target.EndsWith('/' + runtime,StringComparison.Ordinal)) Add(report,"error","PUBLISH_RUNTIME",depsPath,"The published dependency target does not match the requested runtime: " + target);
             var libraries = json.GetProperty("libraries").EnumerateObject().Select(x => x.Name).ToArray();
             hasVlc = libraries.Any(x => x.StartsWith("LibVLCSharp/",StringComparison.Ordinal));
+            hasCopilot = libraries.Any(x => x.StartsWith("Microsoft.Copilot.SDK/",StringComparison.Ordinal));
+            hasMxc = libraries.Any(x => x.StartsWith("Microsoft.Mxc.Sdk/",StringComparison.Ordinal));
             var expectedPack = "runtimepack.Microsoft.NETCore.App.Runtime." + runtime + "/";
             if (!libraries.Any(x => x.StartsWith(expectedPack,StringComparison.Ordinal))) Add(report,"error","RUNTIME_PACK",depsPath,"The matching self-contained .NET runtime pack is absent from the dependency graph.");
             foreach (var library in libraries)
@@ -82,6 +84,22 @@ public static class DistributionAudit
         Require(name + ".dll","APPLICATION_ASSEMBLY"); Require(name + (windows ? ".exe" : ""),"APPLICATION_HOST",true);
         Require(windows ? "coreclr.dll" : mac ? "libcoreclr.dylib" : "libcoreclr.so","RUNTIME_CORE",true);
         Require(windows ? "hostpolicy.dll" : mac ? "libhostpolicy.dylib" : "libhostpolicy.so","RUNTIME_HOST",true);
+        if (hasCopilot)
+        {
+            Require("Microsoft.Copilot.SDK.dll", "COPILOT_SDK");
+            var native = "runtimes/" + runtime + "/native/";
+            Require(native + (windows ? "copilot.exe" : "copilot"), "COPILOT_RUNTIME", true);
+            Require(native + (windows ? "copilot-runtime.exe" : "copilot-runtime"), "COPILOT_RUNTIME_WRAPPER", true);
+            Require(native + "runtime.node", "COPILOT_RUNTIME_LIBRARY", true);
+            Require(native + "copilot-sdk/index.js", "COPILOT_RUNTIME_ASSETS");
+            Require("licenses/upstream/supplements/Copilot-Runtime-1.0.125/LICENSE.md", "COPILOT_RUNTIME_LICENSE");
+        }
+        if (hasMxc)
+        {
+            Require("Microsoft.Mxc.Sdk.dll", "MXC_SDK");
+            if (runtime != "osx-x64") Require(windows ? "mxc_ffi.dll" : mac ? "libmxc_ffi.dylib" : "libmxc_ffi.so", "MXC_NATIVE_RUNTIME", true);
+            Add(report,"info","MXC_TARGET_ACCEPTANCE",directory,"MXC process containment must be probed and tested after installation. An enabled policy fails closed if the selected OS backend cannot enforce it.");
+        }
         if (administrator || ocrHelper)
         {
             Require("Nawa.Licensing.dll","ADMIN_LICENSING");

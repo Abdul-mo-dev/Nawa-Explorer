@@ -8,6 +8,7 @@ using System.Text.Json.Nodes;
 using Nawa.Core.Contracts;
 using Nawa.Core.Infrastructure;
 using Nawa.Core.Models;
+using Nawa.Core.Security;
 
 namespace Nawa.Core.Mcp;
 
@@ -30,14 +31,17 @@ public sealed class McpService : IAsyncDisposable
 {
     private int disposalStarted;
     private readonly ServicePersistence storage;
+    private readonly NawaEnvironment environment;
+    private readonly AgentSecurityScope? security;
     private readonly ISecretStore secrets;
     private readonly NawaEventBus events;
     private readonly ConcurrentDictionary<string, McpSession> sessions = new();
     private readonly SemaphoreSlim gate = new(1, 1);
-    public McpService(NawaEnvironment environment, ISecretStore secrets, NawaEventBus events)
+    public McpService(NawaEnvironment environment, ISecretStore secrets, NawaEventBus events, AgentSecurityScope? security = null)
     {
-        storage = new(environment.DataDirectory); this.secrets = secrets; this.events = events;
+        this.environment = environment; this.security = security; storage = new(environment.DataDirectory); this.secrets = secrets; this.events = events;
     }
+    public McpService CreateScoped(AgentSecurityScope scope) => new(environment, secrets, events, scope);
     private Task<List<McpServerConfiguration>> ReadAsync(CancellationToken ct) => storage.ReadAsync("mcp", () => new List<McpServerConfiguration>(), ct);
     public async Task<JsonArray> ListAsync(CancellationToken ct = default)
     {
@@ -100,7 +104,7 @@ public sealed class McpService : IAsyncDisposable
             if (sessions.TryRemove(config.Id, out existing)) await existing.DisposeAsync();
             var secretEnvironment = await secrets.GetAsync("mcp-env:" + config.Id, ct);
             var environment = secretEnvironment is null ? new Dictionary<string, string>() : JsonSerializer.Deserialize<Dictionary<string, string>>(secretEnvironment, JsonValues.Options) ?? new();
-            var session = new McpSession(config with { Environment = environment }, await secrets.GetAsync("mcp-token:" + config.Id, ct));
+            var session = new McpSession(config with { Environment = environment }, await secrets.GetAsync("mcp-token:" + config.Id, ct), security);
             try { await session.InitializeAsync(ct); sessions[config.Id] = session; return session; }
             catch { await session.DisposeAsync(); throw; }
         }
@@ -147,6 +151,7 @@ public sealed class McpService : IAsyncDisposable
 
 internal sealed class McpSession : IAsyncDisposable
 {
+    private int MessageLimit => security?.Policy.Enabled == true ? security.Policy.MaxOutputKiB * 1024 : 4_194_304;
     private int disposalStarted;
     private readonly McpServerConfiguration config;
     private readonly string? bearer;
@@ -154,14 +159,15 @@ internal sealed class McpSession : IAsyncDisposable
     private readonly ConcurrentDictionary<long, TaskCompletionSource<JsonNode?>> pending = new();
     private readonly SemaphoreSlim writer = new(1, 1);
     private readonly CancellationTokenSource lifetime = new();
-    private Process? process;
+    private AgentProcess? process;
+    private readonly AgentSecurityScope? security;
     private Task? reader;
     private Task? stderr;
     private long counter;
     private string? sessionId;
     private string protocolVersion = "2025-03-26";
-    public bool IsClosed => lifetime.IsCancellationRequested || (process is not null && process.HasExited);
-    public McpSession(McpServerConfiguration config, string? bearer) { this.config = config; this.bearer = bearer; }
+    public bool IsClosed => lifetime.IsCancellationRequested || reader?.IsCompleted == true || (process is not null && process.HasExited);
+    public McpSession(McpServerConfiguration config, string? bearer, AgentSecurityScope? security = null) { this.config = config; this.bearer = bearer; this.security = security; }
     public async Task InitializeAsync(CancellationToken ct)
     {
         if (config.Transport == "stdio")
@@ -169,14 +175,37 @@ internal sealed class McpSession : IAsyncDisposable
             var start = StartInfo(config.Command,config.Arguments);
             foreach (var name in start.Environment.Keys.Where(x => x.Contains("TOKEN", StringComparison.OrdinalIgnoreCase) || x.Contains("SECRET", StringComparison.OrdinalIgnoreCase) || x.EndsWith("_KEY", StringComparison.OrdinalIgnoreCase)).ToArray()) start.Environment.Remove(name);
             foreach (var item in config.Environment) { if (item.Key.Contains('=') || item.Key.Contains('\0') || item.Value.Contains('\0')) throw new ArgumentException("Invalid MCP environment variable."); start.Environment[item.Key] = item.Value; }
-            process = new Process { StartInfo = start };
-            if (!process.Start()) throw new InvalidOperationException("MCP server did not start.");
+            if (security is not null)
+            {
+                var executable = ResolveExecutable(start.FileName);
+                process = await new MxcExecutionService().SpawnAsync(security, executable, start.ArgumentList,
+                    security.Workspace ?? (security.Policy.Enabled ? "" : Environment.CurrentDirectory), config.TimeoutSeconds, config.Environment, ct);
+            }
+            else
+            {
+                var native = new Process { StartInfo = start };
+                try { if (!native.Start()) throw new InvalidOperationException("MCP server did not start."); process = new AgentProcess(native); }
+                catch { native.Dispose(); throw; }
+            }
             reader = ReadLoopAsync();
             stderr = DrainErrorsAsync();
         }
+        if (config.Transport == "http") security?.RequireNetwork();
         var result = await RequestAsync("initialize", new JsonObject { ["protocolVersion"] = protocolVersion, ["capabilities"] = new JsonObject(), ["clientInfo"] = new JsonObject { ["name"] = "Nawa.NET", ["version"] = "0.1.0" } }, ct);
         protocolVersion = result?["protocolVersion"]?.GetValue<string>() ?? protocolVersion;
         await NotifyAsync("notifications/initialized", new JsonObject(), ct);
+    }
+    private static string ResolveExecutable(string command)
+    {
+        if (Path.IsPathFullyQualified(command)) return command;
+        var extensions = OperatingSystem.IsWindows() ? (Environment.GetEnvironmentVariable("PATHEXT") ?? ".EXE;.CMD;.BAT").Split(';') : [""];
+        foreach (var directory in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+            foreach (var extension in new[] { "" }.Concat(extensions))
+            {
+                var candidate = Path.Combine(directory, command + extension.ToLowerInvariant());
+                if (File.Exists(candidate)) return Path.GetFullPath(candidate);
+            }
+        throw new FileNotFoundException("The configured MCP executable was not found on PATH.", command);
     }
     private static ProcessStartInfo StartInfo(string command,string[] arguments)
     {
@@ -197,16 +226,17 @@ internal sealed class McpSession : IAsyncDisposable
     }
     private async Task DrainErrorsAsync()
     {
-        try { var buffer = new char[4096]; while (process is not null && await process.StandardError.ReadAsync(buffer.AsMemory(),lifetime.Token) > 0) { } }
+        try { var buffer = new char[4096]; while (process is not null && await process.Error.ReadAsync(buffer.AsMemory(),lifetime.Token) > 0) { } }
         catch (Exception ex) when (ex is IOException or OperationCanceledException or ObjectDisposedException) { }
     }
     private async Task ReadLoopAsync()
     {
         try
         {
-            var lines = new BoundedLineReader(process!.StandardOutput,4_194_304);
+            var lines = new BoundedLineReader(process!.Output, MessageLimit);
             while (await lines.ReadLineAsync(lifetime.Token) is { } line)
             {
+                if (Encoding.UTF8.GetByteCount(line) > MessageLimit) throw new InvalidDataException("MCP response exceeds the configured output limit.");
                 JsonNode? message;
                 try { message = JsonNode.Parse(line); } catch (JsonException) { continue; }
                 if (message is not JsonObject envelope) continue;
@@ -227,6 +257,11 @@ internal sealed class McpSession : IAsyncDisposable
         }
         catch (Exception ex)
         {
+            if (security?.Policy.Enabled == true)
+            {
+                lifetime.Cancel();
+                try { process?.Kill(); } catch (Exception cleanup) when (cleanup is not OutOfMemoryException) { ex = new AggregateException(ex, cleanup); }
+            }
             foreach (var completion in pending.Values) completion.TrySetException(ex);
             pending.Clear();
         }
@@ -234,14 +269,14 @@ internal sealed class McpSession : IAsyncDisposable
     private async Task WriteAsync(JsonObject envelope, CancellationToken ct)
     {
         await writer.WaitAsync(ct);
-        try { await process!.StandardInput.WriteLineAsync(envelope.ToJsonString().AsMemory(), ct); await process.StandardInput.FlushAsync(ct); }
+        try { await process!.Input.WriteLineAsync(envelope.ToJsonString().AsMemory(), ct); await process.Input.FlushAsync(ct); }
         finally { writer.Release(); }
     }
     public async Task<JsonNode?> RequestAsync(string method, JsonObject parameters, CancellationToken ct)
     {
         var id = Interlocked.Increment(ref counter);
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct, lifetime.Token);
-        timeout.CancelAfter(TimeSpan.FromSeconds(config.TimeoutSeconds));
+        timeout.CancelAfter(TimeSpan.FromSeconds(Math.Min(config.TimeoutSeconds, security?.Policy.Enabled == true ? security.Policy.MaxCommandSeconds : 600)));
         var request = new JsonObject { ["jsonrpc"] = "2.0", ["id"] = id, ["method"] = method, ["params"] = parameters };
         if (config.Transport == "http") return await HttpAsync(request, id, timeout.Token);
         var completion = new TaskCompletionSource<JsonNode?>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -253,6 +288,7 @@ internal sealed class McpSession : IAsyncDisposable
         }
         catch (OperationCanceledException)
         {
+            if (security?.Policy.Enabled == true) process?.Kill();
             try { await NotifyAsync("notifications/cancelled", new JsonObject { ["requestId"] = id, ["reason"] = "Nawa cancelled this operation." }, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(2)); } catch { }
             throw;
         }
@@ -283,27 +319,28 @@ internal sealed class McpSession : IAsyncDisposable
         if (response.Content.Headers.ContentType?.MediaType == "text/event-stream")
         {
             using var text = new StreamReader(stream);
-            var lines = new BoundedLineReader(text,4_194_304);
+            var lines = new BoundedLineReader(text, MessageLimit);
             var data = new StringBuilder();
             while (await lines.ReadLineAsync(ct) is { } line)
             {
                 if (line.StartsWith("data:", StringComparison.Ordinal))
                 {
                     var payload = line[5..].TrimStart();
-                    if (data.Length + payload.Length + Environment.NewLine.Length > 4_194_304) throw new InvalidDataException("MCP response exceeds the message limit.");
+                    if (data.Length + payload.Length + Environment.NewLine.Length > MessageLimit) throw new InvalidDataException("MCP response exceeds the message limit.");
                     data.AppendLine(payload);
                 }
                 if (line.Length != 0 || data.Length == 0) continue;
-                var candidate = JsonNode.Parse(data.ToString()) as JsonObject; data.Clear();
+                var serialized = data.ToString(); if (Encoding.UTF8.GetByteCount(serialized) > MessageLimit) throw new InvalidDataException("MCP response exceeds the configured output limit.");
+                var candidate = JsonNode.Parse(serialized) as JsonObject; data.Clear();
                 if (candidate?["id"] is JsonValue candidateId && candidateId.TryGetValue<long>(out var candidateNumber) && candidateNumber == id.Value) { result = candidate; break; }
             }
         }
         else
         {
-            if (response.Content.Headers.ContentLength > 4_194_304) throw new InvalidDataException("MCP response exceeds the message limit.");
+            if (response.Content.Headers.ContentLength > MessageLimit) throw new InvalidDataException("MCP response exceeds the message limit.");
             using var memory = new MemoryStream();
             var buffer = new byte[16_384]; int count;
-            while ((count = await stream.ReadAsync(buffer, ct)) > 0) { if (memory.Length + count > 4_194_304) throw new InvalidDataException("MCP response exceeds the message limit."); await memory.WriteAsync(buffer.AsMemory(0, count), ct); }
+            while ((count = await stream.ReadAsync(buffer, ct)) > 0) { if (memory.Length + count > MessageLimit) throw new InvalidDataException("MCP response exceeds the message limit."); await memory.WriteAsync(buffer.AsMemory(0, count), ct); }
             result = JsonNode.Parse(memory.ToArray()) as JsonObject;
         }
         if (result is null) throw new InvalidDataException("MCP response did not contain the requested result.");
@@ -321,7 +358,7 @@ internal sealed class McpSession : IAsyncDisposable
         if (lifetime.IsCancellationRequested) return;
         lifetime.Cancel();
         foreach (var completion in pending.Values) completion.TrySetCanceled();
-        try { if (process is not null && !process.HasExited) process.Kill(true); } catch (InvalidOperationException) { }
+        try { if (process is not null && !process.HasExited) process.Kill(); } catch (InvalidOperationException) { }
         if (reader is not null) { try { await reader.WaitAsync(TimeSpan.FromSeconds(2)); } catch { } }
         process?.Dispose(); http.Dispose(); writer.Dispose(); lifetime.Dispose();
     }

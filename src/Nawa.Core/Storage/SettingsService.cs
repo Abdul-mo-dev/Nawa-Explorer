@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using Nawa.Core.Contracts;
+using Nawa.Core.Security;
 
 namespace Nawa.Core.Storage;
 
@@ -13,7 +14,10 @@ public sealed class SettingsService(NawaEnvironment environment, NawaEventBus ev
         ["chatSide"] = "right", ["showToolDetails"] = true, ["confirmDestructiveActions"] = true,
         ["embeddingModelId"] = "", ["chunkSize"] = 1600, ["chunkOverlap"] = 200, ["retrievalLimit"] = 8,
         ["systemPrompt"] = "", ["maxToolRounds"] = 24, ["defaultModelId"] = "", ["imageModelId"] = "", ["updatedAt"] = 0L,
-        ["spellcheck"] = true, ["openChatInNewDocuments"] = true
+        ["spellcheck"] = true, ["openChatInNewDocuments"] = true,
+        ["mxcEnabled"] = false, ["mxcNetworkAccess"] = "none",
+        ["mxcReadOnlyPaths"] = new JsonArray(), ["mxcReadWritePaths"] = new JsonArray(), ["mxcDeniedPaths"] = new JsonArray(),
+        ["mxcMaxCommandSeconds"] = 120, ["mxcMaxOutputKiB"] = 64
     };
     public bool CanHandle(string method) => method.StartsWith("settings.", StringComparison.Ordinal);
     public async Task<JsonNode?> InvokeAsync(string method, JsonObject args, CancellationToken ct = default)
@@ -31,6 +35,7 @@ public sealed class SettingsService(NawaEnvironment environment, NawaEventBus ev
                     if (key == "theme" && value?.GetValue<string>() is not ("light" or "dark" or "system")) throw new ArgumentException("Unsupported theme.");
                     current[key] = value?.DeepClone();
                 }
+                _ = AgentSecurityPolicy.FromSettings(current);
                 current["updatedAt"] = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); return current;
             }, ct);
             events.Publish("settings.changed", updated); return updated;

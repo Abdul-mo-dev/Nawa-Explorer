@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Collections.Specialized;
 using System.Text;
 using Avalonia;
 using Avalonia.Automation;
@@ -7,12 +8,14 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Media.TextFormatting.Unicode;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Nawa.Desktop.Controls;
 using Nawa.Documents;
 using Nawa.Presentation.Infrastructure;
@@ -35,7 +38,7 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
     private readonly Dictionary<string, Button> _pinnedButtons = [];
     private CancellationTokenSource? _previewCancellation;
     private Bitmap? _previewBitmap;
-    private bool _syncingSelection, _disposed;
+    private bool _syncingSelection, _disposed, _sourceRefreshQueued;
 
     public ExplorerFilesView(FilesViewModel vm)
     {
@@ -61,6 +64,8 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
         Content = _layout;
         vm.PropertyChanged += Changed; vm.Text.Changed += LanguageChanged;
         vm.RenameRequested += RenameAsync; vm.NewFolderRequested += NewFolderAsync;
+        vm.DisplayEntries.CollectionChanged += EntriesChanged;
+        AttachedToVisualTree += (_, _) => QueueSourceRefresh();
         RebuildBrowser(); UpdateDetailsVisibility(); UpdateSelection();
     }
 
@@ -128,17 +133,18 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
         }
         else
         {
-            _list.Margin = new(0); _list.MinWidth = 660;
-            var table = new Grid { RowDefinitions = new("34,*"), MinWidth = 660, Margin = new(12, 0, 12, 0) };
-            var headers = new Grid { ColumnDefinitions = new("4*,170,170,90"), Margin = new(10, 0, 22, 0) };
+            _list.Margin = new(0); _list.MinWidth = 680;
+            var table = new Grid { RowDefinitions = new("34,*"), MinWidth = 680, Margin = new(12, 0, 12, 0) };
+            var headers = new Grid { ColumnDefinitions = new("30,3*,84,90,130,100,70"), Margin = new(10, 0, 22, 0) };
             headers.Classes.Add("explorer-column-header");
-            var columns = new[] { "name", "modified", "type", "size" };
+            var sourcesHeader = ExplorerIcon.Create("check", 14); ToolTip.SetTip(sourcesHeader, _vm.Text["sourcesHint"]); headers.Children.Add(sourcesHeader);
+            var columns = new[] { "name", "searchReadiness", "analysisReadiness", "modified", "type", "size" };
             for (var index = 0; index < columns.Length; index++)
             {
                 var key = columns[index]; var label = Copy(key, true); _headings[key] = label;
-                var button = new Button { Name = "ExplorerSort" + key, Content = label, Command = _vm.SetSort, CommandParameter = key, Padding = new(4, 4), HorizontalContentAlignment = key == "size" ? HorizontalAlignment.Right : HorizontalAlignment.Left };
+                var button = new Button { Name = "ExplorerSort" + key, Content = label, Command = key is "searchReadiness" or "analysisReadiness" ? _vm.RefreshSourceStatus : _vm.SetSort, CommandParameter = key, Padding = new(4, 4), HorizontalContentAlignment = key == "size" ? HorizontalAlignment.Right : HorizontalAlignment.Left };
                 button.Classes.Add("explorer-column-header"); AutomationProperties.SetName(button, ExplorerCopy.Get(_vm.Text, key));
-                Grid.SetColumn(button, index); headers.Children.Add(button);
+                Grid.SetColumn(button, index + 1); headers.Children.Add(button);
             }
             table.Children.Add(headers); var rows = WithEmptyState(_list); Grid.SetRow(rows, 1); table.Children.Add(rows);
             _browser.Content = new ScrollViewer { Content = table, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled };
@@ -163,36 +169,77 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
     }
     private Control CreateRow(FileItem item)
     {
-        var grid = new Grid { ColumnDefinitions = new("4*,170,170,90"), Height = 30, Margin = new(4, 0, 2, 0) };
+        var grid = new Grid { ColumnDefinitions = new("30,3*,84,90,130,100,70"), Height = 34, Margin = new(4, 0, 2, 0) };
+        var state = _vm.SourceFor(item);
+        if (!item.IsDirectory) grid.Children.Add(SourceCheckbox(state));
         var name = new Grid { ColumnDefinitions = new("22,*,18"), ColumnSpacing = 5 };
         name.Children.Add(ExplorerIcon.Create(item.Kind == "drive" ? "drive" : item.IsDirectory ? "folder" : item.Kind, 18));
         var label = Identifier(item.Name); Grid.SetColumn(label, 1); name.Children.Add(label);
         if (item.Starred) { var star = ExplorerIcon.Create("star", 12); Grid.SetColumn(star, 2); name.Children.Add(star); }
-        grid.Children.Add(name);
-        var modified = Text(_vm.ModifiedLabel(item), true); modified.Margin = new(8, 0); Grid.SetColumn(modified, 1); grid.Children.Add(modified);
-        var type = Text(_vm.FileType(item), true); type.Margin = new(8, 0); Grid.SetColumn(type, 2); grid.Children.Add(type);
-        var size = Identifier(item.SizeLabel, true, true); size.Margin = new(4, 0, 8, 0); Grid.SetColumn(size, 3); grid.Children.Add(size);
+        Grid.SetColumn(name, 1); grid.Children.Add(name);
+        var search = SourceStatus(state, false); Grid.SetColumn(search, 2); grid.Children.Add(search);
+        var analysis = SourceStatus(state, true); Grid.SetColumn(analysis, 3); grid.Children.Add(analysis);
+        var modified = Text(_vm.ModifiedLabel(item), true); modified.Margin = new(8, 0); Grid.SetColumn(modified, 4); grid.Children.Add(modified);
+        var type = Text(_vm.FileType(item), true); type.Margin = new(8, 0); Grid.SetColumn(type, 5); grid.Children.Add(type);
+        var size = Identifier(item.SizeLabel, true, true); size.Margin = new(4, 0, 8, 0); Grid.SetColumn(size, 6); grid.Children.Add(size);
         ConfigureItem(grid, item); return grid;
+    }
+    private CheckBox SourceCheckbox(FileSourceState state)
+    {
+        var check = new CheckBox { Name = "NawaFileSourceCheck", DataContext = state, MinWidth = 22, MinHeight = 28, Padding = new(0), VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
+        check.Classes.Add("file-source-check"); check.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(FileSourceState.IsIncluded)) { Mode = BindingMode.TwoWay });
+        AutomationProperties.SetName(check, _vm.Text["includeFileInNextMessage"] + " · " + Path.GetFileName(state.Path)); ToolTip.SetTip(check, _vm.Text["includeFileInNextMessage"]);
+        check.AddHandler(PointerPressedEvent, (_, e) => e.Handled = true, RoutingStrategies.Bubble);
+        check.Tapped += (_, e) => e.Handled = true; check.DoubleTapped += (_, e) => e.Handled = true;
+        return check;
+    }
+    private Control SourceStatus(FileSourceState state, bool analysis)
+    {
+        var panel = new Grid { DataContext = state, ColumnDefinitions = new("18,*"), Margin = new(4, 0), ColumnSpacing = 2 };
+        if (state.CanInclude)
+        {
+            var icon = new ContentControl { VerticalAlignment = VerticalAlignment.Center };
+            if (analysis) icon.Content = ExplorerIcon.Create("chart", 13);
+            else icon.Bind(ContentControl.ContentProperty, new Binding(nameof(FileSourceState.SearchIcon)) { Converter = new Avalonia.Data.Converters.FuncValueConverter<string, Control>(value => ExplorerIcon.Create(value ?? "search", 13)) });
+            panel.Children.Add(icon);
+            var text = Text("", true); text.FontSize = 11; text.Bind(TextBlock.TextProperty, new Binding(analysis ? nameof(FileSourceState.AnalysisLabel) : nameof(FileSourceState.SearchLabel))); Grid.SetColumn(text, 1); panel.Children.Add(text);
+            panel.Bind(ToolTip.TipProperty, new Binding(analysis ? nameof(FileSourceState.AnalysisDetail) : nameof(FileSourceState.SearchDetail)));
+        }
+        return panel;
     }
     private Control CreateTile(FileItem item)
     {
         var icon = ExplorerIcon.Create(item.Kind == "drive" ? "drive" : item.IsDirectory ? "folder" : item.Kind, 56);
         var name = Identifier(item.Name); name.TextWrapping = TextWrapping.Wrap; name.TextAlignment = TextAlignment.Center; name.MaxHeight = 38;
-        var panel = new StackPanel { Width = 110, Height = 114, Spacing = 8, Margin = new(5), HorizontalAlignment = HorizontalAlignment.Center };
-        icon.HorizontalAlignment = HorizontalAlignment.Center; panel.Children.Add(icon); panel.Children.Add(name); ConfigureItem(panel, item); return panel;
+        var panel = new StackPanel { Width = 128, Spacing = 6, Margin = new(5), HorizontalAlignment = HorizontalAlignment.Center };
+        var top = new Grid(); icon.HorizontalAlignment = HorizontalAlignment.Center; top.Children.Add(icon);
+        if (!item.IsDirectory) { var check = SourceCheckbox(_vm.SourceFor(item)); check.HorizontalAlignment = HorizontalAlignment.Left; check.VerticalAlignment = VerticalAlignment.Top; top.Children.Add(check); }
+        panel.Children.Add(top); panel.Children.Add(name);
+        if (!item.IsDirectory) panel.Children.Add(SourceStatus(_vm.SourceFor(item), false));
+        ConfigureItem(panel, item); return panel;
     }
     private void ConfigureItem(Control control, FileItem item)
     {
         ToolTip.SetTip(control, Identifier(item.Path)); AutomationProperties.SetName(control, item.Name);
-        control.DoubleTapped += (_, e) => { _vm.SelectedEntry = item; _vm.Open.Execute(item); e.Handled = true; };
-        control.PointerPressed += (_, e) => { if (e.GetCurrentPoint(control).Properties.IsRightButtonPressed) { _vm.SelectedEntry = item; _list.SelectedItem = item; } };
+        var selectOnly = false;
+        static bool IsSourceCheck(object? source) => source is Control child && (child is CheckBox || child.GetVisualAncestors().OfType<CheckBox>().Any());
+        control.Tapped += (_, e) => { if (item.IsDirectory || selectOnly || IsSourceCheck(e.Source)) return; _vm.SelectedEntry = item; _vm.Open.Execute(item); e.Handled = true; };
+        control.DoubleTapped += (_, e) => { if (!item.IsDirectory || IsSourceCheck(e.Source)) return; _vm.SelectedEntry = item; _vm.Open.Execute(item); e.Handled = true; };
+        control.PointerPressed += (_, e) => { selectOnly = (e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Shift)) != 0; if (e.GetCurrentPoint(control).Properties.IsRightButtonPressed) { _vm.SelectedEntry = item; _list.SelectedItem = item; } };
         control.ContextMenu = ItemMenu(item);
     }
     private ContextMenu ItemMenu(FileItem item)
     {
         var menu = new ContextMenu();
         void Add(string key, string icon, System.Windows.Input.ICommand command, object? parameter = null) => menu.Items.Add(new MenuItem { Header = ExplorerCopy.Get(_vm.Text, key), Icon = ExplorerIcon.Create(icon), Command = command, CommandParameter = parameter });
-        Add("open", "open", _vm.Open, item); menu.Items.Add(new Separator());
+        Add("open", "open", _vm.Open, item);
+        if (!item.IsDirectory)
+        {
+            Add("includeFileInNextMessage", "chat", new RelayCommand(() => { var source = _vm.SourceFor(item); source.IsIncluded = !source.IsIncluded; }));
+            if (_vm.SourceFor(item).CanAnalyze) Add("reviewTableSource", "chart", _vm.ReviewTableSource, item);
+            Add("refreshSourceStatus", "refresh", _vm.RefreshSourceStatus);
+        }
+        menu.Items.Add(new Separator());
         Add("cut", "cut", _vm.CutSelection); Add("copy", "copy", _vm.CopySelection); Add("rename", "rename", _vm.RequestRename); Add("delete", "delete", _vm.Delete);
         menu.Items.Add(new Separator()); Add("copyAsPath", "copy", _vm.CopyPath); Add("openFileLocation", "folder", _vm.Reveal);
         Add(item.Starred ? "removeFromFavorites" : "addToFavorites", "star", _vm.Star);
@@ -331,11 +378,19 @@ public sealed class ExplorerFilesView : UserControl, IDisposable
         if (e.PropertyName == nameof(FilesViewModel.SelectedEntry)) UpdateSelection();
         if (e.PropertyName == nameof(FilesViewModel.DetailsVisible)) UpdateDetailsVisibility();
     }
+    private void EntriesChanged(object? sender, NotifyCollectionChangedEventArgs e) => QueueSourceRefresh();
+    private void QueueSourceRefresh()
+    {
+        if (_sourceRefreshQueued || _disposed || TopLevel.GetTopLevel(this) is null) return;
+        _sourceRefreshQueued = true;
+        Dispatcher.UIThread.Post(async () => { _sourceRefreshQueued = false; if (!_disposed && TopLevel.GetTopLevel(this) is not null) await _vm.RefreshSourceStatusSafelyAsync(); }, DispatcherPriority.Background);
+    }
     private void LanguageChanged() { RebuildBrowser(); if (_vm.DetailsVisible) _ = UpdateDetailsAsync(); }
     public void Dispose()
     {
         if (_disposed) return; _disposed = true;
         _vm.PropertyChanged -= Changed; _vm.Text.Changed -= LanguageChanged; _vm.RenameRequested -= RenameAsync; _vm.NewFolderRequested -= NewFolderAsync;
+        _vm.DisplayEntries.CollectionChanged -= EntriesChanged;
         _list.SelectionChanged -= SelectionChanged; _list.KeyDown -= OnFileKeyDown;
         _previewCancellation?.Cancel(); _previewCancellation?.Dispose(); _previewBitmap?.Dispose();
     }

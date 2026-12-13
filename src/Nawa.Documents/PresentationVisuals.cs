@@ -24,7 +24,15 @@ internal sealed partial class PresentationDocumentFormat
     private static JsonObject ReadVisualSlide(ArchivePackage package, string part, XDocument xml) => PresentationScene.Read(package, part, xml);
     private static bool ApplyVisualOperation(ArchivePackage package, string main, XDocument presentation, string operation, JsonObject args)
     {
-        if (operation is not ("insert_text_box" or "insert_shape" or "insert_image" or "insert_table" or "insert_chart" or "update_chart" or "set_table_cell" or "set_shape_bounds" or "format_shape" or "delete_shape" or "duplicate_shape" or "order_shape" or "delete_slide" or "duplicate_slide" or "set_background" or "set_slide_notes" or "set_transition" or "set_shape_animation" or "clear_shape_animations" or "set_picture_crop" or "set_slide_layout" or "insert_media" or "insert_model3d" or "set_model_view" or "set_narration" or "remove_narration" or "set_slide_size")) return false;
+        if (operation == "set_theme") { ApplyThemePreset(package, main, presentation, args); return true; }
+        if (operation is "insert_ink" or "erase_ink")
+        {
+            var inkSlide = Slides(presentation).FirstOrDefault(slide => (string?)slide.Attribute("id") == args.Required("slideId", 32)) ?? throw new ArgumentException("Choose a slide ID returned by documents.read.");
+            var inkPart = package.RelatedPart(main, (string?)inkSlide.Attribute(R + "id") ?? ""); var inkXml = package.Xml(inkPart);
+            var inkTree = inkXml.Root?.Element(Pn + "cSld")?.Element(Pn + "spTree") ?? throw new InvalidDataException("The slide shape tree is missing.");
+            ApplyInkOperation(inkTree, operation, args); package.SetXml(inkPart, inkXml); return true;
+        }
+        if (operation is not ("insert_text_box" or "insert_shape" or "insert_image" or "insert_table" or "insert_chart" or "update_chart" or "set_table_cell" or "set_shape_bounds" or "format_shape" or "delete_shape" or "duplicate_shape" or "order_shape" or "delete_slide" or "duplicate_slide" or "set_background" or "clear_slide_background" or "set_master_background" or "set_master_text_style" or "insert_master_text" or "edit_master_shape" or "set_slide_notes" or "set_transition" or "set_shape_animation" or "clear_shape_animations" or "set_picture_crop" or "set_slide_layout" or "insert_media" or "insert_model3d" or "set_model_view" or "set_narration" or "remove_narration" or "set_slide_size")) return false;
         if (operation == "set_slide_size")
         {
             var width = args.Number("width", 13.3333); var height = args.Number("height", 7.5); if (width is < 1 or > 56 || height is < 1 or > 56) throw new ArgumentException("Slide dimensions must be 1–56 inches.");
@@ -32,6 +40,7 @@ internal sealed partial class PresentationDocumentFormat
         }
         var selected = Slides(presentation).FirstOrDefault(s => (string?)s.Attribute("id") == args.Required("slideId", 32)) ?? throw new ArgumentException("Choose a slide ID returned by documents.read.");
         var part = package.RelatedPart(main, (string?)selected.Attribute(R + "id") ?? ""); var xml = package.Xml(part); var tree = xml.Root?.Element(Pn + "cSld")?.Element(Pn + "spTree") ?? throw new InvalidDataException("The slide shape tree is missing.");
+        if (ApplyDesignOperation(package, part, xml, operation, args)) return true;
         if (ApplyNarration(package, main, presentation, part, xml, tree, operation, args)) { package.SetXml(part, xml); return true; }
         if (ApplyModelEdit(package, part, tree, operation, args)) { package.SetXml(part, xml); return true; }
         if (ApplyMediaOrLayout(package, part, xml, tree, operation, args)) { package.SetXml(part, xml); return true; }

@@ -27,6 +27,9 @@ public sealed class ChatView : UserControl, IDisposable
 {
     private readonly ChatSessionViewModel _vm;
     private readonly ShellViewModel _shell;
+    private readonly bool _sidebar;
+    private readonly Border _readingColumn;
+    private readonly Button _jumpLatest;
     private readonly StackPanel _transcript = new() { Spacing = 24 };
     private readonly Dictionary<ChatMessageViewModel, Control> _messageViews = [];
     private readonly Dictionary<string, Expander> _historyActivities = [];
@@ -47,24 +50,24 @@ public sealed class ChatView : UserControl, IDisposable
     private readonly ScrollViewer _footerScroll;
     private bool _followTail = true, _scrollPending, _refreshPending, _autoScrolling, _disposed;
 
-    public ChatView(ChatSessionViewModel vm, ShellViewModel shell)
+    public ChatView(ChatSessionViewModel vm, ShellViewModel shell, bool sidebar = false)
     {
-        _vm = vm; _shell = shell; DataContext = vm;
+        _vm = vm; _shell = shell; _sidebar = sidebar; DataContext = vm;
         var layout = new Grid { RowDefinitions = new("58,*,Auto"), ClipToBounds = true };
-        var header = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 16, Margin = new(22, 8) };
+        var header = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 16, Margin = new(sidebar ? 12 : 22, 8) };
         header.Children.Add(_title);
-        var newChat = IconButton("newChat", "new-chat", new RelayCommand(() => shell.CreateChat(vm.Mode, vm.WorkspaceId, vm.FilePath)));
+        var newChat = IconButton("newChat", "new-chat", new RelayCommand(() => shell.NewConversationFor(vm)));
         var options = IconButton("conversationOptions", "more");
         var optionsPanel = NativeUi.Stack(NativeUi.Action(vm.Text, "copy", vm.CopyConversation, css: "quiet", icon: "copy"), NativeUi.Action(vm.Text, "exportHistory", vm.ExportConversation, css: "quiet", icon: "download"));
         optionsPanel.Spacing = 3; optionsPanel.MinWidth = 190;
         options.Flyout = new Flyout { Content = optionsPanel, Placement = PlacementMode.Bottom };
         options.Bind(IsVisibleProperty, CountVisibility("Messages.Count"));
-        var actions = NativeUi.Row(newChat, options); actions.Spacing = 3; Grid.SetColumn(actions, 1); header.Children.Add(actions);
+        var actions = NativeUi.Row(newChat, options); if (sidebar) actions.Children.Add(IconButton("hideChatSidebar", "close", shell.HideChatSidebar)); actions.Spacing = 3; Grid.SetColumn(actions, 1); header.Children.Add(actions);
         var headerBorder = new Border { Child = header }; headerBorder.Classes.Add("chat-header"); layout.Children.Add(headerBorder);
 
         _activity = CreateActivity();
-        var readingColumn = new Border { MaxWidth = 864, HorizontalAlignment = HorizontalAlignment.Stretch, Padding = new(32, 28, 32, 32), Child = _transcript };
-        _scroll = NativeUi.Scroll(readingColumn);
+        _readingColumn = new Border { MaxWidth = 864, HorizontalAlignment = HorizontalAlignment.Stretch, Padding = new(sidebar ? 16 : 32, 24, sidebar ? 16 : 32, 32), Child = _transcript };
+        _scroll = NativeUi.Scroll(_readingColumn);
         _scroll.ScrollChanged += ScrollChanged;
         _transcript.LayoutUpdated += TranscriptLayoutUpdated;
         var conversation = new Grid { ClipToBounds = true };
@@ -89,6 +92,8 @@ public sealed class ChatView : UserControl, IDisposable
         // but outside all message content. ScrollViewer.Extent is at least the
         // viewport height, so it cannot measure the available blank space.
         conversation.Children.Add(_scroll); conversation.Children.Add(_patternSpace);
+        _jumpLatest = new Button { Content = NativeUi.Row(NativeUi.Icon("chevron-down", 14), NativeUi.Key(vm.Text, "jumpToLatest")), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new(8), Padding = new(12, 7), IsVisible = false };
+        _jumpLatest.Classes.Add("chat-attachment"); _jumpLatest.Click += (_, _) => { _followTail = true; _jumpLatest.IsVisible = false; FollowTail(); }; conversation.Children.Add(_jumpLatest);
         var mark = NativeUi.BrandMark(44); mark.HorizontalAlignment = HorizontalAlignment.Center;
         var welcomeTitle = NativeUi.Key(vm.Text, "chatWelcomeTitle", "chat-empty-title"); welcomeTitle.TextAlignment = TextAlignment.Center;
         var welcomeHint = NativeUi.Key(vm.Text, "chatWelcomeHint", "chat-empty-hint"); welcomeHint.TextAlignment = TextAlignment.Center; welcomeHint.MaxWidth = 430;
@@ -106,16 +111,19 @@ public sealed class ChatView : UserControl, IDisposable
         }); approvals.Bind(IsVisibleProperty, CountVisibility("Approvals.Count")); footerContent.Children.Add(approvals);
         var error = new Border { Child = NativeUi.Bound("Error") }; error.Classes.Add("error"); error.Bind(IsVisibleProperty, new Binding("Error") { Converter = new FuncValueConverter<string, bool>(value => !string.IsNullOrWhiteSpace(value)) }); footerContent.Children.Add(error);
         var retrySave = NativeUi.Action(vm.Text, "retrySave", vm.RetryPersistence); NativeUi.Visible(retrySave, "HasPendingSave"); footerContent.Children.Add(retrySave);
+        var draftError = NativeUi.Stack(NativeUi.Key(vm.Text, "draftSaveFailed", "muted"), NativeUi.Bound("DraftSaveError", "muted"), NativeUi.Action(vm.Text, "retryDraftSave", vm.RetryDraftSave, css: "quiet"));
+        draftError.Bind(IsVisibleProperty, new Binding("DraftSaveError") { Converter = new FuncValueConverter<string, bool>(value => !string.IsNullOrWhiteSpace(value)) }); footerContent.Children.Add(draftError);
 
         var toolbar = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 12 };
         _modes = NativeUi.Options(vm.Text, "Mode", ["agent", "workspace"], ["agentMode", "workspaceMode"]);
+        _modes.ItemTemplate = new FuncDataTemplate<object>((_, _) => ComposerChoiceLabel());
         _modes.Name = "NawaChatModePicker"; _modes.Classes.Add("composer-select"); _modes.MinWidth = 112; _modes.MaxWidth = 190; _modes.IsVisible = vm.Mode != "file";
         // A mode is an independent conversation, not a mutable label on history.
         _modes.Bind(SelectingItemsControl.SelectedValueProperty, new Binding("Mode") { Mode = BindingMode.OneWay });
         _modes.SelectionChanged += (_, _) =>
         {
             if (_modes.SelectedValue is not string requested || requested == vm.Mode || vm.Mode == "file") return;
-            shell.SwitchChatMode(requested);
+            shell.SwitchChatMode(requested, vm);
             _modes.SetCurrentValue(SelectingItemsControl.SelectedValueProperty, vm.Mode);
         };
         _modes.Bind(AutomationProperties.NameProperty, NativeUi.Localize(vm.Text, "mode"));
@@ -123,19 +131,23 @@ public sealed class ChatView : UserControl, IDisposable
         var workspaceButton = new Button { Content = NativeUi.Row(NativeUi.Icon("folder", 14), _workspaceLabel), Padding = new(5, 3), MinHeight = 30 };
         workspaceButton.Classes.Add("quiet"); workspaceButton.Classes.Add("composer-context");
         workspaceButton.Bind(AutomationProperties.NameProperty, NativeUi.Localize(vm.Text, "workspace"));
-        workspaceButton.Flyout = new Flyout { Content = NativeUi.Stack(NativeUi.Key(vm.Text, "workspace", "label"), workspaces), Placement = PlacementMode.Top };
-        workspaceButton.Bind(IsVisibleProperty, new Binding("Mode") { Converter = new FuncValueConverter<string, bool>(value => value == "workspace") });
+        workspaceButton.Flyout = new Flyout { Content = NativeUi.Stack(NativeUi.Key(vm.Text, "workingDirectory", "label"), workspaces, NativeUi.Bound("ContextPath", "muted"), NativeUi.Action(vm.Text, "useCurrentFolder", vm.UseOpenedFolder, css: "quiet", icon: "folder")), Placement = PlacementMode.Top };
+        workspaceButton.Bind(IsVisibleProperty, new Binding("Mode") { Converter = new FuncValueConverter<string, bool>(value => value != "file") });
         ToolTip.SetTip(workspaceButton, NativeUi.Key(vm.Text, "workspace"));
         var scope = NativeUi.Row(_modes, workspaceButton); scope.Spacing = 3;
         var fileScope = NativeUi.Row(NativeUi.Icon("file", 14), NativeUi.Key(vm.Text, "fileChat", "muted")); fileScope.IsVisible = vm.Mode == "file"; scope.Children.Add(fileScope);
         toolbar.Children.Add(scope);
         var modelArea = new Grid();
         _model = NativeUi.Items("Models", "ModelId", "Name", true); _model.Name = "NawaChatModelPicker"; _model.Classes.Add("composer-select"); _model.MinWidth = 110; _model.MaxWidth = 240; _model.HorizontalAlignment = HorizontalAlignment.Right;
+        _model.ItemTemplate = new FuncDataTemplate<object>((_, _) => ComposerChoiceLabel());
+        _model.Bind(ToolTip.TipProperty, new Binding("SelectedItem.Name") { Source = _model });
         _model.Bind(AutomationProperties.NameProperty, NativeUi.Localize(vm.Text, "model")); _model.Bind(IsVisibleProperty, CountVisibility("Models.Count"));
         var addModel = NativeUi.Action(vm.Text, "chooseModel", shell.OpenSettings, "models", css: "quiet"); addModel.MinHeight = 30; addModel.Padding = new(8, 3); addModel.FontSize = 12;
         addModel.Bind(IsVisibleProperty, CountVisibility("Models.Count", inverse: true));
         modelArea.Children.Add(_model); modelArea.Children.Add(addModel); Grid.SetColumn(modelArea, 1); toolbar.Children.Add(modelArea);
         footerContent.Children.Add(toolbar);
+        var sourceContext = NativeUi.Bound("ContextPath", "muted"); sourceContext.FontSize = 11; sourceContext.TextWrapping = TextWrapping.NoWrap; sourceContext.TextTrimming = TextTrimming.CharacterEllipsis;
+        ToolTip.SetTip(sourceContext, NativeUi.Bound("ContextPath")); footerContent.Children.Add(sourceContext);
         var selectionPreview = new SelectableTextBlock { TextWrapping = TextWrapping.Wrap, MaxHeight = 130 };
         selectionPreview.Bind(TextBlock.TextProperty, new Binding("SelectionPreview"));
         var selectionHint = new TextBlock { Text = vm.Text.Language switch { "ja" => "この選択範囲と今回のメッセージのみを送信します。文書全体と以前の会話は含みません。", "ar" => "سيُرسل هذا التحديد ورسالتك الحالية فقط. لن يُضمّن باقي المستند أو سجل المحادثة.", _ => "Sends this selection and your current message only. The rest of the document and earlier conversation are excluded." }, TextWrapping = TextWrapping.Wrap, FontSize = 11 };
@@ -150,7 +162,7 @@ public sealed class ChatView : UserControl, IDisposable
             chip.Classes.Add("chat-attachment"); ToolTip.SetTip(chip, path); return chip;
         });
         attachmentItems.ItemsPanel = new FuncTemplate<Panel?>(() => new WrapPanel());
-        attachmentItems.Bind(IsVisibleProperty, CountVisibility("Attachments.Count")); footerContent.Children.Add(attachmentItems);
+        var attachmentsScroll = NativeUi.Scroll(attachmentItems); attachmentsScroll.Name = "NawaChatSources"; attachmentsScroll.MaxHeight = 90; attachmentsScroll.Bind(IsVisibleProperty, CountVisibility("Attachments.Count")); footerContent.Children.Add(attachmentsScroll);
 
         var input = NativeUi.Input("Draft", true); input.Name = "NawaMessageInput"; input.Classes.Add("composer-input"); input.MinHeight = 38; input.MaxHeight = 168; input.Padding = new(3, 7); input.FontSize = 14;
         input.Bind(AutomationProperties.NameProperty, NativeUi.Localize(vm.Text, "composerPlaceholder")); NativeUi.Placeholder(input, vm.Text, "composerPlaceholder");
@@ -179,7 +191,7 @@ public sealed class ChatView : UserControl, IDisposable
         Content = layout;
         vm.Messages.CollectionChanged += MessagesChanged; vm.Activity.CollectionChanged += ActivityChanged; vm.CurrentArtifacts.CollectionChanged += ActivityChanged; vm.Workspaces.CollectionChanged += WorkspacesChanged;
         vm.PropertyChanged += SessionChanged; vm.Text.Changed += LanguageChanged;
-        AttachedToVisualTree += (_, _) => FollowTail();
+        AttachedToVisualTree += async (_, _) => { try { await vm.EnsureRestoredHistoryAsync(); } catch (Exception error) { shell.ShowError(error); } FollowTail(); };
         SizeChanged += (_, _) => UpdateSize();
         RefreshTranscript(); UpdateSession(); UpdateSize();
     }
@@ -268,12 +280,20 @@ public sealed class ChatView : UserControl, IDisposable
 
     private Control MessageView(ChatMessageViewModel message)
     {
-        var body = new MarkdownPresenter { DataContext = message }; body.Bind(MarkdownPresenter.TextProperty, new Binding("Content"));
-        body.LinkClicked += async (_, link) =>
+        async void OpenLink(object? sender, MarkdownLinkEventArgs link)
         {
             if (Uri.TryCreate(link.Target, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https")
                 try { await _shell.Interaction.OpenExternalAsync(uri); } catch (Exception error) { _shell.ShowError(error); }
-        };
+        }
+        Control body;
+        if (message.IsUser)
+        {
+            var markdown = new MarkdownPresenter { DataContext = message }; markdown.Bind(MarkdownPresenter.TextProperty, new Binding("Content")); markdown.LinkClicked += OpenLink; body = markdown;
+        }
+        else
+        {
+            var response = new ChatResponsePresenter(_shell) { DataContext = message }; response.Bind(ChatResponsePresenter.TextProperty, new Binding("Content")); response.LinkClicked += OpenLink; body = response;
+        }
         var content = new Border { Child = body, Padding = message.IsUser ? new(16, 10) : new(0), CornerRadius = new(20), HorizontalAlignment = message.IsUser ? HorizontalAlignment.Right : HorizontalAlignment.Stretch, MaxWidth = message.IsUser ? 640 : double.PositiveInfinity };
         if (message.IsUser) content.Classes.Add("chat-user-bubble");
         var copy = IconButton("copy", "copy", new AsyncCommand(() => _shell.Interaction.CopyTextAsync(message.Content), onError: _shell.ShowError)); copy.Width = 28; copy.Height = 28; copy.Padding = new(6); copy.Opacity = .62;
@@ -305,7 +325,12 @@ public sealed class ChatView : UserControl, IDisposable
     }
     private void RefreshTranscript()
     {
-        foreach (var removed in _messageViews.Keys.Where(item => !_vm.Messages.Contains(item)).ToArray()) { removed.PropertyChanged -= MessageChanged; _messageViews.Remove(removed); }
+        foreach (var removed in _messageViews.Keys.Where(item => !_vm.Messages.Contains(item)).ToArray())
+        {
+            removed.PropertyChanged -= MessageChanged;
+            foreach (var response in _messageViews[removed].GetVisualDescendants().OfType<ChatResponsePresenter>()) response.Dispose();
+            _messageViews.Remove(removed);
+        }
         foreach (var removed in _historyActivities.Keys.Where(id => !_vm.SavedActivity.ContainsKey(id) && !_vm.SavedArtifacts.ContainsKey(id)).ToArray()) _historyActivities.Remove(removed);
         foreach (var message in _vm.Messages)
             if (!_messageViews.ContainsKey(message)) { _messageViews[message] = MessageView(message); message.PropertyChanged += MessageChanged; }
@@ -340,7 +365,9 @@ public sealed class ChatView : UserControl, IDisposable
     private void LanguageChanged() { _vm.RefreshTaskLabels(); UpdateSession(); }
     private void UpdateSession()
     {
-        _title.Text = _vm.Mode == "file" && _vm.ConversationId.Length == 0 ? Path.GetFileName(_vm.FilePath) : _vm.Title;
+        _title.Text = _vm.Mode == "file" && _vm.ConversationId.Length == 0
+            ? _vm.FilePath.Length > 0 ? Path.GetFileName(_vm.FilePath) : _shell.Documents.FirstOrDefault(document => document.Id == _vm.DocumentId)?.Title ?? _vm.Text["fileChat"]
+            : _vm.Title;
         _workspaceLabel.Text = _vm.Workspaces.FirstOrDefault(workspace => workspace.Id == _vm.WorkspaceId)?.Name ?? _vm.Text["workspace"];
         _shortcut.Text = _vm.Text[_vm.IsRunning ? "stopShortcutHint" : "sendShortcutHint"];
         var outcomeKey = _vm.Status switch { "incomplete" => "responseIncomplete", "cancelled" => "cancelled", "failed" => "failed", "save-failed" => "saveFailed", _ => "" };
@@ -354,11 +381,16 @@ public sealed class ChatView : UserControl, IDisposable
     private void UpdateSize()
     {
         var small = Bounds.Width > 0 && Bounds.Width < 650;
-        _model.MaxWidth = small ? 190 : 240; _modes.MaxWidth = small ? 150 : 190;
+        _model.MinWidth = _sidebar ? 90 : 110; _model.MaxWidth = _sidebar ? Math.Clamp(Bounds.Width - 180, 100, 160) : small ? 190 : 240; _modes.MinWidth = 112; _modes.MaxWidth = _sidebar ? 136 : small ? 150 : 190;
         _workspaceLabel.IsVisible = !small;
-        _footer.Margin = new(small ? 16 : 32, 4, small ? 16 : 32, 16);
+        _footer.Margin = new(_sidebar ? 12 : small ? 16 : 32, 4, _sidebar ? 12 : small ? 16 : 32, 12);
+        _readingColumn.Padding = new(small ? 16 : 32, 24, small ? 16 : 32, 32);
         _footerScroll.MaxHeight = Bounds.Height > 0 ? Math.Max(180, Bounds.Height * .6) : double.PositiveInfinity;
         UpdatePattern();
+    }
+    private static TextBlock ComposerChoiceLabel()
+    {
+        var label = NativeUi.Bound("Name"); label.TextWrapping = TextWrapping.NoWrap; label.TextTrimming = TextTrimming.CharacterEllipsis; return label;
     }
     private void TranscriptLayoutUpdated(object? sender, EventArgs e) => UpdatePattern();
     private void UpdatePattern()
@@ -375,6 +407,7 @@ public sealed class ChatView : UserControl, IDisposable
     private void ScrollChanged(object? sender, ScrollChangedEventArgs e)
     {
         if (!_autoScrolling && Math.Abs(e.OffsetDelta.Y) > .1) _followTail = _scroll.Extent.Height - _scroll.Viewport.Height - _scroll.Offset.Y < 64;
+        _jumpLatest.IsVisible = !_followTail && _vm.Messages.Count > 0;
         if (Math.Abs(e.ExtentDelta.Y) > .1) FollowTail();
         UpdatePattern();
     }
@@ -395,7 +428,12 @@ public sealed class ChatView : UserControl, IDisposable
         _vm.PropertyChanged -= SessionChanged; _vm.Text.Changed -= LanguageChanged; _scroll.ScrollChanged -= ScrollChanged;
         _transcript.LayoutUpdated -= TranscriptLayoutUpdated;
         foreach (var glyph in this.GetVisualDescendants().OfType<ActivityGlyph>()) glyph.Dispose(); _activityGlyph.Dispose();
-        foreach (var message in _messageViews.Keys) message.PropertyChanged -= MessageChanged; _messageViews.Clear(); _historyActivities.Clear();
+        foreach (var message in _messageViews.Keys)
+        {
+            message.PropertyChanged -= MessageChanged;
+            foreach (var response in _messageViews[message].GetVisualDescendants().OfType<ChatResponsePresenter>()) response.Dispose();
+        }
+        _messageViews.Clear(); _historyActivities.Clear();
     }
 }
 

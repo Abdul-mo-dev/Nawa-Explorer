@@ -16,7 +16,7 @@ using Nawa.Presentation.ViewModels;
 
 namespace Nawa.Desktop.Views;
 
-public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDisposable
+public sealed partial class SourceDocumentView : UserControl, IPdfDocumentEditor, IDisposable
 {
     private const string FormattedDraftKey = "source.formatted";
     private static readonly MarkdownPipeline SimplePipeline = new MarkdownPipelineBuilder().UsePipeTables().DisableHtml().Build();
@@ -38,6 +38,7 @@ public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDispo
     private string? loadedRichSource, editingBaseSource;
     private long editingBaseRevision;
     private FormattedDraft? formattedDraft;
+    private MarkdownLinksView? linksView;
 
     public SourceDocumentView(DocumentTabViewModel model)
     {
@@ -46,8 +47,9 @@ public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDispo
         tabs.Items.Add(new TabItem { Header = L("Preview", "プレビュー", "معاينة"), Content = new ContentControl() });
         tabs.Items.Add(new TabItem { Header = L("Split", "分割", "تقسيم"), Content = new ContentControl() });
         tabs.Items.Add(new TabItem { Header = L("Formatted", "書式付き", "منسّق"), Content = new ContentControl() });
+        if (vm.Kind == "markdown") tabs.Items.Add(new TabItem { Header = L("Links", "リンク", "الروابط"), Name = "NawaSourceLinksTab", Content = new ContentControl() });
         tabs.SelectionChanged += (_, args) => { if (args.Source == tabs) ActivateTab(); };
-        Content = tabs;
+        var root = new Grid { RowDefinitions = new("Auto,*") }; root.Children.Add(SourceRibbon()); Grid.SetRow(tabs, 1); root.Children.Add(tabs); Content = root;
         AttachedToVisualTree += (_, _) =>
         {
             if (disposed) return;
@@ -62,7 +64,9 @@ public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDispo
     private TextBox Source(bool readOnly = false)
     {
         var box = new TextBox { Name = readOnly ? "NawaSourceReadOnly" : "NawaSourceEditor", AcceptsReturn = true, AcceptsTab = true, IsReadOnly = readOnly || !vm.CanSave, TextWrapping = TextWrapping.NoWrap, FontFamily = FontFamily.Parse("Cascadia Code,Consolas,DejaVu Sans Mono,monospace"), FontSize = 14 };
-        box.Bind(TextBox.TextProperty, new Binding(nameof(vm.Content)) { Source = vm, Mode = readOnly ? BindingMode.OneWay : BindingMode.TwoWay }); return box;
+        box.Bind(TextBox.TextProperty, new Binding(nameof(vm.Content)) { Source = vm, Mode = readOnly ? BindingMode.OneWay : BindingMode.TwoWay });
+        if (!readOnly) sourceEditors.Add(box);
+        return box;
     }
     private void ActivateTab()
     {
@@ -77,6 +81,7 @@ public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDispo
                 var preview = Preview(); Grid.SetColumn(preview, 2); split.Children.Add(preview); host.Content = split;
             }
             else if (tabs.SelectedIndex == 3) host.Content = Formatted();
+            else if (tabs.SelectedIndex == 4 && vm.Kind == "markdown") host.Content = linksView = new MarkdownLinksView(vm);
         }
         if (tabs.SelectedIndex == 3) UpdateFormatted();
     }
@@ -131,6 +136,7 @@ public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDispo
 
     private async Task ExportPdfAsync()
     {
+        await vm.PrepareChatSnapshotAsync();
         var revision = vm.Revision; var generation = vm.DraftGeneration;
         var pdf = await GetPdfAsync(lifetime.Token);
         await vm.ExportAsync("pdf", pdf, expectedRevision: revision, expectedDraftGeneration: generation);
@@ -162,7 +168,7 @@ public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDispo
                 var state = webViews.LastOrDefault(item => TopLevel.GetTopLevel(item.Web) is not null) ?? throw new InvalidOperationException(L("Open the HTML preview before exporting.", "出力前に HTML プレビューを開いてください。", "افتح معاينة HTML قبل التصدير."));
                 if (state.Web.AdapterInfo is Avalonia.Platform.DetailedWebViewAdapterInfo info && (!info.IsInstalled || !info.IsSupported)) throw new InvalidOperationException(info.UnavailableReason ?? "The operating system HTML preview component is unavailable.");
                 state.Id = Guid.NewGuid().ToString("N");
-                Navigate(state, HtmlPreviewPolicy.Prepare(source, Path.GetDirectoryName(path)!, useScripts, useRemote, state.Id));
+                Navigate(state, HtmlPreviewPolicy.Prepare(source, Path.GetDirectoryName(path), useScripts, useRemote, state.Id));
                 using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token); deadline.CancelAfter(TimeSpan.FromSeconds(30));
                 try
                 {
@@ -311,12 +317,12 @@ public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDispo
     private Uri? DocumentUri() => Uri.TryCreate(vm.Path, UriKind.Absolute, out var uri) ? uri : null;
     private void NavigateCurrent(WebPreview state)
     {
-        try { state.Id = Guid.NewGuid().ToString("N"); Navigate(state, HtmlPreviewPolicy.Prepare(vm.Content, Path.GetDirectoryName(vm.Path)!, scripts, remote, state.Id)); }
+        try { state.Id = Guid.NewGuid().ToString("N"); Navigate(state, HtmlPreviewPolicy.Prepare(vm.Content, Path.GetDirectoryName(vm.Path), scripts, remote, state.Id)); }
         catch (Exception error)
         {
             // Revoking scripts/network must not leave a previous active page running when preparing
             // the replacement fails (for example because an image exceeded the preview bound).
-            try { Navigate(state, HtmlPreviewPolicy.Prepare("<p></p>", Path.GetDirectoryName(vm.Path)!, false, false, state.Id)); }
+            try { Navigate(state, HtmlPreviewPolicy.Prepare("<p></p>", Path.GetDirectoryName(vm.Path), false, false, state.Id)); }
             catch (Exception unavailable) when (unavailable is InvalidOperationException or NotSupportedException or IOException) { }
             state.Web.IsVisible = false; state.Error.Text = error.Message; state.Error.IsVisible = true;
         }
@@ -332,6 +338,7 @@ public sealed class SourceDocumentView : UserControl, IPdfDocumentEditor, IDispo
     }
     private void Changed(object? sender, PropertyChangedEventArgs args)
     {
+        if (args.PropertyName is nameof(vm.Content) or nameof(vm.Path)) linksView?.MarkStale();
         if (args.PropertyName is not (nameof(vm.Content) or nameof(vm.Revision))) return;
         if (!loadingRich)
         {

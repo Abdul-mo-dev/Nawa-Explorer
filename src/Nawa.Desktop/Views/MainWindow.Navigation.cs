@@ -30,6 +30,19 @@ public sealed partial class MainWindow
     {
         if (_navigationItems is null || _closed) return;
         _navigationItems.Children.Clear(); _navigationRows.Clear();
+        var collapse = ExplorerButton(_vm.IsNavigationCollapsed ? "expandNavigation" : "collapseNavigation", _vm.IsNavigationCollapsed ? "chevron-right" : "back", _vm.ToggleNavigationPane, text: !_vm.IsNavigationCollapsed);
+        collapse.Name = "NawaNavigationCollapse"; collapse.HorizontalAlignment = HorizontalAlignment.Stretch; collapse.MinHeight = 36;
+        _navigationItems.Children.Add(collapse);
+        if (_vm.IsNavigationCollapsed)
+        {
+            foreach (var (page, icon) in new[] { ("agent", "chat"), ("files", "folder"), ("history", "history"), ("knowledge", "library"), ("analytics", "chart"), ("media", "image"), ("settings", "settings"), ("guide", "help") })
+            {
+                var button = ExplorerButton(page, icon, page == "settings" ? _vm.OpenSettings : _vm.Navigate, page == "settings" ? "general" : page);
+                button.Name = "NawaExplorerNav" + char.ToUpperInvariant(page[0]) + page[1..]; button.Width = 40; button.Height = 40; button.Padding = new(10);
+                button.HorizontalAlignment = HorizontalAlignment.Center; _navigationRows.Add((button, "page", page)); _navigationItems.Children.Add(button);
+            }
+            UpdateNavigationSelection(); return;
+        }
         _navigationItems.Children.Add(NavigationDestination("home", "home", "home", () => _vm.Files.ShowHomeAsync()));
         _navigationItems.Children.Add(NavigationDestination("recent", "history", "recent", () => _vm.Files.ShowRecent.ExecuteAsync()));
         _navigationItems.Children.Add(NavigationDestination("favorites", "star", "starred", () => _vm.Files.ShowStarred.ExecuteAsync()));
@@ -77,7 +90,7 @@ public sealed partial class MainWindow
             button.Name = "NawaExplorerNav" + char.ToUpperInvariant(page[0]) + page[1..]; _navigationRows.Add((button, "page", page)); _navigationItems.Children.Add(button);
         }
         NavigationSeparator();
-        var settings = ExplorerButton("settings", "settings", _vm.OpenSettings, text: true); settings.Classes.Remove("explorer-command"); settings.Classes.Add("explorer-nav-item"); _navigationItems.Children.Add(settings);
+        var settings = ExplorerButton("settings", "settings", _vm.OpenSettings, text: true); settings.Classes.Remove("explorer-command"); settings.Classes.Add("explorer-nav-item"); _navigationRows.Add((settings, "page", "settings")); _navigationItems.Children.Add(settings);
         var guide = ExplorerButton("guide", "help", _vm.Navigate, "guide", true); guide.Classes.Remove("explorer-command"); guide.Classes.Add("explorer-nav-item"); _navigationRows.Add((guide, "page", "guide")); _navigationItems.Children.Add(guide);
         UpdateNavigationSelection();
     }

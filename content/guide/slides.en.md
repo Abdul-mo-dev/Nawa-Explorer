@@ -1,18 +1,20 @@
 # Presentations
 
-The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. The document toolbar handles Save, Save as, Undo, Redo, Print, and File chat. Slide editing actions sit above the canvas.
+The native slide editor has a slide list, a visual canvas, an object inspector, and expandable **Speaker notes**. The document toolbar handles Save, Save as, Undo, Redo, Print, Convert and File chat. Its collapsible native ribbon groups actions under **Home**, **Insert**, **Draw**, **Design**, **Transitions**, **Animations**, **Slide Show**, **Review** and **View**. Home manages slides and selected objects; Insert includes the DrawingML shape gallery, tables, pictures, charts and media. Review opens presentation-wide replacement and speaker notes. View exports a current PDF or the selected slide as PNG, checking document/draft freshness before writing.
 
 ## Open and arrange slides
 
 Open PPTX, PPTM, PPSX, PPSM, POTX, or POTM. ODP and OTP use the native OpenDocument adapter. Legacy PPT, PPS, and POT use Nawa’s native C# MS-PPT/OfficeArt importer; no Office, LibreOffice, Node, or external conversion process is required. Imports open as editable copies that require Save as to PPTX; the original is retained.
 
-Select a slide in the list. Add slide creates a slide; Duplicate copies the selected slide, its notes, and its editable chart data. Delete removes it from the session. **Slide** also moves the slide, changes its background, applies an existing master layout, and configures transitions. **Use the layout’s placeholder positions** resets inherited placeholder placement when applying a layout. Master decorations, layout styles and group transformations are resolved for preview; grouped/master objects are not all individually editable. Undo can reverse applied changes before saving.
+Select a slide in the list. Add slide creates a slide; Duplicate copies the selected slide, its notes, and its editable chart data. Delete removes it from the session. **Slide** also moves the slide, changes its background, applies an existing master layout, and configures transitions. **Use the layout’s placeholder positions** resets inherited placeholder placement when applying a layout. Master decorations, layout styles and group transformations are resolved for preview. **Design → Themes** applies real theme colors and font defaults; direct object formatting can override them. **Edit slide master** changes the linked master's background and title/body/other text defaults, inserts shared text, and edits or removes supported top-level text/shape/picture objects. These edits affect every slide using the same master or layout. Use master background on this slide removes its individual background override. Coordinates are inches; nested group members, live-field text and creating arbitrary new masters/layouts remain outside this editor. Undo reverses applied changes before saving.
 
 ## Edit objects on the canvas
 
+**Draw** provides Pen, Highlighter, Stroke eraser and Select. Choose a color and width, then drag on the slide. A completed gesture becomes an editable vector shape, and the translucent highlighter uses 35% opacity. The eraser removes the whole stroke you touch; Clear slide ink removes only ink. Select returns to ordinary move/resize controls. Each gesture supports document Undo/Redo and is included in saved PowerPoint, PNG and PDF output. A stroke supports up to 4,096 points and 0.25–36 point width; draw shorter strokes if the limit is reached. Pressure variation and handwriting recognition are not supported.
+
 Use **Text**, **Shapes**, **Picture**, **Table**, or **Chart** to insert an object. Shapes include rectangle, ellipse, triangle, arrow, and star. Select an object on the canvas; drag to move it, or drag its lower-right handle to resize. Double-click a text object to focus its text field in the inspector.
 
-The inspector provides text, position and dimensions in inches, fill, text color, font size, and Apply actions. It also contains Bring to front, Send to back, Duplicate object, and Delete object. Imported master/layout objects and unsupported grouped content can appear on the canvas without being individually editable.
+The inspector provides text, position and dimensions in inches, fill, text color, font size, and Apply actions. It also contains Bring to front, Send to back, Duplicate object, and Delete object. Imported master/layout objects and unsupported grouped content can appear on the canvas without being individually editable there; use the dedicated master editor for supported shared objects.
 
 For a table, paste tab-separated rows into the Table menu. Select the table and use row, column, and Cell text controls to update a cell. The canvas and PDF use the saved column widths, row heights, merged areas, right-to-left column order, cell margins, rich text, fills and borders. Built-in and embedded table styles resolve theme colors and first/last row, column and banding rules. New tables save a standard PowerPoint table style. Cell picture/pattern fills, 3D bevels and complete Office automatic row-height behavior are not reproduced.
 
@@ -48,7 +50,7 @@ Save writes the presentation; Save as chooses another compatible file. Original 
 
 The renderer resolves theme colors/fonts, master/layout inheritance and nested group transforms, and uses native text shaping for mixed Latin, Japanese and Arabic. All 187 standard DrawingML preset paths and supported custom paths render as geometry. SmartArt uses its saved diagram drawing when present; without one, a clearly identified semantic node-text fallback is shown. The table limits listed above, advanced effects, vertical glyph orientation and font substitution can still differ from PowerPoint. Read the current rendering warnings and review exported output. Nawa does not execute presentation macros.
 
-Use **File chat** to inspect the current presentation or request reviewed slide operations. See [Files](file-ops), [Tabs and windows](tabs-and-windows), and [AI panel](ai-panel).
+Use **File chat** to inspect the current presentation or request reviewed slide operations. See [Files](help://file-ops), [Tabs and windows](help://tabs-and-windows), and [AI panel](help://ai-panel).
 
 ## Import a legacy PowerPoint presentation
 

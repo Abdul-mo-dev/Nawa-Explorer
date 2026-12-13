@@ -24,9 +24,8 @@ public sealed class App : Application
     private NawaApplication? runtime;
     private ProtectedSecretStore? secrets;
     private ShellViewModel? shell;
-    private SettingsWindow? settingsWindow;
     private FileStream? profileLock;
-    private bool closeAllowed, closePending, settingsCloseAllowed, settingsClosePending;
+    private bool closeAllowed, closePending;
     private readonly AvaloniaNativeHost native = new();
 
     public override void Initialize()
@@ -86,7 +85,6 @@ public sealed class App : Application
             shell = new(runtime, native, new AvaloniaDispatcher());
             await shell.InitializeAsync();
             var window = new MainWindow(shell); native.Owner = window; desktop.MainWindow = window;
-            shell.SettingsRequested += OpenSettings;
             shell.RecoveryRequested += model => new RecoveryWindow(model).ShowDialog(window);
             shell.PropertyChanged += AppearanceChanged;
             ApplyAppearance();
@@ -97,7 +95,6 @@ public sealed class App : Application
                 if (closePending) return;
                 closePending = true;
                 window.IsEnabled = false;
-                if (settingsWindow is not null) settingsWindow.IsEnabled = false;
                 try
                 {
                     if (!await shell.CanCloseAsync()) return;
@@ -105,12 +102,11 @@ public sealed class App : Application
                     await runtime.DisposeAsync();
                     secrets.Dispose();
                     profileLock?.Dispose(); profileLock = null;
-                    settingsCloseAllowed = closeAllowed = true;
-                    settingsWindow?.Close();
+                    closeAllowed = true;
                     window.Close();
                 }
                 catch (Exception error) { shell.ShowError(error); }
-                finally { closePending = false; if (!closeAllowed) { window.IsEnabled = true; if (settingsWindow is not null) settingsWindow.IsEnabled = true; } }
+                finally { closePending = false; if (!closeAllowed) window.IsEnabled = true; }
             };
             window.Show(); startup.Close();
             await shell.StartRecoveryAsync();
@@ -128,25 +124,6 @@ public sealed class App : Application
 
     private string L(string en, string ja, string ar) => native.Language switch { "ja" => ja, "ar" => ar, _ => en };
     private Control StartupContent() => new StackPanel { Margin = new(32), Spacing = 14, Children = { new TextBlock { Text = "Nawa", FontSize = 32, FontWeight = FontWeight.SemiBold }, new TextBlock { Text = L("Starting your workspace…", "ワークスペースを起動中…", "جارٍ بدء مساحة العمل…") }, new ProgressBar { IsIndeterminate = true } } };
-
-    private void OpenSettings(SettingsViewModel model)
-    {
-        if (settingsWindow is not null) { if (settingsWindow.WindowState == WindowState.Minimized) settingsWindow.WindowState = WindowState.Normal; settingsWindow.Activate(); return; }
-        settingsCloseAllowed = false;
-        var window = new SettingsWindow(model); settingsWindow = window;
-        window.Closing += async (_, e) =>
-        {
-            if (settingsCloseAllowed) return;
-            e.Cancel = true;
-            if (settingsClosePending) return;
-            settingsClosePending = true;
-            try { if (await model.CanCloseAsync()) { settingsCloseAllowed = true; window.Close(); } }
-            catch (Exception error) { shell?.ShowError(error); }
-            finally { settingsClosePending = false; }
-        };
-        window.Closed += (_, _) => settingsWindow = null;
-        window.Show(native.Owner!);
-    }
 
     private void AppearanceChanged(object? sender, PropertyChangedEventArgs args) { if (args.PropertyName is nameof(ShellViewModel.Theme) or nameof(ShellViewModel.IsRightToLeft)) ApplyAppearance(); }
     private void ApplyAppearance()

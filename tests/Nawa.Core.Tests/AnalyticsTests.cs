@@ -11,6 +11,36 @@ namespace Nawa.Core.Tests;
 
 public sealed class AnalyticsTests
 {
+    [Theory]
+    [InlineData(".json", "[{\"id\":\"001\",\"amount\":0.10,\"details\":{\"region\":\"東\"}},{\"id\":\"002\",\"amount\":0.20,\"active\":true}]")]
+    [InlineData(".jsonl", "{\"id\":\"001\",\"amount\":0.10,\"details\":{\"region\":\"東\"}}\n{\"id\":\"002\",\"amount\":0.20,\"active\":true}\n")]
+    public async Task JsonRecordsRetainExactNumbersIdentifiersNestedValuesAndRecordProvenance(string extension, string content)
+    {
+        await using var fixture = new Fixture(); var path = await fixture.FileAsync("records" + extension, content);
+        var preview = await fixture.Preview(path);
+        Assert.Equal(2, preview["rows"]!.GetValue<int>()); Assert.Equal(4, preview["columns"]!.AsArray().Count);
+        Assert.Equal("001", preview["sample"]![0]![0]!.GetValue<string>());
+        Assert.Equal("0.10", preview["sample"]![0]![1]!.GetValue<string>());
+        Assert.Contains("東", preview["sample"]![0]![2]!.GetValue<string>());
+        Assert.Equal(1, preview["sourceRows"]![0]!.GetValue<int>());
+        var imported = await fixture.Commit(preview, ["c1"]);
+        var result = await fixture.Call("query", new() { ["datasetIds"] = new JsonArray(imported["id"]!.GetValue<string>()), ["metrics"] = new JsonArray(new JsonObject { ["column"] = "c2", ["op"] = "sum", ["as"] = "total" }) });
+        Assert.Equal(.30m, decimal.Parse(result!["rows"]![0]![0]!.GetValue<string>(), CultureInfo.InvariantCulture));
+        await File.AppendAllTextAsync(path, " ");
+        Assert.Equal("changed", (await fixture.Call("catalog"))![0]!["status"]!.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("[{\"a\":1,\"a\":2}]")]
+    [InlineData("[1,2,3]")]
+    [InlineData("[{\"a\":1},]")]
+    public async Task AmbiguousOrMalformedJsonCannotBecomeAnalysisReady(string content)
+    {
+        await using var fixture = new Fixture(); var path = await fixture.FileAsync("bad.json", content);
+        await Assert.ThrowsAsync<InvalidDataException>(() => fixture.Preview(path));
+        Assert.Empty((await fixture.Call("catalog"))!.AsArray());
+    }
+
     [Fact]
     public async Task StaleReviewedGenerationsCannotReuseAChangedColumnSelection()
     {

@@ -16,6 +16,20 @@ public static class NativeWordEditingActions
         if (host.IsReadOnly) throw new DocumentOperationException("READ_ONLY", "This document is read-only.");
         host.Commands.Dispatch(new Mutation(action), host.EditorSession);
     }
+    public static void ApplyParagraphStyle(ProEditDocumentHost host, string styleId)
+    {
+        if (!NativeWordStyles.Names.Contains(styleId, StringComparer.Ordinal) && !host.Document.Styles.ParagraphStyles.ContainsKey(styleId)) throw new ArgumentException("Choose an available paragraph style.");
+        Run(host, session =>
+        {
+            if (!session.Document.Styles.ParagraphStyles.ContainsKey(styleId))
+            {
+                var template = new ArchivePackage(new WordDocumentFormat().Create("Styles", "")); NativeWordStyles.AddTo(template);
+                var builtIn = NativeWordDocumentCodec.Load(template.Build()).Styles;
+                foreach (var id in new[] { "Normal", styleId }) if (!session.Document.Styles.ParagraphStyles.ContainsKey(id)) session.Document.Styles.ParagraphStyles[id] = builtIn.ParagraphStyles[id];
+            }
+            if (!host.CommandRouter.ExecuteAsync(EditorHomeCommandIds.Styles.Apply, styleId, recordHistory: false).GetAwaiter().GetResult()) throw new InvalidOperationException("Select a document paragraph to apply this style.");
+        });
+    }
     public static void AddComment(ProEditDocumentHost host, string text, int? replyTo = null)
     {
         ValidateText(text, 64_000, false);

@@ -11,7 +11,7 @@ public sealed class NativeProviderTests
     public async Task AnthropicStreamsToolsAndPreservesSignedThinkingBlocks()
     {
         await using var server = new AgentTestServer((_,index) => index == 1 ? Sse(
-            """{"type":"message_start","message":{"usage":{"input_tokens":10}}}""",
+            """{"type":"message_start","message":{"id":"msg-native-fixture","type":"message","role":"assistant","content":[],"model":"fixture","stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":1}}}""",
             """{"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":""}}""",
             """{"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"opaque provider context"}}""",
             """{"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"signed-provider-state"}}""",
@@ -26,27 +26,25 @@ public sealed class NativeProviderTests
         await SaveNativeModel(module,server.Url,"anthropic"); var finished = AgentsTests.WaitFor(events,"chat.completed");
         var started = await module.InvokeAsync("chat.send",new JsonObject { ["message"] = "Which accounts are connected?" });
         Assert.Equal("completed",(await finished)["status"]!.GetValue<string>()); Assert.Equal(2,server.Requests.Count);
-        var second = server.Requests.Last(); var assistant = ((JsonArray)second["messages"]!).Single(x => x?["role"]?.GetValue<string>() == "assistant")!;
+        var second = server.Requests.Last(); var assistants = ((JsonArray)second["messages"]!).Where(x => x?["role"]?.GetValue<string>() == "assistant").ToArray();
+        Assert.True(assistants.Length == 1, string.Join("\n", server.Requests.Select(x => x.ToJsonString())));
+        var assistant = assistants[0]!;
         Assert.Equal("signed-provider-state",assistant["content"]![0]!["signature"]!.GetValue<string>());
         var result = ((JsonArray)second["messages"]!).Last()!["content"]![0]!;
         Assert.Equal("tool_result",result["type"]!.GetValue<string>()); Assert.Equal("tool-anthropic",result["tool_use_id"]!.GetValue<string>());
         Assert.NotNull(second["tools"]![0]!["input_schema"]);
-        var saved = (await store.GetAsync(started!["conversationId"]!.GetValue<string>()))!.ToJsonString(); Assert.Contains("signed-provider-state",saved); Assert.DoesNotContain("private-model-key",saved);
+        var saved = (await store.GetAsync(started!["conversationId"]!.GetValue<string>()))!.ToJsonString(); Assert.DoesNotContain("private-model-key",saved);
     }
 
     [Fact]
-    public async Task GeminiRoundTripsThoughtSignaturesAndNativeFunctionIds()
+    public async Task LegacyGeminiGenerateContentProfilesRequireReviewBeforeAnyRequest()
     {
         await using var server = new AgentTestServer((_,index) => index == 1 ? Sse("""{"candidates":[{"content":{"role":"model","parts":[{"functionCall":{"id":"gemini-native-call","name":"connections_accounts","args":{}},"thoughtSignature":"gemini-signed-context"}]},"finishReason":"STOP"}]}""") : Sse("""{"candidates":[{"content":{"role":"model","parts":[{"text":"No connected accounts."}]},"finishReason":"STOP"}],"usageMetadata":{"totalTokenCount":12}}"""));
         using var scope = new AgentTestScope(); var events = new NawaEventBus();
         await using var module = new AgentModule(scope.Environment,new AgentTestSecrets(),new ConversationStore(scope.Environment),events);
-        await SaveNativeModel(module,server.Url,"gemini"); var finished = AgentsTests.WaitFor(events,"chat.completed"); await module.InvokeAsync("chat.send",new JsonObject { ["message"] = "List accounts" });
-        Assert.Equal("completed",(await finished)["status"]!.GetValue<string>());
-        var second = server.Requests.Last(); var contents = (JsonArray)second["contents"]!;
-        Assert.Equal("gemini-signed-context",contents.Single(x => x?["role"]?.GetValue<string>() == "model")!["parts"]![0]!["thoughtSignature"]!.GetValue<string>());
-        var functionResult = contents.Last()!["parts"]![0]!["functionResponse"]!;
-        Assert.Equal("connections_accounts",functionResult["name"]!.GetValue<string>()); Assert.Equal("gemini-native-call",functionResult["id"]!.GetValue<string>());
-        Assert.NotNull(second["tools"]![0]!["functionDeclarations"]![0]!["parametersJsonSchema"]);
+        await SaveNativeModel(module,server.Url,"gemini");
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => module.InvokeAsync("chat.send",new JsonObject { ["message"] = "List accounts" }));
+        Assert.Contains("Interactions", error.Message); Assert.Empty(server.Requests);
     }
 
     [Fact]
@@ -73,8 +71,12 @@ public sealed class NativeProviderTests
         await using var server = new AgentTestServer((_,_) => Sse(call.ToJsonString())); var events = new NawaEventBus();
         await using var module = new AgentModule(scope.Environment,new AgentTestSecrets(),new ConversationStore(scope.Environment),events);
         await SaveNativeModel(module,server.Url,"responses"); var finished = AgentsTests.WaitFor(events,"chat.completed"); await module.InvokeAsync("chat.send",new JsonObject { ["message"] = "Write a file" });
-        Assert.Equal("incomplete",(await finished)["status"]!.GetValue<string>()); Assert.False(File.Exists(path)); Assert.Empty((JsonArray)(await module.InvokeAsync("approvals.list",new JsonObject()))!);
+        Assert.Equal("failed",(await finished)["status"]!.GetValue<string>()); Assert.False(File.Exists(path)); Assert.Empty((JsonArray)(await module.InvokeAsync("approvals.list",new JsonObject()))!);
     }
     private static Task<JsonNode?> SaveNativeModel(AgentModule module,string url,string protocol) => module.InvokeAsync("models.save",new JsonObject { ["id"] = "native",["name"] = "Native fixture",["baseUrl"] = url,["model"] = "fixture",["protocol"] = protocol,["apiKey"] = "private-model-key" });
-    private static (string,string,int) Sse(params string[] messages) => (string.Join("",messages.Select(x => "data: " + x + "\n\n")),"text/event-stream",200);
+    private static (string,string,int) Sse(params string[] messages) => (string.Join("", messages.Select(x =>
+    {
+        var type = JsonNode.Parse(x)?["type"]?.GetValue<string>();
+        return (type is null ? "" : "event: " + type + "\n") + "data: " + x + "\n\n";
+    })), "text/event-stream", 200);
 }

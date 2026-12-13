@@ -1,6 +1,6 @@
 # PDF pages, forms, text, OCR and signatures
 
-Open a PDF in **Files**. Nawa displays the actual page beside **Pages**, **Forms**, **Text**, **Redact**, **OCR** and **Sign** tools. Choose the page using the number control. **Rotate 90°** changes its orientation; **Add blank page** appends an A4 page. **Stop** cancels an active OCR operation.
+Open a PDF in **Files**. Nawa displays the actual page beside its operation inspector. The native ribbon contains **Home**, **Edit**, **Pages**, **Comment**, **Forms**, **Protect** and **OCR**. Choose a ribbon action to open the corresponding page, form, text, redaction, OCR or signature tools in the inspector. Home contains the page control, AI-region selection and Stop. Pages contains rotation, blank-page insertion and merge. Stop cancels an active operation.
 
 ## Save and review changes
 
@@ -10,7 +10,7 @@ The **Format support** information button lists warnings and limits for the file
 
 ## Pages and annotations
 
-In **Pages**, enter the complete page order, such as 3, 1, 2, and choose **Apply order**. Every current page must appear exactly once. **Merge another PDF…** selects a PDF and appends its pages. Sources whose encryption or signatures would be lost are refused.
+Choose **Pages → Reorder / extract / remove**, enter the complete page order, such as 3, 1, 2, and choose **Apply order**. Every current page must appear exactly once. **Merge PDFs** selects a PDF and appends its pages. Sources whose encryption or signatures would be lost are refused. **Comment → Page notes** opens the same inspector's annotation controls.
 
 The **Pages to export or remove** field accepts page numbers separated by commas, spaces or semicolons. **Export selected pages…** writes a new PDF in that order. **Remove selected pages** changes the current document; at least one page must remain.
 
@@ -18,13 +18,13 @@ Existing notes appear with **Remove annotation**. Enter a **New page note** and 
 
 ## Forms
 
-The **Forms** tab lists AcroForm fields. Enter values and use **Apply** or **Save**; field edits participate in the normal unsaved-document workflow. Choice fields show accepted options. Required, read-only and length restrictions are validated. **Flatten all form fields** makes the field appearances permanent page content and removes their editable controls.
+Choose **Forms → Fill / create / flatten fields** to list AcroForm fields. Enter values and use **Apply** or **Save**; field edits participate in the normal unsaved-document workflow. Choice fields show accepted options. Required, read-only and length restrictions are validated. **Flatten all form fields** makes the field appearances permanent page content and removes their editable controls.
 
 Expand **Add field to selected area** to create a text field or checkbox. Supply a unique name, type and area, then choose **Add field**. XFA forms are not edited by this engine.
 
 ## Text and areas
 
-In **Text**, **Find text on this page** and **Replace with** perform a real content replacement on the selected page. Matching old glyphs are removed and replacement text is fitted into their area. The tool does not reflow complete paragraphs. **Highlight matches** adds highlights on that page. Entering a Find query alone does not change the document or mark it as unsaved.
+Choose **Edit → Find / replace / add text**. **Find text on this page** and **Replace with** perform a real content replacement on the selected page. Matching old glyphs are removed and replacement text is fitted into their area. The tool does not reflow complete paragraphs. **Highlight matches**, also reached from **Comment → Highlight text**, adds highlights on that page. Entering a Find query alone does not change the document or mark it as unsaved.
 
 Fill **Add text in an area**, select its area and choose **Add text**. Drag a rectangle on the page, or enter X, Y, Width and Height in unrotated PDF points from the bottom-left corner. Page rotation and crop offsets are handled automatically. Area values are shared between tools. Choose a local TTF/OTF font for additions whose characters are unavailable in the default font, including Japanese or Arabic. The font must contain the required glyphs; inspect shaping, fit and alignment.
 

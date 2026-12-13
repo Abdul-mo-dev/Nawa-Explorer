@@ -18,6 +18,7 @@ public static class PdfObjectInteractionSmoke
         var original = await document.ReadBytesAsync(); var originalRevision = document.Revision;
         var inventory = PdfNativeObjects.Read(original, 1); var item = inventory.Objects.First(value => value.Kind == "text" && value.Visible && value.Bounds.Width > 1 && value.Bounds.Height > 1);
         var index = item.Index;
+        await SelectEditTab();
         Toggle().IsChecked = true;
         await Wait(() => View().GetVisualDescendants().OfType<TextBlock>().Any(text => text.Text?.StartsWith("Click a page object", StringComparison.Ordinal) == true));
         await Wait(() => View().GetVisualDescendants().OfType<TextBox>().Any(box => AutomationProperties.GetName(box) == "Find text on this page"));
@@ -32,6 +33,7 @@ public static class PdfObjectInteractionSmoke
         check(movedObject.Bounds.X > item.Bounds.X + 5 && movedObject.Bounds.Y < item.Bounds.Y - 5, "Actual PDF pointer dragging moves the underlying text object");
         check(Math.Abs(movedObject.Bounds.Width - item.Bounds.Width) < .05 && Math.Abs(movedObject.Bounds.Height - item.Bounds.Height) < .05, "Moving a PDF object preserves its font geometry and size");
         check(Handle() is not null, "The PDF object remains selected after the document refresh");
+        check(EditTabSelected(), "The PDF Edit ribbon tab remains selected after an object edit refresh");
 
         var beforeResize = document.Revision; image = PageImage(); display = Display(movedObject.Bounds, moved, image);
         await Drag(image, new(display.Right, display.Bottom), new(display.Right + 28, display.Bottom + 9));
@@ -52,13 +54,46 @@ public static class PdfObjectInteractionSmoke
         for (var i = 0; i < 3; i++) { await document.Undo.ExecuteAsync(); await flush(); }
         var undoneBytes = await document.ReadBytesAsync();
         check(original.SequenceEqual(undoneBytes) && !document.IsDirty, "Native PDF object move, resize and keyboard edits each undo to the saved bytes");
-        await Wait(() => PageImageOrNull()?.Source is not null); Toggle().IsChecked = false; await flush();
+        await Wait(() => PageImageOrNull()?.Source is not null);
+        check(EditTabSelected() && !document.HasLocalDraft, "Undo preserves the PDF Edit ribbon tab without creating an editor content draft");
+        Toggle().IsChecked = false; await flush();
 
         PdfEditorView View() => window.GetVisualDescendants().OfType<PdfEditorView>().First();
         ToggleButton Toggle() => View().GetVisualDescendants().OfType<ToggleButton>().Single(button => button.Name == "pdf-object-edit");
         Image? PageImageOrNull() => View().GetVisualDescendants().OfType<Image>().FirstOrDefault(image => image.Name == "pdf-page-image");
         Image PageImage() => PageImageOrNull() ?? throw new InvalidOperationException("The PDF page image is missing.");
         Border? Handle() => View().GetVisualDescendants().OfType<Border>().FirstOrDefault(border => border.Name == "pdf-object-resize-handle");
+        bool EditTabSelected() => View().GetVisualDescendants().OfType<TabControl>().Single(control => control.Name == "NawaPdfRibbon").SelectedItem is TabItem { Header: "Edit" };
+        async Task SelectEditTab()
+        {
+            for (var attempt = 0; attempt < 200; attempt++)
+            {
+                // A pending document refresh can replace the entire PDF view during
+                // Flush. Resolve visual targets only after it, and never reuse them
+                // across an await.
+                await flush();
+                if (!ClickCurrentEditTab()) continue;
+                await flush();
+                if (CurrentEditToolsAreAttached()) return;
+            }
+            throw new TimeoutException("The current PDF Edit ribbon tab did not become available.");
+        }
+        bool ClickCurrentEditTab()
+        {
+            var view = window.GetVisualDescendants().OfType<PdfEditorView>().FirstOrDefault(control => control.IsEffectivelyVisible);
+            var ribbon = view?.GetVisualDescendants().OfType<TabControl>().SingleOrDefault(control => control.Name == "NawaPdfRibbon");
+            var tab = ribbon?.Items.OfType<TabItem>().SingleOrDefault(item => item.Header?.ToString() == "Edit");
+            if (tab is null || !tab.IsEffectivelyVisible || !tab.IsEffectivelyEnabled || tab.Bounds.Width <= 0 || tab.Bounds.Height <= 0) return false;
+            tab.BringIntoView();
+            if (tab.TranslatePoint(new(tab.Bounds.Width / 2, tab.Bounds.Height / 2), window) is not { } point) return false;
+            window.MouseMove(point); window.MouseDown(point, MouseButton.Left); window.MouseUp(point, MouseButton.Left); return true;
+        }
+        bool CurrentEditToolsAreAttached()
+        {
+            var view = window.GetVisualDescendants().OfType<PdfEditorView>().FirstOrDefault(control => control.IsEffectivelyVisible);
+            var ribbon = view?.GetVisualDescendants().OfType<TabControl>().SingleOrDefault(control => control.Name == "NawaPdfRibbon");
+            return ribbon?.SelectedItem is TabItem { Header: "Edit" } && view!.GetVisualDescendants().OfType<ToggleButton>().Any(button => button.Name == "pdf-object-edit" && button.IsEffectivelyVisible);
+        }
         async Task Wait(Func<bool> ready)
         {
             for (var i = 0; i < 200; i++) { await flush(); if (ready()) return; }

@@ -40,6 +40,11 @@ public sealed partial class DocumentSession
             var conversion = await PdfOfficeConverter.ConvertAsync(sourceBytes, exportFormat, options, ct);
             output = conversion.Bytes; warnings = warnings.Concat(conversion.Warnings).Distinct(StringComparer.Ordinal).ToArray();
         }
+        else if (NativeSourceConverter.Supports(Kind, exportFormat))
+        {
+            var conversion = await NativeSourceConverter.ConvertAsync(Kind, sourceBytes, exportFormat, sourcePath, Input.Flag(options, "allowLocalImages"), ct);
+            output = conversion.Bytes; warnings = warnings.Concat(conversion.Warnings).Distinct(StringComparer.Ordinal).ToArray();
+        }
         else if (exportFormat == "txt") output = Encoding.UTF8.GetBytes(sourceText);
         else if (System.IO.Path.GetExtension(sourcePath).Equals("." + exportFormat, StringComparison.OrdinalIgnoreCase)) output = sourceBytes;
         else throw new DocumentOperationException("UNSUPPORTED_EXPORT", "This format needs the native document renderer. Choose its Export command.");

@@ -17,6 +17,40 @@ public sealed class WordAdvancedEditingTests
     private static readonly XNamespace M = "http://schemas.openxmlformats.org/officeDocument/2006/math";
 
     [Fact]
+    public async Task RibbonReferenceCommandsInsertRealNotesCaptionsAndContentsWithUndo()
+    {
+        using var host = Host(Paragraph("Reference target")); host.EditorSession.SetSelection(new(new(0, 16), new(0, 16)));
+        NativeWordEditingActions.ApplyParagraphStyle(host, "Heading1");
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorReferencesCommandIds.Notes.InsertFootnote)); Assert.Single(host.Document.Footnotes);
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorHomeCommandIds.Editing.Undo)); Assert.Empty(host.Document.Footnotes);
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorReferencesCommandIds.Notes.InsertEndnote)); Assert.Single(host.Document.Endnotes);
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorReferencesCommandIds.Captions.InsertCaption, new EditorCaptionInsertRequest("Figure", "Native caption 日本語")));
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorReferencesCommandIds.TableOfContents.Insert, new EditorTocInsertRequest(3, true, true)));
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorReferencesCommandIds.TableOfContents.Update));
+        var bytes = NativeWordDocumentCodec.Save(host.Document); var xml = Xml(bytes, "word/document.xml");
+        Assert.Contains("Native caption 日本語", string.Concat(xml.Descendants(W + "t").Select(text => text.Value)));
+        var contents = Assert.Single(xml.Descendants(W + "sdt"), control => ((string?)control.Element(W + "sdtPr")?.Element(W + "tag")?.Attribute(W + "val"))?.StartsWith("TOC;", StringComparison.Ordinal) == true);
+        Assert.Contains("Reference target", string.Concat(contents.Descendants(W + "t").Select(text => text.Value)));
+        AssertValid(bytes);
+    }
+
+    [Fact]
+    public async Task RibbonFontSpacingAndPageColorCommandsRoundTripInsteadOfOnlyChangingTheirControls()
+    {
+        using var host = Host(Paragraph("Color and spacing")); host.EditorSession.SetSelection(new(new(0, 0), new(0, 5)));
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorHomeCommandIds.Font.ColorSet, new DocColor(20, 60, 180)));
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorHomeCommandIds.Font.HighlightSet, new DocColor(255, 245, 157)));
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorHomeCommandIds.Paragraph.LineSpacingSet, EditorLineSpacingRequest.FromMultiple(1.5f)));
+        Assert.True(await host.CommandRouter.ExecuteAsync(EditorHomeCommandIds.Paragraph.DialogApply, default(EditorParagraphDialogOptions) with { SpacingBefore = 6, SpacingAfter = 12 }));
+        NativeWordEditingActions.Run(host, session => { session.Document.SectionProperties.PageBackgroundColor = new DocColor(240, 244, 250); foreach (var section in session.Document.Sections) section.Properties.PageBackgroundColor = new DocColor(240, 244, 250); });
+        var bytes = NativeWordDocumentCodec.Save(host.Document); var xml = Xml(bytes, "word/document.xml");
+        Assert.Contains(xml.Descendants(W + "color"), color => (string?)color.Attribute(W + "val") == "143CB4");
+        Assert.True(xml.Descendants(W + "highlight").Any() || xml.Descendants(W + "shd").Any(), xml.ToString()); Assert.NotEmpty(xml.Descendants(W + "spacing"));
+        Assert.Equal(new DocColor(240, 244, 250), NativeWordDocumentCodec.Load(bytes).SectionProperties.PageBackgroundColor);
+        AssertValid(bytes); Assert.True(await host.CommandRouter.ExecuteAsync(EditorHomeCommandIds.Editing.Undo)); Assert.Null(host.Document.SectionProperties.PageBackgroundColor);
+    }
+
+    [Fact]
     public async Task NativeCommentTextReplyResolveAndDeleteAreRealRoundTrippingUndoableEdits()
     {
         using var host = Host(Paragraph("Selected text 日本語 العربية"));

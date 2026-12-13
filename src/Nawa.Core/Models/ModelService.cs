@@ -16,6 +16,9 @@ public sealed record ModelProfile
     public string BaseUrl { get; init; } = "http://127.0.0.1:8080/v1";
     public string Model { get; init; } = "";
     public string Protocol { get; init; } = "openai";
+    // Copilot's Google provider uses Gemini Interactions, whereas older Nawa
+    // profiles used GenerateContent. Never silently reinterpret an old profile.
+    public bool CopilotGeminiInteractionsConfirmed { get; init; }
     public bool OmitTemperature { get; init; }
     public string ReasoningEffort { get; init; } = "";
     public int ThinkingBudgetTokens { get; init; }

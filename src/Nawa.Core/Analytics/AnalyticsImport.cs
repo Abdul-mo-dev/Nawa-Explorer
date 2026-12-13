@@ -21,7 +21,13 @@ public sealed partial class AnalyticsService
         var hash = await FingerprintAsync(path, ct); var bytes = await BoundedReadAsync(path, ct);
         string[][] raw; string sheet = "", actualDelimiter = ""; string[] sheets = []; var warnings = new List<string>();
         var extension = Path.GetExtension(path).ToLowerInvariant();
-        if (extension == ".xlsx") (raw, sheet, sheets) = ReadWorkbook(bytes, AnalyticsJson.Text(args, "sheet"), warnings, ct);
+        var records = extension is ".json" or ".jsonl" or ".ndjson";
+        if (extension is ".xlsx" or ".xlsm")
+        {
+            (raw, sheet, sheets) = ReadWorkbook(bytes, AnalyticsJson.Text(args, "sheet"), warnings, ct);
+            if (extension == ".xlsm") warnings.Add("Workbook macros are not executed. Analysis uses stored cell values and retains the original workbook.");
+        }
+        else if (records) raw = ReadJsonRecords(bytes, extension != ".json", warnings, ct);
         else if (extension is ".csv" or ".tsv")
         {
             using var stream = new MemoryStream(bytes); using var reader = new StreamReader(stream, new UTF8Encoding(false, true), true);
@@ -31,10 +37,11 @@ public sealed partial class AnalyticsService
             if (delimiter.Length != 1 || delimiter is "\r" or "\n" or "\"") throw new ArgumentException("Choose a comma, tab, semicolon or another single-character delimiter.");
             raw = ParseDelimited(text, delimiter[0], ct); actualDelimiter = delimiter;
         }
-        else throw new NotSupportedException("Structured import supports CSV, TSV and XLSX. Convert other formats to one of these before importing.");
+        else throw new NotSupportedException("Structured import supports CSV, TSV, JSON records, JSONL/NDJSON, XLSX and XLSM.");
         if (hash != await FingerprintAsync(path, ct)) throw new IOException("The source changed during preview. Preview it again.");
         if (raw.Length == 0) throw new InvalidDataException("The source has no rows.");
         var header = AnalyticsJson.Number(args, "headerRow", 1, 0, raw.Length); // zero means generated column names
+        if (records && header != 1) throw new ArgumentException("JSON property names supply the header. Keep header row 1 and select data from row 2 onward.");
         var first = AnalyticsJson.Number(args, "firstDataRow", header + 1, Math.Max(1, header + 1), raw.Length + 1);
         var last = AnalyticsJson.Number(args, "lastDataRow", raw.Length, first - 1, raw.Length);
         var skipped = args["skipRows"] is JsonArray skip ? skip.Select(x => x?.GetValue<int>() ?? 0).ToHashSet() : [];
@@ -56,7 +63,7 @@ public sealed partial class AnalyticsService
         if (data.Any(row => row.Any(cell => cell.StartsWith('=') || cell.StartsWith('+') || cell.StartsWith('@')))) warnings.Add("Formula-like text is retained as data. CSV export protects text cells from spreadsheet formula execution.");
         var existing = ReadCatalog().FirstOrDefault(x => AnalyticsJson.SamePath(x.Path, path) && x.Sheet == sheet);
         var id = Guid.NewGuid().ToString("N"); var nameValue = AnalyticsJson.Text(args, "name", Path.GetFileNameWithoutExtension(path) + (sheet.Length > 0 ? " · " + sheet : ""));
-        var preview = new AnalyticsPreview(id, path, sheet, nameValue, hash, DateTimeOffset.UtcNow.AddMinutes(20), data, selected.Select(x => x + 1).ToArray(), columns.ToArray(), sheets, warnings.Distinct().ToArray(), cultureName, existing?.Id, existing?.Generation);
+        var preview = new AnalyticsPreview(id, path, sheet, nameValue, hash, DateTimeOffset.UtcNow.AddMinutes(20), data, selected.Select(x => records ? x : x + 1).ToArray(), columns.ToArray(), sheets, warnings.Distinct().ToArray(), cultureName, existing?.Id, existing?.Generation);
         previews[id] = preview;
         return new JsonObject
         {

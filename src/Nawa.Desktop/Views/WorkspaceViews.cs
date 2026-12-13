@@ -142,15 +142,18 @@ public sealed class HistoryView : UserControl
         var modes = NativeUi.Options(vm.Text, "Mode", vm.Modes.ToArray(), ["allConversations", "generalAgent", "workspaceChat", "fileChat", "starredConversations"]); modes.Width = 136; modes.MinWidth = 100; Grid.SetColumn(modes, 1); queryRow.Children.Add(modes); body.Children.Add(queryRow);
         var entries = NativeUi.Repeater<ConversationItem>("Items", item =>
         {
-            var title = new TextBlock { Text = item.Title, FontWeight = FontWeight.SemiBold, FontSize = 12, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis };
-            var mode = NativeUi.Key(vm.Text, item.Mode switch { "workspace" => "workspaceChat", "file" => "fileChat", _ => "generalAgent" }, "muted"); mode.FontSize = 10;
-            var date = new TextBlock { Text = DateTimeOffset.TryParse(item.UpdatedAt, out var time) ? time.ToLocalTime().ToString("g") : item.UpdatedAt, FontSize = 10 }; date.Classes.Add("muted");
-            var label = NativeUi.Stack(title, NativeUi.Row(mode, date)); label.Spacing = 3;
-            if (item.FilePath.Length > 0) { var path = new TextBlock { Text = item.FilePath, FontSize = 10, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis }; path.Classes.Add("muted"); label.Children.Add(path); }
-            var row = new Grid { ColumnDefinitions = new("*,Auto"), MinHeight = 58, ColumnSpacing = 4 };
-            var open = new Button { Content = label, Command = vm.Open, CommandParameter = item, HorizontalAlignment = HorizontalAlignment.Stretch, Padding = new(8, 6) }; open.Classes.Add("tree-row"); row.Children.Add(open);
-            var more = NativeUi.IconButton(vm.Text, "conversationActions", "more", new RelayCommand(() => vm.Selected = item), size: 14); more.Width = 26; more.VerticalAlignment = VerticalAlignment.Top;
-            var actions = NativeUi.Stack(NativeUi.Key(vm.Text, "rename", "label"), NativeUi.Input("NewTitle"), NativeUi.Action(vm.Text, "rename", vm.Rename), new Separator(), NativeUi.Action(vm.Text, "star", vm.Star, css: "quiet", icon: "star"), NativeUi.Action(vm.Text, "delete", vm.Delete, css: "quiet", icon: "trash")); actions.DataContext = vm; actions.Width = 250; actions.Spacing = 6; more.Flyout = new Flyout { Content = actions }; Grid.SetColumn(more, 1); row.Children.Add(more); return row;
+            var title = new TextBlock { Text = item.Title, FontSize = 13, TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
+            var iconKind = item.Mode == "workspace" ? "folder" : item.Mode == "file" ? Nawa.Core.Workspace.WorkspaceService.Kind(item.FilePath) : "chat";
+            var label = new Grid { ColumnDefinitions = new("22,*"), ColumnSpacing = 8 };
+            label.Children.Add(ExplorerIcon.Create(iconKind, 18)); Grid.SetColumn(title, 1); label.Children.Add(title);
+            var row = new Grid { ColumnDefinitions = new("*,Auto"), MinHeight = 40, ColumnSpacing = 3 };
+            var open = new Button { Content = label, Command = vm.Open, CommandParameter = item, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new(8, 8) };
+            open.Classes.Add("tree-row"); ToolTip.SetTip(open, vm.Details(item)); row.Children.Add(open);
+            var more = NativeUi.IconButton(vm.Text, "conversationActions", "more", new RelayCommand(() => vm.Selected = item), size: 14); more.Width = 28; more.VerticalAlignment = VerticalAlignment.Center;
+            var details = new SelectableTextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 12 }; details.Bind(TextBlock.TextProperty, new Binding("SelectedDetails"));
+            var detailsMenu = new Expander { Header = NativeUi.Key(vm.Text, "conversationDetails"), Content = details, HorizontalAlignment = HorizontalAlignment.Stretch };
+            var actions = NativeUi.Stack(detailsMenu, new Separator(), NativeUi.Key(vm.Text, "rename", "label"), NativeUi.Input("NewTitle"), NativeUi.Action(vm.Text, "rename", vm.Rename), new Separator(), NativeUi.Action(vm.Text, "star", vm.Star, css: "quiet", icon: "star"), NativeUi.Action(vm.Text, "delete", vm.Delete, css: "quiet", icon: "trash")); actions.DataContext = vm; actions.Width = 270; actions.Spacing = 6;
+            more.Flyout = new Flyout { Content = actions }; Grid.SetColumn(more, 1); row.Children.Add(more); return row;
         });
         var list = NativeUi.Scroll(entries); Grid.SetRow(list, 1); body.Children.Add(list);
         var refresh = NativeUi.IconButton(vm.Text, "refresh", "refresh", vm.Refresh, size: 13); refresh.MinHeight = 24; refresh.Height = 24;

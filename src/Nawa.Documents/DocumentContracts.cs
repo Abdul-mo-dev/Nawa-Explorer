@@ -61,7 +61,19 @@ public static class DocumentCapabilities
             Add("append_paragraph", "Append a paragraph before the final section properties.", """{"text":"New paragraph","styleId":"Normal"}""");
             Add("format_paragraph", "Set paragraph alignment and simple run formatting.", """{"paragraphId":"p:0","alignment":"center","bold":true,"fontSize":18}""");
             Add("insert_table", "Append a basic table with the supplied text cells.", """{"rows":[["Name","Value"],["Revenue","123"]]}""");
-            limitations = ["The native paginated UI supports formatted text, tables, pictures, headers/footers, tracked changes and PDF export. Complex imported Office layouts can differ and should be reviewed before sharing.", "Agent text operations preserve unrelated package parts. Native visual edits round-trip through the managed Open XML editor.", "Encrypted, protected and digitally signed documents are read-only or explicitly rejected. VBA is preserved in macro-enabled files but never run."];
+            Add("set_theme", "Apply native Office/Facet/Ion/Retrospect theme fonts and colors to document defaults and built-in styles. Direct formatting remains explicit.", """{"preset":"ion","fonts":true,"colors":true}""");
+            Add("set_theme_fonts", "Set the native heading/body/East Asian theme font pair.", """{"headingFont":"Arial","bodyFont":"Calibri","eastAsianFont":"Yu Gothic"}""");
+            Add("set_page_border", "Set or remove page borders in all sections. Width is document pixels.", """{"enabled":true,"color":"#64748B","width":1}""");
+            Add("set_watermark", "Set a native header text watermark across sections, or remove the Nawa watermark with empty text. Unrelated header text remains.", """{"text":"DRAFT","diagonal":true,"fontSize":48,"color":"#C7CBD1"}""");
+            Add("set_citation_source", "Store document citation metadata. Existing tags require replace:true. Native display is basic author/year, not a certified citation style.", """{"tag":"Study2026","type":"Report","author":"Research Team","title":"Study","year":"2026","publisher":"Publisher","url":"https://example.com/study"}""");
+            Add("append_citation", "Append a paragraph containing a real CITATION field for a stored source.", """{"tag":"Study2026"}""");
+            Add("append_bibliography", "Append a real BIBLIOGRAPHY field with basic native source formatting.", """{}""");
+            Add("append_index_entry", "Append supplied text and a real XE index-entry marker without replacing existing content.", """{"text":"Photosynthesis converts light energy.","term":"Photosynthesis"}""");
+            Add("append_index", "Append an INDEX field for already marked entries.", """{}""");
+            Add("append_bookmark", "Append supplied text wrapped by a native bookmark.", """{"name":"Conclusion","text":"Final conclusion"}""");
+            Add("append_cross_reference", "Append a REF or PAGEREF field for an existing bookmark returned by documents.read.", """{"bookmark":"Conclusion","pageNumber":false}""");
+            Add("update_fields", "Refresh supported native fields, including citations, bibliography, index and cross-references.", """{}""");
+            limitations = ["The native paginated UI supports formatted text, tables, pictures, headers/footers, tracked changes and PDF export. Complex imported Office layouts can differ and should be reviewed before sharing.", "Basic agent text operations preserve unrelated package parts. Design and reference operations use the same native model as the visual editor and refuse if opaque parts or external references would be discarded. They append new references; selection-based insertion remains available in the ribbon.", "Encrypted, protected and digitally signed documents are read-only or explicitly rejected. VBA is preserved in macro-enabled files but never run."];
         }
         else
         {

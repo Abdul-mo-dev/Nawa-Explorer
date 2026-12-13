@@ -1854,6 +1854,76 @@
           "sha256": "d0ab1d6a97c328acf658b57141b6f2863d7eaf0066e42a9fd0792df0c4fd2521"
         }
       ]
+    },
+    {
+      "name": "Official Copilot SDK publisher notice",
+      "version": "2.0.12",
+      "packages": [
+        {
+          "id": "Microsoft.Copilot.SDK",
+          "version": "2.0.12"
+        }
+      ],
+      "sources": [
+        "https://github.com/microsoft/copilot-sdk/blob/04645ce13c6ccc80738c7db89706bacc9c04ae30/LICENSE",
+        "https://www.nuget.org/packages/Microsoft.Copilot.SDK/2.0.12"
+      ],
+      "files": [
+        {
+          "path": "supplements/Microsoft.Copilot.SDK-2.0.12/LICENSE",
+          "sha256": "2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7"
+        }
+      ]
+    },
+    {
+      "name": "Copilot runtime redistribution notices",
+      "version": "1.0.125",
+      "packages": [
+        {
+          "id": "Microsoft.Copilot.SDK",
+          "version": "2.0.12"
+        }
+      ],
+      "sources": [
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.125"
+      ],
+      "files": [
+        {
+          "path": "supplements/Copilot-Runtime-1.0.125/LICENSE.md",
+          "sha256": "b9680937e10425bf19862908856c16ed274e6b81a1368bd62be7a757eab21628"
+        },
+        {
+          "path": "supplements/Copilot-Runtime-1.0.125/Unicode.LICENSE.txt",
+          "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+        },
+        {
+          "path": "supplements/Copilot-Runtime-1.0.125/SHA256SUMS.txt",
+          "sha256": "77d41945329c585aa4340f9257e6a4101e5d01b7b55a2901ae39e65e3dc5fcf8"
+        },
+        {
+          "path": "supplements/Copilot-Runtime-1.0.125/OneAuthInterop.LICENSE.txt",
+          "sha256": "0fe665c2ada5962fd01190ab5b2947b9a9d2c625a9f8225577441eb3256e14e3"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft Extensions AI publisher notices",
+      "version": "11.0.1",
+      "packages": [
+        {
+          "id": "Microsoft.Extensions.AI.Abstractions",
+          "version": "11.0.1"
+        }
+      ],
+      "sources": [
+        "https://raw.githubusercontent.com/dotnet/extensions/1e8c914781cf8378f3bbb547bcb024518a2be74c/LICENSE"
+      ],
+      "files": [
+        {
+          "path": "supplements/Microsoft.Extensions.AI.Abstractions-11.0.1/LICENSE",
+          "sha256": "47f0ad8ba753eae5de6178291cd8f38bbb42d2368b177f8e11714ad17c701275"
+        }
+      ]
     }
   ]
 }

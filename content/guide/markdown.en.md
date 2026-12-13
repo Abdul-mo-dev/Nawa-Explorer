@@ -6,6 +6,8 @@ Nawa edits the actual Markdown text and renders it with a native .NET preview. H
 
 Open a `.md` or `.markdown` file from **Files**, or create a Markdown file with **New document**. It opens in a document tab. **Save** writes the current source; **Save as** creates another Markdown file. Changing a filename extension is not a format conversion.
 
+The **Home**, **Insert** and **View** ribbon tabs group source formatting, find/replace, inserts and display/export controls. A formatting or insert action wraps the actual source selection and uses the source editor's Undo/Redo history. Insert includes tables, links, image references, code, Mermaid, equations and task lists. The separate Formatted view keeps its explicit Apply/Discard workflow.
+
 Pending source edits stay in memory until saved. If another program changes the source file, Nawa stops the conflicting save and keeps your edits. Use Save as to preserve a separate copy or reopen the external version. Closing unsaved work offers Save, Discard and Cancel. See [Files and formats](help://file-ops) and [Tabs and windows](help://tabs-and-windows).
 
 ## The four editing views
@@ -64,8 +66,22 @@ The PDF contains **selectable text and vector graphics** from the native preview
 
 Use the document **Print** command or **Ctrl+P** to send this rendering through the native print workflow. Inspect the resulting PDF or print preview when precise pagination matters. Keep the Markdown original and its assets for future editing; review PDF reading order and page breaks when they matter.
 
+## Convert Markdown to Word or HTML
+
+Choose **Convert → Word document (.docx)**, or use **View → DOCX**, then choose an output file. Nawa converts supported headings, inline formatting, lists, tables and links to editable Word content. The current in-memory source is captured, including ordinary unsaved edits; a pending formatted draft must first be applied or discarded. Conversion creates a separate file and does not save over the Markdown source.
+
+The Convert menu's **Include relative images inside this source folder** option is off by default. Enable it to include supported pictures from that folder or its subfolders. Embedded base64 bitmap pictures are supported. Remote resources are not downloaded by DOCX conversion. Browser layout and embedded raw HTML are not reproduced; Mermaid and mathematical source remain text. Choose PDF to preserve their supported rendered appearance. **Convert → HTML** produces static HTML with script execution blocked. Review conversion warnings and the output before sharing.
+
 ## File chat and language
 
 **File chat** opens an agent conversation for the current file. Ordinary source edits are applied to the in-memory document before its snapshot is shared; a separate formatted draft must be applied or discarded first. Review proposed source changes before saving them to disk.
 
 The interface and guide support English, Japanese and Arabic. Change the interface language in **Settings**. See [AI models](help://ai-models) and [HTML](help://html).
+
+## Graph and backlinks
+
+Use **View → Graph** or **View → Backlinks** in the ribbon to open **Links**. The graph shows local Markdown connections; **Backlinks**, **Outgoing links** and **Unresolved** list the corresponding documents or missing targets. Select a document in a list to open its editor and file chat.
+
+The scan uses the closest registered workspace containing the document, or its containing folder when there is no registration. Save a new document first. Its current unsaved Markdown participates in the scan; other files are read from disk. Ordinary Markdown links, reference links and `[[wiki links]]` are supported. Ambiguous wiki names remain unresolved. Code examples, external URLs and paths outside the scanned root do not become document connections. **Refresh links** updates the view after source or external changes.
+
+Scanning is bounded to 400 Markdown files, 10,000 directory entries, 16 MiB of text and 8,000 links, with a 1 MiB limit per file and a depth limit. Dependency/build folders and detected symbolic links/junctions are skipped. The drawing shows at most 60 documents and 160 edges; lists use the complete bounded scan. Limits and inaccessible files produce a visible warning, so an empty backlink list does not prove that no larger workspace document links here. This view does not rewrite or save source files.

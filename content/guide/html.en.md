@@ -6,6 +6,8 @@ Nawa edits the actual source of `.html` and `.htm` files. Source editing is nati
 
 Open HTML from **Files**, or create it with **New document**. A new file starts with a small HTML skeleton. **Save** writes the source; **Save as** creates a separate file. Changing an extension does not convert the file.
 
+The native **Home**, **Insert** and **View** ribbon tabs provide source formatting, find/replace, undo/redo, markup snippets and mode/export controls. Insert adds supported tables, links, image references, code, sections or buttons at the source selection. **Page skeleton** is restricted to an empty document so it cannot replace an existing page silently.
+
 Unsaved source remains in the tab. If another application changes the file on disk, Nawa stops a conflicting save and keeps your work. Closing unsaved work offers Save, Discard and Cancel. See [Files and formats](help://file-ops) and [Tabs and windows](help://tabs-and-windows).
 
 ## Source, Preview and Split
@@ -69,6 +71,12 @@ With scripts enabled, the result captures the rendered page after script executi
 The preview has a 30-second readiness/print deadline and a 64 MB PDF bound. Some operating system web components may not implement PDF export; that produces an explicit error, and the HTML source remains available.
 
 Use the document **Print** command or **Ctrl+P** for native printing of the same freshly rendered PDF workflow.
+
+## Convert HTML to Word
+
+Choose **Convert → Word document (.docx)**, or **View → DOCX**, to create an editable Word copy of the current source. Supported paragraphs, headings, inline formatting, lists, hyperlinks, tables and pictures become document content. The Convert menu offers an explicit option for relative pictures inside the source folder; it is off by default, and remote pictures/styles/scripts are never fetched by this conversion.
+
+This conversion reads HTML source without running it. CSS page layout, scripted DOM changes, interactive controls and browser print styling are not equivalent Word features. Complex table row spans are flattened with a warning. Use the fresh-preview PDF workflow when the browser-rendered appearance matters, and retain the HTML original and its assets. A changed source revision or destination conflict blocks an outdated export.
 
 ## File chat, encoding and languages
 

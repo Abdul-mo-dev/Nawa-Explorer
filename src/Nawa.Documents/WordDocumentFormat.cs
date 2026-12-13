@@ -73,12 +73,26 @@ internal sealed class WordDocumentFormat : IDocumentFormat
             additional.Add(new JsonObject { ["part"] = name, ["text"] = string.Join('\n', package.Xml(name).Descendants(Wn + "p").Select(p => XmlText.ParagraphText(p, Wn))) });
         var text = string.Join('\n', paragraphs.Select(p => p!["text"]!.GetValue<string>()));
         if (additional.Count > 0) text += "\n\n" + string.Join('\n', additional.Select(p => p!["text"]!.GetValue<string>()));
-        return new(text, new JsonObject { ["paragraphs"] = paragraphs, ["tables"] = tables, ["additionalText"] = additional }, warnings, readOnly);
+        var bookmarks = new JsonArray(xml.Descendants(Wn + "bookmarkStart").Select(bookmark => (string?)bookmark.Attribute(Wn + "name")).OfType<string>().Distinct(StringComparer.Ordinal).Select(name => (JsonNode?)JsonValue.Create(name)).ToArray());
+        XNamespace bibliography = "http://schemas.openxmlformats.org/officeDocument/2006/bibliography";
+        var sources = new JsonArray();
+        foreach (var name in package.Names.Where(name => name.StartsWith("customXml/", StringComparison.Ordinal) && name.EndsWith(".xml", StringComparison.Ordinal)))
+        {
+            var sourceXml = package.Xml(name); if (sourceXml.Root?.Name != bibliography + "Sources") continue;
+            foreach (var source in sourceXml.Root.Elements(bibliography + "Source").Take(1000))
+            {
+                var item = new JsonObject { ["tag"] = source.Element(bibliography + "Tag")?.Value, ["type"] = source.Element(bibliography + "SourceType")?.Value };
+                foreach (var (key, field) in new[] { ("author", "Author"), ("title", "Title"), ("year", "Year"), ("publisher", "Publisher"), ("journal", "JournalName"), ("url", "URL") }) item[key] = source.Element(bibliography + field)?.Value;
+                sources.Add(item);
+            }
+        }
+        return new(text, new JsonObject { ["paragraphs"] = paragraphs, ["tables"] = tables, ["additionalText"] = additional, ["bookmarks"] = bookmarks, ["citationSources"] = sources }, warnings, readOnly);
     }
     public DocumentEdit Apply(byte[] bytes, string operation, JsonObject arguments)
     {
         var (package, part, xml, body) = Open(bytes); package.RequireEditable();
         if (IsReadOnly(package, xml, [])) throw new DocumentOperationException("PROTECTED_DOCUMENT", "This protected document is read-only.");
+        if (WordAuthoringOperations.Names.Contains(operation, StringComparer.Ordinal)) return WordAuthoringOperations.Apply(bytes, operation, arguments);
         var paragraphs = Paragraphs(body); var changed = 1;
         XElement Selected()
         {

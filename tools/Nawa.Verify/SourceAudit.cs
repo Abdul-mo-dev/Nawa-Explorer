@@ -31,6 +31,7 @@ public static class SourceAudit
         ["src/Nawa.Core/Mcp/McpService.cs"] = ("OPTIONAL_MCP_PROCESS","Configured stdio MCP servers may require their own installed runtime; no server is required to start Nawa."),
         ["src/Nawa.Core/Models/ModelService.cs"] = ("OPTIONAL_MODEL_PROCESS","Local model executables are launched only through the configured model service; hosted models need no local server."),
         ["src/Nawa.Core/Agents/AgentTools.cs"] = ("APPROVED_SHELL_TOOL","The approved command tool uses the operating-system shell; its requested commands may invoke optional programs."),
+        ["src/Nawa.Core/Security/MxcExecutionService.cs"] = ("MXC_PROCESS_BOUNDARY","Approved agent commands and configured stdio MCP servers use this reviewed execution boundary. Enabled protection requires the explicit MXC backend; native policy failures never retry as ordinary host processes."),
         ["src/Nawa.Documents/NativeOcr.cs"] = ("WINDOWS_SYSTEM_OCR_HELPER","User-requested OCR invokes the bundled C# Windows.Media.Ocr helper under the same installed package identity. No alternate OCR runtime is started."),
         ["src/Nawa.Desktop/Printing/NativePrintService.cs"] = ("OPTIONAL_OS_PRINT_SERVICE","User-requested Unix printing uses CUPS lp/lpstat; Windows printing uses system dialogs/GDI. No printer process is a startup dependency."),
         ["src/Nawa.Desktop/Hosting/AvaloniaNativeHost.cs"] = ("USER_REQUESTED_OS_LAUNCH","The native host opens reviewed files, folders and allowed links through the operating-system handler after the corresponding user action.")
@@ -70,8 +71,10 @@ public static class SourceAudit
                 if (ReviewedProcesses.TryGetValue(relative,out var adapter)) Add(report,"info",adapter.Code,file,0,adapter.Message);
                 else Add(report,"error","UNREVIEWED_PROCESS_LAUNCH",file,0,"A process-launching source file is outside the reviewed optional adapters. Review its startup and configuration boundary before adding a narrowly scoped allowance.");
             }
-            if (code.Contains("NativeWebView",StringComparison.Ordinal) && relative != "src/Nawa.Desktop/Views/SourceDocumentView.cs")
-                Add(report,"error","UNREVIEWED_WEB_HOST",file,0,"Only the on-demand HTML source-document preview may create a native web control.");
+            if (code.Contains("NativeWebView",StringComparison.Ordinal) && relative is not ("src/Nawa.Desktop/Views/SourceDocumentView.cs" or "src/Nawa.Desktop/Controls/ChatResponsePresenter.cs"))
+                Add(report,"error","UNREVIEWED_WEB_HOST",file,0,"Only reviewed source-document and sanitized static chat previews may create a native web control.");
+            if (relative == "src/Nawa.Desktop/Controls/ChatResponsePresenter.cs")
+                Add(report,"info","STATIC_CHAT_HTML_PREVIEW",file,0,"Completed HTML/CSS reply blocks use the bounded allowlist/CSP policy in ChatHtmlPreviewPolicy. Scripts, external content, local file reads, navigation and native bridges are disabled; unavailable OS previews expose their source instead.");
             if (HostBridge.IsMatch(code)) Add(report,"error","DOCUMENT_SCRIPT_HOST_BRIDGE",file,0,"Document previews must not expose a privileged native message/object bridge to document scripts.");
         }
         CheckNativeClosure(root, report);
@@ -106,7 +109,9 @@ public static class SourceAudit
                 var id = element.Attribute("Include")?.Value ?? element.Attribute("Update")?.Value ?? "";
                 if (!report.PackageReferences.Contains(id,StringComparer.OrdinalIgnoreCase)) report.PackageReferences.Add(id);
                 if (id == "Avalonia.Controls.WebView" && Relative(root,file) == "src/Nawa.Desktop/Nawa.Desktop.csproj")
-                    Add(report,"info","OPTIONAL_OS_HTML_PREVIEW",file,line,"The HTML preview uses the operating-system web component on demand. The native shell, agent and Office editors do not use this control. Verify that no privileged bridge is exposed to document scripts.");
+                    Add(report,"info","OPTIONAL_OS_HTML_PREVIEW",file,line,"Source-document previews and sanitized static chat previews use the operating-system web component on demand. The shell and Office controls remain native. Verify that no privileged bridge is exposed to document or chat content.");
+                else if (id == "Microsoft.Copilot.SDK") Add(report,"info","COPILOT_SDK_RUNTIME",file,line,"The official Copilot SDK supplies the agent harness and its pinned native runtime bundle. Nawa host tools retain their policy and approval boundary; this SDK integration is an intentional application dependency.");
+                else if (id == "Microsoft.Mxc.Sdk") Add(report,"info","MXC_NATIVE_RUNTIME",file,line,"The official MXC SDK supplies process containment. Package availability alone does not prove that the selected backend can enforce policy on the target machine.");
                 else if (BrowserPackage.IsMatch(id)) Add(report,"error","BROWSER_RUNTIME_PACKAGE",file,line,"Browser/legacy runtime package: " + id);
             }
             if (name == "FrameworkReference" && element.Attribute("Include")?.Value == "Microsoft.AspNetCore.App" && !optionalRemote && relativeProject != "tests/Nawa.Remote.Tests/Nawa.Remote.Tests.csproj") Add(report,"error","WEB_FRAMEWORK",file,line,"The native application must not depend on the ASP.NET shared framework.");

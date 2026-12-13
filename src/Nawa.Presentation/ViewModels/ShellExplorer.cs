@@ -33,7 +33,7 @@ public sealed partial class ShellViewModel
         NewFileTab = new(async (value, _) => await NewFileTabAsync(value?.ToString() == "duplicate"), onError: ShowError);
         SelectFileTab = new(async (value, _) => { if (value is FileLocationTabViewModel tab) await SelectFileTabAsync(tab); }, onError: ShowError);
         CloseFileTab = new(async (value, _) => { if ((value as FileLocationTabViewModel ?? SelectedFileTab) is { } tab) await CloseFileTabAsync(tab); }, onError: ShowError);
-        ToggleNavigationPane = new(() => IsFilesPanelOpen = !IsFilesPanelOpen);
+        ToggleNavigationPane = new(() => _ = ToggleNavigationAsync());
         PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(SelectedPageKey)) Raise(nameof(IsFilesPage));

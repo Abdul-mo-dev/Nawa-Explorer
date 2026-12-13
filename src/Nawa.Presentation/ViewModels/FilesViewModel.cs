@@ -45,17 +45,13 @@ public sealed partial class FilesViewModel : FeatureViewModel
                 // must not silently move the browser to that conversation's root.
                 Raise(nameof(SelectedWorkspace)); RemoveWorkspace.Refresh();
             }
-            if (e.PropertyName == nameof(ShellViewModel.Chat))
-            {
-                _attachmentOwner.Attachments.CollectionChanged -= AttachmentsChanged;
-                _attachmentOwner = Shell.Chat; _attachmentOwner.Attachments.CollectionChanged += AttachmentsChanged;
-                SyncIncludedFiles();
-            }
+            if (e.PropertyName == nameof(ShellViewModel.Chat) && Shell.Chat.Mode == "workspace") UseSourceSession(Shell.Chat);
         };
         Text.Changed += () => Raise(nameof(CollectionLabel));
         Workspaces.CollectionChanged += (_, _) => { RefreshMutationCommands(); RefreshPinnedFolders(); };
         InitializeExplorer();
         InitializeTransfers();
+        InitializeSources();
     }
     public string Pattern => Shell.Pattern;
     public KnowledgeViewModel Knowledge => Shell.Knowledge;
@@ -202,7 +198,7 @@ public sealed partial class FilesViewModel : FeatureViewModel
         foreach (var expanded in next.Where(node => node.IsExpanded && node.ChildrenLoaded)) await LoadChildrenAsync(expanded);
     }
     private static readonly StringComparer PathComparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
-    private static bool IsWithin(string path, string directory) => PathComparer.Equals(path, directory) || path.StartsWith(System.IO.Path.TrimEndingDirectorySeparator(directory) + System.IO.Path.DirectorySeparatorChar, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
+    private static bool IsWithin(string path, string directory) => ShellViewModel.Within(path, directory);
     private static bool HasVisibleChildren(string path)
     {
         try { return new DirectoryInfo(path).EnumerateFileSystemInfos().Any(item => !item.Attributes.HasFlag(FileAttributes.Hidden) && item.Name is not ".git" and not "node_modules"); }
@@ -324,6 +320,8 @@ public sealed partial class FilesViewModel : FeatureViewModel
     private void SyncIncludedFiles()
     {
         var paths = _attachmentOwner.Attachments.ToHashSet(PathComparer);
+        foreach (var state in _sourceStates.Values) state.UpdateIncluded(_attachmentOwner.Mode == "workspace" && paths.Contains(state.Path));
+        Raise(nameof(SelectedSourceCount)); Raise(nameof(SelectedSourceLabel)); Raise(nameof(StatusText)); IndexSelectedSources?.Refresh();
         var pending = new Stack<FileTreeNode>(TreeRoots);
         while (pending.Count > 0) { var node = pending.Pop(); node.UpdateIncluded(!node.IsDirectory && paths.Contains(node.Path)); foreach (var child in node.Children) pending.Push(child); }
     }

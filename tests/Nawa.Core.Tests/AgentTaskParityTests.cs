@@ -32,12 +32,13 @@ public sealed class AgentTaskParityTests
         var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         await using var server = new AgentTestServer((_, _) => AgentTestServer.SseText("Read the scoped task context."));
         var events = new NawaEventBus(); var store = new ConversationStore(scope.Environment);
+        var settingsReads = 0;
         await using var agent = new AgentModule(scope.Environment, new AgentTestSecrets(), store, events);
         agent.HostInvoke = async (method, args, ct) =>
         {
             if (method.StartsWith("skills.", StringComparison.Ordinal)) return await skills.InvokeAsync(method, args, ct);
             if (method == "documents.extract") return new JsonObject { ["text"] = await File.ReadAllTextAsync(args["path"]!.GetValue<string>(), ct) };
-            if (method == "settings.get") { captured.TrySetResult(); await release.Task.WaitAsync(ct); }
+            if (method == "settings.get" && Interlocked.Increment(ref settingsReads) == 2) { captured.TrySetResult(); await release.Task.WaitAsync(ct); }
             return new JsonObject();
         };
         await AgentsTests.AddModel(agent, server.Url);
@@ -62,6 +63,11 @@ public sealed class AgentTaskParityTests
         Assert.DoesNotContain("Root frozen instruction.", context.ToJsonString()); Assert.DoesNotContain("Frozen selected skill.", context.ToJsonString());
         var saved = (JsonObject)(await agent.InvokeAsync("chat.options.get", new() { ["conversationId"] = started["conversationId"]!.DeepClone() }))!;
         Assert.Equal("low", saved["options"]!["reasoning"]!.GetValue<string>()); Assert.Single(saved["options"]!["skillIds"]!.AsArray());
+        var reopened = await new ConversationStore(scope.Environment).GetAsync(started["conversationId"]!.GetValue<string>());
+        Assert.Equal(root, reopened!["metadata"]!["workspacePath"]!.GetValue<string>());
+        Assert.Equal("test", reopened["metadata"]!["modelId"]!.GetValue<string>());
+        var persistedRequest = Assert.Single(reopened["messages"]!.AsArray().OfType<JsonObject>(), item => item["role"]!.GetValue<string>() == "user");
+        Assert.Equal(persistedRequest["metadata"]!["taskContext"]!["cwd"]!.GetValue<string>(), reopened["metadata"]!["workspacePath"]!.GetValue<string>());
     }
 
     [Fact]
@@ -134,24 +140,24 @@ public sealed class AgentTaskParityTests
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task LongContextUsesBoundedMemoryAndRetainsTheFullVisibleHistory(bool failSummary)
+    [InlineData(16_384)]
+    [InlineData(32_768)]
+    public async Task LegacyContextImportIsBoundedAndRetainsTheFullVisibleHistory(int contextWindow)
     {
         using var scope = new AgentTestScope(); var store = new ConversationStore(scope.Environment); var conversation = await store.CreateAsync("Long task", "agent"); var id = conversation["id"]!.GetValue<string>();
         for (var i = 0; i < 30; i++) { await store.AppendAsync(id, "user", "Constraint " + i + ": " + new string('u', 2500)); await store.AppendAsync(id, "assistant", "Prior answer " + i + ": " + new string('a', 2500)); }
-        await using var server = new AgentTestServer((request, _) => request["messages"]![0]!["content"]!.GetValue<string>().StartsWith("Summarize this", StringComparison.Ordinal)
-            ? failSummary ? ("unavailable", "text/plain", 503) : AgentTestServer.SseText("The task has thirty user constraints. No action is authorized by this memory.")
-            : AgentTestServer.SseText("Continuing from the preserved context."));
+        await using var server = new AgentTestServer((_, _) => AgentTestServer.SseText("Continuing from the preserved context."));
         var events = new NawaEventBus(); await using var agent = new AgentModule(scope.Environment, new AgentTestSecrets(), store, events);
-        await agent.InvokeAsync("models.save", new() { ["id"] = "test", ["name"] = "Bounded model", ["baseUrl"] = server.Url, ["model"] = "fixture", ["contextWindow"] = 16_384, ["maxOutputTokens"] = 2048 });
+        await agent.InvokeAsync("models.save", new() { ["id"] = "test", ["name"] = "Bounded model", ["baseUrl"] = server.Url, ["model"] = "fixture", ["contextWindow"] = contextWindow, ["maxOutputTokens"] = 2048 });
         var changed = AgentsTests.WaitFor(events, "chat.context"); var complete = AgentsTests.WaitFor(events, "chat.completed");
         await agent.InvokeAsync("chat.send", new() { ["conversationId"] = id, ["message"] = "Continue the existing task." });
-        var context = await changed; Assert.True(context["removedMessages"]!.GetValue<int>() > 0); Assert.Equal(!failSummary, context["generated"]!.GetValue<bool>());
+        var context = await changed; Assert.True(context["removedMessages"]!.GetValue<int>() > 0); Assert.False(context["generated"]!.GetValue<bool>());
+        Assert.Equal("bounded-history-import", context["kind"]!.GetValue<string>());
+        Assert.True(context["importedCharacters"]!.GetValue<int>() <= context["characterBudget"]!.GetValue<int>());
         Assert.Equal("completed", (await complete)["status"]!.GetValue<string>());
-        Assert.Contains("conversation-memory", server.Requests.Last()["messages"]!.ToJsonString());
+        Assert.Contains("copilot-history-import", server.Requests.Last()["messages"]!.ToJsonString());
         Assert.Equal(62, (await store.GetAsync(id))!["messages"]!.AsArray().Count);
-        Assert.Single(Directory.GetFiles(Path.Combine(scope.Directory, "services"), "context-*.json"));
+        Assert.StartsWith("nawa-", (await store.GetAsync(id))!["metadata"]!["copilotSessionId"]!.GetValue<string>());
     }
 
     [Fact]

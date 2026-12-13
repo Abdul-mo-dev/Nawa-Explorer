@@ -76,7 +76,7 @@ public static class SpreadsheetSlideInteractionSmoke
     }
     public static async Task SlidesAsync(DocumentTabViewModel vm, Window window, string output, Action<bool, string> check, Func<Task> flush)
     {
-        var view = window.GetVisualDescendants().OfType<SlideEditorView>().Single(); var narration = Button(view, "Narration"); Click(narration); await flush(); var panel = (Control)((Flyout)narration.Flyout!).Content!;
+        var view = window.GetVisualDescendants().OfType<SlideEditorView>().Single(); var ribbon = view.GetVisualDescendants().OfType<TabControl>().Single(control => control.Name == "NawaSlidesRibbon"); ribbon.SelectedItem = ribbon.Items.OfType<TabItem>().Single(tab => tab.Header?.ToString() == "Slide Show"); await flush(); var narration = Button(view, "Narration and timing"); Click(narration); await flush(); var panel = (Control)((Flyout)narration.Flyout!).Content!;
         check(new[] { "Record narration", "Import WAV narration", "Remove slide narration" }.All(text => Button(panel, text).IsVisible), "Native Slides exposes one grouped narration workflow");
         Click(Button(panel, "Record narration")); await flush(); var recording = window.OwnedWindows.Single(w => w.Title == "Record slide narration");
         check(Button(recording, "Record").IsEnabled == OperatingSystem.IsWindows() && !Button(recording, "Use recording").IsEnabled, "Opening narration does not start capture and clearly exposes platform availability");
@@ -90,7 +90,7 @@ public static class SpreadsheetSlideInteractionSmoke
         var show = new SlideShowWindow(await vm.ReadBytesAsync(), deck, 1280, 720, 0, "Native timed preview", "en"); show.Show(window); await flush();
         Click(Button(show, "Next")); await flush(); check(show.GetVisualDescendants().OfType<TextBlock>().Any(text => text.Text?.StartsWith("1 / 2 · 1 / 1", StringComparison.Ordinal) == true), "The native slideshow consumes a click group before advancing the slide"); Click(Button(show, "Pause")); await flush(); check(Button(show, "Resume").IsVisible, "Native slideshow switches its real pause/resume controls"); Click(Button(show, "Resume")); await flush();
         using (var frame = show.CaptureRenderedFrame() ?? throw new InvalidOperationException("No native slideshow frame.")) frame.Save(Path.Combine(output, "slides-native-timeline.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
-        show.Close(); await flush(); await vm.SaveAsync();
+        show.Close(); await flush(); await SlideInkSmoke.RunAsync(vm, window, output, check, flush); await vm.SaveAsync();
     }
     private static Button Button(Control root, string text) => root.GetVisualDescendants().OfType<Button>().First(b => b.Content?.ToString() == text);
     private static void Click(Button button) { if (!button.IsEnabled || !button.IsVisible) throw new InvalidOperationException("The native action is not available: " + button.Content); button.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent)); }

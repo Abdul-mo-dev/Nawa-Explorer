@@ -35,7 +35,7 @@ public sealed class NawaApi : INawaApi
             case "dialogs.save": return await native.InvokeAsync("dialog.save", args, ct);
             case "shell.reveal": return await native.InvokeAsync("shell.reveal", args, ct);
             case "shell.openExternal": return await native.InvokeAsync("shell.openExternal", args, ct);
-            case "system.info": return new JsonObject { ["name"] = "Nawa", ["version"] = typeof(NawaApi).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", ["runtime"] = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription, ["platform"] = System.Runtime.InteropServices.RuntimeInformation.OSDescription, ["dataDirectory"] = environment.DataDirectory, ["languages"] = new JsonArray("en", "ja", "ar"), ["desktop"] = native.IsDesktop, ["agentRuntime"] = "C#", ["documentRuntime"] = "C#", ["externalRuntimes"] = new JsonArray() };
+            case "system.info": return new JsonObject { ["name"] = "Nawa", ["version"] = typeof(NawaApi).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", ["runtime"] = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription, ["platform"] = System.Runtime.InteropServices.RuntimeInformation.OSDescription, ["dataDirectory"] = environment.DataDirectory, ["languages"] = new JsonArray("en", "ja", "ar"), ["desktop"] = native.IsDesktop, ["agentRuntime"] = "Microsoft.Copilot.SDK 2.0.12", ["documentRuntime"] = "C#", ["externalRuntimes"] = new JsonArray("SDK-pinned Copilot runtime"), ["containmentSdk"] = "Microsoft.Mxc.Sdk 1.2.0" };
             default: throw new NotSupportedException($"Unknown Nawa operation: {method}");
         }
     }

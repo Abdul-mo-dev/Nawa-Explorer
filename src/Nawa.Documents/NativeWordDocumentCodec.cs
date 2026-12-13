@@ -16,6 +16,8 @@ public static class NativeWordDocumentCodec
     private static readonly XNamespace W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     private static readonly XNamespace M = "http://schemas.openxmlformats.org/officeDocument/2006/math";
     private static readonly XNamespace Wp = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing";
+    private static readonly XNamespace Wps = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape";
+    private static readonly XNamespace A = "http://schemas.openxmlformats.org/drawingml/2006/main";
     private sealed record OriginalRevision(XAttribute[] WrapperAttributes, XAttribute[] MarkAttributes);
     private sealed record SourceMetadata(Dictionary<string, OriginalRevision> Revisions, Dictionary<string, XElement> ContentControls);
     private static readonly ConditionalWeakTable<Document, SourceMetadata> Originals = new();
@@ -24,6 +26,7 @@ public static class NativeWordDocumentCodec
     {
         var package = new ArchivePackage(bytes); var originals = new Dictionary<string, OriginalRevision>(StringComparer.Ordinal); var changed = false;
         var controls = new Dictionary<string, XElement>(StringComparer.Ordinal); var temporary = new Dictionary<string, RevisionInfo>(StringComparer.Ordinal);
+        var watermarks = new Dictionary<string, List<NativeWordAuthoring.Watermark>>(StringComparer.Ordinal);
         var markerPrefix = "nawa-import-revision-" + Guid.NewGuid().ToString("N") + "-";
         var occupiedIds = new HashSet<int>();
         foreach (var path in WordTextParts(package)) foreach (var properties in package.Xml(path).Descendants(W + "sdtPr"))
@@ -35,6 +38,27 @@ public static class NativeWordDocumentCodec
         foreach (var path in WordTextParts(package))
         {
             var xml = package.Xml(path); var modified = false;
+            // ProEdit 0.1.0 treats header WPS drawings as passthrough XML and
+            // includes their coordinate/text content in the parent paragraph.
+            // Import our explicit watermark model directly instead, preserving
+            // centered anchoring and avoiding duplicated visible header text.
+            foreach (var drawing in xml.Descendants(W + "drawing").Where(element => element.Descendants(Wp + "docPr").Any(properties => (string?)properties.Attribute("name") == NativeWordAuthoring.WatermarkName)).ToArray())
+            {
+                if (drawing.Descendants(Wps + "txbx").FirstOrDefault() is not { } box) continue;
+                var text = string.Concat(box.Descendants(W + "t").Select(element => element.Value));
+                var fontSize = ((float?)box.Descendants(W + "sz").FirstOrDefault()?.Attribute(W + "val") ?? 96) / 2;
+                var font = (string?)box.Descendants(W + "rFonts").FirstOrDefault()?.Attribute(W + "ascii") ?? "Arial";
+                var color = "#" + ((string?)box.Descendants(W + "color").FirstOrDefault()?.Attribute(W + "val") ?? "C7CBD1");
+                var rotation = ((float?)drawing.Descendants(A + "xfrm").FirstOrDefault()?.Attribute("rot") ?? 0) / 60000;
+                var extent = drawing.Descendants(Wp + "extent").FirstOrDefault();
+                var width = ((float?)extent?.Attribute("cx") ?? 5905500) / 9525; var height = ((float?)extent?.Attribute("cy") ?? 1371600) / 9525;
+                if (text.Length > 200 || !float.IsFinite(fontSize) || fontSize is < 8 or > 120 || !float.IsFinite(width + height + rotation) || width is <= 0 or > 10000 || height is <= 0 or > 10000) throw new InvalidDataException("A Nawa watermark exceeds the native limits.");
+                if (!watermarks.TryGetValue(path, out var list)) watermarks.Add(path, list = []);
+                list.Add(new(text, fontSize, font, OfficeThemePresets.Color(color), rotation, width, height));
+                var run = drawing.Parent; var paragraph = drawing.Ancestors(W + "p").FirstOrDefault(); drawing.Remove(); if (run?.Name == W + "r" && !run.Elements().Any(element => element.Name != W + "rPr")) run.Remove();
+                if (paragraph is not null && paragraph.Elements().All(element => element.Name == W + "pPr" || element.Name == W + "r" && element.Elements().All(child => child.Name == W + "rPr" || child.Name == W + "t" && string.IsNullOrEmpty(child.Value)))) paragraph.Remove();
+                modified = true;
+            }
             foreach (var paragraph in xml.Descendants(W + "p").ToArray())
             {
                 var properties = paragraph.Element(W + "pPr");
@@ -69,13 +93,16 @@ public static class NativeWordDocumentCodec
         }
         using var stream = new MemoryStream(changed ? package.Build() : bytes, false);
         var document = new DocxImporter().Load(stream);
+        NativeWordZoteroMetadata.Load(document, package);
+        NativeWordInk.RestoreAnchors(document);
+        if (watermarks.Count > 0) RestoreWatermarks(package, document, watermarks);
         foreach (var blocks in StoryBlocks(document)) RestoreNativeRevisions(blocks, temporary, document.Revisions);
         Originals.Add(document, new(originals, controls)); return document;
     }
 
     public static byte[] Save(Document document)
     {
-        ArgumentNullException.ThrowIfNull(document); using var stream = new MemoryStream(); new DocxExporter().Save(document, stream);
+        ArgumentNullException.ThrowIfNull(document); using var stream = new MemoryStream(); new DocxExporter().Save(NativeWordInk.PrepareExport(document), stream);
         var bytes = stream.ToArray(); var package = new ArchivePackage(bytes); var changed = false; Originals.TryGetValue(document, out var originals);
         uint drawingId = 1;
         foreach (var path in WordTextParts(package))
@@ -115,6 +142,9 @@ public static class NativeWordDocumentCodec
             // Solid Word shading still needs its explicit clear pattern value.
             foreach (var shading in xml.Descendants(W + "shd").Where(element => element.Attribute(W + "val") is null))
             { shading.SetAttributeValue(W + "val", "clear"); modified = true; }
+            foreach (var paragraph in xml.Descendants(W + "p"))
+                if (paragraph.Element(W + "pPr") is { } properties && !ReferenceEquals(paragraph.Elements().FirstOrDefault(), properties))
+                { properties.Remove(); paragraph.AddFirst(properties); modified = true; }
             // OMML requires a degree element even for a square root. An empty
             // hidden degree preserves the native square-root model and is valid
             // Word markup, unlike exporting only the radicand.
@@ -146,6 +176,14 @@ public static class NativeWordDocumentCodec
                 var id = drawingId++.ToString(CultureInfo.InvariantCulture);
                 if ((string?)properties.Attribute("id") != id) { properties.SetAttributeValue("id", id); modified = true; }
             }
+            // The native exporter appends newly defined header references after
+            // page properties. Section references must precede those properties.
+            foreach (var section in xml.Descendants(W + "sectPr")) modified |= OrderChildren(section,
+                "headerReference", "footerReference", "footnotePr", "endnotePr", "type", "pgSz", "pgMar", "paperSrc", "pgBorders", "lnNumType", "pgNumType", "cols", "formProt", "vAlign", "noEndnote", "titlePg", "textDirection", "bidi", "rtlGutter", "docGrid", "printerSettings", "sectPrChange");
+            foreach (var anchor in xml.Descendants(Wp + "anchor").Where(element => element.Attribute("locked") is null))
+            { anchor.SetAttributeValue("locked", 0); modified = true; }
+            foreach (var shape in xml.Descendants(Wps + "wsp"))
+                modified |= OrderChildren(shape, Wps, "cNvPr", "cNvSpPr", "cNvCnPr", "spPr", "style", "extLst", "txbx", "linkedTxbx", "bodyPr");
             if (modified) { package.SetXml(path, xml); changed = true; }
         }
         if (package.Contains("word/numbering.xml"))
@@ -156,6 +194,8 @@ public static class NativeWordDocumentCodec
             foreach (var level in numbering.Descendants(W + "lvl")) modified |= OrderChildren(level, "start", "numFmt", "lvlRestart", "pStyle", "isLgl", "suff", "lvlText", "lvlPicBulletId", "legacy", "lvlJc", "pPr", "rPr");
             if (modified) { package.SetXml("word/numbering.xml", numbering); changed = true; }
         }
+        changed |= NativeWordZoteroMetadata.Save(document, package);
+        changed |= NativeWordInkPackage.CompleteExport(package);
         return changed ? package.Build() : bytes;
     }
     private static bool PreserveControlMetadata(XElement current, XElement source)
@@ -185,10 +225,25 @@ public static class NativeWordDocumentCodec
         }
         return changed;
     }
+    private static void RestoreWatermarks(ArchivePackage package, Document document, Dictionary<string, List<NativeWordAuthoring.Watermark>> watermarks)
+    {
+        var main = package.MainPart(); var sections = package.Xml(main).Descendants(W + "sectPr").ToArray(); var restored = new HashSet<HeaderFooter>();
+        for (var index = 0; index < sections.Length; index++) foreach (var reference in sections[index].Elements(W + "headerReference"))
+        {
+            var id = (string?)reference.Attribute(ArchivePackage.RelationshipIds + "id"); if (id is null) continue;
+            var part = package.RelatedPart(main, id); if (!watermarks.TryGetValue(part, out var models)) continue;
+            var section = index < document.Sections.Count ? document.Sections[index] : null;
+            var header = (string?)reference.Attribute(W + "type") switch { "first" => section?.FirstHeader ?? document.FirstHeader, "even" => section?.EvenHeader ?? document.EvenHeader, _ => section?.Header ?? document.Header };
+            if (!restored.Add(header)) continue;
+            foreach (var model in models) NativeWordAuthoring.AttachWatermark(header, model);
+        }
+    }
     private static bool OrderChildren(XElement parent, params string[] sequence)
+        => OrderChildren(parent, W, sequence);
+    private static bool OrderChildren(XElement parent, XNamespace ns, params string[] sequence)
     {
         var children = parent.Elements().ToArray();
-        var ordered = children.OrderBy(element => { var index = element.Name.Namespace == W ? Array.IndexOf(sequence, element.Name.LocalName) : -1; return index < 0 ? int.MaxValue : index; }).ToArray();
+        var ordered = children.OrderBy(element => { var index = element.Name.Namespace == ns ? Array.IndexOf(sequence, element.Name.LocalName) : -1; return index < 0 ? int.MaxValue : index; }).ToArray();
         if (children.SequenceEqual(ordered)) return false;
         foreach (var child in children) child.Remove(); parent.Add(ordered); return true;
     }

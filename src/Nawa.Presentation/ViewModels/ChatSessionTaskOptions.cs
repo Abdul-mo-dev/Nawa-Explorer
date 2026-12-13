@@ -92,6 +92,7 @@ public sealed partial class ChatSessionViewModel
     private void TaskOptionsChanged()
     {
         if (_loadingTaskOptions) return;
+        QueueDraftSave();
         _taskOptionsChosen = true; Interlocked.Increment(ref _optionsEditVersion); TaskOptionsError = "";
         Raise(nameof(SelectedSkillsLabel));
         if (ConversationId.Length == 0) return;

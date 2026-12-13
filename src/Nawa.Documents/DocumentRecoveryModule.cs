@@ -45,7 +45,7 @@ public sealed partial class DocumentModule
             try
             {
                 var snapshot = await recovery.ReadAsync(id, generation, ct);
-                if (sessions.Values.Any(x => string.Equals(x.Path, snapshot.Path, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))) throw new DocumentOperationException("RECOVERY_ALREADY_OPEN", "This source is already open. Close it after reviewing its changes before restoring this recovery entry.");
+                if (sessions.Values.Any(x => RecoveryId(x.Id) == id || snapshot.Path.Length > 0 && string.Equals(x.Path, snapshot.Path, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))) throw new DocumentOperationException("RECOVERY_ALREADY_OPEN", "This source is already open. Close it after reviewing its changes before restoring this recovery entry.");
                 var session = await engine.RestoreAsync(snapshot, ct); recoveryIds[session.Id] = id; var document = await AddAsync(session, ct);
                 events.Publish("recovery.changed"); return new JsonObject { ["document"] = document, ["editorState"] = snapshot.EditorState.DeepClone(), ["draftGeneration"] = snapshot.DraftGeneration, ["recoveryId"] = id };
             }

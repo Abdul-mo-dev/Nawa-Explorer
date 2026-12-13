@@ -13,7 +13,7 @@ public static class HtmlPreviewPolicy
     public const int MaximumAssetBytes = 12 * 1024 * 1024;
     private static readonly TimeSpan RegexDeadline = TimeSpan.FromMilliseconds(250);
 
-    public static string Prepare(string source, string directory, bool scripts, bool remote, string? previewId = null)
+    public static string Prepare(string source, string? directory, bool scripts, bool remote, string? previewId = null)
     {
         if (source.Length > MaximumPreviewBytes) throw new InvalidDataException("HTML preview is limited to 2 MB including embedded local assets. The complete source remains editable.");
         var document = new HtmlDocument { OptionMaxNestedChildNodes = 128, OptionReadEncoding = false }; document.LoadHtml(source);
@@ -30,7 +30,9 @@ public static class HtmlPreviewPolicy
         var head = html.SelectSingleNode("head"); if (head is null) { head = document.CreateElement("head"); html.PrependChild(head); }
         // A document cannot replace the preview's policy, choose a new asset base, or refresh itself.
         foreach (var node in document.DocumentNode.SelectNodes("//base|//meta[translate(@http-equiv,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='refresh']|//meta[translate(@http-equiv,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='content-security-policy']|//iframe|//frame|//object|//embed")?.ToArray() ?? []) node.Remove();
-        var root = Path.GetFullPath(directory); var budget = new AssetBudget(root);
+        // An unsaved source document has no asset directory. Never infer the process working
+        // directory or another open document's folder as a filesystem grant for its markup.
+        var root = string.IsNullOrWhiteSpace(directory) ? null : Path.GetFullPath(directory); var budget = new AssetBudget(root);
         foreach (var node in document.DocumentNode.SelectNodes("//img[@src]|//script[@src]|//link[@href]|//source[@src]|//video[@poster]")?.ToArray() ?? [])
         {
             var attribute = node.Name switch { "link" => "href", "video" => "poster", _ => "src" };
@@ -71,9 +73,9 @@ public static class HtmlPreviewPolicy
         return prepared;
     }
 
-    public static string? ResolveLocalFile(string directory, string address)
+    public static string? ResolveLocalFile(string? directory, string address)
     {
-        if (string.IsNullOrWhiteSpace(address) || address.Length > 16_384 || address.StartsWith("//", StringComparison.Ordinal) || address.StartsWith("\\\\", StringComparison.Ordinal)) return null;
+        if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(address) || address.Length > 16_384 || address.StartsWith("//", StringComparison.Ordinal) || address.StartsWith("\\\\", StringComparison.Ordinal)) return null;
         try
         {
             var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory)); string path;
@@ -96,7 +98,7 @@ public static class HtmlPreviewPolicy
         catch (Exception error) when (error is IOException or ArgumentException or UnauthorizedAccessException or NotSupportedException) { return null; }
     }
 
-    private static string RewriteCss(string css, string root, string cssDirectory, AssetBudget budget)
+    private static string RewriteCss(string css, string? root, string? cssDirectory, AssetBudget budget)
     {
         // CSS imports are deliberately not followed: they can form recursive or unbounded fetches.
         // A direct external <link rel=stylesheet> can be enabled with remote content instead.
@@ -106,7 +108,7 @@ public static class HtmlPreviewPolicy
             var address = match.Groups["address"].Value.Trim().Trim('\'', '"');
             if (address.StartsWith('#') || IsExternal(address)) return match.Value;
             // Escaped CSS URLs are not decoded into filesystem paths: only literal, confined URLs load.
-            if (address.Contains('\\')) return "url(\"data:,\")";
+            if (root is null || cssDirectory is null || address.Contains('\\')) return "url(\"data:,\")";
             var local = Path.IsPathRooted(address) || Uri.TryCreate(address, UriKind.Absolute, out _) ? address : Path.Combine(cssDirectory, Uri.UnescapeDataString(address.Split('?', '#')[0]));
             var path = ResolveLocalFile(root, local); if (path is null) return "url(\"data:,\")";
             var extension = Path.GetExtension(path).ToLowerInvariant();
@@ -131,5 +133,5 @@ public static class HtmlPreviewPolicy
         if (stream.ReadByte() != -1 || ResolveLocalFile(budget.Root, path) is null) throw new IOException("A local preview asset changed while it was being read.");
         budget.Bytes += bytes.Length; return bytes;
     }
-    private sealed class AssetBudget(string root) { public string Root { get; } = root; public int Count; public long Bytes; }
+    private sealed class AssetBudget(string? root) { public string? Root { get; } = root; public int Count; public long Bytes; }
 }

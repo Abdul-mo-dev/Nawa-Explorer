@@ -24,7 +24,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private readonly SlideRenderer renderer = new();
     private readonly ListBox slideList = new() { Width = 160 };
     private readonly ContentControl inspector = new();
-    private readonly Canvas surface = new() { Focusable = true, Background = Brushes.Transparent };
+    private readonly Canvas surface = new() { Name = "NawaSlideCanvas", Focusable = true, Background = Brushes.Transparent };
     private readonly Image picture = new() { Stretch = Stretch.Fill, IsHitTestVisible = false };
     private readonly Border selection = new() { BorderBrush = Brush.Parse("#E06446"), BorderThickness = new(2), Background = Brushes.Transparent, IsHitTestVisible = false, IsVisible = false };
     private Bitmap? bitmap;
@@ -40,7 +40,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private readonly TextBox notesBox = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 90 };
     public SlideEditorView(DocumentTabViewModel model)
     {
-        vm = model; surface.Children.Add(picture); surface.Children.Add(selection);
+        vm = model; surface.Children.Add(picture); surface.Children.Add(selection); surface.Children.Add(inkPreview);
         var root = new Grid { RowDefinitions = new("Auto,*,Auto"), ColumnDefinitions = new("160,*,230") };
         var toolbar = Toolbar(); Grid.SetColumnSpan(toolbar, 3); root.Children.Add(toolbar);
         Grid.SetRow(slideList, 1); root.Children.Add(slideList);
@@ -50,11 +50,12 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         var notes = new Expander { Header = L("Speaker notes", "発表者ノート", "ملاحظات المتحدث"), HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new(6) };
         notesBox.IsReadOnly = !vm.CanSave;
         notes.Content = notesBox; Grid.SetRow(notes, 2); Grid.SetColumnSpan(notes, 3); root.Children.Add(notes); Content = root;
-        slideList.SelectionChanged += (_, _) => { if (!updating && slideList.SelectedItem is JsonObject slide) { selectedSlide = slide.Text("id"); selectedShape = ""; Render(); UpdateInspector(); UpdateNotes(); } };
+        slideList.SelectionChanged += (_, _) => { if (!updating && slideList.SelectedItem is JsonObject slide) { CancelInk(); selectedSlide = slide.Text("id"); selectedShape = ""; Render(); UpdateInspector(); UpdateNotes(); } };
         notesBox.TextChanged += (_, _) => { if (!updating && Current is not null) vm.StageOperation("slides.notes." + selectedSlide, "set_slide_notes", new() { ["slideId"] = selectedSlide, ["text"] = notesBox.Text ?? "" }); };
         AttachedToVisualTree += async (_, _) => { if (attached) return; attached = true; vm.PropertyChanged += Changed; vm.Text.Changed += LanguageChanged; await Reload(); UpdateNotes(); };
-        DetachedFromVisualTree += (_, _) => { attached = false; vm.PropertyChanged -= Changed; vm.Text.Changed -= LanguageChanged; };
+        DetachedFromVisualTree += (_, _) => { CancelInk(); attached = false; vm.PropertyChanged -= Changed; vm.Text.Changed -= LanguageChanged; };
         surface.PointerPressed += Pressed; surface.PointerMoved += Moved; surface.PointerReleased += Released;
+        surface.PointerCaptureLost += (_, _) => { if (drawingInk) CancelInk(); };
         surface.KeyDown += async (_, e) => { if (e.Key == Key.Delete && selectedShape.Length > 0) { e.Handled = true; await Guard(() => Run("delete_shape", new() { ["shapeId"] = selectedShape })); } };
     }
     private string L(string en, string ja, string ar) => vm.Text.Language switch { "ja" => ja, "ar" => ar, _ => en };
@@ -62,7 +63,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private JsonObject? Shape => Current?["shapes"].Objects().FirstOrDefault(s => s.Text("id") == selectedShape);
     private async void Changed(object? sender, PropertyChangedEventArgs args)
     {
-        if (args.PropertyName == nameof(DocumentTabViewModel.Structure)) { await Reload(); UpdateNotes(); }
+        if (args.PropertyName == nameof(DocumentTabViewModel.Structure)) { CancelInk(); await Reload(); UpdateNotes(); }
         else if (args.PropertyName == nameof(DocumentTabViewModel.DraftGeneration)) Render();
     }
     private void UpdateNotes() { updating = true; notesBox.Text = vm.PendingOperation("slides.notes." + selectedSlide)?.Text("text") ?? Current?.Text("notes") ?? ""; updating = false; }
@@ -88,6 +89,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private JsonObject ForRendering(JsonObject slide)
     {
         var data = slide.Copy();
+        if (erasedInk.Count > 0 && data["shapes"] is JsonArray objects) foreach (var shape in objects.OfType<JsonObject>().Where(shape => erasedInk.Contains(shape.Text("id"))).ToArray()) objects.Remove(shape);
         foreach (var shape in data["shapes"].Objects()) if (vm.Elements.FirstOrDefault(e => e.ParentId == slide.Text("id") && e.Id == shape.Text("id")) is { IsChanged: true } element) shape["text"] = element.Text;
         return data;
     }
@@ -103,16 +105,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         SetSelection(new Rect(shape.Number("x") * 96, shape.Number("y") * 96, shape.Number("width", 4) * 96, shape.Number("height", 1) * 96));
     }
     private void SetSelection(Rect rect) { Canvas.SetLeft(selection, rect.X); Canvas.SetTop(selection, rect.Y); selection.Width = rect.Width; selection.Height = rect.Height; }
-    private Control Toolbar() => NativeUi.Wrap(
-        Action(L("Add slide", "スライドを追加", "إضافة شريحة"), async () => { await Run("add_slide", new() { ["title"] = L("New slide", "新しいスライド", "شريحة جديدة"), ["text"] = "" }); selectedSlide = vm.Structure["slides"].Objects().LastOrDefault().Text("id"); await Reload(); }),
-        Action(L("Duplicate", "複製", "تكرار"), () => Run("duplicate_slide", new())),
-        Action(L("Delete slide", "スライドを削除", "حذف شريحة"), () => Run("delete_slide", new())),
-        Action(L("Text", "テキスト", "نص"), () => Run("insert_text_box", new() { ["text"] = L("Type here", "ここに入力", "اكتب هنا"), ["x"] = 1, ["y"] = 1, ["width"] = 5, ["height"] = 1, ["fontSize"] = 24 })),
-        Menu(L("Shapes", "図形", "أشكال"), () => NativeUi.Stack(new[] { ("rect", L("Rectangle", "四角形", "مستطيل")), ("ellipse", L("Ellipse", "楕円", "قطع ناقص")), ("triangle", L("Triangle", "三角形", "مثلث")), ("rightArrow", L("Arrow", "矢印", "سهم")), ("star5", L("Star", "星", "نجمة")) }.Select(item => (Control)Action(item.Item2, () => Run("insert_shape", new() { ["geometry"] = item.Item1, ["x"] = 2, ["y"] = 2, ["width"] = 3, ["height"] = 2, ["fill"] = "#2563EB", ["stroke"] = "#1D4ED8" }))).ToArray())),
-        Action(L("Picture", "画像", "صورة"), InsertPicture), Action(L("3D model", "3D モデル", "نموذج ثلاثي الأبعاد"), InsertModel), Menu(L("Media", "メディア", "وسائط"), () => NativeUi.Stack(Action(L("Insert video", "動画を挿入", "إدراج فيديو"), () => InsertMedia("video")), Action(L("Insert audio", "音声を挿入", "إدراج صوت"), () => InsertMedia("audio")))), Menu(L("Narration", "ナレーション", "تعليق صوتي"), NarrationMenu), Menu(L("Table", "表", "جدول"), TableMenu), Menu(L("Chart", "グラフ", "مخطط"), () => ChartMenu(false)), Menu(L("Slide", "スライド", "شريحة"), SlideMenu),
-        Action(L("Present", "スライドショー", "عرض"), Present, false),
-        Action(L("Export PDF", "PDF に出力", "تصدير PDF"), async () => await vm.ExportAsync("pdf", renderer.Pdf(slides.Select(ForRendering), slideWidth, slideHeight)), false),
-        Action("PNG", async () => { if (Current is { } slide) await vm.ExportAsync("png", renderer.Png(ForRendering(slide), slideWidth, slideHeight, 1.5f)); }, false));
+    private Control Toolbar() => BuildRibbon();
     private Button Action(string text, Func<Task> action, bool mutating = true)
     {
         var button = new Button { Content = text, Padding = new(9, 5), MinHeight = 30, IsEnabled = !mutating || vm.CanSave };
@@ -121,7 +114,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private Button Menu(string text, Func<Control> create)
     {
         var button = new Button { Content = text, Padding = new(9, 5), MinHeight = 30 };
-        button.Click += (_, _) => { button.Flyout = new Flyout { Content = create(), Placement = PlacementMode.Bottom }; button.Flyout.ShowAt(button); }; return button;
+        button.Click += (_, _) => { try { button.Flyout = new Flyout { Content = new ScrollViewer { Content = create(), MaxHeight = 560, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, Placement = PlacementMode.Bottom }; button.Flyout.ShowAt(button); } catch (Exception error) { vm.ReportError(error); } }; return button;
     }
     private async Task Guard(Func<Task> action) { try { await action(); } catch (Exception error) { vm.ReportError(error); } }
     private async Task Run(string operation, JsonObject args)
@@ -196,6 +189,7 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     private void Pressed(object? sender, PointerPressedEventArgs args)
     {
         if (!args.GetCurrentPoint(surface).Properties.IsLeftButtonPressed || Current is null) return;
+        if (BeginInk(args)) return;
         var point = args.GetPosition(surface); var shape = Current["shapes"].Objects().Reverse().FirstOrDefault(s => s.Bool("editable") && new Rect(s.Number("x") * 96, s.Number("y") * 96, s.Number("width", 4) * 96, s.Number("height", 1) * 96).Contains(point));
         selectedShape = shape.Text("id"); UpdateSelection(); UpdateInspector();
         if (shape is null) return;
@@ -206,12 +200,14 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
     }
     private void Moved(object? sender, PointerEventArgs args)
     {
+        if (MoveInk(args)) return;
         if (dragStart is not { } start) return;
         var delta = args.GetPosition(surface) - start;
         SetSelection(resizing ? new Rect(dragBounds.Position, new Size(Math.Max(16, dragBounds.Width + delta.X), Math.Max(16, dragBounds.Height + delta.Y))) : new Rect(dragBounds.Position + delta, dragBounds.Size));
     }
     private async void Released(object? sender, PointerReleasedEventArgs args)
     {
+        if (await FinishInk(args)) return;
         if (dragStart is not { } start) return;
         dragStart = null; args.Pointer.Capture(null); var delta = args.GetPosition(surface) - start;
         if (Math.Abs(delta.X) + Math.Abs(delta.Y) < 3) return;
@@ -231,6 +227,13 @@ public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocu
         var bytes = await vm.ReadBytesAsync(); var deck = slides.Select(ForRendering).ToArray();
         var window = new SlideShowWindow(bytes, deck, slideWidth, slideHeight, Math.Max(0, Array.FindIndex(slides, s => s.Text("id") == selectedSlide)), vm.Title, vm.Text.Language); window.Show();
     }
-    public void Dispose() { bitmap?.Dispose(); renderer.Dispose(); }
-    public Task<byte[]> GetPdfAsync(CancellationToken cancellationToken = default) { cancellationToken.ThrowIfCancellationRequested(); return Task.FromResult(renderer.Pdf(slides.Select(ForRendering), slideWidth, slideHeight)); }
+    public void Dispose() { CancelInk(); bitmap?.Dispose(); renderer.Dispose(); }
+    public async Task<byte[]> GetPdfAsync(CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested(); await vm.PrepareChatSnapshotAsync();
+        var revision = vm.Revision; var generation = vm.DraftGeneration; var bytes = await vm.ReadBytesAsync(cancellationToken);
+        var output = await NativeDocumentRenderer.RenderPdfAsync("slides", bytes, cancellationToken: cancellationToken);
+        if (vm.Revision != revision || vm.DraftGeneration != generation) throw new InvalidOperationException(vm.Text["documentChangedDuringClose"]);
+        return output;
+    }
 }

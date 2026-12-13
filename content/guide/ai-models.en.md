@@ -1,8 +1,8 @@
 # AI models
 
-Open **Settings → AI models**. Settings opens in its own window, so you can keep a document or conversation visible while configuring a model. A model profile tells Nawa which service to contact, which model to request and which capabilities that model supports.
+Open **Settings → AI models** in the main content panel. **Local models** manages server profiles, downloads and binaries; **Remote APIs** manages endpoints and credentials. Model edits remain drafts until Save. Switching settings sections retains drafts, and closing the application checks unsaved changes. Conversations use the official Copilot SDK and its bundled runtime.
 
-Model edits are drafts until you select **Save**. **Discard changes** leaves the saved profile unchanged. Switching settings tabs or closing the settings window asks how to handle unsaved edits. These are native desktop controls; no browser or script runtime is needed for Nawa itself.
+Gemini chat now uses the Copilot adapter for Google Interactions. Confirm that your endpoint and model support Interactions using the checkbox in the model form. Earlier GenerateContent profiles are not silently migrated; the model-list connection test does not establish this compatibility.
 
 ## Add a model
 
@@ -17,7 +17,7 @@ Model edits are drafts until you select **Save**. **Discard changes** leaves the
 | `openai` — OpenAI-compatible Chat Completions | `https://api.openai.com/v1` or your compatible server's `/v1` URL | Chat Completions services and local compatible servers |
 | `responses` — OpenAI Responses | `https://api.openai.com/v1` | The Responses API, including supported reasoning and tool models |
 | `anthropic` — Anthropic Messages | `https://api.anthropic.com` | Anthropic's native Messages API |
-| `gemini` — Google GenerateContent | `https://generativelanguage.googleapis.com/v1beta` | Google's native Gemini API |
+| `gemini` — Google Interactions | `https://generativelanguage.googleapis.com/v1beta` | Google's native Gemini API |
 
 Use the model identifier supplied by your provider. A profile name is only a label. A subscription to a chat website does not supply an API key or API billing automatically. For a gateway, use the protocol and URL that the gateway documents.
 
@@ -27,7 +27,7 @@ Use the model identifier supplied by your provider. A profile name is only a lab
 
 Enable **Chat** for conversation profiles and **Tool calls** when the model supports function calls. **Image input** allows image attachments to be sent as images. **Embeddings** identifies a profile suitable for semantic knowledge search. **Generate images** identifies a profile for the image-generation controls; those controls require an OpenAI-compatible image API. These switches describe capabilities; they cannot add capabilities to a model.
 
-Temperature controls variation when the provider accepts it. Maximum output tokens limits a response. Context window describes the model's available input and output budget. Use limits supported by the model. Nawa can omit older complete turns from a request to fit the context while retaining them in visible history.
+Temperature controls variation when the provider accepts it. Maximum output tokens limits a response. Context window describes the model's available input and output budget. Use limits supported by the model. The Copilot SDK manages live conversation compaction and session resumption. Importing a conversation created by an earlier runtime uses a bounded history snapshot; Nawa retains the full visible conversation in SQLite even when only part of it enters model context.
 
 Under the reasoning settings, leave **Reasoning effort** at its default unless the provider supports your chosen value. **Use the provider’s default temperature** is useful for models that reject that parameter. An explicit Anthropic thinking budget must be at least 1,024 tokens and smaller than maximum output tokens. Thinking budgets and reasoning levels are provider-specific; unsupported combinations return a provider error.
 

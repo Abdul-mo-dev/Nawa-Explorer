@@ -9,8 +9,18 @@ public sealed class GeneralSettingsViewModel : SettingsSectionViewModel
 {
     private string _language = "en", _theme = "system", _pattern = "arabesque", _model = "", _folder = "", _instructions = "";
     private int _font = 14, _rounds = 24;
+    private bool _mxc;
+    private string _mxcNetwork = "none", _mxcRead = "", _mxcWrite = "", _mxcDeny = "", _mxcStatus = "";
+    private int _mxcSeconds = 120, _mxcOutput = 64;
     public GeneralSettingsViewModel(ShellViewModel shell) : base(shell, "general", "general")
-    { BrowseFolder = Command(async () => { var folder = await Dialogs.PickFolderAsync(Text["defaultSaveFolder"], DefaultSaveFolder); if (folder is not null) DefaultSaveFolder = folder; }); }
+    {
+        BrowseFolder = Command(async () => { var folder = await Dialogs.PickFolderAsync(Text["defaultSaveFolder"], DefaultSaveFolder); if (folder is not null) DefaultSaveFolder = folder; });
+        CheckMxc = Command(async () => MxcStatus = (await CallAsync("agent.security.status")).Pretty());
+        ProbeMxc = Command(async () => { if (HasUnsavedChanges) await SaveAsync(); MxcStatus = (await CallAsync("agent.security.probe")).Pretty(); });
+        AddMxcReadFolder = Command(async () => { var path = await Dialogs.PickFolderAsync(Text["mxcReadFolders"]); if (path is not null) MxcReadOnlyPaths = AppendPath(MxcReadOnlyPaths, path); });
+        AddMxcWriteFolder = Command(async () => { var path = await Dialogs.PickFolderAsync(Text["mxcWriteFolders"]); if (path is not null) MxcReadWritePaths = AppendPath(MxcReadWritePaths, path); });
+        AddMxcDeniedFolder = Command(async () => { var path = await Dialogs.PickFolderAsync(Text["mxcDeniedFolders"]); if (path is not null) MxcDeniedPaths = AppendPath(MxcDeniedPaths, path); });
+    }
     public string Language { get => _language; set => Draft(ref _language, value); }
     public string Theme { get => _theme; set => Draft(ref _theme, value); }
     public string Pattern { get => _pattern; set => Draft(ref _pattern, value is "arabesque" or "floral" or "lattice" or "none" ? value : "arabesque"); }
@@ -23,12 +33,40 @@ public sealed class GeneralSettingsViewModel : SettingsSectionViewModel
     public IReadOnlyList<string> Languages { get; } = ["en", "ja", "ar"];
     public IReadOnlyList<string> Themes { get; } = ["system", "light", "dark"];
     public AsyncCommand BrowseFolder { get; }
+    public bool MxcEnabled { get => _mxc; set => Draft(ref _mxc, value); }
+    public string MxcNetworkAccess { get => _mxcNetwork; set => Draft(ref _mxcNetwork, value); }
+    public string MxcReadOnlyPaths { get => _mxcRead; set => Draft(ref _mxcRead, value); }
+    public string MxcReadWritePaths { get => _mxcWrite; set => Draft(ref _mxcWrite, value); }
+    public string MxcDeniedPaths { get => _mxcDeny; set => Draft(ref _mxcDeny, value); }
+    public int MxcMaxCommandSeconds { get => _mxcSeconds; set => Draft(ref _mxcSeconds, value); }
+    public int MxcMaxOutputKiB { get => _mxcOutput; set => Draft(ref _mxcOutput, value); }
+    public string MxcStatus { get => _mxcStatus; private set => Set(ref _mxcStatus, value); }
+    public AsyncCommand CheckMxc { get; }
+    public AsyncCommand ProbeMxc { get; }
+    public AsyncCommand AddMxcReadFolder { get; }
+    public AsyncCommand AddMxcWriteFolder { get; }
+    public AsyncCommand AddMxcDeniedFolder { get; }
+    private static string AppendPath(string current, string path) => string.Join('\n', current.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Append(path).Distinct());
     public override Task LoadAsync() { ReloadSavedValues(); return Task.CompletedTask; }
-    public void ReloadSavedValues() => LoadValues(() => { Language = Shell.Preferences.Text("language", "en"); Theme = Shell.Preferences.Text("theme", "system"); Pattern = Shell.Preferences.Text("pattern", "arabesque"); FontSize = Shell.Preferences.Int("fontSize", 14); DefaultSaveFolder = Shell.Preferences.Text("defaultSaveDirectory"); DefaultModelId = Shell.Preferences.Text("defaultModelId"); AgentInstructions = Shell.Preferences.Text("systemPrompt"); MaximumToolRounds = Shell.Preferences.Int("maxToolRounds", 24); });
+    public void ReloadSavedValues() => LoadValues(() =>
+    {
+        Language = Shell.Preferences.Text("language", "en"); Theme = Shell.Preferences.Text("theme", "system"); Pattern = Shell.Preferences.Text("pattern", "arabesque"); FontSize = Shell.Preferences.Int("fontSize", 14); DefaultSaveFolder = Shell.Preferences.Text("defaultSaveDirectory"); DefaultModelId = Shell.Preferences.Text("defaultModelId"); AgentInstructions = Shell.Preferences.Text("systemPrompt"); MaximumToolRounds = Shell.Preferences.Int("maxToolRounds", 24);
+        MxcEnabled = Shell.Preferences.Bool("mxcEnabled"); MxcNetworkAccess = Shell.Preferences.Text("mxcNetworkAccess", "none");
+        MxcReadOnlyPaths = string.Join('\n', Shell.Preferences["mxcReadOnlyPaths"].Strings()); MxcReadWritePaths = string.Join('\n', Shell.Preferences["mxcReadWritePaths"].Strings()); MxcDeniedPaths = string.Join('\n', Shell.Preferences["mxcDeniedPaths"].Strings());
+        MxcMaxCommandSeconds = Shell.Preferences.Int("mxcMaxCommandSeconds", 120); MxcMaxOutputKiB = Shell.Preferences.Int("mxcMaxOutputKiB", 64);
+    });
     public override async Task SaveAsync()
     {
         if (DefaultSaveFolder.Length > 0 && !System.IO.Path.IsPathFullyQualified(DefaultSaveFolder)) throw new ArgumentException(Text["absolutePathRequired"]);
-        await Shell.UpdatePreferencesAsync(new() { ["language"] = Language, ["theme"] = Theme, ["pattern"] = Pattern, ["fontSize"] = FontSize, ["defaultSaveDirectory"] = DefaultSaveFolder, ["defaultModelId"] = DefaultModelId, ["systemPrompt"] = AgentInstructions, ["maxToolRounds"] = MaximumToolRounds });
+        await Shell.UpdatePreferencesAsync(new()
+        {
+            ["language"] = Language, ["theme"] = Theme, ["pattern"] = Pattern, ["fontSize"] = FontSize, ["defaultSaveDirectory"] = DefaultSaveFolder, ["defaultModelId"] = DefaultModelId, ["systemPrompt"] = AgentInstructions, ["maxToolRounds"] = MaximumToolRounds,
+            ["mxcEnabled"] = MxcEnabled, ["mxcNetworkAccess"] = MxcNetworkAccess,
+            ["mxcReadOnlyPaths"] = MxcReadOnlyPaths.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToJsonArray(),
+            ["mxcReadWritePaths"] = MxcReadWritePaths.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToJsonArray(),
+            ["mxcDeniedPaths"] = MxcDeniedPaths.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToJsonArray(),
+            ["mxcMaxCommandSeconds"] = MxcMaxCommandSeconds, ["mxcMaxOutputKiB"] = MxcMaxOutputKiB
+        });
         HasUnsavedChanges = false;
     }
 }

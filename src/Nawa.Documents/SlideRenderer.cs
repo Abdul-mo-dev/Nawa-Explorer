@@ -101,7 +101,7 @@ public sealed partial class SlideRenderer : IDisposable
             var angle = gradient.Number("angle") * Math.PI / 180; var dx = (float)Math.Cos(angle) * rect.Width / 2; var dy = (float)Math.Sin(angle) * rect.Height / 2;
             fill.Color = SKColors.White; fill.Shader = gradient.Bool("radial") ? SKShader.CreateRadialGradient(new(rect.MidX, rect.MidY), Math.Max(rect.Width, rect.Height) / 2, colors, positions, SKShaderTileMode.Clamp) : SKShader.CreateLinearGradient(new(rect.MidX - dx, rect.MidY - dy), new(rect.MidX + dx, rect.MidY + dy), colors, positions, SKShaderTileMode.Clamp);
         }
-        using var stroke = new SKPaint { IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeWidth = Math.Clamp((float)shape.Number("strokeWidth", 1), 0, 50), Color = Color(shape.Text("stroke", "transparent"), SKColors.Transparent) };
+        using var stroke = new SKPaint { IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeWidth = Math.Clamp((float)shape.Number("strokeWidth", 1), 0, 50), Color = Color(shape.Text("stroke", "transparent"), SKColors.Transparent), StrokeCap = shape.Text("strokeCap") switch { "rnd" => SKStrokeCap.Round, "sq" => SKStrokeCap.Square, _ => SKStrokeCap.Butt }, StrokeJoin = shape.Text("strokeJoin") switch { "round" => SKStrokeJoin.Round, "bevel" => SKStrokeJoin.Bevel, _ => SKStrokeJoin.Miter } };
         var paths = shape["paths"] as JsonArray;
         if (paths is null)
         {

@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using Nawa.Core.Connections;
 using Nawa.Core.Mcp;
 using Nawa.Core.Models;
+using Nawa.Core.Security;
 
 namespace Nawa.Core.Agents;
 
@@ -25,9 +26,12 @@ internal sealed partial class AgentTools : IDisposable
     private readonly bool allowWorkspaceReads;
     private readonly string? capturedWorkspace;
     private readonly HttpClient web;
-    public AgentTools(ConnectionsService connections, McpService mcp, string? workspace, Func<string, JsonObject, CancellationToken, Task<JsonNode?>> host,string? workspaceId = null, bool allowWorkspaceReads = true, string? capturedWorkspace = null)
+    private readonly AgentSecurityScope? security;
+    private readonly MxcExecutionService execution = new();
+    public AgentTools(ConnectionsService connections, McpService mcp, string? workspace, Func<string, JsonObject, CancellationToken, Task<JsonNode?>> host,string? workspaceId = null, bool allowWorkspaceReads = true, string? capturedWorkspace = null, AgentSecurityScope? security = null)
     {
         this.connections = connections; this.mcp = mcp; this.workspace = workspace; this.host = host; this.workspaceId = workspaceId;
+        this.security = security;
         this.allowWorkspaceReads = allowWorkspaceReads; this.capturedWorkspace = capturedWorkspace ?? (workspace is null ? null : PhysicalPath(workspace));
         web = new HttpClient(new SocketsHttpHandler
         {
@@ -67,7 +71,7 @@ internal sealed partial class AgentTools : IDisposable
             new("list_documents", "List documents currently open in Nawa and their document IDs and unsaved state.", Schema("""{"type":"object","properties":{},"additionalProperties":false}"""), _ => false, (_,c) => host("documents.list",new JsonObject(),c)),
             new("create_document", "Create and open a blank document using Nawa's real format engine. Supply the destination path. Use the editor or appropriate file/script tools to populate the document.", Schema("""{"type":"object","properties":{"path":{"type":"string"},"kind":{"type":"string","enum":["docs","sheets","slides","pdf","markdown","html"]}},"required":["path","kind"],"additionalProperties":false}"""), _ => true, (a,c) => host("documents.new",new JsonObject { ["path"] = Resolve(a.RequireText("path")),["kind"] = a.RequireText("kind") },c)),
             new("save_document", "Save an open document through its editor, preserving the existing document's format engine and unsaved edits.", Schema("""{"type":"object","properties":{"documentId":{"type":"string"}},"required":["documentId"],"additionalProperties":false}"""), _ => true, (a,c) => host("documents.save",a.CloneObject(),c)),
-            new("export_document", "Export the exact open document revision to a new PDF, text, CSV or TSV file, or convert PDF into editable DOCX/XLSX/PPTX after approval. Optional OCR uses installed Windows recognizers. Native Word, spreadsheet and slide PDF rendering runs directly in C#. Delimited exports require sheetId; no existing output or source is overwritten. Inspect the output with check_result and open it to review visual layout.", Schema("""{"type":"object","properties":{"documentId":{"type":"string"},"expectedRevision":{"type":"integer","minimum":0},"path":{"type":"string"},"format":{"type":"string","enum":["pdf","txt","csv","tsv","docx","xlsx","pptx"]},"sheetId":{"type":"string"},"formulas":{"type":"boolean"},"ocr":{"type":"boolean"},"language":{"type":"string"}},"required":["documentId","expectedRevision","path","format"],"additionalProperties":false}"""), _ => true, (a,c) => { var input = a.CloneObject(); input["expectedRevision"] = ReviewedRevision(a); input["path"] = Resolve(a.RequireText("path")); input["overwrite"] = false; return host("documents.export", input, c); }),
+            new("export_document", "Export the exact open document revision to a new PDF, text, CSV, TSV, Markdown or HTML file; convert PDF to editable DOCX/XLSX/PPTX or Markdown/HTML to DOCX with the native engine after approval. Optional OCR uses installed Windows recognizers. Native Word, spreadsheet and slide PDF rendering runs directly in C#. Delimited exports require sheetId; no existing output or source is overwritten. Inspect the output with check_result and open it to review visual layout.", Schema("""{"type":"object","properties":{"documentId":{"type":"string"},"expectedRevision":{"type":"integer","minimum":0},"path":{"type":"string"},"format":{"type":"string","enum":["pdf","txt","csv","tsv","docx","xlsx","pptx","md","html"]},"sheetId":{"type":"string"},"formulas":{"type":"boolean"},"ocr":{"type":"boolean"},"language":{"type":"string"}},"required":["documentId","expectedRevision","path","format"],"additionalProperties":false}"""), _ => true, (a,c) => { var input = a.CloneObject(); input["expectedRevision"] = ReviewedRevision(a); input["path"] = Resolve(a.RequireText("path")); input["overwrite"] = false; return host("documents.export", input, c); }),
             new("document_operations", "Inspect the real engine operations and argument examples available for a currently open Nawa document. Use this before document_operation.", Schema("""{"type":"object","properties":{"documentId":{"type":"string"}},"required":["documentId"],"additionalProperties":false}"""), _ => false, (a,c) => host("documents.operations",a.CloneObject(),c)),
             new("trace_spreadsheet_formula", "Trace the direct precedent ranges or dependent formulas of a spreadsheet cell without changing the workbook. Resolves shared/array formulas, tables and scoped names; inspect complete and warnings for dynamic or external references. The current open document revision is required.", Schema("""{"type":"object","properties":{"documentId":{"type":"string"},"sheetId":{"type":"string"},"address":{"type":"string"},"direction":{"type":"string","enum":["precedents","dependents"]},"expectedRevision":{"type":"integer","minimum":0}},"required":["documentId","sheetId","address","expectedRevision"],"additionalProperties":false}"""), _ => false, (a,c) => host("documents.trace",a.CloneObject(),c)),
             new("read_pdf_objects", "Read actual PDF page content objects, text, bounds and hash-bound object IDs from an open PDF at its current revision. Use these IDs for reviewed transform_objects, delete_objects or reorder_objects operations. Form XObjects are whole groups; deletion is not secure redaction.", Schema("""{"type":"object","properties":{"documentId":{"type":"string"},"page":{"type":"integer","minimum":1},"expectedRevision":{"type":"integer","minimum":0}},"required":["documentId","page","expectedRevision"],"additionalProperties":false}"""), _ => false, (a,c) => host("documents.pdfObjects",a.CloneObject(),c)),
@@ -100,7 +104,7 @@ internal sealed partial class AgentTools : IDisposable
     {
         static JsonObject Schema(string json) => (JsonObject)JsonNode.Parse(json)!;
         yield return new("analytics_catalog", "List reviewed datasets and their schema, source status and SQL table names. Structured analytics is separate from text retrieval. Inspect datasets before querying.",
-            Schema("""{"type":"object","properties":{},"additionalProperties":false}"""), _ => false, (_, ct) => host("analytics.catalog", new(), ct));
+            Schema("""{"type":"object","properties":{},"additionalProperties":false}"""), _ => false, (_, ct) => host("analytics.catalog", new JsonObject { ["verifySources"] = security?.Policy.Enabled != true }, ct));
         yield return new("analytics_dataset", "Read one reviewed dataset's schema and a bounded row page with source provenance. Use the dataset ID returned by analytics_catalog.",
             Schema("""{"type":"object","properties":{"datasetId":{"type":"string"},"limit":{"type":"integer"},"offset":{"type":"integer"}},"required":["datasetId"],"additionalProperties":false}"""), _ => false, (args, ct) => host("analytics.dataset", args.CloneObject(), ct));
         yield return new("analytics_query", "Query reviewed datasets with typed filters, selected columns, grouping, metrics, ordering or a join. Column and dataset identifiers must come from the catalog. Results retain source provenance and report changed sources.",
@@ -204,6 +208,7 @@ internal sealed partial class AgentTools : IDisposable
             foreach (var item in new DirectoryInfo(current).EnumerateFileSystemInfos().OrderByDescending(x => x.Attributes.HasFlag(FileAttributes.Directory)).ThenBy(x => x.Name))
             {
                 ct.ThrowIfCancellationRequested(); if (result.Count >= maximum) { truncated = true; break; }
+                if (security?.Policy.Enabled == true && !security.CanRead(item.FullName)) continue;
                 var directory = item.Attributes.HasFlag(FileAttributes.Directory);
                 result.Add(new JsonObject { ["name"] = item.Name, ["path"] = item.FullName, ["directory"] = directory, ["size"] = item is FileInfo file ? file.Length : null, ["modifiedAt"] = item.LastWriteTimeUtc });
                 if (directory && args.ReadFlag("recursive") && item.LinkTarget is null) queue.Enqueue(item.FullName);
@@ -255,6 +260,7 @@ internal sealed partial class AgentTools : IDisposable
         var outputs = args.Strings("outputPaths");
         if (outputs.Length > 50 || outputs.Any(x => string.IsNullOrWhiteSpace(x) || x.Length > 32_768 || x.Contains('\0'))) throw new ArgumentException("Declare at most 50 valid output file paths.");
         outputs = outputs.Select(x => Path.GetFullPath(Path.IsPathRooted(x) ? x : Path.Combine(working, x))).Distinct(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal).ToArray();
+        if (security is not null) return await execution.RunCommandAsync(security, command, working, args.Number("timeoutSeconds", 120), outputs, ct);
         var start = new ProcessStartInfo(OperatingSystem.IsWindows() ? "powershell.exe" : "/bin/bash") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true, WorkingDirectory = working };
         foreach (var key in start.Environment.Keys.Where(x => x.Contains("TOKEN", StringComparison.OrdinalIgnoreCase) || x.Contains("SECRET", StringComparison.OrdinalIgnoreCase) || x.EndsWith("_KEY", StringComparison.OrdinalIgnoreCase)).ToArray()) start.Environment.Remove(key);
         if (OperatingSystem.IsWindows()) { start.ArgumentList.Add("-NoLogo"); start.ArgumentList.Add("-NoProfile"); start.ArgumentList.Add("-NonInteractive"); start.ArgumentList.Add("-Command"); }
