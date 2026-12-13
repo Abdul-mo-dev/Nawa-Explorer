@@ -1,0 +1,2 @@
+# Retain upstream notice bytes so provenance hashes survive Windows checkouts.
+licenses/** -text

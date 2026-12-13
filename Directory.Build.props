@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Restore uses RuntimeIdentifiers; publish uses RuntimeIdentifier. Keep
+         both RID graphs separate from the portable development lock. -->
+    <NawaPackageLockRuntime Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</NawaPackageLockRuntime>
+    <NawaPackageLockRuntime Condition="'$(NawaPackageLockRuntime)' == '' and '$(RuntimeIdentifiers)' != ''">$(RuntimeIdentifiers.Replace(';', '-'))</NawaPackageLockRuntime>
+    <NuGetLockFilePath Condition="'$(NawaPackageLockRuntime)' != ''">$(MSBuildProjectDirectory)/packages.$(NawaPackageLockRuntime).lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+</Project>

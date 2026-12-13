@@ -1,0 +1,16 @@
+{
+  "directory": "/workspace/scratch/f81e8e222b3f/nawa-native-release/publish/win-x64/cli",
+  "runtime": "win-x64",
+  "application": "nawa",
+  "fileCount": 572,
+  "findings": [
+    {
+      "severity": "warning",
+      "code": "OCR_VISUAL_CPP_PREREQUISITE",
+      "file": ".",
+      "line": 0,
+      "message": "Windows OCR requires the matching Microsoft Visual C\u002B\u002B runtime (MSVCP140/VCRUNTIME140/VCRUNTIME140_1). The portable archive does not install it; this static check cannot confirm its presence on the target machine. See Content/Licenses/PDF-OCR-NOTICES.md."
+    }
+  ],
+  "passed": true
+}

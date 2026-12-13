@@ -1,0 +1,9 @@
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData">
+            <NotAuthorized><p><a href="/login">Sign in · ログイン · تسجيل الدخول</a></p></NotAuthorized>
+        </AuthorizeRouteView>
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound><h1>Nawa</h1><p><a href="/">Return to your workspace</a></p></NotFound>
+</Router>

@@ -1,0 +1,117 @@
+{
+  "repository": "https://github.com/genspark-ai/genoffice",
+  "commit": "f444c55a2ca04a8581bf84645a9f95c64d1c65d3",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "source": "packages/doc2docx/tests/fixtures/formatting.doc",
+      "target": "doc2docx-formatting.doc",
+      "sha256": "9ec057849e65836a1394049497c4609c7fdf9fbefacd061e65654a51b96b0a70"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/formatting.txt",
+      "target": "doc2docx-formatting.txt",
+      "sha256": "162bc50387b5f4f39b5633045eeb4ea934c28ec86c47f9652a20c642f6d37df1"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/header-footer.doc",
+      "target": "doc2docx-header-footer.doc",
+      "sha256": "da6a5faafbd89bef53117143da6285f2369d72e39ca8f68d28f280f23d25e35d"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/header-footer.txt",
+      "target": "doc2docx-header-footer.txt",
+      "sha256": "d9102f42d35c98bd045b23f1f76a965d9fe0f090d90a9d3c4fe8df1f9482fb11"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/image.doc",
+      "target": "doc2docx-image.doc",
+      "sha256": "b13cec9d7253a1206fd40d78407e2a21d538864cad41e393bda51d4b67b65498"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/image.txt",
+      "target": "doc2docx-image.txt",
+      "sha256": "8af3963f58ff2b297ea0644f7d0f3db8bd243b75ec7c813aca38a44cc91a6da6"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/lists-link.doc",
+      "target": "doc2docx-lists-link.doc",
+      "sha256": "46dc150fb924497dfcbfa83727a176562eeefb929b14e50c24232c2844fbccd1"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/lists-link.txt",
+      "target": "doc2docx-lists-link.txt",
+      "sha256": "2fae497fcfb830c5f70cd6b843f4311b2b76dcb71cce983eb54958425d23c4ab"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/page-setup.doc",
+      "target": "doc2docx-page-setup.doc",
+      "sha256": "35b319d5771cb70c279dbb90f0d7e478fb47a4d44ce1bd82a8144ee458e1e790"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/page-setup.txt",
+      "target": "doc2docx-page-setup.txt",
+      "sha256": "31449f12910076d3fa5dff5b605ed4805a8d1b82c4b7e8a07e3293c87ded5d7e"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/rich.doc",
+      "target": "doc2docx-rich.doc",
+      "sha256": "9e18bfa58a0f27849bcb65e4b0c9a61c78253cb591e9f06cc4e5c3e0c89410c0"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/rich.txt",
+      "target": "doc2docx-rich.txt",
+      "sha256": "c39b5799e809aacfbc0b6765dc049eb1adff9a7007d21fd640e5fe1882821af7"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/styles.doc",
+      "target": "doc2docx-styles.doc",
+      "sha256": "a5f011e87425b619801ef85b2468d52b47bb6e23f8bdf0dc59856c1b0d0ba9f2"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/styles.txt",
+      "target": "doc2docx-styles.txt",
+      "sha256": "28b512394e308b6a1db191c2c894b2090f7eccbb51e5c40607681b202feb5b23"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/table.doc",
+      "target": "doc2docx-table.doc",
+      "sha256": "eed0984ab83adab8980e983b822558ec30880e9099e59a7574e1e7377fe272b4"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/table.txt",
+      "target": "doc2docx-table.txt",
+      "sha256": "754dd5d5689018b788ee537987485d1cc67a27ce2dff6c23a77cb1f29bf5fcf1"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/text-basic.doc",
+      "target": "doc2docx-text-basic.doc",
+      "sha256": "e76ce88dbf975dcaa91cdf67156c070b807b4aa39545fb5eab5754657c699a08"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/text-basic.txt",
+      "target": "doc2docx-text-basic.txt",
+      "sha256": "dc4fab11e2a8c1afd5aeebbe895c72eab8101c921959f6af495bb6880bcd89b6"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/text-long.doc",
+      "target": "doc2docx-text-long.doc",
+      "sha256": "2dd7e33bdb10bf257e59516f79883dd9d5501821c24349f5a827706870b58b65"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/text-long.txt",
+      "target": "doc2docx-text-long.txt",
+      "sha256": "7f58898dab1ef62a69e5af7e3bf0b72106459e3f074eb325f4e395fb1aae976f"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/word97-sample.doc",
+      "target": "doc2docx-word97-sample.doc",
+      "sha256": "a3d925b2e31fb364fb77989cb560d49e94be88a3728ecafb1851293d8d34c0e9"
+    },
+    {
+      "source": "packages/doc2docx/tests/fixtures/word97-sample.txt",
+      "target": "doc2docx-word97-sample.txt",
+      "sha256": "26e104c5bd2822acc98007ab7f34ba10928342747fec11304361c850185f48ca"
+    }
+  ]
+}

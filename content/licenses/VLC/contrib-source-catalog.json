@@ -1,0 +1,1457 @@
+{
+  "schema": 1,
+  "status": "Conservative source superset; archive names and hashes from the exact VLC 3.0.24 release source. Do not treat this catalog alone as delivery of corresponding source or a complete binary-license audit. Fetch checksum-verified archives and retain their licenses together with the VLC source including every contrib patch. GUI/GPL/platform-only sources in this superset may not be in the LGPL native package.",
+  "sourceRevision": "3.0.24-rc1-0-g6de05adcba",
+  "officialSourcePage": "https://www.videolan.org/vlc/download-sources.html",
+  "sourceArchiveUrl": "https://download.videolan.org/videolan/vlc/3.0.24/vlc-3.0.24.tar.xz",
+  "sourceArchiveSha256": "e7cab503d1d7d5849b89d2cf0e1ee60d0ef6d012407791b644b9cfc0cc225fdf",
+  "binaryIdentities": [
+    {
+      "architecture": "x64",
+      "sha256": "c089f281affe1e85c61edd5996c2b496191f82fa5cdc7ef709b0c09bf754cdbe",
+      "revision": "3.0.24-rc1-0-g6de05adcba",
+      "compiler": [
+        "gcc version 6.4.0 (GCC)"
+      ],
+      "configure": "/builds/videolan/vlc/extras/package/win32/../../../configure  '--enable-lua' '--enable-faad' '--enable-flac' '--enable-theora' '--enable-avcodec' '--enable-merge-ffmpeg' '--enable-mpc' '--enable-libass' '--enable-live555' '--enable-shout' '--enable-goom' '--enable-sse' '--enable-mmx' '--enable-libcddb' '--enable-zvbi' '--disable-telx' '--enable-nls' '--host=x86_64-w64-mingw32' '--with-contrib=../contrib/x86_64-w64-mingw32' '--with-breakpad=https://win.crashes.videolan.org' '--enable-qt' '--enable-skins2' '--enable-update-check' '--enable-dvdread' '--enable-caca' 'host_alias=x86_64-w64-mingw32' 'CFLAGS= -D__MSVCRT_VERSION__=0x700 -D_WIN32_WINNT=0x0502 -DWINVER=0x0502  -g' 'CPPFLAGS= -D__MSVCRT_VERSION__=0x700 -D_WIN32_WINNT=0x0502 -DWINVER=0x0502' 'CXXFLAGS= -D__MSVCRT_VERSION__=0x700 -D_WIN32_WINNT=0x0502 -DWINVER=0x0502  -g' 'PKG_CONFIG=pkg-config' 'PKG_CONFIG_LIBDIR=/usr/x86_64-w64-mingw32/lib/pkgconfig:/usr/lib/x86_64-w64-mingw32/pkgconfig'"
+    },
+    {
+      "architecture": "arm64",
+      "sha256": "d02675f7dd8f1864f8bdd2138ab43f435b93766bf6e19a4e709812033aa22855",
+      "revision": "3.0.24-rc1-0-g6de05adcba",
+      "compiler": [],
+      "configure": "/builds/videolan/vlc/extras/package/win32/../../../configure  '--enable-lua' '--enable-faad' '--enable-flac' '--enable-theora' '--enable-avcodec' '--enable-merge-ffmpeg' '--enable-mpc' '--enable-libass' '--enable-live555' '--enable-shout' '--enable-goom' '--enable-sse' '--enable-mmx' '--enable-libcddb' '--enable-zvbi' '--disable-telx' '--enable-nls' '--host=aarch64-w64-mingw32' '--with-contrib=../contrib/aarch64-w64-mingw32ucrt' '--with-breakpad=https://win.crashes.videolan.org' '--enable-qt' '--enable-skins2' '--enable-update-check' '--enable-dvdread' '--enable-caca' 'host_alias=aarch64-w64-mingw32' 'CFLAGS= -D__MSVCRT_VERSION__=0xE00 -D_UCRT -DNTDDI_VERSION=0x0A000006 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00  -g -Werror=incompatible-pointer-types -Werror=missing-field-initializers' 'LDFLAGS= -lucrt --start-no-unused-arguments -Wl,-l:libunwind.a -Wl,-l:libpthread.a -static-libstdc++ --end-no-unused-arguments' 'CPPFLAGS= -D__MSVCRT_VERSION__=0xE00 -D_UCRT -DNTDDI_VERSION=0x0A000006 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00' 'CXXFLAGS= -D__MSVCRT_VERSION__=0xE00 -D_UCRT -DNTDDI_VERSION=0x0A000006 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00  -g --start-no-unused-arguments -Wl,-l:libunwind.a --end-no-unused-arguments -Werror=missing-field-initializers' 'PKG_CONFIG=pkg-config' 'PKG_CONFIG_LIBDIR=/usr/aarch64-w64-mingw32/lib/pkgconfig:/usr/lib/aarch64-w64-mingw32/pkgconfig'"
+    },
+    {
+      "architecture": "x86",
+      "sha256": "92fee94eaef57ed6ae806d213963eb78c911f37ba689cbb1a90ca4a0123ca5e1",
+      "revision": "3.0.24-rc1-0-g6de05adcba",
+      "compiler": [
+        "gcc version 6.4.0 (GCC)"
+      ],
+      "configure": "/builds/videolan/vlc/extras/package/win32/../../../configure  '--enable-lua' '--enable-faad' '--enable-flac' '--enable-theora' '--enable-avcodec' '--enable-merge-ffmpeg' '--enable-mpc' '--enable-libass' '--enable-live555' '--enable-shout' '--enable-goom' '--enable-sse' '--enable-mmx' '--enable-libcddb' '--enable-zvbi' '--disable-telx' '--enable-nls' '--host=i686-w64-mingw32' '--with-contrib=../contrib/i686-w64-mingw32' '--with-breakpad=https://win.crashes.videolan.org' '--enable-qt' '--enable-skins2' '--enable-update-check' '--enable-dvdread' '--enable-caca' 'host_alias=i686-w64-mingw32' 'CFLAGS= -D__MSVCRT_VERSION__=0x700 -D_WIN32_WINNT=0x0502 -DWINVER=0x0502  -g' 'CPPFLAGS= -D__MSVCRT_VERSION__=0x700 -D_WIN32_WINNT=0x0502 -DWINVER=0x0502' 'CXXFLAGS= -D__MSVCRT_VERSION__=0x700 -D_WIN32_WINNT=0x0502 -DWINVER=0x0502  -g' 'PKG_CONFIG=pkg-config' 'PKG_CONFIG_LIBDIR=/usr/i686-w64-mingw32/lib/pkgconfig:/usr/lib/i686-w64-mingw32/pkgconfig'"
+    }
+  ],
+  "archives": [
+    {
+      "component": "SDL_image",
+      "file": "SDL3_image-3.4.4.tar.gz",
+      "sha512": "1d0482e4ddc813111bfe539c0916866517225a76a462d46e764123947b5d0e2653dc64a03843ccd12eb8ce7fa122a257f077a3cac8983bf6ab4042863f4cb8c5",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/SDL_image/SDL3_image-3.4.4.tar.gz",
+        "https://github.com/libsdl-org/SDL_image/releases/download/release-3.4.4/SDL3_image-3.4.4.tar.gz"
+      ],
+      "sourceRule": "contrib/src/SDL_image/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "a52",
+      "file": "a52dec-0.7.4.tar.gz",
+      "sha512": "4b26fe9492f218b775fb190b76ecf06edaeb656adfe6dcbd24d0a0f86871c3ba917edb88a398eb12dccedaa1605b6f0a0be06b09f9fddd9a46e457b7dd244848",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/a52/a52dec-0.7.4.tar.gz"
+      ],
+      "sourceRule": "contrib/src/a52/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "amf",
+      "file": "AMF-1.5.2.tar.gz",
+      "sha512": "b992d4a1f59f7b1c789d03e7bd9876417a569fb239bfe2e2178f2434ae18653bbacc912de2b8a5f8ff0a85fad28b0c1091c2a8d3417407a37c22c1e907e4c159",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/amf/AMF-1.5.2.tar.gz",
+        "https://github.com/GPUOpen-LibrariesAndSDKs/AMF/releases/download/v1.5.2/AMF-headers-v1.5.2.tar.gz"
+      ],
+      "sourceRule": "contrib/src/amf/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "aom",
+      "file": "libaom-3.15.0.tar.gz",
+      "sha512": "68712a22e6912cdc16a208a62b4bd3a21fd4840924ed09191a4b85717bb6412b306ef302037e2ec4b524cdfb3c63ea2743671b989d84e45eca9c962eaa4d466b",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/aom/libaom-3.15.0.tar.gz",
+        "https://storage.googleapis.com/aom-releases/libaom-3.15.0.tar.gz"
+      ],
+      "sourceRule": "contrib/src/aom/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "aribb24",
+      "file": "aribb24-1.0.3.tar.gz",
+      "sha512": "622cc0c3928fd6db0b5ab3921f27348c956af20f8c0133ad5d9bf4de3d199077d9f23cc86ae149a9f0d13c7ee5906ec95de3fb8388207160cebd1f0c59078c8f",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/aribb24/aribb24-1.0.3.tar.gz",
+        "https://github.com/nkoriyama/aribb24/archive/v1.0.3.tar.gz"
+      ],
+      "sourceRule": "contrib/src/aribb24/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "aribb25",
+      "file": "aribb25-0.2.7.tar.gz",
+      "sha512": "24eda8c610bb8775847420023d2a35135fbcd03296cb69c80b1f8745bb6c1ee5f33199ed980d86e6c9f26a6ca3a2029b16ca2c6ab36fdbfd91a3f69cca5f3dad",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/aribb25/aribb25-0.2.7.tar.gz",
+        "https://download.videolan.org/pub/videolan/aribb25/0.2.7/aribb25-0.2.7.tar.gz"
+      ],
+      "sourceRule": "contrib/src/aribb25/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "asdcplib",
+      "file": "asdcplib-rel_2_13_2.tar.gz",
+      "sha512": "aa98f3a3dfc2d19e9dbe7aaeb487201a09ec658a9cd1a48f88443993a69f6951a43ca4788ef52120ce8604aa72e8f134af6a9656106a64a8b660baa5c4a79a1f",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/asdcplib/asdcplib-rel_2_13_2.tar.gz",
+        "https://github.com/cinecert/asdcplib/archive/refs/tags/rel_2_13_2.tar.gz"
+      ],
+      "sourceRule": "contrib/src/asdcplib/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "ass",
+      "file": "libass-0.17.5.tar.xz",
+      "sha512": "b9e06023e9f5760ba1946f8dbcd8c411908bc6c77030099098f8252edabd31c98a6523cffb7cccf7b62e12bb374d136600a98e29a7916ccc218100ff694bfb7c",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/ass/libass-0.17.5.tar.xz",
+        "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz"
+      ],
+      "sourceRule": "contrib/src/ass/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "bluray",
+      "file": "libbluray-1.4.1.tar.xz",
+      "sha512": "76d686260b7cceb9e9e0272e4b9c4a815511925240dc4b69107c0816131728912f5cf3d08d5eab769024e024377f6591d1bbd51a459039a521639d569473cec6",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/videolan/libbluray/1.4.1/libbluray-1.4.1.tar.xz"
+      ],
+      "sourceRule": "contrib/src/bluray/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "bpg",
+      "file": "libbpg-0.9.7.tar.gz",
+      "sha512": "d7414fc9cd801403e804d28d77c9e842b3f79fcd2e56213fba094b9708f587c5f3cbda1642d140d24d6c2868e2195572088da703d27c79981552c1751a893b0e",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/bpg/libbpg-0.9.7.tar.gz",
+        "http://bellard.org/bpg/libbpg-0.9.7.tar.gz"
+      ],
+      "sourceRule": "contrib/src/bpg/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "breakpad",
+      "file": "breakpad-0.1.3.tar.gz",
+      "sha512": "63b4e963d46eaf1ca3e4d0a93f5e02282992b48a730da613e987fcbd3d0135f8cfea32a52014e4e0e76ddabe1879950e110b4067b49e46f6fd739cbc7f461e0e",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/breakpad/breakpad-0.1.3.tar.gz",
+        "http://download.videolan.org/pub/contrib/breakpad/breakpad-0.1.3.tar.gz"
+      ],
+      "sourceRule": "contrib/src/breakpad/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "caca",
+      "file": "libcaca-0.99.beta20.tar.gz",
+      "sha512": "ab03e6c7d17fd152b2d5e9161799531f5e87322e174cb9d25874700f5bc1acfaf8bc2736e733998dad906f793c5a0304740dd39eec04a5e4c3d181bb109b4f23",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/caca/libcaca-0.99.beta20.tar.gz",
+        "https://github.com/cacalabs/libcaca/releases/download/v0.99.beta20/libcaca-0.99.beta20.tar.gz"
+      ],
+      "sourceRule": "contrib/src/caca/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "cddb",
+      "file": "libcddb-1.3.2.tar.bz2",
+      "sha512": "0e07e7d37f2013164d75b530a5528f54847271fd20f3b7bedb192a05d1f61dcf006d10dc2927efe155a01eddcc57b940bc31d8ac88d5dfc4f1a09771caa84e0a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/cddb/libcddb-1.3.2.tar.bz2",
+        "https://downloads.sourceforge.net/project/libcddb/libcddb-1.3.2.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/cddb/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "chromaprint",
+      "file": "chromaprint-1.6.0.tar.gz",
+      "sha512": "517936826be34f492a63677b0f009985a802432ed906d08f9e6d48ef6fc67744a8f8bef579407eecc49d1948430442b7505445e8674389c17bb9e18ac1d259cf",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/chromaprint/chromaprint-1.6.0.tar.gz",
+        "https://github.com/acoustid/chromaprint/releases/download/v1.6.0/chromaprint-1.6.0.tar.gz"
+      ],
+      "sourceRule": "contrib/src/chromaprint/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "crystalhd",
+      "file": "crystalhd_lgpl_includes_v1.zip",
+      "sha512": "26a7443b8f3867742b519fac13552e0b4e7b8d5310223b5c73160a679ed777d7917b6d9ac0ed5629f23baa7d9db98425dd1d90c2893f9640c7890aebab4867db",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/crystalhd/crystalhd_lgpl_includes_v1.zip",
+        "http://www.broadcom.com/docs/support/crystalhd/crystalhd_lgpl_includes_v1.zip"
+      ],
+      "sourceRule": "contrib/src/crystalhd/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11.h",
+      "sha512": "47f35cd2cc5429f50bcc468af8fb5282e59840f1faca29b90fa2b12e2224e8b9631523d2555d15936fc7722d6adf7285bd10e80d359f38d3bedfd1a809b6df00",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/d3d11.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/f701c4c8cc9a881e660904f8c0047908a7b2ed04/mingw-w64-headers/include/d3d11.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11_1.h",
+      "sha512": "d309fc35b655213673ca2e79776a41088009cca845a7fe1968f0683093587de771039a3f2acd59f778e382ddb558309f728bbebbc4ffd1cfacc08bf57a223a89",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/d3d11_1.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/aa6ab47929a9cac6897f38e630ce0bb88458e288/mingw-w64-headers/direct-x/include/d3d11_1.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11_2.h",
+      "sha512": "9cd0805fb4ede1b6269455ac44f309b1f3e60a64c401e157f9866ce41427324c05717f3dc166aef12bd865ffca0c96696de8a9e4b549836a47c322aeae955f4e",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/d3d11_2.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/aa6ab47929a9cac6897f38e630ce0bb88458e288/mingw-w64-headers/direct-x/include/d3d11_2.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11_3.h",
+      "sha512": "5c9b2d3ca071d555f61d45c839b3a474a8e3a440cb386c65303f0e9c95da74565ac7bdc6430582bdd506c192fc259707f10fd2b111ca0374e487e6bbd5ffc3ee",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/d3d11_3.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/aa6ab47929a9cac6897f38e630ce0bb88458e288/mingw-w64-headers/direct-x/include/d3d11_3.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11_4.h",
+      "sha512": "f87eadc5c9a16a2e38d6a5615bd4e6d338df6a8b35879f315bcec39c876ebe9be47b0ce4174a5c259e6166895352a2403e503ae852218702fd7ed97b7aa3b142",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/d3d11_4.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/6a1e782bb60bb1a93b5ab20fe895394d9c0904c2/mingw-w64-headers/direct-x/include/d3d11_4.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgidebug.h",
+      "sha512": "baa4e380e41467c7d53191756376e8a60b9a2173ab3db08d5736416d89b6ca0b2b9d8eccce24e88731fdfbb9711ac36782a7fac03733de1342684a8557d2efbf",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgidebug.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/22333acf22f89b9709c718467e04735157b5d27a/mingw-w64-headers/include/dxgidebug.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_2.h",
+      "sha512": "3d1fa12e80b8ce7d54568439b1229b08356ba07b8d35a73971b9ba9fe8efe2b3e05e05bf343663fc921d421a0deb4b2355af49a6dbf20d30e7fafdc898537510",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgi1_2.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_2.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_3.h",
+      "sha512": "b843e74266fdfdf4b6fdb121d75db441c48ab09282e20b1b9b81d816e9f2130b1404e9e4065bae69868e32b687c58a13d83f057a882b8cb4f897944b6330a22a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgi1_3.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_3.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_4.h",
+      "sha512": "22c658dc1a9c1a047f429cc27b46b81c42f0d44e35b5936dcfb74ed3d1dcd5aae53beb0a9e3f1285493e2f03ac85544b5bc3d0a91d37ef537a430cbbe89c1173",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgi1_4.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_4.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_5.h",
+      "sha512": "bcbb0b2929a512137b1298b160e265141b8405e336dd347e6131a938edc62f2906e19f1451fef07ecae328824533445a90c8dffe10d3eab1ef5c93219b61a082",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgi1_5.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_5.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_6.h",
+      "sha512": "5ab157d2c41e9fc070a7eeb31479ffd0d3a259a4cd60b747077fe0e4fcd67aa79da9232058127158316332b0d672e6c78ef224d3c17fdda1307074e4f4f09902",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgi1_6.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_6.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgitype.h",
+      "sha512": "7887819e18867f793448e21e5a2a73305d4685ad2b80a4499b5a5710f2c7d0dc9079184e7e82aa5f1837c7a1b2d621ca392a9b8a903f0d135b29969be51d508a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgitype.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgitype.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgicommon.h",
+      "sha512": "6c4929f4a4b262d901aa0b1a7b47ffc739ee8e1ecd82f20627c43ad0ee5367aa7c8b6f374a25273b6928d5d1e3c735fbb84404107e6e4d2f2965252a6d91c0c3",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgicommon.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgicommon.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgiformat.h",
+      "sha512": "3b1ccecaca5223a870a6195d4924908cfbc874d00e4dcb1e6415ec29323a15d36fae410049e86f25462dba996cc033f8ab716d9554c34f01ce061282b93c6f6e",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgiformat.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgiformat.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi.h",
+      "sha512": "cb0120badd7671f0cda1055971554950fc39c77e92c1acc2ab98f8c9e0398456799d2fb49a3c73e4d4452deaffd551d8754ad0665803feb3cf0711841e297c1c",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d11/dxgi.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi.h"
+      ],
+      "sourceRule": "contrib/src/d3d11/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d9",
+      "file": "d3d9caps.h",
+      "sha512": "8acaaa8d62e5844e5fe42fc71a4337b6b8133ff13bfb2db0402474c9241cd70a50c942f0348d167ef6890fea593186f5505bd03ddc10a3fbbd8f34a8858d7a65",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d9/d3d9caps.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/49e9a673b36a1241747bf3ea95d040f127753f81/mingw-w64-headers/direct-x/include/d3d9caps.h"
+      ],
+      "sourceRule": "contrib/src/d3d9/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d9",
+      "file": "d3d9.h",
+      "sha512": "8f13fea86872a8736e0802ac5900a39e2c93c2811de8dd6bcf26edac5daad2d8d137bd255f44c36ef11b0ea5bc241676aac8fda060b5f6fd737dd9697e4f7857",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d9/d3d9.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/49e9a673b36a1241747bf3ea95d040f127753f81/mingw-w64-headers/direct-x/include/d3d9.h"
+      ],
+      "sourceRule": "contrib/src/d3d9/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "d3d9",
+      "file": "dxva2api.h",
+      "sha512": "fc601b4279fcc24ff1f0da8a0f451139b00b4c7945d5e7a83e896f6132380cea632a035c150525f36292e2cd7ae31aad56ecad8b1647e1576ae45103fc7cb598",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/d3d9/dxva2api.h",
+        "https://raw.githubusercontent.com/mingw-w64/mingw-w64/45def5d7a10885dfb87af3c7996f8de7197183b5/mingw-w64-headers/include/dxva2api.h"
+      ],
+      "sourceRule": "contrib/src/d3d9/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "dav1d",
+      "file": "dav1d-1.5.4.tar.xz",
+      "sha512": "75ab7c922bc9647d73534c9f6c95a514748557adbf7a4debf95eee52ef1db681012cbaad165a46141d904cdd01c1e6319cdea33d254afb5c6b3d968679e55b98",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/dav1d/dav1d-1.5.4.tar.xz",
+        "https://download.videolan.org/pub/videolan/dav1d/1.5.4/dav1d-1.5.4.tar.xz"
+      ],
+      "sourceRule": "contrib/src/dav1d/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "dca",
+      "file": "libdca-0.0.7.tar.bz2",
+      "sha512": "dae15d77d066687c882833d5bed8d65a585c1fc0277b7276563c89ddd5a83b35389ec94cca445f38af28a9b01430b72647e9afd1b08f030959e711de1a08924a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/videolan/libdca/0.0.7/libdca-0.0.7.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/dca/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "dvbpsi",
+      "file": "libdvbpsi-1.3.3.tar.bz2",
+      "sha512": "70f9e783a947e026ea50afe98ad2b3bfce075bd8d76932f73a6253b077a3a180aa632e9a1fff20308e2f0f3f881d727b4e4aad9b8da2b384edf9a3a0f9eacc69",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/videolan/libdvbpsi/1.3.3/libdvbpsi-1.3.3.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/dvbpsi/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "dvdcss",
+      "file": "libdvdcss-1.4.3.tar.bz2",
+      "sha512": "0f9c0244feff5ca62459823810a39ede745b63fedb682707fcbaf0dff11fff42998cef31a281bb6380930123d079780d37a79871f6e628cdca9cfa06c64befb6",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/videolan/libdvdcss/1.4.3/libdvdcss-1.4.3.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/dvdcss/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "dvdnav",
+      "file": "libdvdnav-6.1.1.tar.bz2",
+      "sha512": "889bc987113189bfdfc1ebf603b256e5b228be37196455dcfdc7f66debe18e7298b82b807e86ff18a8925e491395ed4007c87cf18ba1ff1ccc213d86f5342a10",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/videolan/libdvdnav/6.1.1/libdvdnav-6.1.1.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/dvdnav/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "dvdread",
+      "file": "libdvdread-6.1.3.tar.bz2",
+      "sha512": "c98055829ccbbe2bb7b5df48f6e279cf6e91ecab39a35c37081581452f7df7531c1d7b8abd641c55eeee357235b2658b31478dbc307995cffdf8c011bd0dd0bc",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/videolan/libdvdread/6.1.3/libdvdread-6.1.3.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/dvdread/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "ebml",
+      "file": "libebml-1.4.6.tar.xz",
+      "sha512": "86b469a1c1352e9ea6f581267ab8fc357575f2e410a3a732b12203575744667b152c135cf314978500d6a19fac4ef4015b89fdcfcca43f5bfc49f63e27ecbce2",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/ebml/libebml-1.4.6.tar.xz",
+        "https://dl.matroska.org/downloads/libebml/libebml-1.4.6.tar.xz"
+      ],
+      "sourceRule": "contrib/src/ebml/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "faad2",
+      "file": "faad2-2.11.3.tar.gz",
+      "sha512": "1a468a65b8e738a37b7af5415645e8c45b0c3505fe0794948a6b1f5b17e4f9301c015214584fb534cbfc78f016bfe907a1c88131ab76b728ef1554e4dc7e4551",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/faad2/faad2-2.11.3.tar.gz",
+        "https://github.com/knik0/faad2/archive/refs/tags/2.11.3.tar.gz"
+      ],
+      "sourceRule": "contrib/src/faad2/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "ffi",
+      "file": "libffi-3.0.13.tar.gz",
+      "sha512": "fc47f5d25197c631754efe05a349edb556d072807ecef19b41f17c1a8f39c95221be64926fbd05b1f8439181df1ddff8fc01462ce3a26005b75159ddc27e6f6a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/ffi/libffi-3.0.13.tar.gz",
+        "https://www.sourceware.org/pub/libffi/libffi-3.0.13.tar.gz"
+      ],
+      "sourceRule": "contrib/src/ffi/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "ffmpeg",
+      "file": "ffmpeg-8.1.2.tar.xz",
+      "sha512": "b3adc16fe426217bb607da01c4137cee0a9788fc08e077874336db185d2b7287746a7dc94cf0181ea92cd8afcdb06094ee9456e2986112354f84538cb9a5ed0b",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/ffmpeg/ffmpeg-8.1.2.tar.xz",
+        "https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz"
+      ],
+      "sourceRule": "contrib/src/ffmpeg/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "flac",
+      "file": "flac-1.4.2.tar.xz",
+      "sha512": "20bdf0990a7432ac765037764bc8733a0d5646866fe6cc6f4868152d2a051c89676e501012ae489c7f87b3aacb45a5b30265afaca164cf0cf53ac058644a74c5",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/flac/flac-1.4.2.tar.xz",
+        "https://github.com/xiph/flac/releases/download/1.4.2/flac-1.4.2.tar.xz"
+      ],
+      "sourceRule": "contrib/src/flac/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "fluid",
+      "file": "fluidsynth-2.1.8.tar.gz",
+      "sha512": "34f87ea1577b1e89146a1589c67771262961bb18d0c8b21aaa9a1315e18dffc984f18f21cc8a96cc52dca9e94fcad1bdec2b62678c5f2f3434a4faba713854a6",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/fluid/fluidsynth-2.1.8.tar.gz",
+        "https://github.com/FluidSynth/fluidsynth/archive/refs/tags/v2.1.8.tar.gz"
+      ],
+      "sourceRule": "contrib/src/fluid/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "fontconfig",
+      "file": "fontconfig-2.12.3.tar.gz",
+      "sha512": "b17725c028be1c5e6f76c136b0ed7db1be7694cbbf217310083512708e05cdc1a824427f89082e6ef259c10297900f26cbe899f7c5762e7662855739f3eff5ea",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/fontconfig/fontconfig-2.12.3.tar.gz",
+        "https://www.freedesktop.org/software/fontconfig/release/fontconfig-2.12.3.tar.gz"
+      ],
+      "sourceRule": "contrib/src/fontconfig/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "freetype2",
+      "file": "freetype-2.14.3.tar.xz",
+      "sha512": "43de86ea70b4b47f6efaae67f3440f65a24ffac29dc6d11203a9764e4f1a749ce1ba7645acd23525220b3ba12ddad8687b962b9f1254e2c0a86070854e85d5a0",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/freetype2/freetype-2.14.3.tar.xz",
+        "https://downloads.sourceforge.net/project/freetype/freetype2/2.14.3/freetype-2.14.3.tar.xz"
+      ],
+      "sourceRule": "contrib/src/freetype2/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "fribidi",
+      "file": "fribidi-1.0.12.tar.xz",
+      "sha512": "cd624f519b270303e89139ced4020115abe3b6a0d774ba57f17fa69c6036edebd76c635a42c468786e76c6ffb0c7d63b435cd2663bc2fba08dec405840dd8e49",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/fribidi/fribidi-1.0.12.tar.xz",
+        "https://github.com/fribidi/fribidi/releases/download/v1.0.12/fribidi-1.0.12.tar.xz"
+      ],
+      "sourceRule": "contrib/src/fribidi/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "gcrypt",
+      "file": "libgcrypt-1.12.2.tar.bz2",
+      "sha512": "dc1a4a6c00a0d84d90c8d71f4bd121b968c80df74137d6e8867f1f4cc014a539efb5238c1a1429d7cb95e493a40718fc19252edc592ffe0f43057b372896591c",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/gcrypt/libgcrypt-1.12.2.tar.bz2",
+        "https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.2.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/gcrypt/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "gettext",
+      "file": "gettext-0.26.tar.xz",
+      "sha512": "544e41c9390695df1c21542842e9ca027a03cb7d4045d8cd759dec1a3dfb624aae900751b458bdb31d6454b37c40c474a952059b884555a03c7c95d6d0e687b1",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/gettext/gettext-0.26.tar.xz",
+        "https://ftpmirror.gnu.org/gnu/gettext/gettext-0.26.tar.xz"
+      ],
+      "sourceRule": "contrib/src/gettext/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "glew",
+      "file": "glew-2.3.1.tgz",
+      "sha512": "cb4caecf32ec0f180c2691dc7769ffc99571c64f259a2663a2b80e788f1c2fd5362c59e0caaeefed6fb78a4070366d244666a657358049b09071b59fae2377e0",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/glew/glew-2.3.1.tgz",
+        "https://github.com/nigels-com/glew/releases/download/glew-2.3.1/glew-2.3.1.tgz"
+      ],
+      "sourceRule": "contrib/src/glew/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "glib",
+      "file": "glib-2.38.2.tar.xz",
+      "sha512": "f31531060d898dbe05e71ffc4d057f5a703106674e68c28ad2346d227304ef9454736beaf653f27553ed5397caac8baf3d76d3b31b062898762e5cf4e24ff0e0",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/glib/glib-2.38.2.tar.xz",
+        "http://ftp.gnome.org/pub/gnome/sources/glib/2.38/glib-2.38.2.tar.xz"
+      ],
+      "sourceRule": "contrib/src/glib/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "gme",
+      "file": "game-music-emu-0.6.5.tar.gz",
+      "sha512": "c28fc36098f5e083ef43cda3f037275d7f071868ab44abf577da3f07bd9f2ffae8a65fa842b060df42baa98ad6b5f42817001749fb3c08a4023dea7334d513e9",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/gme/game-music-emu-0.6.5.tar.gz",
+        "https://github.com/libgme/game-music-emu/archive/refs/tags/0.6.5.tar.gz"
+      ],
+      "sourceRule": "contrib/src/gme/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "gmp",
+      "file": "gmp-6.3.0.tar.xz",
+      "sha512": "e85a0dab5195889948a3462189f0e0598d331d3457612e2d3350799dba2e244316d256f8161df5219538eb003e4b5343f989aaa00f96321559063ed8c8f29fd2",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/gmp/gmp-6.3.0.tar.xz",
+        "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz"
+      ],
+      "sourceRule": "contrib/src/gmp/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "gnutls",
+      "file": "gnutls-3.8.13.tar.xz",
+      "sha512": "71bf189a836fd18d58b9e995d4bfcecdb0aae6129dfd44247b98422b2f127dd868f9905d28fad2ca05afd919a0e6b3c8eebb6b95804067d3a8dab31ebdc72453",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/gnutls/gnutls-3.8.13.tar.xz",
+        "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.13.tar.xz"
+      ],
+      "sourceRule": "contrib/src/gnutls/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "goom",
+      "file": "goom-2k4-0-src.tar.gz",
+      "sha512": "790e3ab8dee122320ad8b3ae15f6a1cd2780222d5ae97979f614f16ba73b4b853960e7945ef9053ad9eddf9e29e69d0c52f0875d07c5c6c7cee41d764bf4ea5f",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/goom/goom-2k4-0-src.tar.gz"
+      ],
+      "sourceRule": "contrib/src/goom/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "gpg-error",
+      "file": "libgpg-error-1.61.tar.bz2",
+      "sha512": "3e59eb52d061709fd8dfe56a4b36d2d5b49dd5e0c90c283899669d6a355286cb3a3f851631f8456c78c48b652bb31a4c1f8b081ccdf87e5db64b313d141a7670",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/gpg-error/libgpg-error-1.61.tar.bz2",
+        "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.61.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/gpg-error/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "growl",
+      "file": "GrowlSDK-2.0.1-src.tar.gz",
+      "sha512": "0e387977ade9a7475ddec3711b60842349521be5c9b60849f443f9819675cb0f490ce91d7a2092ee70288b48feb49988367ab030c30395ece8a1098d2ac811c0",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/growl/GrowlSDK-2.0.1-src.tar.gz",
+        "https://download.videolan.org/contrib/GrowlSDK-2.0.1-src.tar.gz"
+      ],
+      "sourceRule": "contrib/src/growl/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "gsm",
+      "file": "libgsm_1.0.13.tar.gz",
+      "sha512": "0d0cf9e1e81e64cd84f588c1e4f0cb74b849d45e41fdebf860f63588084c73c7c5198bfe73a6c976bda5735ee516661d3db00afbb5cc5886a7ee3a7b31d673aa",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/gsm/libgsm_1.0.13.tar.gz",
+        "http://libgsm.sourcearchive.com/downloads/1.0.13/libgsm_1.0.13.orig.tar.gz"
+      ],
+      "sourceRule": "contrib/src/gsm/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "harfbuzz",
+      "file": "harfbuzz-14.2.1.tar.xz",
+      "sha512": "481dca68900e57895d3671baf0595c2d3a26f4f08d0db5662e83089f0d0ff6dc0c28c64c2811eb0f812b0525ed428e90db44f091a88bef47ace2f97d8285b013",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/harfbuzz/harfbuzz-14.2.1.tar.xz",
+        "https://github.com/harfbuzz/harfbuzz/releases/download/14.2.1/harfbuzz-14.2.1.tar.xz"
+      ],
+      "sourceRule": "contrib/src/harfbuzz/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "iconv",
+      "file": "libiconv-1.17.tar.gz",
+      "sha512": "18a09de2d026da4f2d8b858517b0f26d853b21179cf4fa9a41070b2d140030ad9525637dc4f34fc7f27abca8acdc84c6751dfb1d426e78bf92af4040603ced86",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/iconv/libiconv-1.17.tar.gz",
+        "https://ftpmirror.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz"
+      ],
+      "sourceRule": "contrib/src/iconv/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "jack",
+      "file": "jack1-0.121.3.tar.gz",
+      "sha512": "a52655ca895e37a49a14cb72811f25c65c54bc26ae6d4ce35331b8b85f87905f1be25a88b2efb96c47b344abd0a6bf9371e4043e05ccf91cb08287835e5cc8ac",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/jack/jack1-0.121.3.tar.gz",
+        "https://github.com/jackaudio/jack1/archive/0.121.3.tar.gz"
+      ],
+      "sourceRule": "contrib/src/jack/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "jpeg",
+      "file": "jpegsrc.v10.tar.gz",
+      "sha512": "3bdd55d805d76f35cbcd44074e27684a25b40f4811c62374ec9300dde31fa75a17ff3fccfcb8f5947311fa7b07f52dc9cba343562ae4ceb8b3cbe30fda1e4311",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/jpeg/jpegsrc.v10.tar.gz",
+        "http://www.ijg.org/files/jpegsrc.v10.tar.gz"
+      ],
+      "sourceRule": "contrib/src/jpeg/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "kate",
+      "file": "libkate-0.4.1.tar.gz",
+      "sha512": "2635237753abc0f6c43fc07bd0ecc57c2f3c893efa6c62ad08de9191045612477302ed45acd61cdfea7447efd654ebbe0ed2d6a2cbf867eb834581d7ee43377b",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/kate/libkate-0.4.1.tar.gz",
+        "http://libkate.googlecode.com/files/libkate-0.4.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/kate/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "lame",
+      "file": "lame-3.100.tar.gz",
+      "sha512": "0844b9eadb4aacf8000444621451277de365041cc1d97b7f7a589da0b7a23899310afd4e4d81114b9912aa97832621d20588034715573d417b2923948c08634b",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/lame/lame-3.100.tar.gz",
+        "https://downloads.sourceforge.net/project/lame/lame-3.100.tar.gz"
+      ],
+      "sourceRule": "contrib/src/lame/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "libarchive",
+      "file": "libarchive-3.8.9.tar.xz",
+      "sha512": "f37425417a9e3fdc194a2b892137452ddba6601c69e822598692d4d776c573a90e70aac4598d47c915615facc45d0c83fc46c24856ddf04afd7494b63bb9f137",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/libarchive/libarchive-3.8.9.tar.xz",
+        "https://github.com/libarchive/libarchive/releases/download/v3.8.9/libarchive-3.8.9.tar.xz"
+      ],
+      "sourceRule": "contrib/src/libarchive/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "libdsm",
+      "file": "libdsm-0.4.3.tar.xz",
+      "sha512": "4abe2318aa5d63397404ce87fc42be30d364dffef3bdf6e081a2bb3ac4f011f39fa8acb5ba06361e94795a308df321b077e7a3cf2ec10d5e1e6c9b912cbbd8ba",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/libdsm/libdsm-0.4.3.tar.xz",
+        "https://github.com/videolabs/libdsm/releases/download/v0.4.3/libdsm-0.4.3.tar.xz"
+      ],
+      "sourceRule": "contrib/src/libdsm/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "libmpeg2",
+      "file": "libmpeg2-0.5.1.tar.gz",
+      "sha512": "3648a2b3d7e2056d5adb328acd2fb983a1fa9a05ccb6f9388cc686c819445421811f42e8439418a0491a13080977f074a0d8bf8fa6bc101ff245ddea65a46fbc",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/libmpeg2/libmpeg2-0.5.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/libmpeg2/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "libplacebo",
+      "file": "libplacebo-0.2.1.tar.gz",
+      "sha512": "d662c1972ee36f45d1e75b1c38edb7d2a47a1df8dedd811c37662ae88514403c978088bc4a42c3bf850b22e9cc882cb5de730bf2463f36caf284f6172e177dbb",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/libplacebo/libplacebo-0.2.1.tar.gz",
+        "https://github.com/haasn/libplacebo/archive/v0.2.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/libplacebo/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "librist",
+      "file": "librist-v0.2.20.tar.gz",
+      "sha512": "3553d5db0cf67ab07ff85b55e4948958aa59251c236efa7b6605fce5c8e9552bce967cbfabdb1430cb21c1343b9eeebb582aaeb64bdb569b4cbe7493b8f3844a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/librist/librist-v0.2.20.tar.gz",
+        "https://code.videolan.org/rist/librist/-/archive/v0.2.20/librist-v0.2.20.tar.gz"
+      ],
+      "sourceRule": "contrib/src/librist/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "libtasn1",
+      "file": "libtasn1-4.21.0.tar.gz",
+      "sha512": "6a581c4c072b168bf29a0dec7e59a9329a798e392b7d1033791d0e3166a5d1164e2a7065373a84018d500a01563657900c318b1fd437c227c3174b754f9998d3",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/libtasn1/libtasn1-4.21.0.tar.gz",
+        "https://ftpmirror.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz"
+      ],
+      "sourceRule": "contrib/src/libtasn1/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "libxml2",
+      "file": "libxml2-2.15.3.tar.xz",
+      "sha512": "6f7f1aabd012454553e851bd1ee548fbd14d21c576f2b2ab9eeedab3dfba51392083f74b34f060e9b538baeea212cdb462b8669c214c711771fb9a897fdc1c60",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/libxml2/libxml2-2.15.3.tar.xz",
+        "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.3.tar.xz"
+      ],
+      "sourceRule": "contrib/src/libxml2/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "live555",
+      "file": "live.2026.06.24.tar.gz",
+      "sha512": "31b325f406c651e9008367c90937a1dc555588f76a0aaa820edb62ccfed3bb9f46d42fae4fe62f8812c7f25d0a3eeb13a8267b84130dfee7a25ab74f5d94c57a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/live555/live.2026.06.24.tar.gz"
+      ],
+      "sourceRule": "contrib/src/live555/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "lua",
+      "file": "lua-5.1.5.tar.gz",
+      "sha512": "0142fefcbd13afcd9b201403592aa60620011cc8e8559d4d2db2f92739d18186860989f48caa45830ff4f99bfc7483287fd3ff3a16d4dec928e2767ce4d542a9",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/lua/lua-5.1.5.tar.gz",
+        "http://www.lua.org/ftp/lua-5.1.5.tar.gz"
+      ],
+      "sourceRule": "contrib/src/lua/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "mad",
+      "file": "libmad-0.16.4.tar.gz",
+      "sha512": "e56b84e112e3a95cd4fde7be1ce94c4a277275da3cc69ca051113162a84158ac9a1fe9c3f2de186202de5eca5c112aacb87533206288a084cf5ba048e6d95c22",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/mad/libmad-0.16.4.tar.gz",
+        "https://codeberg.org/tenacityteam/libmad/archive/0.16.4.tar.gz"
+      ],
+      "sourceRule": "contrib/src/mad/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "matroska",
+      "file": "libmatroska-1.7.2.tar.xz",
+      "sha512": "86b21a0ff3e5149a2824a9f21f9460179d02aecf477f2b9f1f92ce2f991033bd0cb209d81a4aeee2c0c5ffc193dac57a84dd4f529939b12c900f2cfb881618fb",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/matroska/libmatroska-1.7.2.tar.xz",
+        "https://dl.matroska.org/downloads/libmatroska/libmatroska-1.7.2.tar.xz"
+      ],
+      "sourceRule": "contrib/src/matroska/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "microdns",
+      "file": "microdns-0.2.0.tar.xz",
+      "sha512": "fc642d463f52409e76515897e3662b7b08ee35dc760e595980c343a4fd24f1b76cdfbd4f91ea2115a02243be8ae8908670440ead96715c8983abb2a8559702b6",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/microdns/microdns-0.2.0.tar.xz",
+        "https://github.com/videolabs/libmicrodns/releases/download/0.2.0/microdns-0.2.0.tar.xz"
+      ],
+      "sourceRule": "contrib/src/microdns/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "mingw64",
+      "file": "mingw-w64-v14.0.0.tar.bz2",
+      "sha512": "17378a0e2abbbb688468a78cb0ba261f9001a1bc6e7d0270c24c4b8b13e5c6513e8fb8e617d08102fbc772c288ad81ec3a43ca756ed28f17cc5543f717a8bb6d",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/winpthreads/mingw-w64-v14.0.0.tar.bz2",
+        "https://downloads.sourceforge.net/project/mingw-w64/mingw-w64/mingw-w64-release/mingw-w64-v14.0.0.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/mingw64/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "modplug",
+      "file": "libmodplug-0.8.9.0.tar.gz",
+      "sha512": "880e10154fd367ee24ace53ca7e32a5c1fee7dfff1f934e6499944c12779427da63e2f55f8d6ce25db0a42a5b4424053bf64305b31dbfc4ef6a8909924d655fd",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/modplug/libmodplug-0.8.9.0.tar.gz",
+        "https://downloads.sourceforge.net/project/modplug-xmms/libmodplug-0.8.9.0.tar.gz"
+      ],
+      "sourceRule": "contrib/src/modplug/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "mpcdec",
+      "file": "musepack_src_r481.tar.gz",
+      "sha512": "89a8eab35e88d5ec1ef7c8fae897b23a5e31e1c99c8430f43a960c8543acd15cbb6b78e3d9da750a7d2649ebd86479c9136f9d370e0911675bfed8feff8de1d1",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/mpcdec/musepack_src_r481.tar.gz"
+      ],
+      "sourceRule": "contrib/src/mpcdec/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "mpg123",
+      "file": "mpg123-1.33.6.tar.bz2",
+      "sha512": "83d8fca128b1fd39e336e6052837b16951360d6f1a47919e00d4b7285717ee7cd4dd56c24bd873316ba6969081fe619cda93ebb20771aed052c6e9d07657f2ab",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/mpg123/mpg123-1.33.6.tar.bz2",
+        "https://downloads.sourceforge.net/project/mpg123/mpg123/1.33.6/mpg123-1.33.6.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/mpg123/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "mysofa",
+      "file": "libmysofa-1.2.1.tar.gz",
+      "sha512": "2058c94cd09aeeabe40975edd320d7447bd9e535108f32b2a5305c023c7bf89f0c2f44df182390b7e4be8f6ffc9b09c2e35817896bb5e63d3ec9f1bd5b7e972c",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/mysofa/libmysofa-1.2.1.tar.gz",
+        "https://github.com/hoene/libmysofa/archive/v1.2.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/mysofa/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "ncurses",
+      "file": "ncurses-6.3.tar.gz",
+      "sha512": "5373f228cba6b7869210384a607a2d7faecfcbfef6dbfcd7c513f4e84fbd8bcad53ac7db2e7e84b95582248c1039dcfc7c4db205a618f7da22a166db482f0105",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/ncurses/ncurses-6.3.tar.gz",
+        "https://ftpmirror.gnu.org/gnu/ncurses/ncurses-6.3.tar.gz"
+      ],
+      "sourceRule": "contrib/src/ncurses/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "nettle",
+      "file": "nettle-3.10.2.tar.gz",
+      "sha512": "bf37ddd7dca8e78488da2a5286dcf16761d527d620572b42f2ad27bb8ee8c12999d92b0272e06f53766e7155a3f4a1ab7ad9c4b1c3caec47c031878b6b1772fb",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/nettle/nettle-3.10.2.tar.gz",
+        "https://ftpmirror.gnu.org/gnu/nettle/nettle-3.10.2.tar.gz"
+      ],
+      "sourceRule": "contrib/src/nettle/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "nfs",
+      "file": "libnfs-6.0.2.tar.gz",
+      "sha512": "539790ab98aac7b2f25755b745d1f5e016518f1adb3748b8c58df187048bc31e091915d59e6359bb95c49dd986361cbbf2536edcda02598b0fac236762b61a46",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/nfs/libnfs-6.0.2.tar.gz",
+        "https://github.com/sahlberg/libnfs/archive/libnfs-6.0.2.tar.gz"
+      ],
+      "sourceRule": "contrib/src/nfs/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "ogg",
+      "file": "libogg-1.3.6.tar.xz",
+      "sha512": "2168548e57e23fadca4aa66351214b23d699bc3aa47f5d065f8b583a3fe85c99333014a6aa38e4021b0e3750115b88258a6c00cac1e1496cdee5f12cdc633814",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/ogg/libogg-1.3.6.tar.xz"
+      ],
+      "sourceRule": "contrib/src/ogg/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "openapv",
+      "file": "openapv-0.3.0.0.tar.gz",
+      "sha512": "38bf5f541b9879337c44b5e836209325dfe2c0aae1d94eca2e9e5a36ed80c824fadcfa9f5365fff2a43418f1aab8e74061f370cba045cd3c2a89b1386338448b",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/openapv/openapv-0.3.0.0.tar.gz",
+        "https://github.com/AcademySoftwareFoundation/openapv/archive/refs/tags/v0.3.0.0.tar.gz"
+      ],
+      "sourceRule": "contrib/src/openapv/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "openjpeg",
+      "file": "openjpeg-2.5.4.tar.gz",
+      "sha512": "702a10e20caaf8209684ded7c9fcf32f5ba6a972cf2d9fcf2611cdc6a446d2c3bb60324205758e6b6f92278c8cf4ef0fbae511e6ffb45ed6e8df514db0c6ab25",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/openjpeg/openjpeg-2.5.4.tar.gz",
+        "https://github.com/uclouvain/openjpeg/archive/v2.5.4.tar.gz"
+      ],
+      "sourceRule": "contrib/src/openjpeg/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "opus",
+      "file": "opus-1.6.1.tar.gz",
+      "sha512": "93742e86b2eb222808a5055e62627d142e6e7347b3d5aebb4d39b45df78ed7d437746c51eb24d724a7c865d064e9d16f4541a4ce6a82fcf7dcc23427d2252e16",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/opus/opus-1.6.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/opus/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "png",
+      "file": "libpng-1.6.58.tar.xz",
+      "sha512": "5937d6409d7ad564c9dba7969c5d39eea8bbc01936f433bf5936c872ec290dea353783f89bded91e124b3b3b15518320097de365acd3b0bcc922a0e90c94adc8",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/png/libpng-1.6.58.tar.xz",
+        "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.58/libpng-1.6.58.tar.xz"
+      ],
+      "sourceRule": "contrib/src/png/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "projectM",
+      "file": "projectM-2.0.1-Source.tar.gz",
+      "sha512": "0edbf487d45983b0004ee67009931da985f3b9909cb10eb32a2c9116eed46f9cf9c7a1c696138d16a30aedd81d43ac5533fb7666c9fba9326c9c89f4e87f88db",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/projectM/projectM-2.0.1-Source.tar.gz",
+        "https://downloads.sourceforge.net/project/projectm/2.0.1/projectM-2.0.1-Source.tar.gz"
+      ],
+      "sourceRule": "contrib/src/projectM/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "protobuf",
+      "file": "protobuf-3.4.1-cpp.tar.gz",
+      "sha512": "6189e23c7e381f62e971bd0e35ad9c3ed8effe584755357013887c6a582cb5a9a654c39affa2a073b658854138f31bfb70f89fa1df494e9386f1d64fd73d07d2",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/protobuf/protobuf-3.4.1-cpp.tar.gz",
+        "https://github.com/google/protobuf/releases/download/v3.4.1/protobuf-cpp-3.4.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/protobuf/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "qt",
+      "file": "qt-5.6.3.tar.xz",
+      "sha512": "19b505b6afb394a85dd27decf892fb7dccef89d33a41df458a9905d32a6dde23e76c11db9214bfaa7d9bddf48959d1579fad217d96d85333fdac94608c46389c",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/qt/qt-5.6.3.tar.xz",
+        "https://download.qt.io/archive/qt/5.6/5.6.3/submodules/qtbase-opensource-src-5.6.3.tar.xz"
+      ],
+      "sourceRule": "contrib/src/qt/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "qtsvg",
+      "file": "qtsvg-5.6.3.tar.xz",
+      "sha512": "449c0b003f528af4a57334056dd3a8087e1a381db70ec7ad320aa662a28016ee4f3d644a262125509bd35c7d7630119f629b923826a1c87d38bde570e6b60bfb",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/qt/qtsvg-5.6.3.tar.xz",
+        "https://download.qt.io/archive/qt/5.6/5.6.3/submodules/qtsvg-opensource-src-5.6.3.tar.xz"
+      ],
+      "sourceRule": "contrib/src/qtsvg/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "regex",
+      "file": "regex-0.13.tar.gz",
+      "sha512": "8a6d873c115357126db2df47886550b77d2b0f56f56f4261140a1823ba492ef86b64880ccb317a2e2a9058b6c046a06c3c6e700f6da16fc0ba60b4f568379723",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/regex/regex-0.13.tar.gz"
+      ],
+      "sourceRule": "contrib/src/regex/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "samplerate",
+      "file": "libsamplerate-0.1.9.tar.gz",
+      "sha512": "78596657963cbf06785e3e6e1190b093df71da52ca340e75bd8246a962cd79dd1c90fa5527c607cebcb296e2c1ee605015278b274e3b768f2f3fbeb0eadfb728",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/samplerate/libsamplerate-0.1.9.tar.gz",
+        "http://www.mega-nerd.com/SRC/libsamplerate-0.1.9.tar.gz"
+      ],
+      "sourceRule": "contrib/src/samplerate/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "sdl",
+      "file": "SDL3-3.4.10.tar.gz",
+      "sha512": "a66366071aa5dcc5949c3f48b2041dff8850cd05917c1ba5f6ae251e9eef3277d31884fe020251388051887c8c1587cd80457a02bdb96c11eb41065ac9f69958",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/sdl/SDL3-3.4.10.tar.gz",
+        "https://github.com/libsdl-org/SDL/releases/download/release-3.4.10/SDL3-3.4.10.tar.gz"
+      ],
+      "sourceRule": "contrib/src/sdl/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "shout",
+      "file": "libshout-2.4.6.tar.gz",
+      "sha512": "e8478cdbf9a27674c16a7b620d1576f2e31a47262b8e29b314d0f46d4e5be24b9a29790b7b226f48939bc34cacf5734fae0aa5686c7ed5879cdbd827ff8e0339",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/shout/libshout-2.4.6.tar.gz"
+      ],
+      "sourceRule": "contrib/src/shout/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "sidplay2",
+      "file": "sidplay-libs-2.1.1.tar.gz",
+      "sha512": "754cd41f3d2d76754049522c395022bc090f99ea838e6d1ffb8d7689f3aedad9b3879be0312d0af49ba108563296c1176d1e533d1151d5b33368bfda0a1910e3",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/sidplay2/sidplay-libs-2.1.1.tar.gz",
+        "https://downloads.sourceforge.net/project/sidplay2/sidplay2/sidplay-libs-2.1.1/sidplay-libs-2.1.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/sidplay2/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "smb2",
+      "file": "libsmb2-6.1.tar.gz",
+      "sha512": "7f481b22f90b82d19c6bb29537ef10229b3ff4aff3d46dff5b11ee22c9c0410f1d58f466cf0774507d1d6f03c06dd82b223b1f4be75da239402e57749382fe5f",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/smb2/libsmb2-6.1.tar.gz",
+        "https://github.com/sahlberg/libsmb2/archive/refs/tags/libsmb2-6.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/smb2/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "soxr",
+      "file": "soxr-0.1.3-Source.tar.xz",
+      "sha512": "f4883ed298d5650399283238aac3dbe78d605b988246bea51fa343d4a8ce5ce97c6e143f6c3f50a3ff81795d9c19e7a07217c586d4020f6ced102aceac46aaa8",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/soxr/soxr-0.1.3-Source.tar.xz",
+        "https://github.com/chirlu/soxr/archive/refs/tags/0.1.3.tar.gz"
+      ],
+      "sourceRule": "contrib/src/soxr/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "sparkle",
+      "file": "Sparkle-1.16.0.zip",
+      "sha512": "5ed418c48878d4304f2d0bbdcf2e1bfafbe0cde57d4f4e294bd1e60a23dab76d86a0b5d393ed12d1d7c144e470d004a994ad76f46765bcc789d0e43035b9ab2a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/sparkle/Sparkle-1.16.0.zip",
+        "https://github.com/sparkle-project/Sparkle/archive/1.16.0.zip"
+      ],
+      "sourceRule": "contrib/src/sparkle/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "spatialaudio",
+      "file": "spatialaudio-0.3.0.tar.bz2",
+      "sha512": "ef1835a94cd87c55ac9327762ae8f1143272de2463ca850299be15d6cf7f5a554e536cc18f70475c25e2c78f434b9c51de158a7246956c8c1f9de3256a67b87a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/spatialaudio/spatialaudio-0.3.0.tar.bz2",
+        "https://github.com/videolabs/libspatialaudio/releases/download/0.3.0/spatialaudio-0.3.0.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/spatialaudio/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "speex",
+      "file": "speex-1.2.1.tar.gz",
+      "sha512": "52e00300df82e1c7fb527b245af02b99a1f37faef74d004b7cd981052f1aa22a412cb18f5c7a5618df4c958f727c97eb7385beec99d68548d5b02e76192d4e0a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/speex/speex-1.2.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/speex/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "speexdsp",
+      "file": "speexdsp-1.2.1.tar.gz",
+      "sha512": "41b5f37b48db5cb8c5a0f6437a4a8266d2627a5b7c1088de8549fe0bf0bb3105b7df8024fe207eef194096e0726ea73e2b53e0a4293d8db8e133baa0f8a3bad3",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/speexdsp/speexdsp-1.2.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/speexdsp/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "srt",
+      "file": "srt-1.5.6.tar.gz",
+      "sha512": "57641b35644b6bfa5998648fb808b615d11d8eab52fecb628a58414dbc87b1d781ea281c8ceef42a92f0c3796a05b41b8411bea95188ce751544f8195b7dbb66",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/srt/srt-1.5.6.tar.gz",
+        "https://github.com/Haivision/srt/archive/v1.5.6.tar.gz"
+      ],
+      "sourceRule": "contrib/src/srt/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "ssh2",
+      "file": "libssh2-1.11.1.tar.xz",
+      "sha512": "8322b54a522b0cbbb07916d29ec045c08f8ed94bd8abb5e524038640e90a317667a25be46d95b62b101ed726ade0a51a90fb246cf34c045c38f927f4e439e431",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/ssh2/libssh2-1.11.1.tar.xz",
+        "http://www.libssh2.org/download/libssh2-1.11.1.tar.xz"
+      ],
+      "sourceRule": "contrib/src/ssh2/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "taglib",
+      "file": "taglib-1.13.1.tar.gz",
+      "sha512": "986231ee62caa975afead7e94630d58acaac25a38bc33d4493d51bd635d79336e81bba60586d7355ebc0670e31f28d32da3ecceaf33292e4bc240c64bf00f35b",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/taglib/taglib-1.13.1.tar.gz",
+        "https://taglib.org/releases/taglib-1.13.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/taglib/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "theora",
+      "file": "libtheora-1.1.1.tar.xz",
+      "sha512": "032fb60f10ac0074ec87d5f8c586702309edc50dc0d2842d2f9b9c46ebd1500acc399e9309f858f318fff5b8fbe953234db3afb54ed74a03d0f2c6ee8c3ed481",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/theora/libtheora-1.1.1.tar.xz"
+      ],
+      "sourceRule": "contrib/src/theora/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "tiger",
+      "file": "libtiger-0.3.4.tar.gz",
+      "sha512": "559e522b5127f32fdd08d62c40dfb493dc2db1efd1e21707d723ef27cbe03e7e38fb04d40856d824ed0c3c94a223ed1a0358fc11ecb30446b5ee5c7a3b802e6d",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/tiger/libtiger-0.3.4.tar.gz",
+        "http://libtiger.googlecode.com/files/libtiger-0.3.4.tar.gz"
+      ],
+      "sourceRule": "contrib/src/tiger/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "twolame",
+      "file": "twolame-0.4.0.tar.gz",
+      "sha512": "cc594bc8d2322922280f915a3c0aa52540cca0350d6498bc96f3f60fd6e53f951e775ea015a44bdb29ec883b46b31a0e5483f6a5c188b02e30008289273c7d03",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/twolame/twolame-0.4.0.tar.gz",
+        "https://downloads.sourceforge.net/project/twolame/twolame-0.4.0.tar.gz"
+      ],
+      "sourceRule": "contrib/src/twolame/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "upnp",
+      "file": "pupnp-release-1.14.31.tar.gz",
+      "sha512": "be0f876adb7a0799187531cc83a29afd5bfe8f7772e909f88faf406e344f992ccb07ef410f7511766576bde8128478926e33cebfcfa8ed1ba15fe136e0bfc8c7",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/upnp/pupnp-release-1.14.31.tar.gz",
+        "https://github.com/pupnp/pupnp/archive/refs/tags/release-1.14.31.tar.gz"
+      ],
+      "sourceRule": "contrib/src/upnp/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "utfcpp",
+      "file": "utfcpp-3.2.5.tar.gz",
+      "sha512": "1ce12c8158a2f3bcddec104ceacedaea4031b4c88fc0fa1f1fae8dfa8df81c846861df9d01e8f294d79b9e4ab8c51bd1289f404eed24d07abc760688fee13090",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/utfcpp/utfcpp-3.2.5.tar.gz",
+        "https://github.com/nemtrif/utfcpp/archive/refs/tags/v3.2.5.tar.gz"
+      ],
+      "sourceRule": "contrib/src/utfcpp/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "vncclient",
+      "file": "LibVNCServer-0.9.15.tar.gz",
+      "sha512": "3ad7e14eef3b591574714e320257ac465778e05bd157ddff09e48b990f35890bfa6883ce4ac027fcb08dccd96f721117d56aaee681482f7643cfee9adc59804b",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/vncclient/LibVNCServer-0.9.15.tar.gz",
+        "https://github.com/LibVNC/libvncserver/archive/LibVNCServer-0.9.15.tar.gz"
+      ],
+      "sourceRule": "contrib/src/vncclient/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "vorbis",
+      "file": "libvorbis-1.3.7.tar.xz",
+      "sha512": "bbf5f11f623d959b3ba98d6b52806521b0b918b59b867f0658c153ea1013293364eead4987e9e71f8798021379310860a2e548fcf89d10caf23d45e41aba45cd",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/vorbis/libvorbis-1.3.7.tar.xz"
+      ],
+      "sourceRule": "contrib/src/vorbis/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "vpl",
+      "file": "libvpl-2.13.0.tar.gz",
+      "sha512": "22b9f409a9b8ed551847e1b5a94d0c48502b5fbf68ec28021ba36d3f851ef83896205977e6b7f52c102f747a8fbc793424181ecd7edaf6058a39dc15b78d19cd",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/vpl/libvpl-2.13.0.tar.gz",
+        "https://github.com/intel/libvpl/archive/v${VPL_VERSION}/libvpl-${VPL_VERSION}.tar.gz"
+      ],
+      "sourceRule": "contrib/src/vpl/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "vpx",
+      "file": "libvpx-1.16.0.tar.gz",
+      "sha512": "07f5e352411d6c0be331706d1835ac89bafbeddcbbac5542b473323766e9e974f4f68b33590f2aa50a7d8d69468a642b508cbb0a7c49a82c9933b07820f9c9d9",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/vpx/libvpx-1.16.0.tar.gz",
+        "https://github.com/webmproject/libvpx/archive/v${VPX_VERSION}.tar.gz"
+      ],
+      "sourceRule": "contrib/src/vpx/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "wix",
+      "file": "wix3.14.1.8722.zip",
+      "sha512": "ff58d224e545722eb794d413c541ad483ab834f9ce92e2528fe8aeb645717ab077db833ae783e1a31ad9e50803eb80fdc9efcda72535493a3f0faea4aa3ba36d",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/wix/wix3.14.1.8722.zip",
+        "https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip"
+      ],
+      "sourceRule": "contrib/src/wix/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "wixlzx",
+      "file": "wix3.5.2519.0.zip",
+      "sha512": "26b1d2a5b582fcaa31ffaaf289711854897f91e8e5002bd8ddee2e69c95a60f53c6e3375d38fba4519ddd4a68bcf402c36eaef5a8faa6f3a4b8b2bc011e8f05a",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/wixlzx/wix3.5.2519.0.zip",
+        "https://wixtoolset.org/downloads/v3.5.2519.0/wix35-binaries.zip"
+      ],
+      "sourceRule": "contrib/src/wixlzx/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "x265",
+      "file": "x265_4.1.tar.gz",
+      "sha512": "5af5b958ff507f96a52813a6b72847c9fbc555bf95af287ae7f011055338266fb647dfea3b7789730c7f5c746f7e6cb7d9395ba10cbe43eb5034d3ed99730c3f",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/x265/x265_4.1.tar.gz",
+        "https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.1.tar.gz"
+      ],
+      "sourceRule": "contrib/src/x265/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "xau",
+      "file": "libXau-1.0.6.tar.bz2",
+      "sha512": "673f6621384388f1ff12274a4d68d95b67e344dab30c2ceb7e96cfa515d0268874a712cfb26c792829b80855a91f0dbc777b16446a8858da28b8d10f3998bc53",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/xau/libXau-1.0.6.tar.bz2",
+        "http://xorg.freedesktop.org/releases/individual/lib/libXau-1.0.6.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/xau/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "xcb",
+      "file": "libxcb-1.12.tar.bz2",
+      "sha512": "4ce3e3f62b7e1c3a9e61c149c720ef2a4a760539ea615d7d52ae39e7f5a08456dc87d7a1ac5d85ca15dcc468a9a02d56fb8f8f6361c959af9b8780f011995896",
+      "downloadCandidates": [
+        "http://xcb.freedesktop.org/dist/libxcb-1.12.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/xcb/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "xcb-proto",
+      "file": "xcb-proto-1.12.tar.bz2",
+      "sha512": "1f427eaf223971b25b56c9f641350e03f5ebeb17a1fc212ce2a0c892de7aba7e53d5e3958b073a122bb344c387c0ff394cf96f542ff046f33de4e1cd27fb9e5c",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/xcp-proto/xcb-proto-1.12.tar.bz2",
+        "https://www.x.org/archive/individual/xcb/xcb-proto-1.12.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/xcb-proto/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "xorg-macros",
+      "file": "util-macros-1.19.0.tar.bz2",
+      "sha512": "6820fced14e28d505ed47c4e7e9fae17340e93caf94cc983683128b53833e257aed636bcac6204ed87ddc10132473ceb4bd2f6de53ea66ab8f71b8cd23fbfc15",
+      "downloadCandidates": [
+        "https://www.x.org/archive/individual/util/util-macros-1.19.0.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/xorg-macros/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "xproto",
+      "file": "xproto-7.0.29.tar.bz2",
+      "sha512": "0e72d0673ae96906d88566e360fcd6d0b70deab50d108bc9caeccb3aa68e80d257407611649b4ddde2811c34c07c1eeb0b710243a9f7a9c3ff2c728832f7f647",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/xproto/xproto-7.0.29.tar.bz2",
+        "http://xorg.freedesktop.org/releases/individual/proto/xproto-7.0.29.tar.bz2"
+      ],
+      "sourceRule": "contrib/src/xproto/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "zlib",
+      "file": "zlib-1.3.2.tar.xz",
+      "sha512": "cf3d49fbabddc57cca99858feeca8f910e9de42a16014cddd406814d2d24ee33fee2af3805d7efbb1b04b05f55818092b000daf82502b675df65f2512c353f73",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/zlib/zlib-1.3.2.tar.xz",
+        "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.xz"
+      ],
+      "sourceRule": "contrib/src/zlib/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    },
+    {
+      "component": "zvbi",
+      "file": "zvbi-0.2.45.tar.gz",
+      "sha512": "c627b65627446287cededd26857a7f25191adc8c42cab5a66e76f9673e06cafa52d9c3e2d31e60f949bbcaa155f61b31d775876f97f3f5c7cffe980548992a07",
+      "downloadCandidates": [
+        "https://download.videolan.org/pub/contrib/zvbi/zvbi-0.2.45.tar.gz",
+        "https://github.com/zapping-vbi/zvbi/archive/refs/tags/v0.2.45.tar.gz"
+      ],
+      "sourceRule": "contrib/src/zvbi/rules.mak",
+      "status": "Archive URL candidates derived from exact release rules; bytes must match this SHA512 before use."
+    }
+  ],
+  "gitSources": [
+    {
+      "component": "daala",
+      "repository": "http://gitlab.xiph.org/xiph/daala.git",
+      "revision": "e248823a04292a8c2f56aa260f5c0b369d41d64e",
+      "sourceRule": "contrib/src/daala/rules.mak",
+      "status": "Git-derived source; verify this upstream commit and retain all source/submodules required by the pinned build rule."
+    },
+    {
+      "component": "fluidlite",
+      "repository": "https://github.com/divideconcept/FluidLite.git",
+      "revision": "b0f187b404e393ee0a495b277154d55d7d03cbeb",
+      "sourceRule": "contrib/src/fluidlite/rules.mak",
+      "status": "Git-derived source; verify this upstream commit and retain all source/submodules required by the pinned build rule."
+    },
+    {
+      "component": "postproc",
+      "repository": "https://github.com/michaelni/libpostproc",
+      "revision": "e4982b227779f24f7c54d699d2e247652f69c475",
+      "sourceRule": "contrib/src/postproc/rules.mak",
+      "status": "Git-derived source; verify this upstream commit and retain all source/submodules required by the pinned build rule."
+    },
+    {
+      "component": "tremor",
+      "repository": "https://gitlab.xiph.org/xiph/tremor.git",
+      "revision": "b56ffce0",
+      "sourceRule": "contrib/src/tremor/rules.mak",
+      "status": "Git-derived source; verify this upstream commit and retain all source/submodules required by the pinned build rule."
+    },
+    {
+      "component": "x262",
+      "repository": "https://code.videolan.org/videolan/x262.git",
+      "revision": "bb887aa4c0a4da955524aa220b62998c3b50504e",
+      "sourceRule": "contrib/src/x262/rules.mak",
+      "status": "Git-derived source; verify this upstream commit and retain all source/submodules required by the pinned build rule."
+    },
+    {
+      "component": "x264",
+      "repository": "https://code.videolan.org/videolan/x264.git",
+      "revision": "e067ab0b530395f90b578f6d05ab0a225e2efdf9",
+      "sourceRule": "contrib/src/x264/rules.mak",
+      "status": "Git-derived source; verify this upstream commit and retain all source/submodules required by the pinned build rule."
+    }
+  ]
+}

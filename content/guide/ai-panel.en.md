@@ -1,0 +1,35 @@
+# File chat and document editing
+
+Use **File chat** in an open document to discuss or change that document. Nawa opens its conversation on the Agent page while the document stays in its tab. Select a model with Chat and, for editing, Tool calls capabilities.
+
+## What the model sees
+
+Starting File chat applies local editor drafts to the in-memory document session, including the native Word editor's current content. It does not save the original file. Each message captures the current session's readable text, structure, ID and revision. Later edits become context on the next message.
+
+If a saved file conversation is reopened, Nawa first matches an open session by path; otherwise it reads the saved file. Open the document when you need its unsaved version. Disk-only file context is limited to 25 MiB; supported editor sessions use the document engine's 64 MiB file limit. Context sent to a model is bounded and may require focused follow-up reads.
+
+The composer offers the same **Task options** as other chats: selected skills, project instructions, reasoning and file-access policy. Additional attachments are separate message sources. Vision inputs require a compatible model. OCR or extracted text does not preserve every visual detail.
+
+## Request and inspect changes
+
+Ask for a specific result, such as “Update the title on slide 3 and keep its layout” or “Calculate the totals and export this worksheet as a new PDF.” The agent can list the open documents and inspect the chosen document's actual operation catalog before acting.
+
+Every document mutation and save/export requires review. Check the document, operation, revision and arguments in its approval card. An approved edit changes the in-memory document; **Save** writes it to disk. Native revision guards prevent an older draft or full-document replacement from silently overwriting a newer edit.
+
+The native UI and operation catalog cover Word content and formatting; spreadsheet cells, formulas and data tools; slide shapes, images, tables, charts and notes; PDF page/form/annotation/redaction workflows; and Markdown, HTML or text source. Exact operations and format restrictions are shown in their guides and capability reports. A protected, encrypted, unsupported or signed source can restrict editing.
+
+Inspect the result in its document tab, use Undo/Redo where supported, and choose Save or Save As. Imported formats and a recovered source that changed outside Nawa require Save As. Export writes a separate file. Native Word, spreadsheet and slide PDF export also works for the agent and [CLI](cli); an output card records the destination, not a guarantee of visual correctness.
+
+## Unsaved drafts and recovery
+
+Nawa periodically checkpoints dirty editable documents, normally every 30 seconds. Checkpoints contain the actual in-memory document bytes plus pending text, cell, note and editor-field drafts. Native Word content is captured from its editor. This does not apply pending edits or overwrite the source as a side effect.
+
+After an interrupted session, **Recover documents** lists available drafts with source status, time and size. Nothing is selected or restored automatically. Select the drafts to **Restore selected**, review them in their tabs, then save explicitly. If the original changed, disappeared or was imported, save to a new file. **Discard selected** removes only the chosen checkpoint after confirmation. A corrupt checkpoint is shown for discard and cannot be restored.
+
+Successful saves and reviewed normal closes clean up their checkpoints. A source file is never deleted by discarding a recovery entry. Checkpoints are bounded: 64 MiB per document, 2 MiB of editor state, 100 entries and 512 MiB total. Errors or quota limits appear as recovery status; do not assume an edit made after the last successful checkpoint is recoverable.
+
+## Transcript and stopping
+
+Native chat renders Markdown, highlighted code, Mermaid diagrams and mathematical notation. HTML/JavaScript is inert. Expand activity for operation details and output-file **Open**/**Check** controls. A parser/hash check is separate from reviewing rendered pages and data.
+
+**Stop** ends further agent work; completed in-memory edits or exports remain. If receipt persistence fails, use Retry save rather than replaying a completed operation. See [Word](docs), [Sheets](sheets), [Slides](slides), [PDF](pdf), [Markdown](markdown) and [HTML](html) for the document's actual controls.

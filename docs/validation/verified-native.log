@@ -1,0 +1,148 @@
+PASS C# composition
+PASS No required external language runtimes
+PASS Native shell controls created
+PASS Open files page
+PASS Layout files page
+PASS Open history page
+PASS Layout history page
+PASS Open knowledge page
+PASS Layout knowledge page
+PASS Open analytics page
+PASS Layout analytics page
+PASS Open media page
+PASS Layout media page
+PASS Open guide page
+PASS Layout guide page
+PASS Open agent page
+PASS Layout agent page
+PASS Packaged guide topics loaded without repository paths
+PASS Settings is a separate native window
+PASS Rendering General with no model does not create a settings draft
+CHECK settings general
+LOADED settings general current=general dirty=False error=
+PASS Native settings section general
+PASS Initial native general controls preserve saved values
+CHECK settings connections
+LOADED settings connections current=connections dirty=False error=
+PASS Native settings section connections
+PASS Initial native connections controls preserve saved values
+CHECK settings models
+LOADED settings models current=models dirty=False error=
+PASS Native settings section models
+PASS Initial native models controls preserve saved values
+CHECK settings media
+LOADED settings media current=media dirty=False error=
+PASS Native settings section media
+PASS Initial native media controls preserve saved values
+CHECK settings knowledge
+LOADED settings knowledge current=knowledge dirty=False error=
+PASS Native settings section knowledge
+PASS Initial native knowledge controls preserve saved values
+CHECK settings integrations
+LOADED settings integrations current=integrations dirty=False error=
+PASS Native settings section integrations
+PASS Initial native integrations controls preserve saved values
+CHECK settings about
+LOADED settings about current=about dirty=False error=
+PASS Native settings section about
+PASS Initial native about controls preserve saved values
+PASS Apply en UI language
+PASS Main en reading direction
+PASS Settings en reading direction
+PASS Settings en heading translation updates in place
+PASS Settings en field labels update in place
+PASS Load en guide content
+PASS Apply ja UI language
+PASS Main ja reading direction
+PASS Settings ja reading direction
+PASS Settings ja heading translation updates in place
+PASS Settings ja field labels update in place
+PASS Load ja guide content
+PASS Apply ar UI language
+PASS Main ar reading direction
+PASS Settings ar reading direction
+PASS Settings ar heading translation updates in place
+PASS Settings ar field labels update in place
+PASS Load ar guide content
+PASS Original 60-pixel icon rail
+PASS Navigation remains icon-only at full width
+PASS Actual Nawa brand geometry is present
+PASS General mode restores its own draft and session
+PASS Workspace mode restores its own draft and session
+PASS Chat modes do not mutate one shared conversation
+PASS Chat composer uses original bounded reading width
+PASS Model selector sits above the composer
+PASS Tool activity is one expandable group
+PASS Files opens beside the same conversation and draft
+PASS Files panel and central content do not overlap at desktop width
+PASS Multi-root Files tree contains actual local files
+PASS File source checkbox supplies actual next-message context
+PASS Clearing file source removes its next-message context
+PASS History opens as a floating panel without replacing chat
+PASS History does not resize or move central content
+PASS History popup is visibly rendered
+PASS Original Nawa brand stays at physical left in Arabic
+PASS Compact layout retains the same thin icon rail
+PASS Compact Files panel overlays instead of compressing chat
+PASS Pattern setting removes native ornaments
+PASS Native Unicode text input updates document draft
+PASS Save native Markdown draft
+PASS Saved multilingual text round-trips
+PASS Markdown preview uses native presenter
+PASS Native Markdown heading renders
+PASS Mermaid renders natively with the shared Skia 3 runtime
+PASS HTML preview resolves a same-folder asset
+PASS HTML local assets reject direct, encoded and file-URI traversal
+PASS HTML local asset resolver rejects web and UNC addresses
+PASS HTML local assets reject directory and file symlink escapes
+PASS HTML preview enforces scripts/network/base restrictions in its first CSP
+PASS Document-supplied base, refresh, frames and replacement CSP cannot bypass preview policy
+PASS HTML preview embeds only the authorized image bytes
+PASS HTML snapshot tags support fresh export and srcset cannot bypass asset checks
+PASS Local stylesheet assets resolve from their own folder while remaining confined
+PASS Private bytes outside the source folder never enter the prepared page
+PASS HTML empty/plain/fragment input normalizes without corrupting the DOM: empty
+PASS HTML empty/plain/fragment input normalizes without corrupting the DOM: Plain text
+PASS HTML empty/plain/fragment input normalizes without corrupting the DOM: <p>Preview</p>
+PASS HTML empty/plain/fragment input normalizes without corrupting the DOM: <p>One</p><p>Two</p>
+PASS Script and network choices remain separate explicit preview options
+PASS Advanced Markdown remains source-preserving: ```mermaid
+PASS Advanced Markdown remains source-preserving: $$
+PASS Advanced Markdown remains source-preserving: text $x^2$
+PASS Advanced Markdown remains source-preserving: ---
+PASS Advanced Markdown remains source-preserving: <!-- keep me -->
+PASS Advanced Markdown remains source-preserving: [unused]: https://example.invalid
+PASS Advanced Markdown remains source-preserving: ![Image](inside.png)
+PASS Advanced Markdown remains source-preserving: <script>test()</script>
+PASS Simple Markdown remains eligible for explicit formatted editing
+PASS HTML scripts and layout are never reconstructed by the simple formatter
+PASS Simple HTML formatting preserves the exact original head and document envelope
+PASS Markdown PDF pagination moves fitting diagrams/lines intact without losing source height
+PASS Switching to Formatted preserves all Markdown source exactly
+PASS Math, Mermaid and code cannot be erased by simple formatted editing
+PASS Markdown PDF contains native rendered page images, including its diagram/math presenter
+PASS Visual PDF is correctly identified as raster rather than claiming selectable text
+PASS Independent PDFium raster confirms nonblank Markdown visual export
+PASS Native Markdown exporter paginates the entire document beyond the visible viewport
+PASS Changing the source during native PDF rendering rejects the stale export
+PASS Simple source explicitly enables native formatted editing
+PASS Formatted typing is a reviewable draft and cannot overwrite source automatically
+PASS Apply explicitly writes reviewed formatted source
+PASS Discard formatted edits retains the prior source
+PASS Typing in the native paginated Word canvas marks a draft
+PASS Native visual Word changes save through the managed session
+PASS Native Word PDF contains actual document text
+PASS Native Word PDF keeps the full Arabic word and adjacent English in the PDF
+PASS Native Word PDF Arabic glyph bounds stay before adjacent English without overlapping it
+PASS Independent Word PDF keeps the full Arabic word and adjacent English in the PDF
+PASS Independent Word PDF Arabic glyph bounds stay before adjacent English without overlapping it
+PASS DOCX native save and extraction
+PASS Detached editor controls resolve the bundled default UI font
+PASS Native grid edits track blank-cell drafts
+PASS Native grid save retains numeric cell
+PASS Native virtual spreadsheet grid has a usable viewport
+PASS Native slide append updates outline
+PASS PDFium renders actual PDF bytes in native Avalonia Image
+PASS Unsaved PDF note is visible in current document state
+PASS Compact native shell and guide
+PASS: 133 native integration checks. Captures: /workspace/scratch/f81e8e222b3f/nawa-native-release/TestResults/native-verified

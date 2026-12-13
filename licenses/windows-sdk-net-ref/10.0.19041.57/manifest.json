@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "package": "Microsoft.Windows.SDK.NET.Ref",
+  "version": "10.0.19041.57",
+  "collected": "2026-12-12",
+  "sdkLicenseId": "WIN10SDK.RTM.AUG_2018_en-US",
+  "winrtRuntimeVersion": "2.2.0.48161",
+  "winrtSourceCommit": "8649ee3eeb2445ca2a36d80d878ef60b96a6c65d",
+  "sources": [
+    "https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref/10.0.19041.57",
+    "https://aka.ms/WinSDKLicenseURL",
+    "https://learn.microsoft.com/en-us/legal/windows-sdk/license?accept=text/markdown",
+    "https://learn.microsoft.com/en-us/legal/windows-sdk/redist?accept=text/markdown",
+    "https://raw.githubusercontent.com/microsoft/CsWinRT/8649ee3eeb2445ca2a36d80d878ef60b96a6c65d/nuget/LICENSE",
+    "https://raw.githubusercontent.com/microsoft/CsWinRT/8649ee3eeb2445ca2a36d80d878ef60b96a6c65d/nuget/NOTICE.txt"
+  ],
+  "packageFiles": [
+    {
+      "path": "microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg",
+      "bytes": 12719136,
+      "sha256": "90b18f2cf7d7a23f5b0bfe2b86d8dda45881481f677ce36eccaf6e9ab50b6b4b"
+    },
+    {
+      "path": "microsoft.windows.sdk.net.ref.nuspec",
+      "bytes": 1345,
+      "sha256": "ab5229d56bc17be4f78440c326aa8376f0577c5121a7c0b5a70b7d2819c6cd9a"
+    },
+    {
+      "path": "data/RuntimeList.xml",
+      "bytes": 817,
+      "sha256": "42a5438172736cb0f04fecae83f134f64e97b019ffbed26f78fb06c70a2e8359"
+    },
+    {
+      "path": "lib/net8.0/Microsoft.Windows.SDK.NET.dll",
+      "bytes": 24877600,
+      "sha256": "0ec371d93798852e36461c8adddbeadce0f963a04752f0b64e54fe19c1c834a7"
+    },
+    {
+      "path": "lib/net8.0/WinRT.Runtime.dll",
+      "bytes": 528944,
+      "sha256": "bcf3a14e8712a90837fc5c0d8c8a24696af2bd7f74e9767597ec81ededfb23db"
+    },
+    {
+      "path": "lib/net8.0/Microsoft.Windows.UI.Xaml.dll",
+      "bytes": 7265304,
+      "sha256": "ebde71d1a781a0c56257d303d25c7f3eee33b78e972af3359c69b5bbc8ec45ca"
+    }
+  ],
+  "files": [
+    {
+      "path": "Windows-SDK-LICENSE.md",
+      "bytes": 28412,
+      "sha256": "3a734cc2dc6be39a0906c38a1b1f383a10fa45abf2429592c1eff0ae34392900"
+    },
+    {
+      "path": "Windows-SDK-REDIST.md",
+      "bytes": 18168,
+      "sha256": "2ee07e37e3b35b519d4ece36b86368f11a92ccf06b0dc34c0282a9916a6efe5b"
+    },
+    {
+      "path": "CsWinRT-LICENSE.txt",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "CsWinRT-NOTICE.txt",
+      "bytes": 3188,
+      "sha256": "5c73ec182c994adc9d90cc576c3188a7f55df4c129a7dfb923e1ce4d91ed154d"
+    },
+    {
+      "path": "PACKAGE.nuspec",
+      "bytes": 1345,
+      "sha256": "ab5229d56bc17be4f78440c326aa8376f0577c5121a7c0b5a70b7d2819c6cd9a"
+    },
+    {
+      "path": "RuntimeList.xml",
+      "bytes": 817,
+      "sha256": "42a5438172736cb0f04fecae83f134f64e97b019ffbed26f78fb06c70a2e8359"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3045,
+      "sha256": "a3248f59c4f3838007cb7612d6dcf837df8f691ea6d89040d69916f54ba7c49b"
+    }
+  ]
+}

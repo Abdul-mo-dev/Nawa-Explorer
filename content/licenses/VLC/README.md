@@ -1,0 +1,17 @@
+# Native media notices and corresponding source
+
+Nawa uses the managed LibVLCSharp 3.10.0 binding and the unmodified native files selected from VideoLAN.LibVLC.Windows 3.0.24. Media plays inside the native application; no Node/Electron/browser media worker is used. The C# source remains in Nawa, while the replaceable native LibVLC libraries are separate DLLs.
+
+The library publisher declares LGPL-2.1-or-later. Individual contributed libraries, fonts/data and build tools retain their own notices in `contrib-licenses`, `VLC-COPYING.LIB.txt`, `VLC-COPYING.txt` and `HRTF-COPYRIGHT.txt`. Some full upstream source archives contain optional GPL programs or plugins that Nawa does not distribute; carrying their source/license text does not imply those programs are shipped in the application. The file-specific LGPL headers for aribb24 are retained alongside its upstream top-level license.
+
+The original native source revision is `3.0.24-rc1-0-g6de05adcba`; exact source/archive and binary SHA-256 receipts are included. Nawa excludes the publisher's GPL plugin set and nine additional plugins identified from their source headers, as recorded in `excluded-native-components.json`. The final distribution verifier checks **every** copied native-media file against `native-payload-after-exclusions.json`, rejects extras/missing files, and checks each DLL architecture.
+
+## Source delivery and rebuilding
+
+Download `Nawa-Native-Media-Sources.zip` provided with this release and extract it into a new directory. It contains the complete checksum-verified release source archives, the exact LibVLCSharp commit archive, FluidLite's pinned source, the complete VLC release tarball with contrib patches and Windows build scripts, and a source inventory. The selection includes a conservative superset of optional sources; `windows-contrib-source-coverage.json` records the Windows closure and conditional exclusions.
+
+Extract `vlc-3.0.24.tar.xz`, follow `extras/package/win32/README` and `extras/package/win32/build.sh` in that source, and place each contrib archive at the name expected by its `contrib/src/<component>/rules.mak` in the source tarball's `contrib/tarballs` directory. Keep all release patches and checksums. The FluidLite archive is pinned by commit and can be repacked under the exact rule's name after extracting the complete tree. Build LibVLCSharp from its source archive using its repository's instructions. The binary configure strings and known compiler identifiers are recorded in `contrib-source-catalog.json`; the original publisher build environment is not reproduced here. These are instructions to build a compatible replacement, not a promise of bit-identical binaries.
+
+You may replace the LGPL library DLLs with compatible rebuilt versions for your own use. Nawa does not prevent reverse engineering needed to debug changes to those libraries. The release verification receipt intentionally detects changed bytes; update the reviewed receipt when publishing a modified native library, retain its full license/source obligations, and keep its target architecture consistent. Nawa itself is built with the .NET SDK from the standalone source; no source archive in the native-media collection is needed for an ordinary NuGet restore.
+
+Do not remove these notices or the corresponding-source downloads when redistributing the native binaries. Preserve the actual release source archives rather than relying on a third-party URL remaining available.

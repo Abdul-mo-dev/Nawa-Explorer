@@ -1,0 +1,45 @@
+{
+  "inputs": [
+    "English 日本語 العربية",
+    "English العربية 日本語",
+    "العربية 日本語 English",
+    "Latin only Aptos"
+  ],
+  "fontRequest": "Aptos",
+  "expectedPhysicalOrderForRtlInput": [
+    "日本語",
+    "English",
+    "العربية"
+  ],
+  "originalRendererTests": {
+    "failed": 7,
+    "passed": 0
+  },
+  "correctedRendererTests": {
+    "failed": 0,
+    "passed": 7
+  },
+  "combinedFocusedRun": {
+    "passed": 17,
+    "failed": 0,
+    "includes": [
+      "Slides multilingual7",
+      "Word bidi5",
+      "Native visual document5"
+    ]
+  },
+  "independentPdfChecks": [
+    "PdfPig glyph bounds and normalized character coverage",
+    "PDFium visible ink per glyph and distinct Japanese shapes",
+    "Poppler rendered output visually inspected"
+  ],
+  "textPdfRasterImageCount": 0,
+  "changedSourceFiles": [
+    "src/Nawa.Documents/SlideRenderer.cs",
+    "src/Nawa.Documents/SlideParagraphPainter.cs",
+    "src/Nawa.Documents/NativeDocumentFonts.cs",
+    "tests/Nawa.Documents.Tests/SlideMultilingualRenderingTests.cs"
+  ],
+  "newDependencies": false,
+  "wordBaseRtlBoundary": "The Slides-only visual painter corrects base-RTL ordering. Word advanced base-RTL layout/caret fidelity is still a review boundary; its renderer/editor-selection algorithms were not changed in this fix."
+}

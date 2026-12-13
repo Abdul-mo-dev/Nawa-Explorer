@@ -1,0 +1,1577 @@
+{
+  "description": "EN/JA/AR native spreadsheet and print dialog translation inventory. Runtime currently selects these same triples directly in the native view classes. Keys are provided for consolidation into the shared localization catalog.",
+  "languages": [
+    "en",
+    "ja",
+    "ar"
+  ],
+  "entries": {
+    "sheets_no_worksheets_4ade57": {
+      "en": "No worksheets",
+      "ja": "シートがありません",
+      "ar": "لا توجد أوراق عمل",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_cell_value_or_formula_3e413b": {
+      "en": "Cell value or formula",
+      "ja": "セルの値または数式",
+      "ar": "قيمة الخلية أو الصيغة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_cell_or_range_address_c51f0c": {
+      "en": "Cell or range address",
+      "ja": "セルまたは範囲",
+      "ar": "عنوان الخلية أو النطاق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_use_an_address_such_as_b12_or_a1_c20_744aaf": {
+      "en": "Use an address such as B12 or A1:C20.",
+      "ja": "B12 または A1:C20 のように入力してください。",
+      "ar": "استخدم عنوانًا مثل B12 أو A1:C20.",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_apply_31e392": {
+      "en": "Apply",
+      "ja": "適用",
+      "ar": "تطبيق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_bold_ctrl_b_9aace7": {
+      "en": "Bold · Ctrl+B",
+      "ja": "太字 · Ctrl+B",
+      "ar": "عريض · Ctrl+B",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_italic_ctrl_i_221db8": {
+      "en": "Italic · Ctrl+I",
+      "ja": "斜体 · Ctrl+I",
+      "ar": "مائل · Ctrl+I",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_general_c910d4": {
+      "en": "General",
+      "ja": "標準",
+      "ar": "عام",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_number_bd82cf": {
+      "en": "Number",
+      "ja": "数値",
+      "ar": "رقم",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_currency_3ac1a9": {
+      "en": "Currency",
+      "ja": "通貨",
+      "ar": "عملة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_percentage_379db3": {
+      "en": "Percentage",
+      "ja": "パーセント",
+      "ar": "نسبة مئوية",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_date_99c40a": {
+      "en": "Date",
+      "ja": "日付",
+      "ar": "تاريخ",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_text_71988c": {
+      "en": "Text",
+      "ja": "文字列",
+      "ar": "نص",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_format_2f3436": {
+      "en": "Format",
+      "ja": "書式",
+      "ar": "تنسيق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_data_cec3a9": {
+      "en": "Data",
+      "ja": "データ",
+      "ar": "بيانات",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_insert_8aa318": {
+      "en": "Insert",
+      "ja": "挿入",
+      "ar": "إدراج",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_sheet_54bf0e": {
+      "en": "Sheet",
+      "ja": "シート",
+      "ar": "ورقة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_view_dcc839": {
+      "en": "View",
+      "ja": "表示",
+      "ar": "عرض",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_left_58eb90": {
+      "en": "Left",
+      "ja": "左",
+      "ar": "يسار",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_center_d94606": {
+      "en": "Center",
+      "ja": "中央",
+      "ar": "وسط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_right_883361": {
+      "en": "Right",
+      "ja": "右",
+      "ar": "يمين",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_wrap_text_1906c4": {
+      "en": "Wrap text",
+      "ja": "折り返して表示",
+      "ar": "التفاف النص",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_none_dc937b": {
+      "en": "None",
+      "ja": "なし",
+      "ar": "بلا",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_thin_da68da": {
+      "en": "Thin",
+      "ja": "細線",
+      "ar": "رفيع",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_medium_8e588c": {
+      "en": "Medium",
+      "ja": "中太線",
+      "ar": "متوسط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_thick_b7e275": {
+      "en": "Thick",
+      "ja": "太線",
+      "ar": "سميك",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_dashed_2fe14a": {
+      "en": "Dashed",
+      "ja": "破線",
+      "ar": "متقطع",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_font_64d0b3": {
+      "en": "Font",
+      "ja": "フォント",
+      "ar": "الخط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_size_1af851": {
+      "en": "Size",
+      "ja": "サイズ",
+      "ar": "الحجم",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_text_color_4a69d0": {
+      "en": "Text color",
+      "ja": "文字色",
+      "ar": "لون النص",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_fill_color_e743cd": {
+      "en": "Fill color",
+      "ja": "塗りつぶし",
+      "ar": "لون التعبئة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs",
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_alignment_9d5978": {
+      "en": "Alignment",
+      "ja": "配置",
+      "ar": "المحاذاة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_borders_0de9f3": {
+      "en": "Borders",
+      "ja": "罫線",
+      "ar": "الحدود",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_number_format_457421": {
+      "en": "Number format",
+      "ja": "表示形式",
+      "ar": "تنسيق الأرقام",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_apply_formatting_4d7379": {
+      "en": "Apply formatting",
+      "ja": "書式を適用",
+      "ar": "تطبيق التنسيق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_merge_cells_d042a0": {
+      "en": "Merge cells",
+      "ja": "セルを結合",
+      "ar": "دمج الخلايا",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_unmerge_d73937": {
+      "en": "Unmerge",
+      "ja": "結合を解除",
+      "ar": "إلغاء الدمج",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_conditional_formatting_f862ae": {
+      "en": "Conditional formatting",
+      "ja": "条件付き書式",
+      "ar": "تنسيق شرطي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_first_row_contains_headers_7b10e9": {
+      "en": "First row contains headers",
+      "ja": "先頭行を見出しにする",
+      "ar": "الصف الأول يحتوي على عناوين",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_equals_f939ae": {
+      "en": "Equals",
+      "ja": "等しい",
+      "ar": "يساوي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs",
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_does_not_equal_e47c32": {
+      "en": "Does not equal",
+      "ja": "等しくない",
+      "ar": "لا يساوي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_greater_than_1fbcad": {
+      "en": "Greater than",
+      "ja": "より大きい",
+      "ar": "أكبر من",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs",
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_less_than_23105b": {
+      "en": "Less than",
+      "ja": "より小さい",
+      "ar": "أقل من",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs",
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_contains_2eaecb": {
+      "en": "Contains",
+      "ja": "含む",
+      "ar": "يحتوي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_blank_2c3d37": {
+      "en": "Blank",
+      "ja": "空白",
+      "ar": "فارغ",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_not_blank_0f4081": {
+      "en": "Not blank",
+      "ja": "空白以外",
+      "ar": "غير فارغ",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_data_range_2391c5": {
+      "en": "Data range",
+      "ja": "データ範囲",
+      "ar": "نطاق البيانات",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_column_within_range_f1bcee": {
+      "en": "Column within range",
+      "ja": "範囲内の列番号",
+      "ar": "رقم العمود داخل النطاق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_sort_ascending_ec3c9c": {
+      "en": "Sort ascending",
+      "ja": "昇順",
+      "ar": "ترتيب تصاعدي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_sort_descending_8993b7": {
+      "en": "Sort descending",
+      "ja": "降順",
+      "ar": "ترتيب تنازلي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_filter_condition_fc8cd8": {
+      "en": "Filter condition",
+      "ja": "フィルター条件",
+      "ar": "شرط التصفية",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_apply_filter_d75f05": {
+      "en": "Apply filter",
+      "ja": "フィルターを適用",
+      "ar": "تطبيق التصفية",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_clear_filters_7179ea": {
+      "en": "Clear filters",
+      "ja": "フィルターを解除",
+      "ar": "مسح عوامل التصفية",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_recalculate_workbook_7c14ec": {
+      "en": "Recalculate workbook",
+      "ja": "ブックを再計算",
+      "ar": "إعادة حساب المصنف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_clean_and_transform_94425d": {
+      "en": "Clean and transform",
+      "ja": "データの整理と変換",
+      "ar": "تنظيف البيانات وتحويلها",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_named_ranges_a0c7d6": {
+      "en": "Named ranges",
+      "ja": "名前付き範囲",
+      "ar": "نطاقات مسماة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_goal_seek_985ae6": {
+      "en": "Goal Seek",
+      "ja": "ゴールシーク",
+      "ar": "البحث عن الهدف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_data_validation_8b3355": {
+      "en": "Data validation",
+      "ja": "データの入力規則",
+      "ar": "التحقق من صحة البيانات",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_import_csv_tsv_74d88d": {
+      "en": "Import CSV / TSV",
+      "ja": "CSV・TSV を取り込む",
+      "ar": "استيراد CSV / TSV",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_export_csv_91f71c": {
+      "en": "Export CSV",
+      "ja": "CSV を書き出す",
+      "ar": "تصدير CSV",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_export_tsv_c2804d": {
+      "en": "Export TSV",
+      "ja": "TSV を書き出す",
+      "ar": "تصدير TSV",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_export_pdf_7aad9d": {
+      "en": "Export PDF",
+      "ja": "PDF を書き出す",
+      "ar": "تصدير PDF",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs",
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_paste_delimited_data_or_choose_a_file_577dea": {
+      "en": "Paste delimited data or choose a file",
+      "ja": "区切りデータを貼り付けるか、ファイルを選択",
+      "ar": "الصق البيانات المفصولة أو اختر ملفًا",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_comma_80f2d0": {
+      "en": "Comma",
+      "ja": "カンマ",
+      "ar": "فاصلة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_tab_90ddf1": {
+      "en": "Tab",
+      "ja": "タブ",
+      "ar": "علامة تبويب",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_semicolon_1a6854": {
+      "en": "Semicolon",
+      "ja": "セミコロン",
+      "ar": "فاصلة منقوطة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_allow_replacing_existing_cells_cba737": {
+      "en": "Allow replacing existing cells",
+      "ja": "既存セルの上書きを許可",
+      "ar": "السماح باستبدال الخلايا الموجودة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_choose_file_b09c73": {
+      "en": "Choose file",
+      "ja": "ファイルを選択",
+      "ar": "اختيار ملف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_import_table_9ffa6f": {
+      "en": "Import table",
+      "ja": "表を取り込む",
+      "ar": "استيراد جدول",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_import_supports_files_up_to_16_mb_e2c7b5": {
+      "en": "Import supports files up to 16 MB.",
+      "ja": "16 MB 以下のファイルを取り込めます。",
+      "ar": "يدعم الاستيراد ملفات حتى 16 ميجابايت.",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_delimiter_4b4eb3": {
+      "en": "Delimiter",
+      "ja": "区切り文字",
+      "ar": "الفاصل",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_start_cell_6de54f": {
+      "en": "Start cell",
+      "ja": "開始セル",
+      "ar": "خلية البداية",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_import_into_sheet_4a545d": {
+      "en": "Import into sheet",
+      "ja": "シートに取り込む",
+      "ar": "الاستيراد إلى الورقة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_chart_3e5b90": {
+      "en": "Chart",
+      "ja": "グラフ",
+      "ar": "مخطط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_pivot_table_c55e5b": {
+      "en": "Pivot table",
+      "ja": "ピボットテーブル",
+      "ar": "جدول محوري",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_sum_above_cell_ed79cc": {
+      "en": "Sum above cell",
+      "ja": "上のセルを合計",
+      "ar": "جمع الخلايا أعلاه",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_select_a_result_cell_below_the_numbers_a16c3d": {
+      "en": "Select a result cell below the numbers.",
+      "ja": "数値の下にある結果セルを選択してください。",
+      "ar": "حدد خلية نتيجة أسفل الأرقام.",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_column_3fdc9a": {
+      "en": "Column",
+      "ja": "縦棒",
+      "ar": "أعمدة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_bar_95d64c": {
+      "en": "Bar",
+      "ja": "横棒",
+      "ar": "أشرطة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_line_d7852c": {
+      "en": "Line",
+      "ja": "折れ線",
+      "ar": "خطي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_pie_5c9659": {
+      "en": "Pie",
+      "ja": "円",
+      "ar": "دائري",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_source_range_labels_in_first_column_f60fe0": {
+      "en": "Source range · labels in first column",
+      "ja": "データ範囲 · 先頭列は項目名",
+      "ar": "نطاق المصدر · التسميات في العمود الأول",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_title_7e8cd2": {
+      "en": "Title",
+      "ja": "タイトル",
+      "ar": "العنوان",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_chart_type_30e431": {
+      "en": "Chart type",
+      "ja": "グラフの種類",
+      "ar": "نوع المخطط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_insert_chart_d26f30": {
+      "en": "Insert chart",
+      "ja": "グラフを挿入",
+      "ar": "إدراج مخطط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_sum_a21d7d": {
+      "en": "Sum",
+      "ja": "合計",
+      "ar": "مجموع",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_count_37bac4": {
+      "en": "Count",
+      "ja": "個数",
+      "ar": "عدد",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_average_b38ae2": {
+      "en": "Average",
+      "ja": "平均",
+      "ar": "متوسط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_minimum_735bee": {
+      "en": "Minimum",
+      "ja": "最小",
+      "ar": "أدنى",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs",
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_maximum_66c9ab": {
+      "en": "Maximum",
+      "ja": "最大",
+      "ar": "أعلى",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs",
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_source_range_including_headers_787b30": {
+      "en": "Source range including headers",
+      "ja": "見出しを含むデータ範囲",
+      "ar": "نطاق المصدر بما في ذلك العناوين",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_row_fields_comma_separated_header_names_04e28d": {
+      "en": "Row fields · comma-separated header names",
+      "ja": "行フィールド · 見出し名をカンマ区切り",
+      "ar": "حقول الصفوف · أسماء العناوين مفصولة بفواصل",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_column_fields_optional_894e37": {
+      "en": "Column fields · optional",
+      "ja": "列フィールド · 任意",
+      "ar": "حقول الأعمدة · اختياري",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_value_field_header_name_4ab8ff": {
+      "en": "Value field · header name",
+      "ja": "値フィールド · 見出し名",
+      "ar": "حقل القيمة · اسم العنوان",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_aggregation_749cfa": {
+      "en": "Aggregation",
+      "ja": "集計方法",
+      "ar": "التجميع",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_destination_sheet_7f29b7": {
+      "en": "Destination sheet",
+      "ja": "出力先シート",
+      "ar": "ورقة الوجهة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_create_pivot_a73315": {
+      "en": "Create pivot",
+      "ja": "ピボットを作成",
+      "ar": "إنشاء جدول محوري",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_sheet_name_21c544": {
+      "en": "Sheet name",
+      "ja": "シート名",
+      "ar": "اسم الورقة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_rename_3064d7": {
+      "en": "Rename",
+      "ja": "名前を変更",
+      "ar": "إعادة تسمية",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_add_sheet_e05a0e": {
+      "en": "Add sheet",
+      "ja": "シートを追加",
+      "ar": "إضافة ورقة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_move_left_6c9422": {
+      "en": "Move left",
+      "ja": "左へ移動",
+      "ar": "نقل لليسار",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_move_right_8d60de": {
+      "en": "Move right",
+      "ja": "右へ移動",
+      "ar": "نقل لليمين",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_rows_columns_to_insert_or_delete_36a1b8": {
+      "en": "Rows / columns to insert or delete",
+      "ja": "挿入・削除する行または列の数",
+      "ar": "عدد الصفوف / الأعمدة للإدراج أو الحذف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_insert_rows_6ef3cf": {
+      "en": "Insert rows",
+      "ja": "行を挿入",
+      "ar": "إدراج صفوف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_delete_rows_94dc56": {
+      "en": "Delete rows",
+      "ja": "行を削除",
+      "ar": "حذف صفوف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_insert_columns_baccb6": {
+      "en": "Insert columns",
+      "ja": "列を挿入",
+      "ar": "إدراج أعمدة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_delete_columns_209c7f": {
+      "en": "Delete columns",
+      "ja": "列を削除",
+      "ar": "حذف أعمدة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_row_height_pt_771710": {
+      "en": "Row height (pt)",
+      "ja": "行の高さ（pt）",
+      "ar": "ارتفاع الصف (نقطة)",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_set_row_height_d39854": {
+      "en": "Set row height",
+      "ja": "行の高さを設定",
+      "ar": "تعيين ارتفاع الصف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_column_width_86f4e5": {
+      "en": "Column width",
+      "ja": "列の幅",
+      "ar": "عرض العمود",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_set_column_width_089b39": {
+      "en": "Set column width",
+      "ja": "列の幅を設定",
+      "ar": "تعيين عرض العمود",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_delete_this_worksheet_5d6dff": {
+      "en": "Delete this worksheet",
+      "ja": "このシートを削除",
+      "ar": "حذف ورقة العمل هذه",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_zoom_509c51": {
+      "en": "Zoom",
+      "ja": "ズーム",
+      "ar": "التكبير",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_freeze_rows_01caa1": {
+      "en": "Freeze rows",
+      "ja": "固定する行数",
+      "ar": "تثبيت الصفوف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_freeze_columns_bb2f46": {
+      "en": "Freeze columns",
+      "ja": "固定する列数",
+      "ar": "تثبيت الأعمدة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_freeze_panes_72b559": {
+      "en": "Freeze panes",
+      "ja": "ウィンドウ枠を固定",
+      "ar": "تثبيت الأجزاء",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_unfreeze_80a768": {
+      "en": "Unfreeze",
+      "ja": "固定を解除",
+      "ar": "إلغاء التثبيت",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_page_layout_fc7cdc": {
+      "en": "Page layout",
+      "ja": "ページ設定",
+      "ar": "تخطيط الصفحة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_arrow_keys_move_shift_extends_selection_f2_edits_ctrl_c_780e3d": {
+      "en": "Arrow keys move · Shift extends selection · F2 edits · Ctrl+C/V copies and pastes · Ctrl+wheel zooms",
+      "ja": "矢印キーで移動 · Shift で範囲選択 · F2 で編集 · Ctrl+C/V でコピーと貼り付け · Ctrl+ホイールでズーム",
+      "ar": "الأسهم للتنقل · Shift لتوسيع التحديد · F2 للتحرير · Ctrl+C/V للنسخ واللصق · Ctrl+عجلة الفأرة للتكبير",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_add_worksheet_448030": {
+      "en": "Add worksheet",
+      "ja": "ワークシートを追加",
+      "ar": "إضافة ورقة عمل",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_delete_chart_177803": {
+      "en": "Delete chart",
+      "ja": "グラフを削除",
+      "ar": "حذف المخطط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_refresh_pivot_50bc1a": {
+      "en": "Refresh pivot",
+      "ja": "ピボットを更新",
+      "ar": "تحديث الجدول المحوري",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_delete_pivot_4ef9e9": {
+      "en": "Delete pivot",
+      "ja": "ピボットを削除",
+      "ar": "حذف الجدول المحوري",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_charts_and_pivot_tables_2b7a76": {
+      "en": "Charts and pivot tables",
+      "ja": "グラフとピボットテーブル",
+      "ar": "المخططات والجداول المحورية",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_paste_up_to_10000_cells_at_once_use_csv_import_for_larg_edff09": {
+      "en": "Paste up to 10000 cells at once; use CSV import for larger tables.",
+      "ja": "一度に貼り付けられるのは 10000 セルです。大きな表は CSV を取り込んでください。",
+      "ar": "الصق حتى 10000 خلية في المرة؛ استخدم استيراد CSV للجداول الأكبر.",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_select_at_most_100000_cells_to_copy_e2c57d": {
+      "en": "Select at most 100000 cells to copy.",
+      "ja": "コピーする範囲は 100000 セル以下にしてください。",
+      "ar": "حدد 100000 خلية كحد أقصى للنسخ.",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorView.cs"
+      ]
+    },
+    "sheets_match_case_619880": {
+      "en": "Match case",
+      "ja": "大文字・小文字を区別",
+      "ar": "مطابقة حالة الأحرف",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_all_cells_a6d855": {
+      "en": "All cells",
+      "ja": "すべて",
+      "ar": "كامل الخلايا",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_values_only_33e68a": {
+      "en": "Values only",
+      "ja": "値のみ",
+      "ar": "القيم فقط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_format_only_49a3fd": {
+      "en": "Format only",
+      "ja": "書式のみ",
+      "ar": "التنسيق فقط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_range_5de74a": {
+      "en": "Range",
+      "ja": "範囲",
+      "ar": "النطاق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_find_822b2a": {
+      "en": "Find",
+      "ja": "検索",
+      "ar": "بحث",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_replace_with_8382d3": {
+      "en": "Replace with",
+      "ja": "置換後",
+      "ar": "استبدال بـ",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_find_next_b1fb40": {
+      "en": "Find next",
+      "ja": "次を検索",
+      "ar": "البحث عن التالي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_replace_in_range_c3d728": {
+      "en": "Replace in range",
+      "ja": "範囲内を置換",
+      "ar": "استبدال في النطاق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_series_start_6a869a": {
+      "en": "Series start",
+      "ja": "連続データの開始値",
+      "ar": "بداية المتسلسلة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_step_8e6a6c": {
+      "en": "Step",
+      "ja": "増分",
+      "ar": "الخطوة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_fill_down_a1b424": {
+      "en": "Fill down",
+      "ja": "下に連続入力",
+      "ar": "تعبئة لأسفل",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_fill_across_b8de3d": {
+      "en": "Fill across",
+      "ja": "右に連続入力",
+      "ar": "تعبئة أفقيًا",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_remove_duplicate_rows_keep_header_344e52": {
+      "en": "Remove duplicate rows · keep header",
+      "ja": "重複行を削除 · 見出しを保持",
+      "ar": "إزالة الصفوف المكررة · إبقاء العنوان",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_copy_to_cell_a46a25": {
+      "en": "Copy to cell",
+      "ja": "コピー先のセル",
+      "ar": "نسخ إلى خلية",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_copy_range_39ceae": {
+      "en": "Copy range",
+      "ja": "範囲をコピー",
+      "ar": "نسخ النطاق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_scope_to_this_worksheet_543fe1": {
+      "en": "Scope to this worksheet",
+      "ja": "このシート内で使用",
+      "ar": "النطاق داخل ورقة العمل هذه",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_name_dcd1d5": {
+      "en": "Name",
+      "ja": "名前",
+      "ar": "الاسم",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_save_named_range_0bf566": {
+      "en": "Save named range",
+      "ja": "名前付き範囲を保存",
+      "ar": "حفظ النطاق المسمى",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_delete_named_range_85ee9e": {
+      "en": "Delete named range",
+      "ja": "名前を削除",
+      "ar": "حذف النطاق المسمى",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_formula_cell_c903e6": {
+      "en": "Formula cell",
+      "ja": "数式セル",
+      "ar": "خلية الصيغة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_desired_result_9da6fe": {
+      "en": "Desired result",
+      "ja": "目標値",
+      "ar": "النتيجة المطلوبة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_numeric_input_cell_to_change_a4c832": {
+      "en": "Numeric input cell to change",
+      "ja": "変更する数値入力セル",
+      "ar": "خلية إدخال رقمية للتغيير",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_minimum_input_be6203": {
+      "en": "Minimum input",
+      "ja": "入力の最小値",
+      "ar": "أدنى إدخال",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_maximum_input_ed7331": {
+      "en": "Maximum input",
+      "ja": "入力の最大値",
+      "ar": "أقصى إدخال",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_the_input_changes_only_when_a_solution_converges_undo_r_276093": {
+      "en": "The input changes only when a solution converges. Undo restores the original value.",
+      "ja": "解が収束した場合のみ入力値が変更されます。元に戻すと元の値に戻ります。",
+      "ar": "تتغير قيمة الإدخال فقط عند تقارب الحل. يعيد التراجع القيمة الأصلية.",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_solve_451d38": {
+      "en": "Solve",
+      "ja": "実行",
+      "ar": "حل",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_contains_text_c52b58": {
+      "en": "Contains text",
+      "ja": "文字列を含む",
+      "ar": "يحتوي على نص",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_condition_39b36d": {
+      "en": "Condition",
+      "ja": "条件",
+      "ar": "الشرط",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_value_or_text_75b170": {
+      "en": "Value or text",
+      "ja": "値または文字列",
+      "ar": "القيمة أو النص",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_add_rule_a27cff": {
+      "en": "Add rule",
+      "ja": "ルールを追加",
+      "ar": "إضافة قاعدة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_clear_rules_for_range_760cb7": {
+      "en": "Clear rules for range",
+      "ja": "範囲のルールを削除",
+      "ar": "مسح قواعد النطاق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_list_6f202f": {
+      "en": "List",
+      "ja": "リスト",
+      "ar": "قائمة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_whole_number_707ed1": {
+      "en": "Whole number",
+      "ja": "整数",
+      "ar": "عدد صحيح",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_decimal_18517d": {
+      "en": "Decimal",
+      "ja": "小数点数",
+      "ar": "عدد عشري",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_text_length_c38354": {
+      "en": "Text length",
+      "ja": "文字数",
+      "ar": "طول النص",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_allow_blank_cells_982252": {
+      "en": "Allow blank cells",
+      "ja": "空白を許可",
+      "ar": "السماح بخلايا فارغة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_allowed_value_type_c7ec40": {
+      "en": "Allowed value type",
+      "ja": "入力値の種類",
+      "ar": "نوع القيمة المسموح",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_list_items_comma_separated_6b77dd": {
+      "en": "List items · comma-separated",
+      "ja": "リスト項目 · カンマ区切り",
+      "ar": "عناصر القائمة · مفصولة بفواصل",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_set_validation_94e84f": {
+      "en": "Set validation",
+      "ja": "入力規則を設定",
+      "ar": "تعيين التحقق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_clear_validation_72fb47": {
+      "en": "Clear validation",
+      "ja": "入力規則を削除",
+      "ar": "مسح التحقق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorTools.cs"
+      ]
+    },
+    "sheets_landscape_e658d3": {
+      "en": "Landscape",
+      "ja": "横向き",
+      "ar": "أفقي",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_fit_selected_columns_to_page_width_3670d9": {
+      "en": "Fit selected columns to page width",
+      "ja": "選択した列をページ幅に合わせる",
+      "ar": "ملاءمة الأعمدة المحددة لعرض الصفحة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_blank_uses_the_worksheet_s_used_range_be6fd6": {
+      "en": "Blank uses the worksheet's used range",
+      "ja": "空欄はシートの使用範囲",
+      "ar": "اتركه فارغًا لاستخدام نطاق الورقة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_gridlines_96ddbe": {
+      "en": "Gridlines",
+      "ja": "グリッド線",
+      "ar": "خطوط الشبكة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_row_and_column_headings_b8e7e6": {
+      "en": "Row and column headings",
+      "ja": "行番号と列見出し",
+      "ar": "عناوين الصفوف والأعمدة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_include_charts_on_separate_pages_a274b6": {
+      "en": "Include charts on separate pages",
+      "ja": "グラフを別ページに出力",
+      "ar": "تضمين المخططات في صفحات منفصلة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_all_visible_worksheets_974eb4": {
+      "en": "All visible worksheets",
+      "ja": "表示中のすべてのシート",
+      "ar": "جميع أوراق العمل الظاهرة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_paper_35045e": {
+      "en": "Paper",
+      "ja": "用紙",
+      "ar": "الورق",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_print_range_b44fe8": {
+      "en": "Print range",
+      "ja": "印刷範囲",
+      "ar": "نطاق الطباعة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_scale_6f4e7c": {
+      "en": "Scale (%)",
+      "ja": "倍率（%）",
+      "ar": "المقياس (%)",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_repeat_first_rows_3f3a12": {
+      "en": "Repeat first rows",
+      "ja": "先頭行を繰り返す",
+      "ar": "تكرار الصفوف الأولى",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_layout_choices_apply_to_this_open_session_hidden_and_fi_e0d7d1": {
+      "en": "Layout choices apply to this open session. Hidden and filtered rows/columns are excluded. Imported Excel print areas and page setup are preserved in the workbook but are not used by this native layout.",
+      "ja": "設定は現在のセッションに適用されます。非表示・フィルター対象の行列は出力しません。Excel の印刷範囲とページ設定はブックに保持されますが、このネイティブ配置では使いません。",
+      "ar": "تُطبق الخيارات على الجلسة المفتوحة. تُستبعد الصفوف والأعمدة المخفية والمصفّاة. تُحفظ إعدادات الطباعة الأصلية لـ Excel في المصنف، لكن هذا التخطيط الأصلي لا يستخدمها.",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_apply_page_layout_812913": {
+      "en": "Apply page layout",
+      "ja": "ページ設定を適用",
+      "ar": "تطبيق تخطيط الصفحة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_page_layout_applied_436454": {
+      "en": "Page layout applied",
+      "ja": "ページ設定を適用しました",
+      "ar": "تم تطبيق تخطيط الصفحة",
+      "sources": [
+        "src/Nawa.Desktop/Views/SpreadsheetEditorPrinting.cs"
+      ]
+    },
+    "sheets_printing_requires_the_operating_system_s_cups_print_ser_7e625c": {
+      "en": "Printing requires the operating system's CUPS print service (lp and lpstat). Configure a printer in system settings, then retry.",
+      "ja": "印刷には OS の CUPS 印刷サービス（lp と lpstat）が必要です。システム設定でプリンターを登録して再試行してください。",
+      "ar": "تتطلب الطباعة خدمة CUPS في النظام مع lp وlpstat. أضف طابعة في إعدادات النظام ثم أعد المحاولة.",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_no_available_print_queues_were_found_configure_and_enab_8bca98": {
+      "en": "No available print queues were found. Configure and enable a printer in system settings.",
+      "ja": "利用可能な印刷キューがありません。システム設定でプリンターを登録して有効にしてください。",
+      "ar": "لم يُعثر على طابعات متاحة. أضف طابعة وفعّلها من إعدادات النظام.",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_print_on_both_sides_long_edge_8ffa8e": {
+      "en": "Print on both sides (long edge)",
+      "ja": "両面印刷（長辺とじ）",
+      "ar": "الطباعة على الوجهين (الحافة الطويلة)",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_print_df0fe7": {
+      "en": "Print",
+      "ja": "印刷",
+      "ar": "طباعة",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_cancel_19766e": {
+      "en": "Cancel",
+      "ja": "キャンセル",
+      "ar": "إلغاء",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_print_document_2a024b": {
+      "en": "Print document",
+      "ja": "文書を印刷",
+      "ar": "طباعة المستند",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_printer_024eac": {
+      "en": "Printer",
+      "ja": "プリンター",
+      "ar": "الطابعة",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_first_page_0bdbb7": {
+      "en": "First page",
+      "ja": "最初のページ",
+      "ar": "أول صفحة",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_last_page_454370": {
+      "en": "Last page",
+      "ja": "最後のページ",
+      "ar": "آخر صفحة",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_copies_c95a71": {
+      "en": "Copies",
+      "ja": "部数",
+      "ar": "النسخ",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_the_first_page_must_not_follow_the_last_page_86882e": {
+      "en": "The first page must not follow the last page.",
+      "ja": "最初のページは最後のページ以前にしてください。",
+      "ar": "يجب ألا تأتي الصفحة الأولى بعد الصفحة الأخيرة.",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_the_print_service_rejected_the_job_f8dc11": {
+      "en": "The print service rejected the job: ",
+      "ja": "印刷サービスがジョブを拒否しました: ",
+      "ar": "رفضت خدمة الطباعة المهمة: ",
+      "sources": [
+        "src/Nawa.Desktop/Printing/NativePrintService.cs"
+      ]
+    },
+    "sheets_chart_no_numeric": {
+      "en": "No numeric data is available for this preview.",
+      "ja": "表示できる数値データがありません。",
+      "ar": "لا توجد بيانات رقمية قابلة للعرض.",
+      "sources": [
+        "src/Nawa.Desktop/Controls/SpreadsheetChartPreview.cs"
+      ]
+    },
+    "sheets_chart_positive_values": {
+      "en": "A pie chart needs positive values.",
+      "ja": "円グラフには正の値が必要です。",
+      "ar": "يتطلب المخطط الدائري قيمًا موجبة.",
+      "sources": [
+        "src/Nawa.Desktop/Controls/SpreadsheetChartPreview.cs"
+      ]
+    }
+  }
+}

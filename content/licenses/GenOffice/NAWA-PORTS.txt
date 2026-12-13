@@ -1,0 +1,19 @@
+Nawa C# adaptations of GenOffice
+
+Reference repository: https://github.com/genspark-ai/genoffice
+Reference commit: f444c55a2ca04a8581bf84645a9f95c64d1c65d3 (2026-12-11)
+License: Apache License, Version 2.0. The original LICENSE and NOTICE are retained beside this file.
+
+The following are managed C# adaptations, with Nawa-specific validation, error reporting, limits, models, rendering and integration. They do not execute or distribute the upstream JavaScript/TypeScript or Rust engines:
+
+- LegacyDoc/NativeDoc*.cs: GenOffice packages/doc2docx source algorithms and format mappings, translated to native C# document import.
+- LegacyPpt/NativePpt*.cs: GenOffice packages/ppt2pptx record/container, text/style, OfficeArt geometry/mapping and editable-slide reconstruction, translated to native C#.
+- Hangul/NativeHwpx*.cs: GenOffice packages/hwp2docx HWPX import algorithms, with native package/section order, bounded XML, styles, tables, images and story handling.
+- PresentationScene.BuiltinTables.cs: the 74 standard table-style IDs and family/accent rules from packages/pptx-engine/src/table-style.ts, source SHA-256 d51b3e3eff87c0745e18e19640b679a495e97bf365ff0c9c4026b92d6706ec92.
+- DrawingMlGeometry.cs: custom-geometry ray-angle conversion adapted to C#. The standard preset geometry catalog has separate Apache POI attribution.
+
+Per-file upstream and local source hashes are retained in the adjacent provenance JSON files and the source-tree manifest. These adaptations are modified versions and not an unmodified upstream product.
+
+Hangul/NativeHwpBinary*.cs is an independent managed implementation of the public Hancom HWP5 specification, not a translation of the Rust rhwp code. Hancom's required acknowledgment and the MIT attribution for the small test-only fixture corpus are retained separately.
+
+Other Office services are independently implemented C# workflows cross-checked against GenOffice features and the file formats. Their exact tested scope and remaining differences are in docs/GENOFFICE-REVIEW.md, docs/GENOFFICE_WORD_REVIEW.md and docs/GENOFFICE_SHEETS_SLIDES_REVIEW.md. No Office feature-parity certification is implied by these notices.

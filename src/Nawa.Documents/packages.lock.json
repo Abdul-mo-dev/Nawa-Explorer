@@ -1,0 +1,541 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "bblanchon.PDFium.Linux": {
+        "type": "Direct",
+        "requested": "[160.0.8193, 160.0.8193]",
+        "resolved": "160.0.8193",
+        "contentHash": "weegEAohD1oD/cxucq+TrGQ2dex5NU6hDZlW+nXJWMn7+WnYzz/XdXUaeVtr3QRaWmUAkDyjqfqeJK55nL98cQ=="
+      },
+      "bblanchon.PDFium.macOS": {
+        "type": "Direct",
+        "requested": "[160.0.8193, 160.0.8193]",
+        "resolved": "160.0.8193",
+        "contentHash": "PPA4YTXS1O7fDjVAoHoWJVxcDAAaOI5oVMeoolRqfERb8VrY+hRxtExHJwOyv0FYgtnyXj4NhGfLKBez3KAQHA=="
+      },
+      "bblanchon.PDFium.Win32": {
+        "type": "Direct",
+        "requested": "[160.0.8193, 160.0.8193]",
+        "resolved": "160.0.8193",
+        "contentHash": "X/PKlgXjlaOaQ0et8WSfAAXmj+21tCHP1c2MHAZkLJBTd7iyLx+NCd7bgfZhKWZXqZR8HOp6Ao9+MuKexziPZQ=="
+      },
+      "ClosedXML": {
+        "type": "Direct",
+        "requested": "[0.105.1, 0.105.1]",
+        "resolved": "0.105.1",
+        "contentHash": "X1ruIP9h2FBEK7jmO0peq3s6/Zqt5ve5a9f9kn6WUjdsUWvGbQlqxuGLz822xuFLlmnSeAfWFTGeX/tZlmAt+g==",
+        "dependencies": {
+          "ClosedXML.Parser": "2.0.0",
+          "DocumentFormat.OpenXml": "[3.1.1, 4.0.0)",
+          "ExcelNumberFormat": "1.1.0",
+          "RBush.Signed": "4.0.0",
+          "SixLabors.Fonts": "[1.0.0, 3.0.0)"
+        }
+      },
+      "DocumentFormat.OpenXml": {
+        "type": "Direct",
+        "requested": "[3.5.1, 3.5.1]",
+        "resolved": "3.5.1",
+        "contentHash": "zxdOf5VVCe/uNklbRhj8dVBzQGj3DoqkUuqOp9cAZVuN8mNYDjof1lvSQA2OQNr8Ptc9d7pbA7Azq/ReaI3FpA==",
+        "dependencies": {
+          "DocumentFormat.OpenXml.Framework": "3.5.1"
+        }
+      },
+      "ExcelDataReader": {
+        "type": "Direct",
+        "requested": "[3.9.0, 3.9.0]",
+        "resolved": "3.9.0",
+        "contentHash": "3lEkUzG67UWPYj/xlX5Hua3MeQQktnK0B7WGzDjLpdJpBtct7szX0E4WB3Kl6C/8bNnbkyT2eO0FSPV+9CCemw=="
+      },
+      "HarfBuzzSharp.NativeAssets.Linux": {
+        "type": "Direct",
+        "requested": "[8.3.1.5, 8.3.1.5]",
+        "resolved": "8.3.1.5",
+        "contentHash": "Rvm05tL7QTNEGrhcrfvN/J5j7SGjGclp8J70JTQW4498U4+4cPC5yovn5V1l6ngSGufK6Ck47JVp6alYwhkGKg=="
+      },
+      "MimeKit": {
+        "type": "Direct",
+        "requested": "[5.1.0, 5.1.0]",
+        "resolved": "5.1.0",
+        "contentHash": "sALakJ2L7rpmA9UE5EYTzEmJqSG3k+wxs3gR6reRVTJVIGrqTw3ESrkWJZTpDd72/jWkF3u9TCLx8ipi9Msw0w==",
+        "dependencies": {
+          "MimeKit.Core": "5.1.0",
+          "MimeKit.Cryptography": "5.1.0"
+        }
+      },
+      "miPDFlib": {
+        "type": "Direct",
+        "requested": "[1.9.0, 1.9.0]",
+        "resolved": "1.9.0",
+        "contentHash": "L7QWTKYpuJ0MV9xpAixdfQ62Tf9pSBzLtJFN7yuE21VFOvKZSj6CALJqh0FxF2eEgp48vj5ZEMUX4yt06OnV/w==",
+        "dependencies": {
+          "System.Security.Cryptography.Pkcs": "10.0.16"
+        }
+      },
+      "OpenMcdf": {
+        "type": "Direct",
+        "requested": "[3.4.0, 3.4.0]",
+        "resolved": "3.4.0",
+        "contentHash": "HO/oY3oEUJw1DEcjSxR/dMEhYbJ/psUH1mZ0OFDhqrDaZg/kEPc4Go1U7eRjYgEgsEqujYueE+0+A67VlttemQ=="
+      },
+      "PdfPig": {
+        "type": "Direct",
+        "requested": "[0.1.16, 0.1.16]",
+        "resolved": "0.1.16",
+        "contentHash": "qQcbsNMYVY+K5ELptax2S8thNMk0+rSQq3H/KdYj3LLcko8yTCz8y5KIvsKxIyAuTN0ZYNnfsZkM+0EvxTwHVA=="
+      },
+      "PDFsharp": {
+        "type": "Direct",
+        "requested": "[6.2.4, 6.2.4]",
+        "resolved": "6.2.4",
+        "contentHash": "GhTr9F1uOYXHCIEOB5PXIgqn5a8WLsJL2m0eewTA0IvY1j6N4HGXHKKmEyB90/N6vrjmYamf41V9zbmdW2HY3g==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
+          "System.Security.Cryptography.Pkcs": "8.0.1"
+        }
+      },
+      "PDFtoImage": {
+        "type": "Direct",
+        "requested": "[5.2.1, 5.2.1]",
+        "resolved": "5.2.1",
+        "contentHash": "tqCcLRuEc517UJeKy+gHmhjtLcvpE9/UXWgDtU8t4GR+2NQx0SimBDVKkFxGsLlMUHEHuy58dlyfXlo5Sf1jjw==",
+        "dependencies": {
+          "SkiaSharp": "3.119.2",
+          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.2",
+          "SkiaSharp.NativeAssets.Win32": "3.119.2",
+          "SkiaSharp.NativeAssets.macOS": "3.119.2",
+          "bblanchon.PDFium.Linux": "147.0.7690",
+          "bblanchon.PDFium.Win32": "147.0.7690",
+          "bblanchon.PDFium.macOS": "147.0.7690"
+        }
+      },
+      "ProEdit.Controls.Skia": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "Cle1aq300EL9n3rSxjLIA/LRtLqmep9AkKSV2JUbBjByvv7hbRQ0UmjPUdrWuokNgTB8pjifHLnMjDkPCCG4dA==",
+        "dependencies": {
+          "DocumentFormat.OpenXml": "3.4.1",
+          "OpenMcdf": "3.1.0",
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Editing": "0.1.0",
+          "ProEdit.Layout": "0.1.0",
+          "ProEdit.Primitives": "0.1.0",
+          "ProEdit.Rendering": "0.1.0",
+          "ProEdit.Rendering.Skia": "0.1.0",
+          "ProEdit.Word.Editor": "0.1.0",
+          "SkiaSharp": "3.119.4",
+          "SkiaSharp.HarfBuzz": "3.119.4",
+          "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.4",
+          "SkiaSharp.NativeAssets.Win32": "3.119.4",
+          "SkiaSharp.NativeAssets.macOS": "3.119.4",
+          "Svg.Skia": "3.4.1",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "ProEdit.Documents.Rtf": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "5goa3ixITZEjccv8jsWWQI+l2d0IYi2aMNVmPK4Iq1XkZFv6c28kcvw0R7igmAz+UhuxYqFZJdk+h0QlldhJyA==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0"
+        }
+      },
+      "ProEdit.OpenXml": {
+        "type": "Direct",
+        "requested": "[0.1.0, 0.1.0]",
+        "resolved": "0.1.0",
+        "contentHash": "GdIea6A7By14nTYQxpl6KxAfUJdeesbzf+i0ktl8xT+qnmDbHe1sU6eqWz+O4e37C92Q4R/mu+jrqSlM09dUWA==",
+        "dependencies": {
+          "DocumentFormat.OpenXml": "3.4.1",
+          "OpenMcdf": "3.1.0",
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Documents.Rtf": "0.1.0",
+          "ProEdit.Macros": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "SkiaSharp": {
+        "type": "Direct",
+        "requested": "[3.119.4, 3.119.4]",
+        "resolved": "3.119.4",
+        "contentHash": "53NOSUZ1Us+91Sm0uCkIivh/k7jOowRErZT2sIWwPFN9mLUvdxnE6rS4sWo4255+Rd2MWUSF+j0NMZHD6Cke+Q==",
+        "dependencies": {
+          "SkiaSharp.NativeAssets.Win32": "3.119.4",
+          "SkiaSharp.NativeAssets.macOS": "3.119.4"
+        }
+      },
+      "SkiaSharp.HarfBuzz": {
+        "type": "Direct",
+        "requested": "[3.119.4, 3.119.4]",
+        "resolved": "3.119.4",
+        "contentHash": "YkN+X5fW9hXFlkoYaxDfYHuSE7SzIHlYMdWarmk03WOad1Rur8zJqGp1dkYp69FGpFxBVgnd/euiJnDPfr3WZQ==",
+        "dependencies": {
+          "HarfBuzzSharp": "8.3.1.5",
+          "SkiaSharp": "3.119.4"
+        }
+      },
+      "System.Security.Cryptography.Pkcs": {
+        "type": "Direct",
+        "requested": "[10.0.16, 10.0.16]",
+        "resolved": "10.0.16",
+        "contentHash": "gRnExUQuTqqhqKjmluyrH+oALicoAA+2wXWgT4zEIwOdLkNdcZwnUh4nEjyNh1HjhFEQLDwA2fCibQaNbMPKag=="
+      },
+      "System.Text.Encoding.CodePages": {
+        "type": "Direct",
+        "requested": "[10.0.16, 10.0.16]",
+        "resolved": "10.0.16",
+        "contentHash": "1M2DigGIyrZ14VSK0SR2jGLMG2yRX+sem8bqOmHPtdZq4n85SXielEWkK2YXdNPr+dW3OWlAnNftnqVKA07CVg=="
+      },
+      "BouncyCastle.Cryptography": {
+        "type": "Transitive",
+        "resolved": "2.7.0",
+        "contentHash": "U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw=="
+      },
+      "ClosedXML.Parser": {
+        "type": "Transitive",
+        "resolved": "2.0.0",
+        "contentHash": "ngTqjYreDYNytG1W5d3ewHsw0ukmmrgV7EKnS4/40rXoYZGt07jrBvo+N+GxT49rcageUMUiprV0jYT4nwVBHQ=="
+      },
+      "DocumentFormat.OpenXml.Framework": {
+        "type": "Transitive",
+        "resolved": "3.5.1",
+        "contentHash": "U5txtc3ORno73xQx9Lf2gWzfaSZnZwKHfLkTAslhlew9lxe5XbUiCt0dY1fHeAf8yRqszUAe5i/+xLC9R/Xfsw==",
+        "dependencies": {
+          "System.IO.Packaging": "10.0.2"
+        }
+      },
+      "ExcelNumberFormat": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "R3BVHPs9O+RkExbZYTGT0+9HLbi8ZrNij1Yziyw6znd3J7P3uoIR07uwTLGOogtz1p6+0sna66eBoXu7tBiVQA=="
+      },
+      "ExCSS": {
+        "type": "Transitive",
+        "resolved": "4.3.1",
+        "contentHash": "A8UtcghHQlWxPJhJF5bsfEYO7068JHGTuJ7tzyyMjd5fE/N/xY1cVOUhzuLLFwMOCJVnM4mqSQc93W9fGfZ1kA=="
+      },
+      "HarfBuzzSharp": {
+        "type": "Transitive",
+        "resolved": "8.3.1.5",
+        "contentHash": "K0+U7592Ne10BCuHZrZYIbaYUQy20CsYM9A3+Xjz3UpLPjs6nosbQtDYp2PueWJ7AQ5/htbyO8WqnUe+uf8AAQ==",
+        "dependencies": {
+          "HarfBuzzSharp.NativeAssets.Win32": "8.3.1.5",
+          "HarfBuzzSharp.NativeAssets.macOS": "8.3.1.5"
+        }
+      },
+      "HarfBuzzSharp.NativeAssets.macOS": {
+        "type": "Transitive",
+        "resolved": "8.3.1.5",
+        "contentHash": "TWSbMOIBiGvCTnR2MUlmhnP92L7qwYmpDXSNOkYQUh6Iuc7W7Y3z/Q+X3N6scvbZbDmfbZjqbNUqDEz/JzpwBg=="
+      },
+      "HarfBuzzSharp.NativeAssets.Win32": {
+        "type": "Transitive",
+        "resolved": "8.3.1.5",
+        "contentHash": "p95FW4SwP50qD4cq6e2/P5DP7As6c6aQU5qHvsdCKorX5GFLHUMIx/zQgiLvB871xQrhdN24sZyMbCufnTHvsQ=="
+      },
+      "Microsoft.Data.Sqlite": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "98azstUy8QV2x7su+vY6fTRiEDBny1kBd+v+TzXbI0gIt7PfTHoSFh/jrPKKsWCqWSNNm91d0LxK5A5gUcLWmQ==",
+        "dependencies": {
+          "Microsoft.Data.Sqlite.Core": "10.0.16",
+          "SQLitePCLRaw.bundle_e_sqlite3": "2.1.14",
+          "SQLitePCLRaw.core": "2.1.14"
+        }
+      },
+      "Microsoft.Data.Sqlite.Core": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "urQtOA8DwfmcgTXWWyXznvk1UkVkYDz8it3AT/6G6EZ5CREjBnPUFnX0OTB43qVeLRYau5ns1CZy5xsi9VA5zw==",
+        "dependencies": {
+          "SQLitePCLRaw.core": "2.1.14"
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "Transitive",
+        "resolved": "8.0.2",
+        "contentHash": "3iE7UF7MQkCv1cxzCahz+Y/guQbTqieyxyaWKhrRO91itI9cOKO76OHeQDahqG4MmW5umr3CcCvGmK92lWNlbg=="
+      },
+      "Microsoft.Extensions.Logging.Abstractions": {
+        "type": "Transitive",
+        "resolved": "8.0.3",
+        "contentHash": "dL0QGToTxggRLMYY4ZYX5AMwBb+byQBd/5dMiZE07Nv73o6I5Are3C7eQTh7K2+A4ct0PVISSr7TZANbiNb2yQ==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
+        }
+      },
+      "MimeKit.Core": {
+        "type": "Transitive",
+        "resolved": "5.1.0",
+        "contentHash": "iL8Sf6xj6+0Zs0HiBHWhmmjufTKuthcn3HLj9PNLBOT7GjO7HKPAPuPk30EzakNYi0g1sCLSU36l2AT79V7hQg=="
+      },
+      "MimeKit.Cryptography": {
+        "type": "Transitive",
+        "resolved": "5.1.0",
+        "contentHash": "I2UrzCF+eG4JJQHgDw6DleTZIM56NxA1lwAgwTHozGWDMvktRg7FfkbMbEv5rIVnsIJrwN8J/NwsymcHnO0UhQ==",
+        "dependencies": {
+          "BouncyCastle.Cryptography": "2.7.0",
+          "MimeKit.Core": "5.1.0",
+          "System.Security.Cryptography.Pkcs": "10.0.13"
+        }
+      },
+      "ProEdit.Documents": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "QVaa/PTPUfJgWHLcUL8biB6MQ3WGKO75gRBpjNjvPbQwF1hEBBDtb+4BqmCF0+nNaKCFu915Oqn+fJz6RcTuiw==",
+        "dependencies": {
+          "ProEdit.Primitives": "0.1.0"
+        }
+      },
+      "ProEdit.Html": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "3Ied6Ebhqhwoku5fYx2IQB5GO1JZNZF6Uhbj0/LkcKWjJBjhtm+IMMLY8LOv9VvDwfwWlydSsbN2WSYiBKhBhQ==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Editing": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "ProEdit.Macros": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "8SeW5EyfG66Lglp77bviYChksXNw5zpDf30ZskVfJpoa+icXdE5sfJ4KMEafa2IQl8PgMYB8jAex0RrZ6Ryatg==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Editing": "0.1.0",
+          "ProEdit.Vba": "0.1.0",
+          "ProEdit.Vba.Runtime": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "ProEdit.Markdown": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "uBq8lMCaGGchYJg54yGzT+3caaYiSDKDCBBrUAVrvIbi8LYx/CsNAKBGzi2w0cyekMAiKFOuJ/zVH1HNKtY1zw==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Editing": "0.1.0",
+          "ProEdit.Html": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "ProEdit.Primitives": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "WqeN36gQNaeu9qVD3t7pa32GI7p3zf07jKxfXj13+kjkLx3gAQi/Qv9StXKYw/73Lxfoz6SLD0+aoJwukDnkQQ=="
+      },
+      "ProEdit.Rendering": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "RUd9VyE/AIbpJsh715KblcCWF1S5L8pWCG9SUeraDKx1xt5NI82UvdlJ4Tl61EKsbav+8oFyDcnKtjYdD3UcJg==",
+        "dependencies": {
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Layout": "0.1.0",
+          "ProEdit.Primitives": "0.1.0"
+        }
+      },
+      "ProEdit.Vba": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "OVHBgXJ/iXXe81y4PIhGA466bduSrHUr8Bd8JhvqOEwHc47LoFeLjUhaVO3iEI//4fpXZyDF/Me2rd89vnFxHg=="
+      },
+      "ProEdit.Vba.Runtime": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "qFLJ25r1biQ2fO0Jp2PUiFM7qslhFMIky3awly6F85gNcELZ+p/DOGaY5U0P7NZz68X2dqDXN2anj8pQl1kpng==",
+        "dependencies": {
+          "ProEdit.Vba": "0.1.0"
+        }
+      },
+      "ProEdit.Word.Editor": {
+        "type": "Transitive",
+        "resolved": "0.1.0",
+        "contentHash": "A1KV0zyiXeSOCS4G+/Bkx1q3jUrrusjSrD+3AB8h8MHEQjDONk/WxIQSgoGrx8d70CYO8v9aWOiRDDVGnd8tLw==",
+        "dependencies": {
+          "DocumentFormat.OpenXml": "3.4.1",
+          "OpenMcdf": "3.1.0",
+          "ProEdit.Documents": "0.1.0",
+          "ProEdit.Editing": "0.1.0",
+          "ProEdit.Html": "0.1.0",
+          "ProEdit.Layout": "0.1.0",
+          "ProEdit.Macros": "0.1.0",
+          "ProEdit.Markdown": "0.1.0",
+          "ProEdit.OpenXml": "0.1.0",
+          "ProEdit.Primitives": "0.1.0",
+          "ProEdit.Vba.Runtime": "0.1.0",
+          "WeCantSpell.Hunspell": "7.0.1"
+        }
+      },
+      "RBush.Signed": {
+        "type": "Transitive",
+        "resolved": "4.0.0",
+        "contentHash": "aP5KQxL5RnFNGW1f0euYVBfCatkLw5iEzMRJcXKq8LWWP4Cp3+qoSq1tDDL2vvJ2rM0ychmVMa2VaEKLS6uX4w=="
+      },
+      "ShimSkiaSharp": {
+        "type": "Transitive",
+        "resolved": "4.3.0",
+        "contentHash": "/W5aaCkKybyvB54797elnNjO9zPv4SKhTuIVUQhugICQ91Rp0wyYT4so6eAlhq5VRINjrAnALn6Xp2m76hxMPQ=="
+      },
+      "SixLabors.Fonts": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "LFQsCZlV0xlUyXAOMUo5kkSl+8zAQXXbbdwWchtk0B4o7zotZhQsQOcJUELGHdfPfm/xDAsz6hONAuV25bJaAg=="
+      },
+      "SkiaSharp.NativeAssets.Linux.NoDependencies": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "iFnpOfZoim2SwhSPy0EJNZtQAaWM7D0A6Q1YvquwOXUdQAFrSy81Tfb1I4c0IHrrQnoVjcZPcwOc1+VM2ja77w=="
+      },
+      "SkiaSharp.NativeAssets.macOS": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "fgBOWEqbY012x7gMfJU4ezgz6dfhJb30Z6YdW35h85Zoe39+a8YNbAAwL29ihPfWoppg5AjvyKNzD1oCvlqWwA=="
+      },
+      "SkiaSharp.NativeAssets.Win32": {
+        "type": "Transitive",
+        "resolved": "3.119.4",
+        "contentHash": "XOpbx/4CReO2wYsq2s6rbvdauc6dntG4Zv499sHGTJ87bwZaFXszFkwql3+FIZMc8kUPeaj3Mx2ezIJmo8a1Kg=="
+      },
+      "SQLite": {
+        "type": "Transitive",
+        "resolved": "3.53.4",
+        "contentHash": "KN7jeWqgUPeBRe1FlcpZURzxomuKKEKHmBBQfg+Nx7NkY1LjKhzHvH+3ASkNvhayESE34nMBinL9CV21JfPRJw=="
+      },
+      "SQLitePCLRaw.bundle_e_sqlite3": {
+        "type": "Transitive",
+        "resolved": "3.0.5",
+        "contentHash": "SW8iASIyWMrLzqabUHYQRvALhvD4ylSBsj4PgEVGwc36kQjc9xT5kSV/XQ9rU7nIpBWD+LPyX3Hlw5FzyUzGeQ==",
+        "dependencies": {
+          "SQLite": "3.53.4",
+          "SQLitePCLRaw.config.e_sqlite3": "3.0.5"
+        }
+      },
+      "SQLitePCLRaw.config.e_sqlite3": {
+        "type": "Transitive",
+        "resolved": "3.0.5",
+        "contentHash": "aSk8WE5tF2MybESMgtZAEyMVCAWA0nBqOMc48HFoa9UoSdtm3goDXVzNRnefeKIwE6bV9NaNXptn1F9ReMQI0Q==",
+        "dependencies": {
+          "SQLitePCLRaw.provider.e_sqlite3": "3.0.5"
+        }
+      },
+      "SQLitePCLRaw.core": {
+        "type": "Transitive",
+        "resolved": "3.0.5",
+        "contentHash": "k81AYXXRCw3Zj8rOhyBoCsx/U97KYDFI2CSKr/ijl5BwpsW/hX/4kBiDmerFaoust8nxBwa0IHQFw8MmSHRtnQ=="
+      },
+      "SQLitePCLRaw.provider.e_sqlite3": {
+        "type": "Transitive",
+        "resolved": "3.0.5",
+        "contentHash": "um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg==",
+        "dependencies": {
+          "SQLitePCLRaw.core": "3.0.5"
+        }
+      },
+      "Svg.Animation": {
+        "type": "Transitive",
+        "resolved": "4.3.0",
+        "contentHash": "iRg77v4ydVj56ons8LVUYx2GbshD55DxEgkx0JmqgPyvLqwXgUpgMrs43zYVR/yfVfFVOWiV9N5JuAhPaWdr+g==",
+        "dependencies": {
+          "ShimSkiaSharp": "4.3.0",
+          "SkiaSharp": "2.88.9",
+          "Svg.Custom": "4.3.0",
+          "Svg.Model": "4.3.0"
+        }
+      },
+      "Svg.Custom": {
+        "type": "Transitive",
+        "resolved": "4.3.0",
+        "contentHash": "QsNWssZT83KTMpwlTsil7URQ9OIP51st7s/5qVF+fIONMBXyD9z1XES4rxT2goLY38Bz3yR0qInJPfvunx80Ng==",
+        "dependencies": {
+          "ExCSS": "4.3.1"
+        }
+      },
+      "Svg.Model": {
+        "type": "Transitive",
+        "resolved": "4.3.0",
+        "contentHash": "c6/o5enlj9gFZzZ5AEXwOf1PcjJ/ylQCxYmnuO1mj1nc+5XsGzEfQdUIrYTppXF5nkxRulCxlg4SHAfFiI5kfA==",
+        "dependencies": {
+          "ShimSkiaSharp": "4.3.0",
+          "Svg.Custom": "4.3.0"
+        }
+      },
+      "Svg.SceneGraph": {
+        "type": "Transitive",
+        "resolved": "4.3.0",
+        "contentHash": "ZOe1i+TdMdRTOKauZAX/D+VB6GVe64Fkctew21CxZYbtVfwXoIMatIXJVhD8nes16o3WJYMreJB1AJXLRNI8aw==",
+        "dependencies": {
+          "ShimSkiaSharp": "4.3.0",
+          "Svg.Custom": "4.3.0",
+          "Svg.Model": "4.3.0"
+        }
+      },
+      "Svg.Skia": {
+        "type": "Transitive",
+        "resolved": "4.3.0",
+        "contentHash": "aGDfbLMHVBV+BI5E5WRpnaDk+lnJNJzFihjIxhklcbC36h9+y2Uv+4bqX88pP/VKzgP2m8ekFvTJxiydcdLRjA==",
+        "dependencies": {
+          "HarfBuzzSharp": "7.3.0.3",
+          "HarfBuzzSharp.NativeAssets.Linux": "7.3.0.3",
+          "HarfBuzzSharp.NativeAssets.Win32": "7.3.0.3",
+          "HarfBuzzSharp.NativeAssets.macOS": "7.3.0.3",
+          "SkiaSharp": "2.88.9",
+          "Svg.Animation": "4.3.0",
+          "Svg.Custom": "4.3.0",
+          "Svg.Model": "4.3.0",
+          "Svg.SceneGraph": "4.3.0"
+        }
+      },
+      "System.IO.Packaging": {
+        "type": "Transitive",
+        "resolved": "10.0.2",
+        "contentHash": "JTpM4z0wpoIHHDvlCU27HsXo+zVnpWib94HXQpzzr+jc/P9NYf4w353AK4MXyGq/grm1mbLi7eXsOsDU8sGmNg=="
+      },
+      "WeCantSpell.Hunspell": {
+        "type": "Transitive",
+        "resolved": "7.0.1",
+        "contentHash": "Ha0x66QWA+IPj2kJYoweA8MSnB1tymBW6kAIS6Kkj/U3SlMLCBPjDlUXzrrY1zJAxVItrGpFIXjkl3eEIYIE9A=="
+      },
+      "nawa.core": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.Data.Sqlite": "[10.0.16, )",
+          "SQLitePCLRaw.bundle_e_sqlite3": "[3.0.5, )"
+        }
+      },
+      "ProEdit.Editing": {
+        "type": "Project",
+        "dependencies": {
+          "ProEdit.Documents": "[0.1.0, 0.1.0]",
+          "ProEdit.Documents.Rtf": "[0.1.0, 0.1.0]",
+          "ProEdit.Layout": "[0.1.0, )",
+          "ProEdit.Primitives": "[0.1.0, 0.1.0]",
+          "WeCantSpell.Hunspell": "[7.0.1, 7.0.1]"
+        }
+      },
+      "ProEdit.Layout": {
+        "type": "Project",
+        "dependencies": {
+          "ProEdit.Documents": "[0.1.0, 0.1.0]",
+          "ProEdit.Primitives": "[0.1.0, 0.1.0]"
+        }
+      },
+      "ProEdit.Rendering.Skia": {
+        "type": "Project",
+        "dependencies": {
+          "ProEdit.Documents": "[0.1.0, 0.1.0]",
+          "ProEdit.Layout": "[0.1.0, )",
+          "ProEdit.Primitives": "[0.1.0, 0.1.0]",
+          "ProEdit.Rendering": "[0.1.0, 0.1.0]",
+          "SkiaSharp": "[3.119.4, 3.119.4]",
+          "SkiaSharp.HarfBuzz": "[3.119.4, 3.119.4]",
+          "SkiaSharp.NativeAssets.Linux.NoDependencies": "[3.119.4, 3.119.4]",
+          "Svg.Skia": "[4.3.0, 4.3.0]"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Native Markdown extension sources
+
+The Mermaid and SVG extensions in `Nawa.Markdown.Mermaid` and `Nawa.Markdown.Svg` derive from [MarkView.Avalonia commit 84a078b66b94fd8b0c435f3da589364ac01c0f73](https://github.com/Kryptos-FR/MarkView.Avalonia/tree/84a078b66b94fd8b0c435f3da589364ac01c0f73), the source revision recorded by the 12.5.0 NuGet packages. Copyright (c) 2026 Nicolas Musset. The original MIT text is retained verbatim at `content/licenses/MarkView-MIT.txt` under the standalone root; the published copy is `Content/Licenses/MarkView-MIT.txt`.
+
+The local assemblies retain the upstream friend-assembly names `MarkView.Avalonia.Mermaid` and `MarkView.Avalonia.Svg`. They compile against Avalonia 12.2.1, SkiaSharp 3.119.4, Svg.Controls.Skia.Avalonia 12.0.0.3 and Svg.Skia 4.3.0. The upstream 12.5.0 extension binaries select SkiaSharp 4, which cannot share Avalonia 12's SkiaSharp 3 native renderer. The base MarkView, Math and syntax-highlighting packages remain pinned NuGet dependencies.
+
+Local changes use the system font provider and bounded resource reads. `SvgImageLoader` prohibits DTDs and remote/external SVG references, CSS imports and external CSS URLs. Mermaid uses the managed Mermaider 0.19.0 renderer. These diagram controls do not execute JavaScript or launch a separate runtime. See `content/licenses/MARKDOWN-COMPATIBILITY.md` and the source notice manifests for the shipped attribution and exact hashes.

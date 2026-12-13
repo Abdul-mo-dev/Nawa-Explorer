@@ -1,0 +1,36 @@
+Test run for /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/f81e8e222b3f/nawa-native-release/TestResults/verified/nawa-verified_net10.0_20261212220547.trx
+
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 1 s - Nawa.Cli.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+Test run for /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Core.Tests/bin/Release/net10.0/Nawa.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/f81e8e222b3f/nawa-native-release/TestResults/verified/nawa-verified_net10.0_20261212220553.trx
+
+Passed!  - Failed:     0, Passed:    84, Skipped:     0, Total:    84, Duration: 5 s - Nawa.Core.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+Test run for /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Documents.Tests/bin/Release/net10.0/Nawa.Documents.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/f81e8e222b3f/nawa-native-release/TestResults/verified/nawa-verified_net10.0_20261212220557.trx
+
+Passed!  - Failed:     0, Passed:    98, Skipped:     0, Total:    98, Duration: 2 s - Nawa.Documents.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+Test run for /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Platform.Tests/bin/Release/net10.0/Nawa.Platform.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/f81e8e222b3f/nawa-native-release/TestResults/verified/nawa-verified_net10.0_20261212220600.trx
+
+Passed!  - Failed:     0, Passed:    27, Skipped:     0, Total:    27, Duration: 2 s - Nawa.Platform.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+Test run for /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Presentation.Tests/bin/Release/net10.0/Nawa.Presentation.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/f81e8e222b3f/nawa-native-release/TestResults/verified/nawa-verified_net10.0_20261212220602.trx
+
+Passed!  - Failed:     0, Passed:    40, Skipped:     0, Total:    40, Duration: 552 ms - Nawa.Presentation.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+Test run for /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.Verify/Tests/bin/Release/net10.0/Nawa.Verify.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /workspace/scratch/f81e8e222b3f/nawa-native-release/TestResults/verified/nawa-verified_net10.0_20261212220603.trx
+
+Passed!  - Failed:     0, Passed:    31, Skipped:     0, Total:    31, Duration: 108 ms - Nawa.Verify.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

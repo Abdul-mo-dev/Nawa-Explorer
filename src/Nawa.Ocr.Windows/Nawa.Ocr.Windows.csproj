@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>nawa-ocr</AssemblyName>
+    <RootNamespace>Nawa.Ocr.Windows</RootNamespace>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nawa.Licensing/Nawa.Licensing.csproj" />
+    <Compile Include="../Nawa.Documents/Ocr/OcrContracts.cs" Link="Protocol/OcrContracts.cs" />
+    <Compile Include="../Nawa.Documents/Ocr/WindowsPackageIdentity.cs" Link="Protocol/WindowsPackageIdentity.cs" />
+    <Compile Include="../Nawa.Documents/Ocr/OcrGeometry.cs" Link="Protocol/OcrGeometry.cs" />
+    <EmbeddedResource Include="Acceptance/*.png" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" Version="12.2.1" />
+    <ProjectReference Include="../../src/Nawa.Desktop/Nawa.Desktop.csproj" />
+  </ItemGroup>
+</Project>

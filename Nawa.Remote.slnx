@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/optional/">
+    <Project Path="src/Nawa.Remote/Nawa.Remote.csproj" />
+  </Folder>
+  <Project Path="tests/Nawa.Remote.Tests/Nawa.Remote.Tests.csproj" />
+</Solution>

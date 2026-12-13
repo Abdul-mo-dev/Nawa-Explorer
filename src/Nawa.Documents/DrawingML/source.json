@@ -1,0 +1,17 @@
+{
+  "source": "https://raw.githubusercontent.com/apache/poi/REL_5_5_1/poi/src/main/resources/org/apache/poi/sl/draw/geom/presetShapeDefinitions.xml",
+  "tag": "REL_5_5_1",
+  "sha256": "a7dad593d27bd70536b41da9b761fa16409536cc0c25ef2b6c7a61c5d9b3e738",
+  "license": "Apache-2.0",
+  "description": "ECMA-376 DrawingML preset geometry definitions distributed by Apache POI; evaluated natively in C#.",
+  "commit": "094968cfc3d48224db08f0b7f0a6fc341b035114",
+  "annotatedTagObject": "6048bedcdf1de60871b4a2fb7cf7cd242752e6c9",
+  "arcAlgorithmReference": {
+    "url": "https://github.com/genspark-ai/genoffice/blob/f444c55a2ca04a8581bf84645a9f95c64d1c65d3/packages/pptx-engine/src/custgeom.ts",
+    "sha256": "cc535d90fa7ac3b959d54261b88511d961841793fa7b85770c55455ad0485b6f",
+    "license": "Apache-2.0"
+  },
+  "compatibilityNotes": [
+    "The pinned circularArrow, leftCircularArrow and leftRightCircularArrow catalog entries contain a few +- guides with an extra trailing zero. The evaluator consumes the specified three operands only for this exact preset-catalog quirk. Imported custom formulas retain strict operand limits."
+  ]
+}

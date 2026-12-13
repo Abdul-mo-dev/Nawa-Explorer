@@ -1,0 +1,105 @@
+{
+  "upstream": "https://github.com/genspark-ai/genoffice",
+  "commit": "f444c55a2ca04a8581bf84645a9f95c64d1c65d3",
+  "package": "packages/hwp2docx",
+  "license": "Apache-2.0",
+  "mode": "managed C# adaptation; no upstream JavaScript/TypeScript runtime is included",
+  "sourceFiles": [
+    {
+      "path": "packages/hwp2docx/src/bmp.ts",
+      "sha256": "0573fa60803544f87d34e0ce7c869614f81c2f06c5c8a4c9ffd441f19c775537"
+    },
+    {
+      "path": "packages/hwp2docx/src/fonts.ts",
+      "sha256": "1d3f5a68020d63118750f2f451ce811338f1c35ff6ede75a2048c2e9243032fa"
+    },
+    {
+      "path": "packages/hwp2docx/src/header.ts",
+      "sha256": "ad46e45307d7b832791c1a05ee6f4a582e4bf0010be898d0bd9081965ee12c5a"
+    },
+    {
+      "path": "packages/hwp2docx/src/headerfooter.ts",
+      "sha256": "af71cd176b9304bc7c8cb389fa1326e32b7e56a96c001a7aad7b8724f8626655"
+    },
+    {
+      "path": "packages/hwp2docx/src/hwpx-docx.ts",
+      "sha256": "db14bf42a56bdd6d2ac0b4483a8a1533bf523045b191350752f00c08d99428b9"
+    },
+    {
+      "path": "packages/hwp2docx/src/numbering.ts",
+      "sha256": "13f504135d34b6031e571639560e96322b2077048d528c61a84619d26a412eba"
+    },
+    {
+      "path": "packages/hwp2docx/src/package.ts",
+      "sha256": "576201ddfa64f6cf8b7237f8f7d0b63eb854c5a5c0f4390fcfa34ba5673e40a1"
+    },
+    {
+      "path": "packages/hwp2docx/src/settings.ts",
+      "sha256": "72d4816bfa9b669d2e498b0d3a9160ecfb60af489052c0bf68aecccc5db007d5"
+    },
+    {
+      "path": "packages/hwp2docx/src/units.ts",
+      "sha256": "78e6d06146c684cf6b270125a420d1f49044d381151e7c04f2388ec7412c5def"
+    },
+    {
+      "path": "packages/hwp2docx/src/xml.ts",
+      "sha256": "c5821eae18c490317972b87db160c673c9f4361c04e0af4cc4b5fe527210ffb6"
+    }
+  ],
+  "scope": "HWPX XML/package/DOCX mapping only. Binary NativeHwpBinary*.cs is an independent implementation of the public format, not a port of hwp.ts/rhwp.",
+  "independentBinaryFormat": {
+    "publisher": "Hancom Inc.",
+    "document": "Hangul document file format5.0 revision1.3",
+    "source": "https://cdn.hancom.com/link/docs/%ED%95%9C%EA%B8%80%EB%AC%B8%EC%84%9C%ED%8C%8C%EC%9D%BC%ED%98%95%EC%8B%9D_5.0_revision1.3.pdf",
+    "sha256": "1d1da9e6fe22563ae2c5285bbbfc6762974fb7f002278084cbc11e5266bdc782",
+    "notice": "본 제품은 한글과컴퓨터의 글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
+    "specificationRedistributed": false
+  },
+  "fixtureOnlySource": {
+    "repository": "https://github.com/edwardkim/rhwp",
+    "commit": "bc38ff55a7e8acb65aebebe237dca0542480d381",
+    "license": "MIT",
+    "copyright": "Copyright (c)2025–2026 Edward Kim",
+    "implementationIncluded": false,
+    "inventory": "tests/Nawa.Documents.Tests/Fixtures/LegacyOffice/hangul-fixtures-SOURCES.md"
+  },
+  "notice": "content/licenses/GenOffice/NOTICE",
+  "localFiles": [
+    {
+      "path": "NativeHwpBinary.cs",
+      "sha256": "065a8c550374c568332b5c51b6c93379768a9501017c70a9e939113151a28ab7"
+    },
+    {
+      "path": "NativeHwpBinaryBody.cs",
+      "sha256": "63cde142c37a335020438d0a175c9d76ba82ab104b3b01c4236ef434cc1310c6"
+    },
+    {
+      "path": "NativeHwpBinaryStyles.cs",
+      "sha256": "815c2b706ae69c099348fa2b010915ca5b5aabc12e58a17bdb2fd15d2ddfdd46"
+    },
+    {
+      "path": "NativeHwpBinaryTables.cs",
+      "sha256": "8a72beeff4b17b8a2e180e3c98a39613e8ab306c71cd7af66cec6e6d49c627f3"
+    },
+    {
+      "path": "NativeHwpxBody.cs",
+      "sha256": "2a7a38c3bd797be20ec0c30e8d96db13cdc0fac1c9b4fdb1bec52e73934a07c1"
+    },
+    {
+      "path": "NativeHwpxImporter.cs",
+      "sha256": "f7b22742751b1abdb5cb475cbe6710379dff93490f4df9f1d9f9ae4d66a0b50f"
+    },
+    {
+      "path": "NativeHwpxPictures.cs",
+      "sha256": "3acf6fa294fe02ddc0fb1ee6db4c2e0e0b3fc6dcee249546236401cf4c00ddf1"
+    },
+    {
+      "path": "NativeHwpxStyles.cs",
+      "sha256": "8c72d63f903109ceb74e90ca3af9944032a673ae076e7654db2aec604f77cc8f"
+    },
+    {
+      "path": "NativeHwpxTables.cs",
+      "sha256": "92e675f87418b61176cd26cd3898fdff96236a757326e9030690271ddf27f52d"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MarkView.Avalonia.Mermaid</AssemblyName>
+    <Version>12.5.0</Version>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MarkView.Avalonia" Version="[12.5.0]" />
+    <PackageReference Include="Mermaider" Version="[0.19.0]" />
+    <PackageReference Include="SkiaSharp" Version="[3.119.4]" />
+    <ProjectReference Include="../Nawa.Markdown.Svg/Nawa.Markdown.Svg.csproj" />
+  </ItemGroup>
+</Project>

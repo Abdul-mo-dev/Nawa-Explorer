@@ -1,0 +1,3962 @@
+{
+  "assetsFile": "/workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Desktop/obj/project.assets.json",
+  "targets": [
+    "net10.0",
+    "net10.0/linux-x64",
+    "net10.0/win-x64"
+  ],
+  "packages": [
+    {
+      "id": "AngleSharp",
+      "version": "1.5.2",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://anglesharp.github.io/",
+      "repositoryUrl": "https://github.com/AngleSharp/AngleSharp",
+      "authors": "AngleSharp",
+      "copyright": "Copyright 2013-2026, AngleSharp.",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Angle.Windows.Natives",
+      "version": "2.1.27548.20260419",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "file",
+      "license": "Bundled file: LICENSE",
+      "licenseUrl": "https://aka.ms/deprecateLicenseUrl",
+      "projectUrl": "https://avaloniaui.net/",
+      "repositoryUrl": "https://github.com/AvaloniaUI/angle/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE",
+          "sha256": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.BuildServices",
+      "version": "12.0.0",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia.BuildServices",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2023-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Controls.WebView",
+      "version": "12.1.2",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/",
+      "repositoryUrl": null,
+      "authors": "AvaloniaUI O\u00DC",
+      "copyright": "Copyright 2019-2026 \u00A9 AvaloniaUI O\u00DC",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Desktop",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Fonts.Inter",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.FreeDesktop.AtSpi",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.FreeDesktop",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.HarfBuzz",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Native",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Remote.Protocol",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Skia",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Themes.Fluent",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.Win32",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia.X11",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Avalonia",
+      "version": "12.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+      "repositoryUrl": "https://github.com/AvaloniaUI/Avalonia/",
+      "authors": "Avalonia Team",
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "AvaloniaRichEditor",
+      "version": "1.4.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/centwon/AvaloniaRichEditor",
+      "repositoryUrl": "https://github.com/centwon/AvaloniaRichEditor.git",
+      "authors": "centwon",
+      "copyright": "Copyright (c) 2026 centwon",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.md",
+          "sha256": "9f5f285aaa062d70c0b2b91416d3f373bd616a381c56d7cc75d79df390f8f875"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "bblanchon.PDFium.Linux",
+      "version": "160.0.8193",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/bblanchon/pdfium-binaries",
+      "repositoryUrl": "https://github.com/bblanchon/pdfium-binaries.git",
+      "authors": "Beno\u00EEt Blanchon",
+      "copyright": "Copyright \u00A9 Beno\u00EEt Blanchon 2017-2025",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "bblanchon.PDFium.macOS",
+      "version": "160.0.8193",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/bblanchon/pdfium-binaries",
+      "repositoryUrl": "https://github.com/bblanchon/pdfium-binaries.git",
+      "authors": "Beno\u00EEt Blanchon",
+      "copyright": "Copyright \u00A9 Beno\u00EEt Blanchon 2017-2025",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "bblanchon.PDFium.Win32",
+      "version": "160.0.8193",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/bblanchon/pdfium-binaries",
+      "repositoryUrl": "https://github.com/bblanchon/pdfium-binaries.git",
+      "authors": "Beno\u00EEt Blanchon",
+      "copyright": "Copyright \u00A9 Beno\u00EEt Blanchon 2017-2025",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "BouncyCastle.Cryptography",
+      "version": "2.7.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://www.bouncycastle.org/stable/nuget/csharp/website",
+      "repositoryUrl": "https://github.com/bcgit/bc-csharp",
+      "authors": "Legion of the Bouncy Castle Inc.",
+      "copyright": "Copyright \u00A9 Legion of the Bouncy Castle Inc. 2000-2026",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.md",
+          "sha256": "be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "ClosedXML.Parser",
+      "version": "2.0.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/ClosedXML/ClosedXML.Parser",
+      "repositoryUrl": "https://github.com/ClosedXML/ClosedXML.Parser",
+      "authors": "Jan Havl\u00ED\u010Dek",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ClosedXML",
+      "version": "0.105.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/ClosedXML/ClosedXML",
+      "repositoryUrl": "https://github.com/ClosedXML/ClosedXML",
+      "authors": "Jan Havl\u00ED\u010Dek, Francois Botha, Aleksei Pankratev, Manuel de Leon, Amir Ghezelbash",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "CSharpMath.Editor",
+      "version": "0.5.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/verybadcat/CSharpMath",
+      "repositoryUrl": "https://github.com/verybadcat/CSharpMath.git",
+      "authors": "CSharpMath Contributors (verybadcat, Happypig375, charlesroddie, FoggyFinder)",
+      "copyright": "\u00A9 CSharpMath Contributors 2020",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "CSharpMath.Rendering",
+      "version": "0.5.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/verybadcat/CSharpMath",
+      "repositoryUrl": "https://github.com/verybadcat/CSharpMath.git",
+      "authors": "CSharpMath Contributors (verybadcat, Happypig375, charlesroddie, FoggyFinder)",
+      "copyright": "\u00A9 CSharpMath Contributors 2020",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "CSharpMath",
+      "version": "0.5.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/verybadcat/CSharpMath",
+      "repositoryUrl": "https://github.com/verybadcat/CSharpMath.git",
+      "authors": "CSharpMath Contributors (verybadcat, Happypig375, charlesroddie, FoggyFinder)",
+      "copyright": "\u00A9 CSharpMath Contributors 2020",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "DocumentFormat.OpenXml.Framework",
+      "version": "3.5.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/dotnet/Open-XML-SDK",
+      "repositoryUrl": "https://github.com/dotnet/Open-XML-SDK",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "DocumentFormat.OpenXml",
+      "version": "3.5.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/dotnet/Open-XML-SDK",
+      "repositoryUrl": "https://github.com/dotnet/Open-XML-SDK",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ExcelDataReader",
+      "version": "3.9.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/ExcelDataReader/ExcelDataReader",
+      "repositoryUrl": "https://github.com/ExcelDataReader/ExcelDataReader",
+      "authors": "ExcelDataReader developers",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ExcelNumberFormat",
+      "version": "1.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/andersnm/ExcelNumberFormat",
+      "repositoryUrl": null,
+      "authors": "ExcelNumberFormat developers",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ExCSS",
+      "version": "4.3.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/TylerBrinks/ExCSS",
+      "repositoryUrl": "https://github.com/TylerBrinks/ExCSS",
+      "authors": "Tyler Brinks",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "GregsEx",
+      "version": "0.5.7",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/sebastienros/gregsex",
+      "repositoryUrl": "https://github.com/sebastienros/gregsex",
+      "authors": "S\u00E9bastien Ros",
+      "copyright": null,
+      "bundledNotices": [
+        {
+          "relativePath": "licenses/THIRD-PARTY-NOTICES.txt",
+          "sha256": "eaab4e2cfeec6d5d000605a4712664acadda92f2ab4c8398e852e72d80177a55"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "HarfBuzzSharp.NativeAssets.Linux",
+      "version": "8.3.1.5",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "HarfBuzzSharp.NativeAssets.macOS",
+      "version": "8.3.1.5",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "HarfBuzzSharp.NativeAssets.WebAssembly",
+      "version": "8.3.1.3",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "HarfBuzzSharp.NativeAssets.Win32",
+      "version": "8.3.1.5",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "HarfBuzzSharp",
+      "version": "8.3.1.5",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "HtmlAgilityPack",
+      "version": "1.12.4",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "http://html-agility-pack.net/",
+      "repositoryUrl": "https://github.com/zzzprojects/html-agility-pack/",
+      "authors": "ZZZ Projects,Simon Mourrier,Jeff Klawiter,Stephan Grell",
+      "copyright": "Copyright \u00A9 ZZZ Projects Inc.",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Markdig",
+      "version": "1.6.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "BSD-2-Clause",
+      "licenseUrl": "https://licenses.nuget.org/BSD-2-Clause",
+      "projectUrl": "https://xoofx.github.io/markdig",
+      "repositoryUrl": "https://github.com/xoofx/markdig",
+      "authors": "Alexandre Mutel",
+      "copyright": "Alexandre Mutel",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "MarkView.Avalonia.Math",
+      "version": "12.5.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://kryptos-fr.github.io/MarkView.Avalonia/",
+      "repositoryUrl": "https://github.com/Kryptos-FR/MarkView.Avalonia",
+      "authors": "Nicolas Musset",
+      "copyright": null,
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.md",
+          "sha256": "2870614e29fa49495444289f6676804eb2de6bc4b4c4b392ee6d508c69f87353"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "MarkView.Avalonia.SyntaxHighlighting",
+      "version": "12.5.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://kryptos-fr.github.io/MarkView.Avalonia/",
+      "repositoryUrl": "https://github.com/Kryptos-FR/MarkView.Avalonia",
+      "authors": "Nicolas Musset",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "MarkView.Avalonia",
+      "version": "12.5.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://kryptos-fr.github.io/MarkView.Avalonia/",
+      "repositoryUrl": "https://github.com/Kryptos-FR/MarkView.Avalonia",
+      "authors": "Nicolas Musset",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Mermaider",
+      "version": "0.19.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://mermaider.nullean.net/",
+      "repositoryUrl": "https://github.com/nullean/mermaider",
+      "authors": "Nullean and contributors",
+      "copyright": "Nullean",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "MicroCom.Runtime",
+      "version": "0.11.7",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/kekekeks/MicroCom",
+      "repositoryUrl": "https://github.com/kekekeks/MicroCom",
+      "authors": "MicroCom.Runtime",
+      "copyright": "Copyright 2021 \u00A9 Nikita Tsukanov",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Microsoft.Data.Sqlite.Core",
+      "version": "10.0.16",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://docs.microsoft.com/dotnet/standard/data/sqlite/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Microsoft.Data.Sqlite",
+      "version": "10.0.16",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://docs.microsoft.com/dotnet/standard/data/sqlite/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "11.0.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "e3a241a6cf35167d82bf7e081de9641c59d10d2dbd8824409817bed31980d407"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "11.0.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "e3a241a6cf35167d82bf7e081de9641c59d10d2dbd8824409817bed31980d407"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Microsoft.Extensions.ObjectPool",
+      "version": "11.0.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://asp.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "c7448ed684305802981ef06c3eb142eeac58a48ffc98e8789a010b75fa07f123"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "MimeKit.Core",
+      "version": "5.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://www.mimekit.net/",
+      "repositoryUrl": "https://github.com/jstedfast/MimeKit",
+      "authors": "Jeffrey Stedfast",
+      "copyright": ".NET Foundation and Contributors",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "MimeKit.Cryptography",
+      "version": "5.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://www.mimekit.net/",
+      "repositoryUrl": "https://github.com/jstedfast/MimeKit",
+      "authors": "Jeffrey Stedfast",
+      "copyright": ".NET Foundation and Contributors",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "MimeKit",
+      "version": "5.1.0",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://www.mimekit.net/",
+      "repositoryUrl": "https://github.com/jstedfast/MimeKit",
+      "authors": "Jeffrey Stedfast",
+      "copyright": ".NET Foundation and Contributors",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "miPDFlib",
+      "version": "1.9.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/Mibuw/miPDFlib",
+      "repositoryUrl": "https://github.com/Mibuw/miPDFlib",
+      "authors": "Wolfgang Mitterbucher",
+      "copyright": "Copyright \u00A9 Wolfgang Mitterbucher",
+      "bundledNotices": [
+        {
+          "relativePath": "NOTICE",
+          "sha256": "becf12c7fb34b32769ba3b530f7adcb05b63c451e18dc242cdfde517759e4bae"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "OpenMcdf",
+      "version": "3.4.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MPL-2.0",
+      "licenseUrl": "https://licenses.nuget.org/MPL-2.0",
+      "projectUrl": "https://openmcdf.github.io/openmcdf/",
+      "repositoryUrl": "https://github.com/openmcdf/openmcdf",
+      "authors": "ironfede,jeremy-visionaid",
+      "copyright": "Copyright \u00A9 2010-2026, Federico Blaseotto, Jeremy Powell",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "PdfPig",
+      "version": "0.1.16",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/UglyToad/PdfPig",
+      "repositoryUrl": "https://github.com/UglyToad/PdfPig",
+      "authors": "UglyToad",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "PDFsharp",
+      "version": "6.2.4",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://docs.pdfsharp.net/",
+      "repositoryUrl": "https://github.com/empira/PDFsharp",
+      "authors": "PDFsharp Team",
+      "copyright": "\u00A9 2026 empira",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "PDFtoImage",
+      "version": "5.2.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/sungaila/PDFtoImage",
+      "repositoryUrl": "https://github.com/sungaila/PDFtoImage.git",
+      "authors": "David Sungaila",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Controls.Skia.Avalonia",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Controls.Skia",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Documents.Rtf",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Documents",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Editing",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Html",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Layout",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Macros",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Markdown",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.OpenXml",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Primitives",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Rendering",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Vba.Runtime",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Vba",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ProEdit.Word.Editor",
+      "version": "0.1.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "repositoryUrl": "https://github.com/wieslawsoltes/ProEdit",
+      "authors": "ProEdit",
+      "copyright": "Copyright 2026 \u00A9 Wieslaw Soltes",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "RBush.Signed",
+      "version": "4.0.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/viceroypenguin/RBush",
+      "repositoryUrl": "https://github.com/viceroypenguin/RBush",
+      "authors": "viceroypenguin",
+      "copyright": "Copyright \u00A9 2017-2024 Turning Code, LLC (and others)",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ReverseMarkdown",
+      "version": "6.4.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/mysticmind/reversemarkdown-net",
+      "repositoryUrl": "https://github.com/mysticmind/reversemarkdown-net.git",
+      "authors": "Babu Annamalai",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "ShimSkiaSharp",
+      "version": "4.3.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "repositoryUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "authors": "Wies\u0142aw \u0160olt\u00E9s",
+      "copyright": "Copyright \u00A9 Wies\u0142aw \u0160olt\u00E9s 2026",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "SixLabors.Fonts",
+      "version": "1.0.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/SixLabors/Fonts",
+      "repositoryUrl": "https://github.com/SixLabors/Fonts",
+      "authors": "Six Labors and contributors",
+      "copyright": "Copyright \u00A9 Six Labors",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "SkiaSharp.HarfBuzz",
+      "version": "3.119.4",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SkiaSharp.NativeAssets.Linux.NoDependencies",
+      "version": "3.119.4",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SkiaSharp.NativeAssets.Linux",
+      "version": "3.119.4",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SkiaSharp.NativeAssets.macOS",
+      "version": "3.119.4",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SkiaSharp.NativeAssets.WebAssembly",
+      "version": "3.119.4",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SkiaSharp.NativeAssets.Win32",
+      "version": "3.119.4",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        },
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.txt",
+          "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SkiaSharp",
+      "version": "3.119.4",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "repositoryUrl": "https://go.microsoft.com/fwlink/?linkid=868515",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SQLite",
+      "version": "3.53.4",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "file",
+      "license": "Bundled file: LICENSE.txt",
+      "licenseUrl": "https://aka.ms/deprecateLicenseUrl",
+      "projectUrl": "https://sqlite.org/",
+      "repositoryUrl": null,
+      "authors": "Eric Sink",
+      "copyright": "Copyright 2014-2026 SourceGear, LLC",
+      "bundledNotices": [
+        {
+          "relativePath": "LICENSE.txt",
+          "sha256": "99464c3a88df7b708ce59e462cdcb85f72dfc9b1335b4fcc68be56131b634b95"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SQLitePCLRaw.bundle_e_sqlite3",
+      "version": "3.0.5",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/ericsink/SQLitePCL.raw",
+      "repositoryUrl": "https://github.com/ericsink/SQLitePCL.raw",
+      "authors": "Eric Sink",
+      "copyright": "Copyright 2014-2026 SourceGear, LLC",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "SQLitePCLRaw.config.e_sqlite3",
+      "version": "3.0.5",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/ericsink/SQLitePCL.raw",
+      "repositoryUrl": "https://github.com/ericsink/SQLitePCL.raw",
+      "authors": "Eric Sink",
+      "copyright": "Copyright 2014-2026 SourceGear, LLC",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "SQLitePCLRaw.core",
+      "version": "3.0.5",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/ericsink/SQLitePCL.raw",
+      "repositoryUrl": "https://github.com/ericsink/SQLitePCL.raw",
+      "authors": "Eric Sink",
+      "copyright": "Copyright 2014-2025 SourceGear, LLC",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "SQLitePCLRaw.provider.e_sqlite3",
+      "version": "3.0.5",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/ericsink/SQLitePCL.raw",
+      "repositoryUrl": "https://github.com/ericsink/SQLitePCL.raw",
+      "authors": "Eric Sink",
+      "copyright": "Copyright 2014-2025 SourceGear, LLC",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Sugiyama",
+      "version": "0.19.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://mermaider.nullean.net/",
+      "repositoryUrl": "https://github.com/nullean/mermaider",
+      "authors": "Nullean and contributors",
+      "copyright": "Nullean",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.md",
+          "sha256": "8e97d608d09fe2d147bba332d15feb008b8967f7e09cf6c93f0e245d37b40c2b"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "Svg.Animation",
+      "version": "4.3.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "repositoryUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "authors": "Wies\u0142aw \u0160olt\u00E9s",
+      "copyright": "Copyright \u00A9 Wies\u0142aw \u0160olt\u00E9s 2026",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Svg.Controls.Skia.Avalonia",
+      "version": "12.0.0.3",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "repositoryUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "authors": "Wies\u0142aw \u0160olt\u00E9s",
+      "copyright": "Copyright \u00A9 Wies\u0142aw \u0160olt\u00E9s 2026",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Svg.Custom",
+      "version": "4.3.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MS-PL",
+      "licenseUrl": "https://licenses.nuget.org/MS-PL",
+      "projectUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "repositoryUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "authors": "Wies\u0142aw \u0160olt\u00E9s",
+      "copyright": "Copyright \u00A9 Wies\u0142aw \u0160olt\u00E9s 2026",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Svg.Model",
+      "version": "4.3.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "repositoryUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "authors": "Wies\u0142aw \u0160olt\u00E9s",
+      "copyright": "Copyright \u00A9 Wies\u0142aw \u0160olt\u00E9s 2026",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Svg.SceneGraph",
+      "version": "4.3.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "repositoryUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "authors": "Wies\u0142aw \u0160olt\u00E9s",
+      "copyright": "Copyright \u00A9 Wies\u0142aw \u0160olt\u00E9s 2026",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Svg.Skia",
+      "version": "4.3.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "repositoryUrl": "https://github.com/wieslawsoltes/Svg.Skia",
+      "authors": "Wies\u0142aw \u0160olt\u00E9s",
+      "copyright": "Copyright \u00A9 Wies\u0142aw \u0160olt\u00E9s 2026",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "System.CodeDom",
+      "version": "11.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "System.Diagnostics.DiagnosticSource",
+      "version": "11.0.0",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "e3a241a6cf35167d82bf7e081de9641c59d10d2dbd8824409817bed31980d407"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "System.IO.Packaging",
+      "version": "10.0.2",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "System.Management",
+      "version": "11.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "System.Security.Cryptography.Pkcs",
+      "version": "10.0.16",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "System.Security.Cryptography.ProtectedData",
+      "version": "11.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "System.Text.Encoding.CodePages",
+      "version": "10.0.16",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "TesseractOCR.Languages.Arabic",
+      "version": "1.0.0",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/Sicos1977/TesseractOCR",
+      "repositoryUrl": "https://github.com/Sicos1977/TesseractOCR",
+      "authors": "Tesseract OCR contributors",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "TesseractOCR.Languages.English",
+      "version": "1.0.0",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/Sicos1977/TesseractOCR",
+      "repositoryUrl": "https://github.com/Sicos1977/TesseractOCR",
+      "authors": "Tesseract OCR contributors",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "TesseractOCR.Languages.Japanese",
+      "version": "1.0.0",
+      "hasRuntimeAssets": false,
+      "runtimeTargets": [],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/Sicos1977/TesseractOCR",
+      "repositoryUrl": "https://github.com/Sicos1977/TesseractOCR",
+      "authors": "Tesseract OCR contributors",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "TesseractOCR",
+      "version": "5.5.6",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://licenses.nuget.org/Apache-2.0",
+      "projectUrl": "https://github.com/Sicos1977/TesseractOCR",
+      "repositoryUrl": "https://github.com/Sicos1977/TesseractOCR",
+      "authors": "Kees van Spelde",
+      "copyright": "Copyright 2021-2027 Kees van Spelde",
+      "bundledNotices": [
+        {
+          "relativePath": "native-licenses/leptonica.txt",
+          "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+        },
+        {
+          "relativePath": "native-licenses/tesseract.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "TextMateSharp.Grammars",
+      "version": "3.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/danipen/TextMateSharp",
+      "repositoryUrl": null,
+      "authors": "Daniel Pe\u00F1alba",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "TextMateSharp",
+      "version": "3.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/danipen/TextMateSharp",
+      "repositoryUrl": "https://github.com/danipen/TextMateSharp",
+      "authors": "Daniel Pe\u00F1alba",
+      "copyright": null,
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "Tmds.DBus.Protocol",
+      "version": "0.94.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://github.com/tmds/Tmds.DBus.git",
+      "repositoryUrl": "https://github.com/tmds/Tmds.DBus.git",
+      "authors": "Tom Deseyn",
+      "copyright": "Tom Deseyn",
+      "bundledNotices": [],
+      "warnings": []
+    },
+    {
+      "id": "WeCantSpell.Hunspell",
+      "version": "7.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "file",
+      "license": "Bundled file: license.txt",
+      "licenseUrl": "https://aka.ms/deprecateLicenseUrl",
+      "projectUrl": "https://github.com/aarondandy/WeCantSpell.Hunspell/",
+      "repositoryUrl": "https://github.com/aarondandy/WeCantSpell.Hunspell.git",
+      "authors": "aarondandy",
+      "copyright": null,
+      "bundledNotices": [
+        {
+          "relativePath": "license.txt",
+          "sha256": "f25e0f8a8b9d551c3d5ead234efb2c89e2f24a0943c4e919173c89e7d4be9a23"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "projectReferences": [
+    "MarkView.Avalonia.Mermaid/12.5.0",
+    "MarkView.Avalonia.Svg/12.5.0",
+    "Nawa.Core/1.0.0",
+    "Nawa.Documents/1.0.0",
+    "Nawa.Licensing/1.0.0",
+    "Nawa.Platform/1.0.0",
+    "Nawa.Presentation/1.0.0",
+    "ProEdit.Rendering.Skia/0.1.0"
+  ],
+  "supplementalComponents": [
+    {
+      "name": "AngleSharp publisher notices",
+      "version": "1.5.2",
+      "sources": [
+        "https://raw.githubusercontent.com/AngleSharp/AngleSharp/00e645d3f187dc451f37b319bf5361a4a26a71c1/LICENSE"
+      ],
+      "packages": [
+        "AngleSharp/1.5.2"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/AngleSharp-1.5.2/LICENSE",
+          "sha256": "6da3ab781b570d2c45102e74b366c0be0eb758ed0205c3b23093d6ac2231d394"
+        }
+      ]
+    },
+    {
+      "name": "Avalonia publisher notices",
+      "version": "12.2.1",
+      "sources": [
+        "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/f82550b9cd828c89a362de308cf57e433b6f147f/NOTICE.md",
+        "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/f82550b9cd828c89a362de308cf57e433b6f147f/licence.md",
+        "https://github.com/AvaloniaUI/Avalonia/tree/f82550b9cd828c89a362de308cf57e433b6f147f"
+      ],
+      "packages": [
+        "Avalonia/12.2.1",
+        "Avalonia.Desktop/12.2.1",
+        "Avalonia.Fonts.Inter/12.2.1",
+        "Avalonia.FreeDesktop/12.2.1",
+        "Avalonia.FreeDesktop.AtSpi/12.2.1",
+        "Avalonia.HarfBuzz/12.2.1",
+        "Avalonia.Native/12.2.1",
+        "Avalonia.Remote.Protocol/12.2.1",
+        "Avalonia.Skia/12.2.1",
+        "Avalonia.Themes.Fluent/12.2.1",
+        "Avalonia.Win32/12.2.1",
+        "Avalonia.X11/12.2.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/Avalonia-12.2.1/licence.md",
+          "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b"
+        },
+        {
+          "relativePath": "upstream/supplements/Avalonia-12.2.1/NOTICE.md",
+          "sha256": "dd6f80852d16320c865a2e403ffd1a8b07a0e34c5b37122c0bc2343639ff68e6"
+        }
+      ]
+    },
+    {
+      "name": "Avalonia.BuildServices publisher notices",
+      "version": "12.0.0",
+      "sources": [
+        "https://raw.githubusercontent.com/AvaloniaUI/Avalonia.BuildServices/685c3525eec51a4e96903c1b163b5a0c6aaf2709/LICENSE",
+        "https://github.com/AvaloniaUI/Avalonia.BuildServices/tree/685c3525eec51a4e96903c1b163b5a0c6aaf2709"
+      ],
+      "packages": [
+        "Avalonia.BuildServices/12.0.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/Avalonia.BuildServices-12.0.0/LICENSE",
+          "sha256": "94162c40c663bd96ec1b870e6aba6ef0a43f44c9eb500807e7965e7078f6dc47"
+        }
+      ]
+    },
+    {
+      "name": "Avalonia.Controls.WebView publisher notices",
+      "version": "12.1.2",
+      "sources": [
+        "https://raw.githubusercontent.com/AvaloniaUI/Avalonia.Controls.WebView/3df9183123403dfb0d079f876bed03f8c8c78353/LICENSE",
+        "https://github.com/AvaloniaUI/Avalonia.Controls.WebView/tree/3df9183123403dfb0d079f876bed03f8c8c78353"
+      ],
+      "packages": [
+        "Avalonia.Controls.WebView/12.1.2"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/Avalonia.Controls.WebView-12.1.2/LICENSE",
+          "sha256": "9eb222f4abe1e85e1f84d0b2ccd45d9227817c881e671bff7ffad95807d6001a"
+        }
+      ]
+    },
+    {
+      "name": "AvaloniaRichEditor publisher license",
+      "version": "1.4.1",
+      "sources": [
+        "https://raw.githubusercontent.com/centwon/AvaloniaRichEditor/25927d8a10048ee44d3e6fd0077b9c1da3fa1a04/LICENSE"
+      ],
+      "packages": [
+        "AvaloniaRichEditor/1.4.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/AvaloniaRichEditor-1.4.1/LICENSE",
+          "sha256": "f2ce804658738487c00205f09798ca4a6a729313149480730497dd24c9b296ee"
+        }
+      ]
+    },
+    {
+      "name": "bblanchon.PDFium.Linux publisher notices",
+      "version": "160.0.8193",
+      "sources": [
+        "https://raw.githubusercontent.com/bblanchon/pdfium-binaries/02feff9f75486f5caac18147db45087b6ffbbec6/LICENSE",
+        "https://github.com/bblanchon/pdfium-binaries/tree/02feff9f75486f5caac18147db45087b6ffbbec6"
+      ],
+      "packages": [
+        "bblanchon.PDFium.Linux/160.0.8193",
+        "bblanchon.PDFium.macOS/160.0.8193",
+        "bblanchon.PDFium.Win32/160.0.8193"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/bblanchon.PDFium.Linux-160.0.8193/LICENSE",
+          "sha256": "493abc10084b58f97dce3fac1654624e1a25788f17180fe8925786c266cd2416"
+        }
+      ]
+    },
+    {
+      "name": "ClosedXML publisher notices",
+      "version": "0.105.1",
+      "sources": [
+        "https://raw.githubusercontent.com/ClosedXML/ClosedXML/b4ebe47bd3ecebf8480dea7422188d16b35b9d9a/LICENSE",
+        "https://github.com/ClosedXML/ClosedXML/tree/b4ebe47bd3ecebf8480dea7422188d16b35b9d9a"
+      ],
+      "packages": [
+        "ClosedXML/0.105.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/ClosedXML-0.105.1/LICENSE",
+          "sha256": "3071658fba9a054edce74e756314ba926fe3ffe5c6622f209d21a0c8f1d2a99e"
+        }
+      ]
+    },
+    {
+      "name": "ClosedXML.Parser publisher notices",
+      "version": "2.0.0",
+      "sources": [
+        "https://raw.githubusercontent.com/ClosedXML/ClosedXML.Parser/658973aeedc2fe289e0ccba2bb9959f67692ded5/LICENSE.txt",
+        "https://github.com/ClosedXML/ClosedXML.Parser/tree/658973aeedc2fe289e0ccba2bb9959f67692ded5"
+      ],
+      "packages": [
+        "ClosedXML.Parser/2.0.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/ClosedXML.Parser-2.0.0/LICENSE.txt",
+          "sha256": "7133dfd8c1167ffa77389859013ac5bf2d184639f5a291a00d33b0b7d7b84df3"
+        }
+      ]
+    },
+    {
+      "name": "CSharpMath publisher notices",
+      "version": "0.5.1",
+      "sources": [
+        "https://raw.githubusercontent.com/verybadcat/CSharpMath/69fb790c40693ae85d2d8679655ee04e88f35aea/License",
+        "https://github.com/verybadcat/CSharpMath/tree/69fb790c40693ae85d2d8679655ee04e88f35aea"
+      ],
+      "packages": [
+        "CSharpMath/0.5.1",
+        "CSharpMath.Editor/0.5.1",
+        "CSharpMath.Rendering/0.5.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/CSharpMath-0.5.1/License",
+          "sha256": "7c8f476bf7e35d9eaeb986eef4e77e9a71c31ca4f8b98a3b7378e26321ce23e3"
+        }
+      ]
+    },
+    {
+      "name": "DocumentFormat.OpenXml publisher notices",
+      "version": "3.5.1",
+      "sources": [
+        "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/3139fdfd27414548a41555f7848d5728f6e71a42/LICENSE",
+        "https://raw.githubusercontent.com/dotnet/Open-XML-SDK/3139fdfd27414548a41555f7848d5728f6e71a42/NOTICE",
+        "https://github.com/dotnet/Open-XML-SDK/tree/3139fdfd27414548a41555f7848d5728f6e71a42"
+      ],
+      "packages": [
+        "DocumentFormat.OpenXml/3.5.1",
+        "DocumentFormat.OpenXml.Framework/3.5.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/DocumentFormat.OpenXml-3.5.1/LICENSE",
+          "sha256": "ed03ba352313a4ba7019d5bed4bd3218ac17f3e44442a3bb1aaff54dcca9a2bc"
+        },
+        {
+          "relativePath": "upstream/supplements/DocumentFormat.OpenXml-3.5.1/NOTICE",
+          "sha256": "b58ffb033b77dce71dc84018c86c33cc81bcb39336c75c057492e65cfe9e1c34"
+        }
+      ]
+    },
+    {
+      "name": "ExcelDataReader publisher notices",
+      "version": "3.9.0",
+      "sources": [
+        "https://raw.githubusercontent.com/ExcelDataReader/ExcelDataReader/f3343f5524518923bdeb4801e5003c0417fd35f3/LICENSE",
+        "https://github.com/ExcelDataReader/ExcelDataReader/tree/f3343f5524518923bdeb4801e5003c0417fd35f3"
+      ],
+      "packages": [
+        "ExcelDataReader/3.9.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/ExcelDataReader-3.9.0/LICENSE",
+          "sha256": "52ba99951f976c3c89ac69d9b3bed7ca264f7aac0253c61c163dc3b658fd0f04"
+        }
+      ]
+    },
+    {
+      "name": "ExcelNumberFormat publisher notices",
+      "version": "1.1.0",
+      "sources": [
+        "https://raw.githubusercontent.com/andersnm/ExcelNumberFormat/v1.1.0/LICENSE",
+        "https://github.com/andersnm/ExcelNumberFormat/tree/v1.1.0"
+      ],
+      "packages": [
+        "ExcelNumberFormat/1.1.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/ExcelNumberFormat-1.1.0/LICENSE",
+          "sha256": "6650b0063a39e7dced886e53c6dac66fcd909beb8b9abb868452c9b621fa2018"
+        }
+      ]
+    },
+    {
+      "name": "ExCSS publisher notices",
+      "version": "4.3.1",
+      "sources": [
+        "https://raw.githubusercontent.com/TylerBrinks/ExCSS/c97e84d6126bb2e42658cf5af627d52e697c8779/license.txt",
+        "https://github.com/TylerBrinks/ExCSS/tree/c97e84d6126bb2e42658cf5af627d52e697c8779"
+      ],
+      "packages": [
+        "ExCSS/4.3.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/ExCSS-4.3.1/license.txt",
+          "sha256": "fe201d8ad7c9f2122b4813fe0811075b63fbac9f4fb0c9075f49f38718a728ad"
+        }
+      ]
+    },
+    {
+      "name": "Fonts and Typography bundled by CSharpMath.Rendering",
+      "version": "0.5.1",
+      "sources": [
+        "https://github.com/verybadcat/CSharpMath/tree/69fb790c40693ae85d2d8679655ee04e88f35aea",
+        "https://github.com/LayoutFarm/Typography/blob/d331968f3ee714332a8ea4fa95a21c15812a8d93/LICENSE.md",
+        "https://www.tug.org/fonts/licenses/GUST-FONT-LICENSE.txt",
+        "https://www.latex-project.org/lppl/lppl-1-3c.txt",
+        "https://openfontlicense.org/documents/OFL.txt"
+      ],
+      "packages": [
+        "CSharpMath.Rendering/0.5.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/CSharpMath-0.5.1/FONT-METADATA.json",
+          "sha256": "fab11872303256a0ad1f89567b4f5ec650ca946878b897fc53ab9978e0160840"
+        },
+        {
+          "relativePath": "upstream/supplements/CSharpMath-0.5.1/FONT-NOTICES.md",
+          "sha256": "d712dddeebbd89c014745be8aebacb4496820ceff68ee0c74dcd1193f78ca359"
+        },
+        {
+          "relativePath": "upstream/supplements/CSharpMath-0.5.1/GUST-FONT-LICENSE.txt",
+          "sha256": "49ea6cb9257bbee0a3979c48a774cd221550ac1c20c95549efe45fc99cc18050"
+        },
+        {
+          "relativePath": "upstream/supplements/CSharpMath-0.5.1/LPPL-1.3c.txt",
+          "sha256": "c1ae6e179a6d28bbd5c483fbacc744acc75e922d598281dc3390aab26126e163"
+        },
+        {
+          "relativePath": "upstream/supplements/CSharpMath-0.5.1/OFL-1.1.txt",
+          "sha256": "1d361a8f8e8ce6e68457dcd93fb56e162e6baa3bbb7e7573a290d44399f6b57e"
+        },
+        {
+          "relativePath": "upstream/supplements/CSharpMath-0.5.1/Typography-LICENSE.md",
+          "sha256": "3fcc872e25ca9bc787a797156f5238c1bb3c6c5e9f079210c86db6371b1e9371"
+        }
+      ]
+    },
+    {
+      "name": "HtmlAgilityPack publisher notices",
+      "version": "1.12.4",
+      "sources": [
+        "https://raw.githubusercontent.com/zzzprojects/html-agility-pack/v1.12.4/LICENSE",
+        "https://github.com/zzzprojects/html-agility-pack/tree/v1.12.4"
+      ],
+      "packages": [
+        "HtmlAgilityPack/1.12.4"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/HtmlAgilityPack-1.12.4/LICENSE",
+          "sha256": "601b80e87b30b47c7b5389d3077fda67a37e7cb6b200405e4524217989c1fe92"
+        }
+      ]
+    },
+    {
+      "name": "Inter font (bundled by Avalonia.Fonts.Inter)",
+      "version": "3.019;git-0a5106e0b",
+      "sources": [
+        "https://raw.githubusercontent.com/rsms/inter/0a5106e0b/LICENSE.txt",
+        "https://github.com/AvaloniaUI/Avalonia/tree/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Fonts.Inter/Assets"
+      ],
+      "packages": [
+        "Avalonia.Fonts.Inter/12.2.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/inter/3.019/LICENSE.txt",
+          "sha256": "4d7d9c95e7d7f2f0ebf76d5e0b344826b74e903a34028ee18ab54bb639e45906"
+        },
+        {
+          "relativePath": "upstream/inter/3.019/FONT-COPYRIGHT.txt",
+          "sha256": "8cfdbaec237c7b8b358eff0cdef6ab6aae30bd3c92c788aca3e8a9fc86df3996"
+        }
+      ]
+    },
+    {
+      "name": "Markdig publisher notices",
+      "version": "1.6.0",
+      "sources": [
+        "https://raw.githubusercontent.com/xoofx/markdig/8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f/license.txt",
+        "https://github.com/xoofx/markdig/tree/8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f"
+      ],
+      "packages": [
+        "Markdig/1.6.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/Markdig-1.6.0/license.txt",
+          "sha256": "7423242b4ae72bccdf19a06cd3c20790df8519a164a08f37b31cb4a40034d827"
+        }
+      ]
+    },
+    {
+      "name": "MarkView.Avalonia publisher notices",
+      "version": "12.5.0",
+      "sources": [
+        "https://raw.githubusercontent.com/Kryptos-FR/MarkView.Avalonia/84a078b66b94fd8b0c435f3da589364ac01c0f73/LICENSE.md",
+        "https://github.com/Kryptos-FR/MarkView.Avalonia/tree/84a078b66b94fd8b0c435f3da589364ac01c0f73"
+      ],
+      "packages": [
+        "MarkView.Avalonia/12.5.0",
+        "MarkView.Avalonia.SyntaxHighlighting/12.5.0",
+        "MarkView.Avalonia.Math/12.5.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/MarkView.Avalonia-12.5.0/LICENSE.md",
+          "sha256": "882f14eee5721ec56f487cf420a8a4485ab48cb755401d8584f0ada71372f17e"
+        }
+      ]
+    },
+    {
+      "name": "Mermaider publisher notices",
+      "version": "0.19.0",
+      "sources": [
+        "https://raw.githubusercontent.com/nullean/mermaider/9e7ac0dd676ed2bbbf93902db346189b58026c2f/LICENSE.txt",
+        "https://github.com/nullean/mermaider/tree/9e7ac0dd676ed2bbbf93902db346189b58026c2f"
+      ],
+      "packages": [
+        "Mermaider/0.19.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/Mermaider-0.19.0/LICENSE.txt",
+          "sha256": "85065fe245d07d709c284a667d272dde2be7f9cd8e14dda33a6f01b0af7ee16e"
+        }
+      ]
+    },
+    {
+      "name": "MicroCom.Runtime publisher notices",
+      "version": "0.11.7",
+      "sources": [
+        "https://raw.githubusercontent.com/kekekeks/MicroCom/cd2fa3c89525fbe7b46bd13f9ec8c77bd829e815/LICENSE",
+        "https://github.com/kekekeks/MicroCom/tree/cd2fa3c89525fbe7b46bd13f9ec8c77bd829e815"
+      ],
+      "packages": [
+        "MicroCom.Runtime/0.11.7"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/MicroCom.Runtime-0.11.7/LICENSE",
+          "sha256": "6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft notices accompanying TextMate grammar origins",
+      "version": "3.0.1",
+      "sources": [
+        "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+        "https://github.com/microsoft/vscode/blob/main/ThirdPartyNotices.txt"
+      ],
+      "packages": [
+        "TextMateSharp.Grammars/3.0.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/TextMateSharp.Grammars-3.0.1/VSCode-LICENSE.txt",
+          "sha256": "9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9"
+        },
+        {
+          "relativePath": "upstream/supplements/TextMateSharp.Grammars-3.0.1/VSCode-ThirdPartyNotices.txt",
+          "sha256": "4cb210d0c8f8fa304b37a31d44436ebf86dff59466a4033fbcd0c401d63c6568"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft.Data.Sqlite publisher notices",
+      "version": "10.0.16",
+      "sources": [
+        "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/THIRD-PARTY-NOTICES.txt",
+        "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/LICENSE.TXT",
+        "https://github.com/dotnet/dotnet/tree/70751fcf866e05a69b085a8d9e233b5da81aef80"
+      ],
+      "packages": [
+        "Microsoft.Data.Sqlite/10.0.16",
+        "Microsoft.Data.Sqlite.Core/10.0.16"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/Microsoft.Data.Sqlite-10.0.16/LICENSE.TXT",
+          "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+        },
+        {
+          "relativePath": "upstream/supplements/Microsoft.Data.Sqlite-10.0.16/THIRD-PARTY-NOTICES.txt",
+          "sha256": "aa50d5f812efc707aacf96f001e7d1daff85abf9e01608fd3eabb052e04eee2f"
+        }
+      ]
+    },
+    {
+      "name": "MimeKit publisher notices",
+      "version": "5.1.0",
+      "sources": [
+        "https://raw.githubusercontent.com/jstedfast/MimeKit/5.1.0/LICENSE",
+        "https://github.com/jstedfast/MimeKit/tree/5.1.0"
+      ],
+      "packages": [
+        "MimeKit/5.1.0",
+        "MimeKit.Core/5.1.0",
+        "MimeKit.Cryptography/5.1.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/MimeKit-5.1.0/LICENSE",
+          "sha256": "c613af70a219d1cafd732f2cefd4fca9f1462ac5696f8461108a7d643513f3bf"
+        }
+      ]
+    },
+    {
+      "name": "OpenMcdf corresponding source",
+      "version": "3.4.0",
+      "sources": [
+        "https://codeload.github.com/openmcdf/openmcdf/zip/687fae7286167035a2a1f2c7ab39720679a187a5"
+      ],
+      "packages": [
+        "OpenMcdf/3.4.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/OpenMcdf-3.4.0/source.zip",
+          "sha256": "a3663551aa9f55f8e9305f9327776ee6547cbb75dfa3a5dfedf90665f3c06df5"
+        },
+        {
+          "relativePath": "upstream/SOURCE-AVAILABILITY.md",
+          "sha256": "6e2204341dc492f80b295ab8ca5a2717d737a6abfac22499c97d7b29e6905e05"
+        }
+      ]
+    },
+    {
+      "name": "OpenMcdf publisher notices",
+      "version": "3.4.0",
+      "sources": [
+        "https://raw.githubusercontent.com/openmcdf/openmcdf/687fae7286167035a2a1f2c7ab39720679a187a5/License.txt",
+        "https://github.com/openmcdf/openmcdf/tree/687fae7286167035a2a1f2c7ab39720679a187a5"
+      ],
+      "packages": [
+        "OpenMcdf/3.4.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/OpenMcdf-3.4.0/License.txt",
+          "sha256": "4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1"
+        }
+      ]
+    },
+    {
+      "name": "PDFium and bundled third-party components (linux-arm64)",
+      "version": "160.0.8193",
+      "sources": [
+        "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8193/pdfium-linux-arm64.tgz",
+        "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium/8193"
+      ],
+      "packages": [
+        "bblanchon.PDFium.Linux/160.0.8193"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/LICENSE",
+          "sha256": "ba26c1263131696b86c10496b5066b918a20b7161822a80c274d0080105f6c93"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/VERSION",
+          "sha256": "3728e19e41f114dcb487a7a11f1fa2c915c8e89889eed61c8a192b6b7644a799"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/libpng.txt",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/abseil.txt",
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/lcms.txt",
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/freetype.txt",
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/fast_float.txt",
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/agg23.txt",
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/llvm-libc.txt",
+          "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/zlib.txt",
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/icu.txt",
+          "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/simdutf.txt",
+          "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/pdfium.txt",
+          "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/harfbuzz.txt",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/libjpeg_turbo.md",
+          "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/libjpeg_turbo.ijg",
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/dragonbox-Apache2-LLVM.txt",
+          "sha256": "9e45e856bedccee9f67254082ca11851d954de2fed7448c4bed19ad9aab99a91"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/highway.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/libopenjpeg.txt",
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-arm64/licenses/dragonbox-Boost.txt",
+          "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+        }
+      ]
+    },
+    {
+      "name": "PDFium and bundled third-party components (linux-x64)",
+      "version": "160.0.8193",
+      "sources": [
+        "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8193/pdfium-linux-x64.tgz",
+        "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium/8193"
+      ],
+      "packages": [
+        "bblanchon.PDFium.Linux/160.0.8193"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/LICENSE",
+          "sha256": "ba26c1263131696b86c10496b5066b918a20b7161822a80c274d0080105f6c93"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/VERSION",
+          "sha256": "3728e19e41f114dcb487a7a11f1fa2c915c8e89889eed61c8a192b6b7644a799"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/libpng.txt",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/abseil.txt",
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/lcms.txt",
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/freetype.txt",
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/fast_float.txt",
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/agg23.txt",
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/llvm-libc.txt",
+          "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/zlib.txt",
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/icu.txt",
+          "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/simdutf.txt",
+          "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/pdfium.txt",
+          "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/harfbuzz.txt",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/libjpeg_turbo.md",
+          "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/libjpeg_turbo.ijg",
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/dragonbox-Apache2-LLVM.txt",
+          "sha256": "9e45e856bedccee9f67254082ca11851d954de2fed7448c4bed19ad9aab99a91"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/highway.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/libopenjpeg.txt",
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/linux-x64/licenses/dragonbox-Boost.txt",
+          "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+        }
+      ]
+    },
+    {
+      "name": "PDFium and bundled third-party components (osx-arm64)",
+      "version": "160.0.8193",
+      "sources": [
+        "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8193/pdfium-mac-arm64.tgz",
+        "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium/8193"
+      ],
+      "packages": [
+        "bblanchon.PDFium.macOS/160.0.8193"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/LICENSE",
+          "sha256": "ba26c1263131696b86c10496b5066b918a20b7161822a80c274d0080105f6c93"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/VERSION",
+          "sha256": "3728e19e41f114dcb487a7a11f1fa2c915c8e89889eed61c8a192b6b7644a799"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/libpng.txt",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/abseil.txt",
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/lcms.txt",
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/freetype.txt",
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/fast_float.txt",
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/agg23.txt",
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/llvm-libc.txt",
+          "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/zlib.txt",
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/icu.txt",
+          "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/simdutf.txt",
+          "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/pdfium.txt",
+          "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/harfbuzz.txt",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/libjpeg_turbo.md",
+          "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/libjpeg_turbo.ijg",
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/dragonbox-Apache2-LLVM.txt",
+          "sha256": "9e45e856bedccee9f67254082ca11851d954de2fed7448c4bed19ad9aab99a91"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/highway.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/libopenjpeg.txt",
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-arm64/licenses/dragonbox-Boost.txt",
+          "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+        }
+      ]
+    },
+    {
+      "name": "PDFium and bundled third-party components (osx-x64)",
+      "version": "160.0.8193",
+      "sources": [
+        "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8193/pdfium-mac-x64.tgz",
+        "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium/8193"
+      ],
+      "packages": [
+        "bblanchon.PDFium.macOS/160.0.8193"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/LICENSE",
+          "sha256": "ba26c1263131696b86c10496b5066b918a20b7161822a80c274d0080105f6c93"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/VERSION",
+          "sha256": "3728e19e41f114dcb487a7a11f1fa2c915c8e89889eed61c8a192b6b7644a799"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/libpng.txt",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/abseil.txt",
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/lcms.txt",
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/freetype.txt",
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/fast_float.txt",
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/agg23.txt",
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/llvm-libc.txt",
+          "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/zlib.txt",
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/icu.txt",
+          "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/simdutf.txt",
+          "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/pdfium.txt",
+          "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/harfbuzz.txt",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/libjpeg_turbo.md",
+          "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/libjpeg_turbo.ijg",
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/dragonbox-Apache2-LLVM.txt",
+          "sha256": "9e45e856bedccee9f67254082ca11851d954de2fed7448c4bed19ad9aab99a91"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/highway.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/libopenjpeg.txt",
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/osx-x64/licenses/dragonbox-Boost.txt",
+          "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+        }
+      ]
+    },
+    {
+      "name": "PDFium and bundled third-party components (win-arm64)",
+      "version": "160.0.8193",
+      "sources": [
+        "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8193/pdfium-win-arm64.tgz",
+        "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium/8193"
+      ],
+      "packages": [
+        "bblanchon.PDFium.Win32/160.0.8193"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/LICENSE",
+          "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/VERSION",
+          "sha256": "3728e19e41f114dcb487a7a11f1fa2c915c8e89889eed61c8a192b6b7644a799"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/libpng.txt",
+          "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/abseil.txt",
+          "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/lcms.txt",
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/freetype.txt",
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/fast_float.txt",
+          "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/agg23.txt",
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/llvm-libc.txt",
+          "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/zlib.txt",
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/icu.txt",
+          "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/simdutf.txt",
+          "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/pdfium.txt",
+          "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/harfbuzz.txt",
+          "sha256": "bd836c0ddca8ea0bab54a03cd32b6ff7256cbb3840fca2edc1249a4ed92c5b02"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/libjpeg_turbo.md",
+          "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/libjpeg_turbo.ijg",
+          "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/dragonbox-Apache2-LLVM.txt",
+          "sha256": "4964a7aaf2801a42d2342d2f5bbccd2126be7a5d8d46150e1338a43ea70da5de"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/highway.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/libopenjpeg.txt",
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-arm64/licenses/dragonbox-Boost.txt",
+          "sha256": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e"
+        }
+      ]
+    },
+    {
+      "name": "PDFium and bundled third-party components (win-x64)",
+      "version": "160.0.8193",
+      "sources": [
+        "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8193/pdfium-win-x64.tgz",
+        "https://github.com/bblanchon/pdfium-binaries/releases/tag/chromium/8193"
+      ],
+      "packages": [
+        "bblanchon.PDFium.Win32/160.0.8193"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/LICENSE",
+          "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/VERSION",
+          "sha256": "3728e19e41f114dcb487a7a11f1fa2c915c8e89889eed61c8a192b6b7644a799"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/libpng.txt",
+          "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/abseil.txt",
+          "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/lcms.txt",
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/freetype.txt",
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/fast_float.txt",
+          "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/agg23.txt",
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/llvm-libc.txt",
+          "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/zlib.txt",
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/icu.txt",
+          "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/simdutf.txt",
+          "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/pdfium.txt",
+          "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/harfbuzz.txt",
+          "sha256": "bd836c0ddca8ea0bab54a03cd32b6ff7256cbb3840fca2edc1249a4ed92c5b02"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/libjpeg_turbo.md",
+          "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/libjpeg_turbo.ijg",
+          "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/dragonbox-Apache2-LLVM.txt",
+          "sha256": "4964a7aaf2801a42d2342d2f5bbccd2126be7a5d8d46150e1338a43ea70da5de"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/highway.txt",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/libopenjpeg.txt",
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2"
+        },
+        {
+          "relativePath": "upstream/pdfium/160.0.8193/win-x64/licenses/dragonbox-Boost.txt",
+          "sha256": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e"
+        }
+      ]
+    },
+    {
+      "name": "PdfPig publisher notices",
+      "version": "0.1.16",
+      "sources": [
+        "https://raw.githubusercontent.com/UglyToad/PdfPig/a7bb35662bbbf405efddad50aedc9bcdcf515afc/LICENSE",
+        "https://github.com/UglyToad/PdfPig/tree/a7bb35662bbbf405efddad50aedc9bcdcf515afc"
+      ],
+      "packages": [
+        "PdfPig/0.1.16"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/PdfPig-0.1.16/LICENSE",
+          "sha256": "4c510e162f896ea43b4b1cf1b743641d7c756f1004d0e5eaf0615b28b7ded409"
+        }
+      ]
+    },
+    {
+      "name": "PDFsharp publisher notices",
+      "version": "6.2.4",
+      "sources": [
+        "https://raw.githubusercontent.com/empira/PDFsharp/v6.2.4/LICENSE",
+        "https://github.com/empira/PDFsharp/tree/v6.2.4"
+      ],
+      "packages": [
+        "PDFsharp/6.2.4"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/PDFsharp-6.2.4/LICENSE",
+          "sha256": "3c648a5072bd7f7386ca28687780489a708a57ed75f13927bc16dd3e34af3bf7"
+        }
+      ]
+    },
+    {
+      "name": "PDFtoImage publisher notices",
+      "version": "5.2.1",
+      "sources": [
+        "https://raw.githubusercontent.com/sungaila/PDFtoImage/0eb81fdffb9bcd27ba34a4fa0bac63318844de1b/LICENSE",
+        "https://github.com/sungaila/PDFtoImage/tree/0eb81fdffb9bcd27ba34a4fa0bac63318844de1b"
+      ],
+      "packages": [
+        "PDFtoImage/5.2.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/PDFtoImage-5.2.1/LICENSE",
+          "sha256": "96689e585089de537595e7c70ac6774155785e09f0290ab84c0357341f80e689"
+        }
+      ]
+    },
+    {
+      "name": "ProEdit.Controls.Skia publisher notices",
+      "version": "0.1.0",
+      "sources": [
+        "https://raw.githubusercontent.com/wieslawsoltes/ProEdit/3cc576fe8f33eb60866a341f4f10cf8cd754332e/LICENSE",
+        "https://github.com/wieslawsoltes/ProEdit/tree/3cc576fe8f33eb60866a341f4f10cf8cd754332e"
+      ],
+      "packages": [
+        "ProEdit.Controls.Skia/0.1.0",
+        "ProEdit.Controls.Skia.Avalonia/0.1.0",
+        "ProEdit.Documents/0.1.0",
+        "ProEdit.Documents.Rtf/0.1.0",
+        "ProEdit.Editing/0.1.0",
+        "ProEdit.Html/0.1.0",
+        "ProEdit.Layout/0.1.0",
+        "ProEdit.Macros/0.1.0",
+        "ProEdit.Markdown/0.1.0",
+        "ProEdit.OpenXml/0.1.0",
+        "ProEdit.Primitives/0.1.0",
+        "ProEdit.Rendering/0.1.0",
+        "ProEdit.Vba/0.1.0",
+        "ProEdit.Vba.Runtime/0.1.0",
+        "ProEdit.Word.Editor/0.1.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/ProEdit.Controls.Skia-0.1.0/LICENSE",
+          "sha256": "17797a1c3f504e8a5ed4f4b80fea05f824f9210221b60c644186af80cd0fded5"
+        }
+      ]
+    },
+    {
+      "name": "RBush.Signed publisher notices",
+      "version": "4.0.0",
+      "sources": [
+        "https://raw.githubusercontent.com/viceroypenguin/RBush/b8690322abac35d835baa2fdca4a3918ed77a910/LICENSE",
+        "https://github.com/viceroypenguin/RBush/tree/b8690322abac35d835baa2fdca4a3918ed77a910"
+      ],
+      "packages": [
+        "RBush.Signed/4.0.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/RBush.Signed-4.0.0/LICENSE",
+          "sha256": "f6bfae3ff6477fbca0c850f115da170516b1c633a98619ea5dcc6720dcdcb288"
+        }
+      ]
+    },
+    {
+      "name": "ReverseMarkdown publisher notices",
+      "version": "6.4.1",
+      "sources": [
+        "https://raw.githubusercontent.com/mysticmind/reversemarkdown-net/4342ccb8fa1ef0cb9438fa6268fad6ef5211ae5a/LICENSE",
+        "https://github.com/mysticmind/reversemarkdown-net/tree/4342ccb8fa1ef0cb9438fa6268fad6ef5211ae5a"
+      ],
+      "packages": [
+        "ReverseMarkdown/6.4.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/ReverseMarkdown-6.4.1/LICENSE",
+          "sha256": "738bdf02ce1a82c9dfd24c2cdc642cc7a868e3dedd4f715f2fe4f0dbc7a8ebc9"
+        }
+      ]
+    },
+    {
+      "name": "ShimSkiaSharp publisher notices",
+      "version": "4.3.0",
+      "sources": [
+        "https://raw.githubusercontent.com/wieslawsoltes/Svg.Skia/fdf91aa18da4b3614c1c7668c542dfcd456dc0d1/LICENSE.TXT",
+        "https://github.com/wieslawsoltes/Svg.Skia/tree/fdf91aa18da4b3614c1c7668c542dfcd456dc0d1"
+      ],
+      "packages": [
+        "ShimSkiaSharp/4.3.0",
+        "Svg.Animation/4.3.0",
+        "Svg.Controls.Skia.Avalonia/12.0.0.3",
+        "Svg.Model/4.3.0",
+        "Svg.SceneGraph/4.3.0",
+        "Svg.Skia/4.3.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/ShimSkiaSharp-4.3.0/LICENSE.TXT",
+          "sha256": "31fdac60ff94d9cab3afef9794905df38c47e82b6879819c025d703d3aebd953"
+        }
+      ]
+    },
+    {
+      "name": "SixLabors.Fonts publisher notices",
+      "version": "1.0.0",
+      "sources": [
+        "https://raw.githubusercontent.com/SixLabors/Fonts/32bef42997adb10268369ca149777f00e4241ce9/LICENSE",
+        "https://github.com/SixLabors/Fonts/tree/32bef42997adb10268369ca149777f00e4241ce9"
+      ],
+      "packages": [
+        "SixLabors.Fonts/1.0.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/SixLabors.Fonts-1.0.0/LICENSE",
+          "sha256": "f38dc2765451fd2b19d7e0f47ed655f3a1cb889b28341ea6266efd75d8425a6f"
+        }
+      ]
+    },
+    {
+      "name": "SQLitePCLRaw.bundle_e_sqlite3 publisher notices",
+      "version": "3.0.5",
+      "sources": [
+        "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/v3.0.5/LICENSE.TXT",
+        "https://github.com/ericsink/SQLitePCL.raw/tree/v3.0.5"
+      ],
+      "packages": [
+        "SQLitePCLRaw.bundle_e_sqlite3/3.0.5"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/SQLitePCLRaw.bundle_e_sqlite3-3.0.5/LICENSE.TXT",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "SQLitePCLRaw.config.e_sqlite3 publisher notices",
+      "version": "3.0.5",
+      "sources": [
+        "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/96043b8cff323f21919df86a431c136655d81b4a/LICENSE.TXT",
+        "https://github.com/ericsink/SQLitePCL.raw/tree/96043b8cff323f21919df86a431c136655d81b4a"
+      ],
+      "packages": [
+        "SQLitePCLRaw.config.e_sqlite3/3.0.5"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/SQLitePCLRaw.config.e_sqlite3-3.0.5/LICENSE.TXT",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "SQLitePCLRaw.core publisher notices",
+      "version": "3.0.5",
+      "sources": [
+        "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/ed046114d5a30534e13294d94d78eb73de896ad4/LICENSE.TXT",
+        "https://github.com/ericsink/SQLitePCL.raw/tree/ed046114d5a30534e13294d94d78eb73de896ad4"
+      ],
+      "packages": [
+        "SQLitePCLRaw.core/3.0.5",
+        "SQLitePCLRaw.provider.e_sqlite3/3.0.5"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/SQLitePCLRaw.core-3.0.5/LICENSE.TXT",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "name": "SVG MS-PL component",
+      "version": "4.3.0",
+      "sources": [
+        "https://raw.githubusercontent.com/wieslawsoltes/Svg.Skia/fdf91aa18da4b3614c1c7668c542dfcd456dc0d1/src/Svg.Custom/LICENSE.TXT"
+      ],
+      "packages": [
+        "Svg.Custom/4.3.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/Svg.Custom-4.3.0/LICENSE.TXT",
+          "sha256": "d0ab1d6a97c328acf658b57141b6f2863d7eaf0066e42a9fd0792df0c4fd2521"
+        }
+      ]
+    },
+    {
+      "name": "TextMate Pascal grammar notices",
+      "version": "3.0.1",
+      "sources": [
+        "https://raw.githubusercontent.com/AnsonYeung/vscode-pascal-language-basics/master/LICENSE"
+      ],
+      "packages": [
+        "TextMateSharp.Grammars/3.0.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/TextMateSharp.Grammars-3.0.1/Pascal-LICENSE",
+          "sha256": "9219cc9f941df5279fd8a594879f9b31cd100e5ffcc11c05cc4426a88001351d"
+        }
+      ]
+    },
+    {
+      "name": "TextMate TinyMist Typst grammar notices",
+      "version": "0.12.18",
+      "sources": [
+        "https://raw.githubusercontent.com/Myriad-Dreamin/tinymist/v0.12.18/LICENSE"
+      ],
+      "packages": [
+        "TextMateSharp.Grammars/3.0.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/TextMateSharp.Grammars-3.0.1/TinyMist-LICENSE",
+          "sha256": "81225c13d802844dadfc70ac8d66c46d2cc7c98b94db884d009a59c3a6aeebfc"
+        }
+      ]
+    },
+    {
+      "name": "TextMateSharp bundled grammar source",
+      "version": "3.0.1",
+      "sources": [
+        "https://codeload.github.com/danipen/TextMateSharp/zip/71d45e0229301946cbaed39cc465d91689386af3"
+      ],
+      "packages": [
+        "TextMateSharp.Grammars/3.0.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/TextMateSharp.Grammars-3.0.1/source.zip",
+          "sha256": "90bb6b5bba33206abc7d20def7d138c819e1425ae9a4bbcb3cb61711a91f556a"
+        },
+        {
+          "relativePath": "upstream/SOURCE-AVAILABILITY.md",
+          "sha256": "6e2204341dc492f80b295ab8ca5a2717d737a6abfac22499c97d7b29e6905e05"
+        }
+      ]
+    },
+    {
+      "name": "TextMateSharp grammar attribution",
+      "version": "3.0.1",
+      "sources": [
+        "https://raw.githubusercontent.com/danipen/TextMateSharp/71d45e0229301946cbaed39cc465d91689386af3/src/TextMateSharp.Grammars/Resources/Grammars/swift/LICENSE.md"
+      ],
+      "packages": [
+        "TextMateSharp.Grammars/3.0.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/TextMateSharp.Grammars-3.0.1/Swift-LICENSE.md",
+          "sha256": "d087ecb987e4aa0678b0abe8bfef2d95837678e5421990f012c3f723c9e52120"
+        },
+        {
+          "relativePath": "upstream/supplements/TextMateSharp.Grammars-3.0.1/GRAMMAR-METADATA.json",
+          "sha256": "e12ae6d19afe4af8369f45332ddb8bb40926d1e68349e497a04710d219897b48"
+        }
+      ]
+    },
+    {
+      "name": "TextMateSharp publisher notices",
+      "version": "3.0.1",
+      "sources": [
+        "https://raw.githubusercontent.com/danipen/TextMateSharp/71d45e0229301946cbaed39cc465d91689386af3/LICENSE.md",
+        "https://github.com/danipen/TextMateSharp/tree/71d45e0229301946cbaed39cc465d91689386af3"
+      ],
+      "packages": [
+        "TextMateSharp/3.0.1",
+        "TextMateSharp.Grammars/3.0.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/TextMateSharp-3.0.1/LICENSE.md",
+          "sha256": "096ba61f14d930ab7728a53fe891150e4356d2614ad7c341eeedcfa36b99e3b4"
+        }
+      ]
+    },
+    {
+      "name": "Tmds.DBus.Protocol publisher notices",
+      "version": "0.94.1",
+      "sources": [
+        "https://raw.githubusercontent.com/tmds/Tmds.DBus/b4a7fed0b878f74cb54f7cca84d2889af4e596ba/COPYING",
+        "https://github.com/tmds/Tmds.DBus/tree/b4a7fed0b878f74cb54f7cca84d2889af4e596ba"
+      ],
+      "packages": [
+        "Tmds.DBus.Protocol/0.94.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/Tmds.DBus.Protocol-0.94.1/COPYING",
+          "sha256": "aca3b49277abcc7886ccb2f115603a9f5b15fc3f96019a10c00f2974098b210c"
+        }
+      ]
+    },
+    {
+      "name": "WeCantSpell.Hunspell source and MPL license",
+      "version": "7.0.1",
+      "sources": [
+        "https://www.mozilla.org/media/MPL/1.1/index.txt",
+        "https://codeload.github.com/aarondandy/WeCantSpell.Hunspell/zip/ab5709d95b2d23541984d22baa0ab2d1e783582f"
+      ],
+      "packages": [
+        "WeCantSpell.Hunspell/7.0.1"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "upstream/supplements/WeCantSpell.Hunspell-7.0.1/MPL-1.1.txt",
+          "sha256": "f849fc26a7a99981611a3a370e83078deb617d12a45776d6c4cada4d338be469"
+        },
+        {
+          "relativePath": "upstream/supplements/WeCantSpell.Hunspell-7.0.1/source.zip",
+          "sha256": "eb9932f40306e0fec984932a566977fefbf1e0cb07bb12fea9d96c5273f9865b"
+        },
+        {
+          "relativePath": "upstream/SOURCE-AVAILABILITY.md",
+          "sha256": "6e2204341dc492f80b295ab8ca5a2717d737a6abfac22499c97d7b29e6905e05"
+        }
+      ]
+    },
+    {
+      "name": "Copied MarkView Mermaid/SVG source and attribution",
+      "version": "84a078b66b94fd8b0c435f3da589364ac01c0f73",
+      "sources": [
+        "https://github.com/Kryptos-FR/MarkView.Avalonia/tree/84a078b66b94fd8b0c435f3da589364ac01c0f73"
+      ],
+      "packages": [
+        "MarkView.Avalonia/12.5.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "content/MarkView-MIT.txt",
+          "sha256": "882f14eee5721ec56f487cf420a8a4485ab48cb755401d8584f0ada71372f17e"
+        },
+        {
+          "relativePath": "content/MARKDOWN-COMPATIBILITY.md",
+          "sha256": "5039c6a4cea8dbf7fec4befd5ea3cec2267a74f85062338a737cede78ded5018"
+        }
+      ]
+    },
+    {
+      "name": "Tesseract/Leptonica native components and platform prerequisites",
+      "version": "Tesseract 5.5.5 / Leptonica 1.87.0",
+      "sources": [
+        "https://github.com/Sicos1977/TesseractOCR/tree/cda2ff66d7f1df87f7dfd391cbc6a131dc603447",
+        "https://github.com/tesseract-ocr/tesseract",
+        "https://github.com/DanBloomberg/leptonica"
+      ],
+      "packages": [
+        "TesseractOCR/5.5.6"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "content/Tesseract-Apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "relativePath": "content/Leptonica.txt",
+          "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+        },
+        {
+          "relativePath": "content/PDF-OCR-NOTICES.md",
+          "sha256": "0f69e97aec0e6bdcc5566e9866fc46def0452b9c2ae01169a46ef62fe680dfd6"
+        }
+      ]
+    },
+    {
+      "name": "Tesseract language models",
+      "version": "1.0.0",
+      "sources": [
+        "https://github.com/Sicos1977/TesseractOCR/tree/87416418657359cb625c412a48b6e1d6d41c29bd",
+        "https://github.com/tesseract-ocr/tessdata_fast"
+      ],
+      "packages": [
+        "TesseractOCR.Languages.English/1.0.0",
+        "TesseractOCR.Languages.Japanese/1.0.0",
+        "TesseractOCR.Languages.Arabic/1.0.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "content/Tesseract-Apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "relativePath": "content/PDF-OCR-NOTICES.md",
+          "sha256": "0f69e97aec0e6bdcc5566e9866fc46def0452b9c2ae01169a46ef62fe680dfd6"
+        }
+      ]
+    },
+    {
+      "name": "miPDFlib attribution",
+      "version": "1.9.0",
+      "sources": [
+        "https://github.com/Mibuw/miPDFlib/tree/12dd671ab5dea61337cdc12ebb700d7a8c77bedb"
+      ],
+      "packages": [
+        "miPDFlib/1.9.0"
+      ],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "content/Tesseract-Apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "relativePath": "content/miPDFlib-NOTICE.txt",
+          "sha256": "becf12c7fb34b32769ba3b530f7adcb05b63c451e18dc242cdfde517759e4bae"
+        },
+        {
+          "relativePath": "content/PDF-OCR-NOTICES.md",
+          "sha256": "0f69e97aec0e6bdcc5566e9866fc46def0452b9c2ae01169a46ef62fe680dfd6"
+        }
+      ]
+    },
+    {
+      "name": "Noto document rendering fonts",
+      "version": "2.004 (font internal version)",
+      "sources": [
+        "https://github.com/notofonts/noto-fonts",
+        "https://github.com/notofonts/noto-cjk/tree/Sans2.004"
+      ],
+      "packages": [],
+      "assets": [
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoNaskhArabic-Bold.ttf",
+          "sha256": "b5cbcb561b4b540ff11d7b6934577dbbbbb9e1d152d47f6f31f19176d58ff39c"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoNaskhArabic-Regular.ttf",
+          "sha256": "8c67eaa2f0086872628fc3f7f760386f83c8be5c5e9a1ba3a38891237b2ac7cb"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSans-Bold.ttf",
+          "sha256": "e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSans-BoldItalic.ttf",
+          "sha256": "4315b26e5afb62f70f5ffe0edaa3363e57765ff2af2beda12b6fef197e3e5f5a"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSans-Italic.ttf",
+          "sha256": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSans-Regular.ttf",
+          "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSansCJK-Regular.ttc",
+          "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+        }
+      ],
+      "files": [
+        {
+          "relativePath": "content/Noto/Noto-OFL.txt",
+          "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+        },
+        {
+          "relativePath": "content/Noto/NotoSansCJK-OFL.txt",
+          "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+        },
+        {
+          "relativePath": "content/Noto/FONT-METADATA.json",
+          "sha256": "385cd9d7faf7e36be487cb202a03464f1551dc41b9b9ac038b17ee608453ab00"
+        },
+        {
+          "relativePath": "content/Noto/NOTICE.md",
+          "sha256": "87a8c6c7022faff162c1d4db218d075885db0ed78088a0022813b4b4f8d117a3"
+        }
+      ]
+    },
+    {
+      "name": "Copied ProEdit native renderer and RTL origin correction",
+      "version": "0.1.0 / 3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+      "sources": [
+        "https://github.com/wieslawsoltes/ProEdit/tree/3cc576fe8f33eb60866a341f4f10cf8cd754332e"
+      ],
+      "packages": [],
+      "assets": [
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Charts.cs",
+          "sha256": "a8308712aa6de9a5c8a387230b518f30f440154a7e13d0feb9db9a0528eda2ab"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Equations.cs",
+          "sha256": "0ba308e61f93cf54f3b144c2ea33cd6389305c0f9d17510e94e35f760724b8da"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Images.cs",
+          "sha256": "93c0d98a63e4d821726e02aeb8f0f54fded914c7f8c03b1d6249262d9c12f90d"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Shapes.cs",
+          "sha256": "133d81ae06aea931afe8561d509450936c9fb5230d6ba01ca89af4bd021c27bf"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Tables.cs",
+          "sha256": "03ebad57eb15762d8f41ee0a957fcb0f4195757f043664c041a34bbd765868c1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.cs",
+          "sha256": "1541cdfed3f06bd3e6c74b19cbe96546720aef68765b2a9024b0a9ab7efec7f3"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaFontResolver.cs",
+          "sha256": "c34e5a34b555c07e3cbe838de785fa8b92573518cd8e823e77e754310ee4cd44"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaTextMeasurer.cs",
+          "sha256": "9a3d170087cd17491bfb94d116080604ceb1b2166d000d27f31c6faa5bd0de80"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/upstream-source.json",
+          "sha256": "bd4c884b33b45901a6ae753a18d719c30d811825e51675032adb1c8893b7b86d"
+        }
+      ],
+      "files": [
+        {
+          "relativePath": "content/ProEdit-MIT.txt",
+          "sha256": "17797a1c3f504e8a5ed4f4b80fea05f824f9210221b60c644186af80cd0fded5"
+        },
+        {
+          "relativePath": "content/PROEDIT-COMPATIBILITY.md",
+          "sha256": "097eb09fe0fb7e113b9667aee1d711c5f810047cfa78ebfb80fd34a461fdf9a4"
+        },
+        {
+          "relativePath": "content/ProEdit-source-metadata.json",
+          "sha256": "bd4c884b33b45901a6ae753a18d719c30d811825e51675032adb1c8893b7b86d"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x64",
+      "version": "10.0.16",
+      "sources": [
+        "https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.16"
+      ],
+      "packages": [],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "dotnet/Microsoft.NETCore.App.Runtime.win-x64/10.0.16/LICENSE.TXT",
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "relativePath": "dotnet/Microsoft.NETCore.App.Runtime.win-x64/10.0.16/THIRD-PARTY-NOTICES.TXT",
+          "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20"
+        }
+      ]
+    }
+  ],
+  "provenanceFiles": [
+    {
+      "relativePath": "upstream/manifest.json",
+      "sha256": "ffd4dcaf355a1f579ca5b317fda10c53f05500c3d35ed59faca87df882d38a3f"
+    },
+    {
+      "relativePath": "content/manifest.json",
+      "sha256": "81a5a3d7a32b71960eb632972eded19b70bae8399edb04980569255381e5e81f"
+    },
+    {
+      "relativePath": "upstream/README.md",
+      "sha256": "a11b2e00b4951751ef80b5d92481741f9b5f51e76d8950af2b4dba63da32e065"
+    }
+  ]
+}

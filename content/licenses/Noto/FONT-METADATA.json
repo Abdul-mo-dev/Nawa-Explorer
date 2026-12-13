@@ -1,0 +1,223 @@
+{
+  "provenance": "Copied without modification from the environment font directories; exact identity/version/license records below were read from each deployed binary. No Debian package version is inferred.",
+  "files": [
+    {
+      "path": "src/Nawa.Documents/Fonts/NotoNaskhArabic-Bold.ttf",
+      "sha256": "b5cbcb561b4b540ff11d7b6934577dbbbbb9e1d152d47f6f31f19176d58ff39c",
+      "nameTables": [
+        {
+          "0": "Copyright 2019-2020 Google LLC. All Rights Reserved.",
+          "1": "Noto Naskh Arabic",
+          "2": "Bold",
+          "5": "2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D arab -f none -a qsq -X \"\"",
+          "8": "Monotype Imaging Inc.",
+          "9": "Monotype Design Team, David Williams, Mohamad Dakak",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+          "14": "http://scripts.sil.org/OFL"
+        }
+      ]
+    },
+    {
+      "path": "src/Nawa.Documents/Fonts/NotoNaskhArabic-Regular.ttf",
+      "sha256": "8c67eaa2f0086872628fc3f7f760386f83c8be5c5e9a1ba3a38891237b2ac7cb",
+      "nameTables": [
+        {
+          "0": "Copyright 2019-2020 Google LLC. All Rights Reserved.",
+          "1": "Noto Naskh Arabic",
+          "2": "Regular",
+          "5": "2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D arab -f none -a qsq -X \"\"",
+          "8": "Monotype Imaging Inc.",
+          "9": "Monotype Design Team, David Williams, Mohamad Dakak",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+          "14": "http://scripts.sil.org/OFL"
+        }
+      ]
+    },
+    {
+      "path": "src/Nawa.Documents/Fonts/NotoSans-Bold.ttf",
+      "sha256": "e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5",
+      "nameTables": [
+        {
+          "0": "Copyright 2015 Google LLC. All Rights Reserved.",
+          "1": "Noto Sans",
+          "2": "Bold",
+          "5": "Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X \"\"",
+          "8": "Monotype Imaging Inc.",
+          "9": "Monotype Design Team",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        }
+      ]
+    },
+    {
+      "path": "src/Nawa.Documents/Fonts/NotoSans-BoldItalic.ttf",
+      "sha256": "4315b26e5afb62f70f5ffe0edaa3363e57765ff2af2beda12b6fef197e3e5f5a",
+      "nameTables": [
+        {
+          "0": "Copyright 2015 Google LLC. All Rights Reserved.",
+          "1": "Noto Sans",
+          "2": "Bold Italic",
+          "5": "Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X \"\"",
+          "8": "Monotype Imaging Inc.",
+          "9": "Monotype Design Team",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        }
+      ]
+    },
+    {
+      "path": "src/Nawa.Documents/Fonts/NotoSans-Italic.ttf",
+      "sha256": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082",
+      "nameTables": [
+        {
+          "0": "Copyright 2015 Google LLC. All Rights Reserved.",
+          "1": "Noto Sans",
+          "2": "Italic",
+          "5": "Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X \"\"",
+          "8": "Monotype Imaging Inc.",
+          "9": "Monotype Design Team",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        }
+      ]
+    },
+    {
+      "path": "src/Nawa.Documents/Fonts/NotoSans-Regular.ttf",
+      "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+      "nameTables": [
+        {
+          "0": "Copyright 2015 Google LLC. All Rights Reserved.",
+          "1": "Noto Sans",
+          "2": "Regular",
+          "5": "Version 2.004; ttfautohint (v1.8.3) -l 8 -r 50 -G 200 -x 14 -D latn -f none -a qsq -X \"\"",
+          "8": "Monotype Imaging Inc.",
+          "9": "Monotype Design Team",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        }
+      ]
+    },
+    {
+      "path": "src/Nawa.Documents/Fonts/NotoSansCJK-Regular.ttc",
+      "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+      "nameTables": [
+        {
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "1": "Noto Sans CJK JP",
+          "2": "Regular",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "1": "Noto Sans CJK KR",
+          "2": "Regular",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "1": "Noto Sans CJK SC",
+          "2": "Regular",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "1": "Noto Sans CJK TC",
+          "2": "Regular",
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "1": "Noto Sans CJK HK",
+          "2": "Regular",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "1": "Noto Sans Mono CJK JP",
+          "2": "Regular",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "1": "Noto Sans Mono CJK KR",
+          "2": "Regular",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "1": "Noto Sans Mono CJK SC",
+          "2": "Regular",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "1": "Noto Sans Mono CJK TC",
+          "2": "Regular",
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        },
+        {
+          "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "1": "Noto Sans Mono CJK HK",
+          "2": "Regular",
+          "5": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "8": "Adobe",
+          "9": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+          "11": "http://www.google.com/get/noto/",
+          "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+          "14": "http://scripts.sil.org/OFL"
+        }
+      ]
+    }
+  ]
+}

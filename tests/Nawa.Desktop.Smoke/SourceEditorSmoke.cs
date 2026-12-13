@@ -1,0 +1,136 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using Avalonia.Headless;
+using AvaloniaRichEditor.Controls;
+using HtmlAgilityPack;
+using Nawa.Desktop.Controls;
+using Nawa.Desktop.Views;
+using Nawa.Presentation.ViewModels;
+using SkiaSharp;
+
+namespace Nawa.Desktop.Smoke;
+
+/// <summary>Real native rendering and loss-prevention checks; no browser or model endpoint is contacted.</summary>
+public static class SourceEditorSmoke
+{
+    public static async Task CheckAsync(DocumentTabViewModel vm, Window window, string output, Action<bool, string> check, Func<Task> flush)
+    {
+        CheckPolicies(check);
+        var view = window.GetVisualDescendants().OfType<SourceDocumentView>().First();
+        var tabs = view.GetVisualDescendants().OfType<TabControl>().First(control => control.Name == "NawaSourceModes");
+        var original = vm.Content;
+        try
+        {
+            tabs.SelectedIndex = 3; await flush();
+            check(vm.Content == original && !vm.HasStagedDrafts, "Switching to Formatted preserves all Markdown source exactly");
+            check(view.GetVisualDescendants().OfType<TextBox>().Any(control => control.Name == "NawaSourceReadOnly" && control.IsVisible), "Math, Mermaid and code cannot be erased by simple formatted editing");
+            tabs.SelectedIndex = 1; await flush();
+            var visualPdf = await view.GetPdfAsync();
+            await File.WriteAllBytesAsync(Path.Combine(output, "source-markdown-visual.pdf"), visualPdf);
+            using (var pdf = UglyToad.PdfPig.PdfDocument.Open(visualPdf))
+            {
+                var text = string.Concat(pdf.GetPages().Select(page => page.Text)).Normalize(System.Text.NormalizationForm.FormKC);
+                check(pdf.NumberOfPages >= 1 && text.Contains("Native review", StringComparison.Ordinal) && text.Contains("Console.WriteLine", StringComparison.Ordinal), "Markdown PDF preserves real selectable heading, prose and highlighted code glyphs");
+                check(text.Contains("日本語", StringComparison.Ordinal), "Native Markdown PDF retains selectable Japanese glyphs");
+                check(pdf.GetPages().All(page => page.GetImages().All(image => image.BoundingBox.Width < page.Width * .8 || image.BoundingBox.Height < page.Height * .8)), "Markdown PDF draws vector text and paths without full-page screenshot images");
+            }
+            var png = await Nawa.Documents.PdfRendering.RenderPageAsync(visualPdf, 1, 1400);
+            using (var image = SKBitmap.Decode(png))
+            {
+                var ink = 0;
+                for (var y = 0; y < image.Height; y += 3) for (var x = 0; x < image.Width; x += 3)
+                { var pixel = image.GetPixel(x, y); if (pixel.Alpha > 200 && (pixel.Red < 225 || pixel.Green < 225 || pixel.Blue < 225)) ink++; }
+                check(ink > 500, "Independent PDFium raster confirms nonblank Markdown visual export");
+            }
+            var longSource = original + "\n\n[Open Nawa](https://example.test/nawa-guide)\n\n" + string.Join("\n\n", Enumerable.Range(1, 70).Select(index => $"Paragraph {index}: native page continuation, 日本語 and العربية. This paragraph remains in the final rendered document."));
+            var longPdf = await NativeMarkdownPdfExporter.ExportAsync(longSource, new Uri(vm.Path), false, window);
+            using (var pdf = UglyToad.PdfPig.PdfDocument.Open(longPdf))
+                check(pdf.NumberOfPages > 1 && pdf.GetPages().All(page => page.Letters.Count > 0) && pdf.GetPage(pdf.NumberOfPages).Text.Contains("70", StringComparison.Ordinal), "Native vector Markdown exporter paginates selectable text through the final paragraph");
+            using (var input = new MemoryStream(longPdf))
+            using (var links = PdfSharp.Pdf.IO.PdfReader.Open(input, PdfSharp.Pdf.IO.PdfDocumentOpenMode.Import))
+                check(links.Pages.Cast<PdfSharp.Pdf.PdfPage>().Any(page => page.Annotations.Cast<PdfSharp.Pdf.Annotations.PdfAnnotation>().Any(annotation => annotation.Elements.GetDictionary("/A")?.Elements.GetString("/URI") == "https://example.test/nawa-guide")), "Markdown links become clickable PDF URI annotations at their actual text bounds");
+
+            var pending = view.GetPdfAsync(); vm.Content = original + "\nChanged during rendering.";
+            var fenced = false;
+            try { _ = await pending; } catch (InvalidOperationException error) when (error.Message.Contains("changed", StringComparison.OrdinalIgnoreCase)) { fenced = true; }
+            check(fenced, "Changing the source during native PDF rendering rejects the stale export");
+            vm.Content = "# Simple heading\n\nA **basic** paragraph. 日本語 العربية.\n"; var basic = vm.Content;
+            tabs.SelectedIndex = 3; await flush();
+            Click(view, "NawaEnableFormatting"); await flush();
+            var rich = view.GetVisualDescendants().OfType<RichEditor>().First();
+            check(!rich.IsReadOnly, "Simple source explicitly enables native formatted editing");
+            rich.Focus(); window.KeyPress(Key.End, Avalonia.Input.RawInputModifiers.Control, PhysicalKey.End, null); window.KeyRelease(Key.End, Avalonia.Input.RawInputModifiers.Control, PhysicalKey.End, null);
+            window.KeyTextInput(" staged edit"); await flush();
+            check(vm.HasStagedDrafts && vm.Content == basic, "Formatted typing is a reviewable draft and cannot overwrite source automatically");
+            Click(view, "NawaApplyFormatting"); await flush();
+            check(!vm.HasStagedDrafts && vm.Content.Contains("staged edit", StringComparison.Ordinal), "Apply explicitly writes reviewed formatted source");
+            Click(view, "NawaEnableFormatting"); await flush(); rich.Focus(); window.KeyTextInput(" discard me"); await flush();
+            var applied = vm.Content; Click(view, "NawaDiscardFormatting"); await flush();
+            check(!vm.HasStagedDrafts && vm.Content == applied, "Discard formatted edits retains the prior source");
+        }
+        finally
+        {
+            vm.ClearEditorDraft("source.formatted"); vm.Content = original; tabs.SelectedIndex = 1; await flush();
+        }
+    }
+
+    private static void Click(SourceDocumentView view, string name)
+    {
+        var button = view.GetVisualDescendants().OfType<Button>().First(control => control.Name == name);
+        if (!button.IsEnabled || !button.IsVisible) throw new InvalidOperationException("Source editor action is unavailable: " + name);
+        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    }
+    private static void CheckPolicies(Action<bool, string> check)
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "nawa-source-smoke-" + Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(directory, "document"); Directory.CreateDirectory(Path.Combine(root, "assets"));
+        try
+        {
+            var inside = Path.Combine(root, "inside.png"); var outside = Path.Combine(directory, "secret.png");
+            var image = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jMloAAAAASUVORK5CYII=");
+            File.WriteAllBytes(inside, image); File.WriteAllBytes(outside, "PRIVATE OUTSIDE ASSET"u8.ToArray());
+            File.WriteAllBytes(Path.Combine(root, "assets", "tile.png"), image);
+            File.WriteAllText(Path.Combine(root, "assets", "site.css"), ".tile { background-image: url('tile.png'); } .outside {background:url('../../secret.png')} @import '../recursive.css';");
+            check(HtmlPreviewPolicy.ResolveLocalFile(root, "inside.png") == inside, "HTML preview resolves a same-folder asset");
+            check(HtmlPreviewPolicy.ResolveLocalFile(root, "../secret.png") is null && HtmlPreviewPolicy.ResolveLocalFile(root, "%2e%2e/secret.png") is null && HtmlPreviewPolicy.ResolveLocalFile(root, new Uri(outside).AbsoluteUri) is null, "HTML local assets reject direct, encoded and file-URI traversal");
+            check(HtmlPreviewPolicy.ResolveLocalFile(root, "https://example.invalid/image.png") is null && HtmlPreviewPolicy.ResolveLocalFile(root, "\\\\server\\share\\file.png") is null, "HTML local asset resolver rejects web and UNC addresses");
+            if (!OperatingSystem.IsWindows())
+            {
+                Directory.CreateSymbolicLink(Path.Combine(root, "escape"), directory);
+                File.CreateSymbolicLink(Path.Combine(root, "linked.png"), outside);
+                check(HtmlPreviewPolicy.ResolveLocalFile(root, "escape/secret.png") is null && HtmlPreviewPolicy.ResolveLocalFile(root, "linked.png") is null, "HTML local assets reject directory and file symlink escapes");
+            }
+            var source = "<html><head><base href='file:///outside/'><meta http-equiv='refresh' content='0;url=https://example.invalid'><meta http-equiv='Content-Security-Policy' content='default-src *'><link rel='stylesheet' href='assets/site.css'></head><body><img id='inside' src='inside.png' srcset='../secret.png 2x'><img id='outside' src='../secret.png'><iframe src='file:///outside/secret.html'></iframe><script>window.test=true;</script></body></html>";
+            var prepared = HtmlPreviewPolicy.Prepare(source, root, false, false, "preview-token");
+            var html = new HtmlDocument(); html.LoadHtml(prepared);
+            var policy = html.DocumentNode.SelectSingleNode("//meta[@http-equiv='Content-Security-Policy']")!.GetAttributeValue("content", "");
+            check(policy.Contains("script-src 'none'", StringComparison.Ordinal) && policy.Contains("connect-src 'none'", StringComparison.Ordinal) && policy.Contains("base-uri 'none'", StringComparison.Ordinal), "HTML preview enforces scripts/network/base restrictions in its first CSP");
+            check(html.DocumentNode.SelectNodes("//base|//iframe|//meta[@http-equiv='refresh']") is null && html.DocumentNode.SelectNodes("//meta[@http-equiv='Content-Security-Policy']")!.Count == 1, "Document-supplied base, refresh, frames and replacement CSP cannot bypass preview policy");
+            check(html.DocumentNode.SelectSingleNode("//img[@id='inside']")!.GetAttributeValue("src", "").StartsWith("data:image/png;base64,", StringComparison.Ordinal) && html.DocumentNode.SelectSingleNode("//img[@id='outside']")!.Attributes["src"] is null, "HTML preview embeds only the authorized image bytes");
+            check(html.DocumentNode.SelectNodes("//*[@srcset]") is null && html.DocumentNode.SelectSingleNode("//html")!.GetAttributeValue("data-nawa-preview-id", "") == "preview-token", "HTML snapshot tags support fresh export and srcset cannot bypass asset checks");
+            var cssData = html.DocumentNode.SelectSingleNode("//link")!.GetAttributeValue("href", "");
+            var css = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(cssData[(cssData.IndexOf(',') + 1)..]));
+            check(css.Contains("data:image/png;base64,", StringComparison.Ordinal) && !css.Contains("secret.png", StringComparison.Ordinal) && !css.Contains("@import", StringComparison.Ordinal), "Local stylesheet assets resolve from their own folder while remaining confined");
+            check(!prepared.Contains(Convert.ToBase64String(File.ReadAllBytes(outside)), StringComparison.Ordinal), "Private bytes outside the source folder never enter the prepared page");
+            foreach (var fragment in new[] { "", "Plain text", "<p>Preview</p>", "<p>One</p><p>Two</p>" })
+            {
+                var normalized = new HtmlDocument(); normalized.LoadHtml(HtmlPreviewPolicy.Prepare(fragment, root, false, false));
+                check(normalized.DocumentNode.SelectNodes("//html") is { Count: 1 } && normalized.DocumentNode.SelectNodes("//body") is { Count: 1 }, "HTML empty/plain/fragment input normalizes without corrupting the DOM: " + (fragment.Length == 0 ? "empty" : fragment));
+            }
+            var enabled = HtmlPreviewPolicy.Prepare("<p>Preview</p>", root, true, true);
+            check(enabled.Contains("connect-src https: http: wss: ws:", StringComparison.Ordinal) && enabled.Contains("script-src 'unsafe-inline'", StringComparison.Ordinal), "Script and network choices remain separate explicit preview options");
+            foreach (var advanced in new[] { "```mermaid\nflowchart LR\n A-->B\n```", "$$\nx^2\n$$", "text $x^2$", "---\ntitle: Metadata\n---\nText", "<!-- keep me -->\nText", "[unused]: https://example.invalid\n\nText", "![Image](inside.png)", "<script>test()</script>" })
+                check(SourceFormattingPolicy.Restriction("markdown", advanced) is not null, "Advanced Markdown remains source-preserving: " + advanced.Split('\n')[0]);
+            check(SourceFormattingPolicy.Restriction("markdown", "# Heading\n\nA **bold** and *italic* paragraph.") is null, "Simple Markdown remains eligible for explicit formatted editing");
+            check(SourceFormattingPolicy.Restriction("html", "<body><script>state()</script><p>Text</p></body>") is not null && SourceFormattingPolicy.Restriction("html", "<head><style>p{color:red}</style></head><body><p>Text</p></body>") is not null, "HTML scripts and layout are never reconstructed by the simple formatter");
+            const string original = "<!DOCTYPE HTML>\n<html lang='en'><head><meta charset='utf-8'><title>Keep exact envelope</title></head><body>\n<p>Before</p>\n</body></html>";
+            var changed = SourceFormattingPolicy.ReplaceSimpleBody(original, "<p>After</p>");
+            check(changed == original.Replace("\n<p>Before</p>\n", "<p>After</p>", StringComparison.Ordinal), "Simple HTML formatting preserves the exact original head and document envelope");
+            var slices = NativeMarkdownPdfExporter.Paginate(250, 100, [(90, 30), (170, 40)]);
+            check(slices.Count == 3 && slices[0] == (0d, 90d) && slices[1] == (90d, 80d) && Math.Abs(slices.Sum(slice => slice.Height) - 250) < .01, "Markdown PDF pagination moves fitting diagrams/lines intact without losing source height");
+        }
+        finally { Directory.Delete(directory, true); }
+    }
+}

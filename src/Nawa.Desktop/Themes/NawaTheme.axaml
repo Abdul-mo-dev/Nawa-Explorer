@@ -1,0 +1,118 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Shared native editor/settings controls. Explorer shell styles are included
+       below without altering document layout or content font selection. -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="NawaBackground">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSurface">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaRail">#F6F7F9</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSubtle">#F6F7F9</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaBorder">#E3E6EA</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSubtleBorder">#EFEFEF</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaText">#232425</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaMuted">#606366</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaAccent">#1469BC</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSoftAccent">#E9F2FC</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaHover">#F5F5F5</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSelected">#EAEAEA</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaPrimary">#232425</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaPrimaryText">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaWarning">#FFF8E6</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaError">#FDF3F3</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaBrandOrange">#E8663F</SolidColorBrush>
+          <Color x:Key="SystemAccentColor">#0F7FFF</Color>
+          <Color x:Key="SystemAccentColorLight1">#3F99FF</Color>
+          <Color x:Key="SystemAccentColorDark1">#1469BC</Color>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="NawaBackground">#1E1E1E</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSurface">#1E1E1E</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaRail">#2A2A2A</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSubtle">#2A2A2A</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaBorder">#3A3A3A</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSubtleBorder">#3A3A3A</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaText">#E4E4E4</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaMuted">#A0A0A0</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaAccent">#83BCFF</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSoftAccent">#293C54</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaHover">#333333</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaSelected">#454545</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaPrimary">#E4E4E4</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaPrimaryText">#1E1E1E</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaWarning">#3E3422</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaError">#3A2020</SolidColorBrush>
+          <SolidColorBrush x:Key="NawaBrandOrange">#E8663F</SolidColorBrush>
+          <Color x:Key="SystemAccentColor">#83BCFF</Color>
+          <Color x:Key="SystemAccentColorLight1">#A7CFFF</Color>
+          <Color x:Key="SystemAccentColorDark1">#3F99FF</Color>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource NawaBackground}"/>
+    <Setter Property="Foreground" Value="{DynamicResource NawaText}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI, Inter, Yu Gothic UI, Noto Sans CJK JP, Noto Sans Arabic, sans-serif"/>
+  </Style>
+  <Style Selector="TextBlock.title"><Setter Property="FontSize" Value="22"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="TextBlock.subtitle"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="{DynamicResource NawaMuted}"/></Style>
+  <Style Selector="TextBlock.label"><Setter Property="FontWeight" Value="Medium"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style Selector="TextBlock.eyebrow"><Setter Property="Foreground" Value="{DynamicResource NawaMuted}"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style Selector="Border.card"><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="16"/></Style>
+  <Style Selector="Border.rail, Border.shell-rail"><Setter Property="Background" Value="{DynamicResource NawaRail}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaSubtleBorder}"/><Setter Property="BorderThickness" Value="0,0,1,0"/></Style>
+  <Style Selector="Border.toolbar, Border.shell-header"><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaSubtleBorder}"/><Setter Property="BorderThickness" Value="0,0,0,1"/></Style>
+  <Style Selector="Border.section-panel"><Setter Property="Background" Value="{DynamicResource NawaRail}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaSubtleBorder}"/><Setter Property="BorderThickness" Value="0,0,1,0"/></Style>
+  <Style Selector="Border.section-header"><Setter Property="MinHeight" Value="58"/><Setter Property="Padding" Value="16,10,10,10"/></Style>
+  <Style Selector="Border.history-popup"><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="12"/><Setter Property="BoxShadow" Value="0 8 24 0 #28000000"/></Style>
+  <Style Selector="Border.user-message, Border.chat-user-bubble"><Setter Property="Background" Value="{DynamicResource NawaSubtle}"/><Setter Property="CornerRadius" Value="20"/><Setter Property="Padding" Value="16,12"/></Style>
+  <Style Selector="Border.approval"><Setter Property="Background" Value="{DynamicResource NawaWarning}"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="14"/></Style>
+  <Style Selector="Border.error"><Setter Property="Background" Value="{DynamicResource NawaError}"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="10"/></Style>
+  <Style Selector="Border.notice"><Setter Property="Background" Value="{DynamicResource NawaSoftAccent}"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="10"/></Style>
+  <Style Selector="Button"><Setter Property="CornerRadius" Value="7"/><Setter Property="MinHeight" Value="32"/><Setter Property="Padding" Value="10,6"/><Setter Property="FontSize" Value="13"/><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="Foreground" Value="{DynamicResource NawaText}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/></Style>
+  <Style Selector="Button.primary"><Setter Property="Background" Value="{DynamicResource NawaPrimary}"/><Setter Property="Foreground" Value="{DynamicResource NawaPrimaryText}"/><Setter Property="BorderThickness" Value="0"/><Setter Property="FontWeight" Value="Medium"/></Style>
+  <Style Selector="Button.quiet, Button.chat-icon"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="Button.quiet:pointerover, Button.chat-icon:pointerover"><Setter Property="Background" Value="{DynamicResource NawaHover}"/></Style>
+  <Style Selector="Button.quiet:disabled, Button.chat-icon:not(.chat-send):disabled, Button.rail-button:disabled"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="{DynamicResource NawaMuted}"/><Setter Property="Opacity" Value="0.45"/></Style>
+  <Style Selector="Button.quiet:disabled /template/ ContentPresenter#PART_ContentPresenter, Button.chat-icon:not(.chat-send):disabled /template/ ContentPresenter#PART_ContentPresenter, Button.rail-button:disabled /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="Button.nav, Button.rail-button"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="Width" Value="40"/><Setter Property="Height" Value="40"/><Setter Property="MinHeight" Value="40"/><Setter Property="Padding" Value="9"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Foreground" Value="{DynamicResource NawaMuted}"/></Style>
+  <Style Selector="Button.nav.active, Button.rail-button.active"><Setter Property="Background" Value="{DynamicResource NawaSelected}"/><Setter Property="Foreground" Value="{DynamicResource NawaText}"/></Style>
+  <Style Selector="Button.rail-button:pointerover"><Setter Property="Background" Value="{DynamicResource NawaHover}"/><Setter Property="Foreground" Value="{DynamicResource NawaText}"/></Style>
+  <Style Selector="Button.tab, Button.document-tab"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="CornerRadius" Value="7"/></Style>
+  <Style Selector="Button.tab.active, Button.document-tab.active"><Setter Property="Background" Value="{DynamicResource NawaSelected}"/></Style>
+  <Style Selector="Button.tree-row"><Setter Property="MinHeight" Value="32"/><Setter Property="Padding" Value="7,5"/><Setter Property="BorderThickness" Value="0"/><Setter Property="CornerRadius" Value="7"/><Setter Property="Background" Value="Transparent"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="Button.tree-row.active"><Setter Property="Background" Value="{DynamicResource NawaSelected}"/></Style>
+  <Style Selector="TextBox"><Setter Property="CornerRadius" Value="7"/><Setter Property="MinHeight" Value="34"/><Setter Property="Padding" Value="10,7"/><Setter Property="FontSize" Value="13"/><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/></Style>
+  <Style Selector="ComboBox"><Setter Property="CornerRadius" Value="7"/><Setter Property="MinHeight" Value="34"/><Setter Property="FontSize" Value="13"/><Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/></Style>
+  <Style Selector="NumericUpDown"><Setter Property="MinHeight" Value="34"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style Selector="ListBox"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="ListBoxItem"><Setter Property="Padding" Value="8,6"/><Setter Property="CornerRadius" Value="7"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="Separator"><Setter Property="Background" Value="{DynamicResource NawaSubtleBorder}"/><Setter Property="Margin" Value="0,6"/></Style>
+  <Style Selector="Border.chat-header"><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="MinHeight" Value="58"/></Style>
+  <Style Selector="Border.chat-composer"><Setter Property="Background" Value="{DynamicResource NawaSubtle}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="24"/><Setter Property="Padding" Value="12,10"/></Style>
+  <Style Selector="TextBox.composer-input"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="CornerRadius" Value="0"/><Setter Property="FontSize" Value="14"/><Setter Property="MinHeight" Value="36"/><Setter Property="Padding" Value="4,8"/></Style>
+  <Style Selector="TextBox.composer-input:focus /template/ Border#PART_BorderElement"><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="ComboBox.composer-select"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="MinHeight" Value="30"/><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="6,4"/></Style>
+  <Style Selector="Button.chat-icon"><Setter Property="Width" Value="34"/><Setter Property="Height" Value="34"/><Setter Property="MinHeight" Value="34"/><Setter Property="Padding" Value="8"/><Setter Property="CornerRadius" Value="9"/></Style>
+  <Style Selector="Button.chat-send"><Setter Property="Width" Value="36"/><Setter Property="Height" Value="36"/><Setter Property="MinHeight" Value="36"/><Setter Property="Padding" Value="9"/><Setter Property="CornerRadius" Value="18"/><Setter Property="Background" Value="{DynamicResource NawaPrimary}"/><Setter Property="Foreground" Value="{DynamicResource NawaPrimaryText}"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="TextBlock.chat-empty-title"><Setter Property="FontSize" Value="28"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextAlignment" Value="Center"/></Style>
+  <Style Selector="TextBlock.chat-empty-hint"><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="{DynamicResource NawaMuted}"/><Setter Property="TextAlignment" Value="Center"/></Style>
+  <Style Selector="Border.chat-attachment"><Setter Property="Background" Value="{DynamicResource NawaSubtle}"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="8,4"/></Style>
+  <Style Selector="Expander.tool-summary, Expander.tool-step"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style Selector="Expander.tool-summary /template/ ToggleButton, Expander.tool-step /template/ ToggleButton"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="MinHeight" Value="28"/><Setter Property="HorizontalAlignment" Value="Left"/></Style>
+  <Style Selector="Window.settings-window"><Setter Property="Background" Value="{DynamicResource NawaSurface}"/></Style>
+  <Style Selector="Button.settings-tab"><Setter Property="MinHeight" Value="42"/><Setter Property="Padding" Value="12,10"/><Setter Property="CornerRadius" Value="7,7,0,0"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0,0,0,2"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="FontWeight" Value="Normal"/></Style>
+  <Style Selector="Button.settings-tab.active"><Setter Property="Background" Value="{DynamicResource NawaHover}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaAccent}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Border.settings-header"><Setter Property="Padding" Value="22,18"/></Style>
+  <Style Selector="Border.settings-footer"><Setter Property="Padding" Value="22,12"/><Setter Property="BorderBrush" Value="{DynamicResource NawaSubtleBorder}"/><Setter Property="BorderThickness" Value="0,1,0,0"/></Style>
+  <Style Selector="Border.settings-group"><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="BorderBrush" Value="{DynamicResource NawaSubtleBorder}"/><Setter Property="Padding" Value="0,0,0,20"/><Setter Property="Margin" Value="0,0,0,20"/></Style>
+  <Style Selector="ComboBox.settings-value"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="HorizontalContentAlignment" Value="Right"/><Setter Property="Padding" Value="4,6"/></Style>
+  <Style Selector="Button.tree-disclosure"><Setter Property="Width" Value="24"/><Setter Property="Height" Value="28"/><Setter Property="MinHeight" Value="28"/><Setter Property="Padding" Value="5"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="CheckBox.file-source-check"><Setter Property="MinHeight" Value="20"/><Setter Property="MinWidth" Value="20"/><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0"/></Style>
+  <Style Selector="Border.file-filter"><Setter Property="Background" Value="{DynamicResource NawaSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaBorder}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="8"/></Style>
+  <Style Selector="Border.file-footer"><Setter Property="Background" Value="{DynamicResource NawaRail}"/><Setter Property="BorderBrush" Value="{DynamicResource NawaSubtleBorder}"/><Setter Property="BorderThickness" Value="0,1,0,0"/></Style>
+  <StyleInclude Source="avares://Nawa/Themes/ExplorerTheme.axaml"/>
+</Styles>

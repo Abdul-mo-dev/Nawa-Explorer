@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ProEdit.Layout</AssemblyName>
+    <RootNamespace>ProEdit.Layout</RootNamespace>
+    <PackageId>ProEdit.Layout</PackageId>
+    <Version>0.1.0</Version>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ProEdit.Documents" Version="[0.1.0]" />
+    <PackageReference Include="ProEdit.Primitives" Version="[0.1.0]" />
+    <EmbeddedResource Include="Hyphenation/*.pat.txt" />
+  </ItemGroup>
+</Project>

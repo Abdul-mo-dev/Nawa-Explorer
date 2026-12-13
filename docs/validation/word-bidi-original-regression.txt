@@ -1,0 +1,50 @@
+Test run for /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/bin/Debug/net10.0/Nawa.Documents.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.22]     Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(insideShape: False, arabicPrimary: True) [FAIL]
+[xUnit.net 00:00:01.42]     Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(insideShape: True, arabicPrimary: True) [FAIL]
+  Failed Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(insideShape: False, arabicPrimary: True) [994 ms]
+  Error Message:
+   Arabic overlaps following English: right=221.506; English left=188.359.
+  Stack Trace:
+     at Nawa.Documents.Tests.WordBidirectionalRenderingTests.AssertBetweenAdjacentRuns(Byte[] pdf) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 82
+   at Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(Boolean insideShape, Boolean arabicPrimary) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 65
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(insideShape: True, arabicPrimary: True) [197 ms]
+  Error Message:
+   Arabic overlaps following English: right=221.506; English left=188.359.
+  Stack Trace:
+     at Nawa.Documents.Tests.WordBidirectionalRenderingTests.AssertBetweenAdjacentRuns(Byte[] pdf) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 82
+   at Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(Boolean insideShape, Boolean arabicPrimary) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 65
+   at InvokeStub_WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:01.63]     Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(insideShape: True, arabicPrimary: False) [FAIL]
+[xUnit.net 00:00:01.85]     Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(insideShape: False, arabicPrimary: False) [FAIL]
+[xUnit.net 00:00:02.35]     Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeDocxExportKeepsArabicBetweenAdjacentJapaneseAndEnglishGlyphs [FAIL]
+  Failed Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(insideShape: True, arabicPrimary: False) [213 ms]
+  Error Message:
+   Arabic overlaps following English: right=219.572; English left=186.365.
+  Stack Trace:
+     at Nawa.Documents.Tests.WordBidirectionalRenderingTests.AssertBetweenAdjacentRuns(Byte[] pdf) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 82
+   at Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(Boolean insideShape, Boolean arabicPrimary) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 65
+   at InvokeStub_WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(insideShape: False, arabicPrimary: False) [214 ms]
+  Error Message:
+   Arabic overlaps following English: right=219.572; English left=186.365.
+  Stack Trace:
+     at Nawa.Documents.Tests.WordBidirectionalRenderingTests.AssertBetweenAdjacentRuns(Byte[] pdf) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 82
+   at Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(Boolean insideShape, Boolean arabicPrimary) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 65
+   at InvokeStub_WordBidirectionalRenderingTests.NativeRendererKeepsDirectAndFallbackArabicInsideItsVisualRunInBodyAndShapes(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeDocxExportKeepsArabicBetweenAdjacentJapaneseAndEnglishGlyphs [504 ms]
+  Error Message:
+   Arabic overlaps following English: right=181.597; English left=157.912.
+  Stack Trace:
+     at Nawa.Documents.Tests.WordBidirectionalRenderingTests.AssertBetweenAdjacentRuns(Byte[] pdf) in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 82
+   at Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeDocxExportKeepsArabicBetweenAdjacentJapaneseAndEnglishGlyphs() in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 25
+   at Nawa.Documents.Tests.WordBidirectionalRenderingTests.NativeDocxExportKeepsArabicBetweenAdjacentJapaneseAndEnglishGlyphs() in /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/WordBidirectionalRenderingTests.cs:line 26
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     5, Passed:     0, Skipped:     0, Total:     5, Duration: 2 s - Nawa.Documents.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

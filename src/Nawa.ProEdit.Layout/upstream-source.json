@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/wieslawsoltes/ProEdit",
+  "commit": "3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+  "version": "0.1.0",
+  "changes": [
+    "Include the final level-1 reordering pass for base-RTL paragraphs so layout, rendering and editing share the same visual order."
+  ],
+  "files": [
+    {
+      "path": "BreakMarker.cs",
+      "upstreamPath": "src/ProEdit.Layout/BreakMarker.cs",
+      "upstreamSha256": "5411fd2af38a36aa4c52a79e70c6137f60ebb30e4670fd974a1d329b24d86e31",
+      "sha256": "5411fd2af38a36aa4c52a79e70c6137f60ebb30e4670fd974a1d329b24d86e31"
+    },
+    {
+      "path": "CommentHighlightSpan.cs",
+      "upstreamPath": "src/ProEdit.Layout/CommentHighlightSpan.cs",
+      "upstreamSha256": "9b4cb789c674fd3457069c275c4e8a2518f054e79fc4dfe3144b446b65b4d690",
+      "sha256": "9b4cb789c674fd3457069c275c4e8a2518f054e79fc4dfe3144b446b65b4d690"
+    },
+    {
+      "path": "DocumentLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/DocumentLayout.cs",
+      "upstreamSha256": "fefa853dace34c10cc73500e2b35cd652cec3da917db1dccaa3ba26b68b09a32",
+      "sha256": "fefa853dace34c10cc73500e2b35cd652cec3da917db1dccaa3ba26b68b09a32"
+    },
+    {
+      "path": "DocumentLayouter.cs",
+      "upstreamPath": "src/ProEdit.Layout/DocumentLayouter.cs",
+      "upstreamSha256": "5a1f71a572a3d4ac5350249c601c40e87f031dbea63d0636a94d138ba3ad24fa",
+      "sha256": "5a1f71a572a3d4ac5350249c601c40e87f031dbea63d0636a94d138ba3ad24fa"
+    },
+    {
+      "path": "DocumentStyleResolver.cs",
+      "upstreamPath": "src/ProEdit.Layout/DocumentStyleResolver.cs",
+      "upstreamSha256": "6a6c3fed7e8ef1b237b807db0a051ee9f50de9c87211fa9a507f18a223589242",
+      "sha256": "6a6c3fed7e8ef1b237b807db0a051ee9f50de9c87211fa9a507f18a223589242"
+    },
+    {
+      "path": "EndnoteLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/EndnoteLayout.cs",
+      "upstreamSha256": "8a56f045390efaee6b7620c4c33241f1a71f459ef1c89d4887f97e95ae7da981",
+      "sha256": "8a56f045390efaee6b7620c4c33241f1a71f459ef1c89d4887f97e95ae7da981"
+    },
+    {
+      "path": "FloatingLayoutObject.cs",
+      "upstreamPath": "src/ProEdit.Layout/FloatingLayoutObject.cs",
+      "upstreamSha256": "7949d40f8de35138c211faf8a3f5828586286366a2ad356aa20c663d8d18ee7b",
+      "sha256": "7949d40f8de35138c211faf8a3f5828586286366a2ad356aa20c663d8d18ee7b"
+    },
+    {
+      "path": "FloatingWrapContour.cs",
+      "upstreamPath": "src/ProEdit.Layout/FloatingWrapContour.cs",
+      "upstreamSha256": "ad32c55baa91c6e917512bf4839567a4eeb5c6dfbcd2b831afe7f1abf45b2be3",
+      "sha256": "ad32c55baa91c6e917512bf4839567a4eeb5c6dfbcd2b831afe7f1abf45b2be3"
+    },
+    {
+      "path": "FootnoteLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/FootnoteLayout.cs",
+      "upstreamSha256": "25de45be23d16b8e20f09187dd8b70aa17b8b4c8183ad948d3f86eb1296d5f64",
+      "sha256": "25de45be23d16b8e20f09187dd8b70aa17b8b4c8183ad948d3f86eb1296d5f64"
+    },
+    {
+      "path": "HeaderFooterLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/HeaderFooterLayout.cs",
+      "upstreamSha256": "082ef1581d2832660f5f105353401ce16feebdf7f6dcc0664216e39291d0b0c1",
+      "sha256": "082ef1581d2832660f5f105353401ce16feebdf7f6dcc0664216e39291d0b0c1"
+    },
+    {
+      "path": "HeaderFooterLine.cs",
+      "upstreamPath": "src/ProEdit.Layout/HeaderFooterLine.cs",
+      "upstreamSha256": "97c468473643c3b60bd9fb9427b2ed3222556dbf4d348bf0c765f8494cddb090",
+      "sha256": "97c468473643c3b60bd9fb9427b2ed3222556dbf4d348bf0c765f8494cddb090"
+    },
+    {
+      "path": "Hyphenation/HyphenationManager.cs",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/HyphenationManager.cs",
+      "upstreamSha256": "8432b3cb7a654135c26ddf3e0e0b75fe3d38d4282268f8efbf1da93f1002d797",
+      "sha256": "8432b3cb7a654135c26ddf3e0e0b75fe3d38d4282268f8efbf1da93f1002d797"
+    },
+    {
+      "path": "Hyphenation/Hyphenator.cs",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/Hyphenator.cs",
+      "upstreamSha256": "325850a28fcbc44c5243d25f6cd585d906ba7c7ea12c428b2f2bbd58c3fafe8c",
+      "sha256": "325850a28fcbc44c5243d25f6cd585d906ba7c7ea12c428b2f2bbd58c3fafe8c"
+    },
+    {
+      "path": "Hyphenation/de-1996.pat.txt",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/de-1996.pat.txt",
+      "upstreamSha256": "0570839683e4843a6210b188e2a586fe06f2b6b73952ec8106a634209d735adb",
+      "sha256": "0570839683e4843a6210b188e2a586fe06f2b6b73952ec8106a634209d735adb"
+    },
+    {
+      "path": "Hyphenation/en-gb.pat.txt",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/en-gb.pat.txt",
+      "upstreamSha256": "651b89b4a0d4051995db8586e81ab109a4c7395d7706c06483893ebab5af013b",
+      "sha256": "651b89b4a0d4051995db8586e81ab109a4c7395d7706c06483893ebab5af013b"
+    },
+    {
+      "path": "Hyphenation/en-us.pat.txt",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/en-us.pat.txt",
+      "upstreamSha256": "0f57318b878b132547ae92db39a6e1d1cf2a05d9008874955d6ecb910007a463",
+      "sha256": "0f57318b878b132547ae92db39a6e1d1cf2a05d9008874955d6ecb910007a463"
+    },
+    {
+      "path": "Hyphenation/es.pat.txt",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/es.pat.txt",
+      "upstreamSha256": "7ae8fa8d6a61ea4111c4a0412d019b62e7c07a62673121d0b711c5bc08d8e00c",
+      "sha256": "7ae8fa8d6a61ea4111c4a0412d019b62e7c07a62673121d0b711c5bc08d8e00c"
+    },
+    {
+      "path": "Hyphenation/fr.pat.txt",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/fr.pat.txt",
+      "upstreamSha256": "f33fcf0e29ca23d79375306b42d597edee89335de3de78d41e028868ff82041f",
+      "sha256": "f33fcf0e29ca23d79375306b42d597edee89335de3de78d41e028868ff82041f"
+    },
+    {
+      "path": "Hyphenation/it.pat.txt",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/it.pat.txt",
+      "upstreamSha256": "6e0611234d6cde8a27ba190a35f43a9df036bb9b9eac4e82810a9e8c6a2fe1ab",
+      "sha256": "6e0611234d6cde8a27ba190a35f43a9df036bb9b9eac4e82810a9e8c6a2fe1ab"
+    },
+    {
+      "path": "Hyphenation/pt.pat.txt",
+      "upstreamPath": "src/ProEdit.Layout/Hyphenation/pt.pat.txt",
+      "upstreamSha256": "37cab85eee09030843f74d7e34453422b69404491abb0d8fa61ad42539b22ee8",
+      "sha256": "37cab85eee09030843f74d7e34453422b69404491abb0d8fa61ad42539b22ee8"
+    },
+    {
+      "path": "ITextMeasurer.cs",
+      "upstreamPath": "src/ProEdit.Layout/ITextMeasurer.cs",
+      "upstreamSha256": "c1d43c7c3d1352a962455074f6f4fa0db813540c9be1a434bfdbbd0774d58f86",
+      "sha256": "c1d43c7c3d1352a962455074f6f4fa0db813540c9be1a434bfdbbd0774d58f86"
+    },
+    {
+      "path": "InlineSpan.cs",
+      "upstreamPath": "src/ProEdit.Layout/InlineSpan.cs",
+      "upstreamSha256": "739541d2827ec575b8a8a922806587cd02d22e9dca5e30f6557f1af7951219d4",
+      "sha256": "739541d2827ec575b8a8a922806587cd02d22e9dca5e30f6557f1af7951219d4"
+    },
+    {
+      "path": "LayoutChart.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutChart.cs",
+      "upstreamSha256": "9253a04332fb6b999d60a30f0a0a92d7ac5a5ddcf19b54d77b5f7e04b5bbc622",
+      "sha256": "9253a04332fb6b999d60a30f0a0a92d7ac5a5ddcf19b54d77b5f7e04b5bbc622"
+    },
+    {
+      "path": "LayoutEquation.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutEquation.cs",
+      "upstreamSha256": "8cbcbfeb922494a6aca9fec66df9027247cbe6b2ebfa296c2e26893d009772c5",
+      "sha256": "8cbcbfeb922494a6aca9fec66df9027247cbe6b2ebfa296c2e26893d009772c5"
+    },
+    {
+      "path": "LayoutImage.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutImage.cs",
+      "upstreamSha256": "259bf9234877a2fdf640b0002ac82474cd924286ace126bae996b2be7986d9d1",
+      "sha256": "259bf9234877a2fdf640b0002ac82474cd924286ace126bae996b2be7986d9d1"
+    },
+    {
+      "path": "LayoutLine.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutLine.cs",
+      "upstreamSha256": "70d8ea70f567e7df1997a3b6a8b4fb5209d5dd24316fc432a289abcaad0e654b",
+      "sha256": "70d8ea70f567e7df1997a3b6a8b4fb5209d5dd24316fc432a289abcaad0e654b"
+    },
+    {
+      "path": "LayoutRuby.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutRuby.cs",
+      "upstreamSha256": "05c26b73edb527eae42318cda94671eaaabda19fdfcfa82621df3eb362f49f20",
+      "sha256": "05c26b73edb527eae42318cda94671eaaabda19fdfcfa82621df3eb362f49f20"
+    },
+    {
+      "path": "LayoutRun.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutRun.cs",
+      "upstreamSha256": "1354251677d646ddb0060b92fb7bac2b9d63b21b8fb0a53846243c125efe3cfe",
+      "sha256": "1354251677d646ddb0060b92fb7bac2b9d63b21b8fb0a53846243c125efe3cfe"
+    },
+    {
+      "path": "LayoutSettings.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutSettings.cs",
+      "upstreamSha256": "64bdb7f2c7e3e074f0a9ab350a4489b28f09e436ff0177db021e9b2cdd1a66c6",
+      "sha256": "64bdb7f2c7e3e074f0a9ab350a4489b28f09e436ff0177db021e9b2cdd1a66c6"
+    },
+    {
+      "path": "LayoutShape.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutShape.cs",
+      "upstreamSha256": "ec450365479997659d1b792ee659158e28ba7df18ebcae4af539d25dc85fdc73",
+      "sha256": "ec450365479997659d1b792ee659158e28ba7df18ebcae4af539d25dc85fdc73"
+    },
+    {
+      "path": "LayoutSpacingDefaults.cs",
+      "upstreamPath": "src/ProEdit.Layout/LayoutSpacingDefaults.cs",
+      "upstreamSha256": "dfe2e116cf54292365218f26168fe8aff20dcaaf05f4ca6d75fe495b72051619",
+      "sha256": "dfe2e116cf54292365218f26168fe8aff20dcaaf05f4ca6d75fe495b72051619"
+    },
+    {
+      "path": "LineBreaking/GreedyLineBreaker.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineBreaking/GreedyLineBreaker.cs",
+      "upstreamSha256": "a64931506ee9f60276989e21d4cfb08097ad55a17add68439635dc3a9eb13b43",
+      "sha256": "a64931506ee9f60276989e21d4cfb08097ad55a17add68439635dc3a9eb13b43"
+    },
+    {
+      "path": "LineBreaking/KnuthPlassLineBreaker.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineBreaking/KnuthPlassLineBreaker.cs",
+      "upstreamSha256": "c02a5c29dd2a7945a81a983bb0fd01a04b8f7a8c9bdbf5217b86c35aaa4430bb",
+      "sha256": "c02a5c29dd2a7945a81a983bb0fd01a04b8f7a8c9bdbf5217b86c35aaa4430bb"
+    },
+    {
+      "path": "LineBreaking/LineBreakOptions.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineBreaking/LineBreakOptions.cs",
+      "upstreamSha256": "7cc5f666c751dab5cd40ce58f33abf5e1a163f6abe0d46d9d93a913bf163fd23",
+      "sha256": "7cc5f666c751dab5cd40ce58f33abf5e1a163f6abe0d46d9d93a913bf163fd23"
+    },
+    {
+      "path": "LineBreaking/ParagraphLineBreak.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineBreaking/ParagraphLineBreak.cs",
+      "upstreamSha256": "1dfae317d96356b85f3b2086b63684456285ebc2bd0578dd80d7c920b06f281d",
+      "sha256": "1dfae317d96356b85f3b2086b63684456285ebc2bd0578dd80d7c920b06f281d"
+    },
+    {
+      "path": "LineBreaking/ParagraphLineBreaker.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineBreaking/ParagraphLineBreaker.cs",
+      "upstreamSha256": "dcbd86fa1113e1feacd123362d77e1dfc62f2565b68e9285aa2a4554867cd3ce",
+      "sha256": "dcbd86fa1113e1feacd123362d77e1dfc62f2565b68e9285aa2a4554867cd3ce"
+    },
+    {
+      "path": "LineBreaking/Uax14LineBreaker.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineBreaking/Uax14LineBreaker.cs",
+      "upstreamSha256": "d8d5720ad90a03962cf271db61207051ae431fe80fc0a4031e316003e0888539",
+      "sha256": "d8d5720ad90a03962cf271db61207051ae431fe80fc0a4031e316003e0888539"
+    },
+    {
+      "path": "LineIndex.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineIndex.cs",
+      "upstreamSha256": "3fba288c3454df09669675072c141704526ecb33fc4305e2fab085d5aa530cbf",
+      "sha256": "3fba288c3454df09669675072c141704526ecb33fc4305e2fab085d5aa530cbf"
+    },
+    {
+      "path": "LineJustifier.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineJustifier.cs",
+      "upstreamSha256": "d6f34ec13435157dfa0a9e1ded62d57bd5801146b46778f0eb32e78ce3dc49bd",
+      "sha256": "d6f34ec13435157dfa0a9e1ded62d57bd5801146b46778f0eb32e78ce3dc49bd"
+    },
+    {
+      "path": "LineLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/LineLayout.cs",
+      "upstreamSha256": "3b728503d4d5e99dedbd148f22759a8f6c95cc69232a5be5ec6d2df704ed8890",
+      "sha256": "3b728503d4d5e99dedbd148f22759a8f6c95cc69232a5be5ec6d2df704ed8890"
+    },
+    {
+      "path": "MathLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/MathLayout.cs",
+      "upstreamSha256": "47b2935a282d081501312c2833086380cfaefc4d9b219bf3847fd24d07710951",
+      "sha256": "47b2935a282d081501312c2833086380cfaefc4d9b219bf3847fd24d07710951"
+    },
+    {
+      "path": "MathLayoutEngine.cs",
+      "upstreamPath": "src/ProEdit.Layout/MathLayoutEngine.cs",
+      "upstreamSha256": "ef784e8ce1540f783ce82e915c9fa52d28d36f06b8e97c0d5490c2fcb6fe0525",
+      "sha256": "ef784e8ce1540f783ce82e915c9fa52d28d36f06b8e97c0d5490c2fcb6fe0525"
+    },
+    {
+      "path": "MathLayoutMetrics.cs",
+      "upstreamPath": "src/ProEdit.Layout/MathLayoutMetrics.cs",
+      "upstreamSha256": "164b82baf17db59dd497466f3bde0062d78d8a1eb28a427a05370f99b8d60aac",
+      "sha256": "164b82baf17db59dd497466f3bde0062d78d8a1eb28a427a05370f99b8d60aac"
+    },
+    {
+      "path": "PageLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/PageLayout.cs",
+      "upstreamSha256": "f9f6410f60c778c82155b2b391ad1ed0bcb075859517ef3d68525c9fe8992712",
+      "sha256": "f9f6410f60c778c82155b2b391ad1ed0bcb075859517ef3d68525c9fe8992712"
+    },
+    {
+      "path": "PageSectionSettings.cs",
+      "upstreamPath": "src/ProEdit.Layout/PageSectionSettings.cs",
+      "upstreamSha256": "057f2f943bf2114b6c9fa13060ffae88385b3ddb5f2706b2070a88ad72a08914",
+      "sha256": "057f2f943bf2114b6c9fa13060ffae88385b3ddb5f2706b2070a88ad72a08914"
+    },
+    {
+      "path": "ProofingUnderlineSpan.cs",
+      "upstreamPath": "src/ProEdit.Layout/ProofingUnderlineSpan.cs",
+      "upstreamSha256": "6042cea236dddd81fe92c00df89f086a95a94a39607aaf99e27788c8df60b712",
+      "sha256": "6042cea236dddd81fe92c00df89f086a95a94a39607aaf99e27788c8df60b712"
+    },
+    {
+      "path": "Properties/AssemblyInfo.cs",
+      "upstreamPath": "src/ProEdit.Layout/Properties/AssemblyInfo.cs",
+      "upstreamSha256": "8cb31dc984f89b1116db026372882d532ab44de8cf40cb592fc0c527aa94b130",
+      "sha256": "8cb31dc984f89b1116db026372882d532ab44de8cf40cb592fc0c527aa94b130"
+    },
+    {
+      "path": "ShapeTextLayoutMetrics.cs",
+      "upstreamPath": "src/ProEdit.Layout/ShapeTextLayoutMetrics.cs",
+      "upstreamSha256": "939606f9852ab8e221662623c67bb17888a5cf22ce7fc38f9fe48bae65764c2a",
+      "sha256": "939606f9852ab8e221662623c67bb17888a5cf22ce7fc38f9fe48bae65764c2a"
+    },
+    {
+      "path": "TableCellLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/TableCellLayout.cs",
+      "upstreamSha256": "a0f7a439e4c6d8fc341a72f2f4f199145e8311fa40a52896b5cbded608031ef0",
+      "sha256": "a0f7a439e4c6d8fc341a72f2f4f199145e8311fa40a52896b5cbded608031ef0"
+    },
+    {
+      "path": "TableCellLine.cs",
+      "upstreamPath": "src/ProEdit.Layout/TableCellLine.cs",
+      "upstreamSha256": "a9bfc06d05049404b0b9c04d0bf19e5d72b84a99a8ceed98f2983433d3fbe002",
+      "sha256": "a9bfc06d05049404b0b9c04d0bf19e5d72b84a99a8ceed98f2983433d3fbe002"
+    },
+    {
+      "path": "TableLayout.cs",
+      "upstreamPath": "src/ProEdit.Layout/TableLayout.cs",
+      "upstreamSha256": "fed7cd6a87f428c3762962f3ed124df178036011568b9a059a8f22bb5f434a6a",
+      "sha256": "fed7cd6a87f428c3762962f3ed124df178036011568b9a059a8f22bb5f434a6a"
+    },
+    {
+      "path": "TextBidi.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextBidi.cs",
+      "upstreamSha256": "31b0731abf3cb7dbad197c33bded565842ad8608bcf42a057127da5901eef10c",
+      "sha256": "d5896fe501f9f4a82adfc418dabd637dac5bea7196b95dac6a2468ab42eb1f3f"
+    },
+    {
+      "path": "TextBidiData.Generated.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextBidiData.Generated.cs",
+      "upstreamSha256": "ac743394018f7d4b6114ea259e5789061323aaa6d8ade5f6c74b03e9c40fdd29",
+      "sha256": "ac743394018f7d4b6114ea259e5789061323aaa6d8ade5f6c74b03e9c40fdd29"
+    },
+    {
+      "path": "TextCluster.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextCluster.cs",
+      "upstreamSha256": "4e179abb8d66e1da633fce3bf7faaa794efb272138fad19ad761104e938b082b",
+      "sha256": "4e179abb8d66e1da633fce3bf7faaa794efb272138fad19ad761104e938b082b"
+    },
+    {
+      "path": "TextEastAsianWidth.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextEastAsianWidth.cs",
+      "upstreamSha256": "5ffe2b5de07cc467df9b8ccb6359128699b1b275d9961e0083a247164d1c5c48",
+      "sha256": "5ffe2b5de07cc467df9b8ccb6359128699b1b275d9961e0083a247164d1c5c48"
+    },
+    {
+      "path": "TextEastAsianWidthData.Generated.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextEastAsianWidthData.Generated.cs",
+      "upstreamSha256": "07e2af4bd174729231951d061b1e8c3eb654eeaed33296d941fa876158f192b1",
+      "sha256": "07e2af4bd174729231951d061b1e8c3eb654eeaed33296d941fa876158f192b1"
+    },
+    {
+      "path": "TextExtendedPictographic.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextExtendedPictographic.cs",
+      "upstreamSha256": "efbca9cbef8b4c4e791e5647fe64db990c341927662f06de7ded520334b310df",
+      "sha256": "efbca9cbef8b4c4e791e5647fe64db990c341927662f06de7ded520334b310df"
+    },
+    {
+      "path": "TextExtendedPictographicData.Generated.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextExtendedPictographicData.Generated.cs",
+      "upstreamSha256": "3c6c3b5a3a0fc985bbee1dca6884cdcfe31e707c970b39346a57ff5721e3a0c4",
+      "sha256": "3c6c3b5a3a0fc985bbee1dca6884cdcfe31e707c970b39346a57ff5721e3a0c4"
+    },
+    {
+      "path": "TextGridSnapping.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextGridSnapping.cs",
+      "upstreamSha256": "8588d57c27175dd2935ae772edccd87649493f73dc170e2976594436c79ec84f",
+      "sha256": "8588d57c27175dd2935ae772edccd87649493f73dc170e2976594436c79ec84f"
+    },
+    {
+      "path": "TextLineBreak.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextLineBreak.cs",
+      "upstreamSha256": "d20ed24d5e41933105d544ef4abed36c89848abbb00b6a4604d15175ad2a2002",
+      "sha256": "d20ed24d5e41933105d544ef4abed36c89848abbb00b6a4604d15175ad2a2002"
+    },
+    {
+      "path": "TextLineBreakData.Generated.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextLineBreakData.Generated.cs",
+      "upstreamSha256": "85322a2340303e44a8f158b748cda3a89513f959036934edcb557d2b4b28c9a4",
+      "sha256": "85322a2340303e44a8f158b748cda3a89513f959036934edcb557d2b4b28c9a4"
+    },
+    {
+      "path": "TextMetrics.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextMetrics.cs",
+      "upstreamSha256": "fc91b6e233f57eea305568dc535964ef8700171ca2580378e20d43174e3fb0d7",
+      "sha256": "fc91b6e233f57eea305568dc535964ef8700171ca2580378e20d43174e3fb0d7"
+    },
+    {
+      "path": "TextScript.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextScript.cs",
+      "upstreamSha256": "898ddcd924a6af50deabb0313cc83d95430d033e552bc16081c8806a35430b33",
+      "sha256": "898ddcd924a6af50deabb0313cc83d95430d033e552bc16081c8806a35430b33"
+    },
+    {
+      "path": "TextScriptData.Generated.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextScriptData.Generated.cs",
+      "upstreamSha256": "dc783c0ead75157569c47f1184cb555510430ba67d76754424d663ef6764ee3b",
+      "sha256": "dc783c0ead75157569c47f1184cb555510430ba67d76754424d663ef6764ee3b"
+    },
+    {
+      "path": "TextShapeInfo.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextShapeInfo.cs",
+      "upstreamSha256": "305d8ed9c19482d357f72f975a28db6ad75d1f735505aea8e8f57903eaaca6e8",
+      "sha256": "305d8ed9c19482d357f72f975a28db6ad75d1f735505aea8e8f57903eaaca6e8"
+    },
+    {
+      "path": "TextSlice.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextSlice.cs",
+      "upstreamSha256": "302b81a4baa60783cda7e02f39abdfe7efb36e3c8eb208638bae9ec0f76b95d3",
+      "sha256": "302b81a4baa60783cda7e02f39abdfe7efb36e3c8eb208638bae9ec0f76b95d3"
+    },
+    {
+      "path": "TextSliceKey.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextSliceKey.cs",
+      "upstreamSha256": "39c382c348770b2a77105be172dc685cfb473e667701d3a4a3048e83ce9c9e9c",
+      "sha256": "39c382c348770b2a77105be172dc685cfb473e667701d3a4a3048e83ce9c9e9c"
+    },
+    {
+      "path": "TextSliceKeyIgnoreCase.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextSliceKeyIgnoreCase.cs",
+      "upstreamSha256": "0e3d5913a49ed84ebb9f9c8c183b9e4ef304c10f0e5872eefc2dd44c5383b31b",
+      "sha256": "0e3d5913a49ed84ebb9f9c8c183b9e4ef304c10f0e5872eefc2dd44c5383b31b"
+    },
+    {
+      "path": "TextStyleKey.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextStyleKey.cs",
+      "upstreamSha256": "4fd06bf7c0482bb35e8a5a8136ff94c800f9a672f65310ce0e5fa92f4c45b31c",
+      "sha256": "4fd06bf7c0482bb35e8a5a8136ff94c800f9a672f65310ce0e5fa92f4c45b31c"
+    },
+    {
+      "path": "TextVerticalOrientation.cs",
+      "upstreamPath": "src/ProEdit.Layout/TextVerticalOrientation.cs",
+      "upstreamSha256": "ddd0f7aa31c991144eb74aa71485fd822c9cb63bafdd1317db4082e4bbd2270f",
+      "sha256": "ddd0f7aa31c991144eb74aa71485fd822c9cb63bafdd1317db4082e4bbd2270f"
+    },
+    {
+      "path": "Utf16Decoder.cs",
+      "upstreamPath": "src/ProEdit.Layout/Utf16Decoder.cs",
+      "upstreamSha256": "7d7c4a297f7ff0a16c0d2836460342d36bca8c360d2f9ad525834b396328bc4b",
+      "sha256": "7d7c4a297f7ff0a16c0d2836460342d36bca8c360d2f9ad525834b396328bc4b"
+    },
+    {
+      "path": "WrapInterval.cs",
+      "upstreamPath": "src/ProEdit.Layout/WrapInterval.cs",
+      "upstreamSha256": "d61b9fc05ccebcdbc27eb74f3d09da81586d003f41bed9e4e7ce33a782edd3ce",
+      "sha256": "d61b9fc05ccebcdbc27eb74f3d09da81586d003f41bed9e4e7ce33a782edd3ce"
+    }
+  ]
+}

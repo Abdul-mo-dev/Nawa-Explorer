@@ -1,0 +1,26 @@
+  Nawa.Core -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Core/bin/Release/net10.0/Nawa.Core.dll
+  Nawa.ProEdit.Rendering.Skia -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.ProEdit.Rendering.Skia/bin/Release/net10.0/ProEdit.Rendering.Skia.dll
+  Nawa.Documents -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Documents/bin/Release/net10.0/Nawa.Documents.dll
+  Nawa.Platform -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Platform/bin/Release/net10.0/Nawa.Platform.dll
+  Nawa.Licensing -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Licensing/bin/Release/net10.0/Nawa.Licensing.dll
+  Nawa.Cli -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Cli/bin/Release/net10.0/nawa.dll
+  Nawa.Markdown.Svg -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Markdown.Svg/bin/Release/net10.0/MarkView.Avalonia.Svg.dll
+  Nawa.Markdown.Mermaid -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Markdown.Mermaid/bin/Release/net10.0/MarkView.Avalonia.Mermaid.dll
+  Nawa.Presentation -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Presentation/bin/Release/net10.0/Nawa.Presentation.dll
+  Nawa.Desktop -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Desktop/bin/Release/net10.0/Nawa.dll
+  Nawa.Cli.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll
+  Nawa.McpFixture -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.McpFixture/bin/Release/net10.0/Nawa.McpFixture.dll
+  Nawa.Core.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Core.Tests/bin/Release/net10.0/Nawa.Core.Tests.dll
+  Nawa.Desktop.Smoke -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Desktop.Smoke/bin/Release/net10.0/Nawa.Desktop.Smoke.dll
+  Nawa.Documents.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Documents.Tests/bin/Release/net10.0/Nawa.Documents.Tests.dll
+  Nawa.ApprovalAdmin -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.ApprovalAdmin/bin/Release/net10.0/nawa-approval.dll
+  Nawa.Platform.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Platform.Tests/bin/Release/net10.0/Nawa.Platform.Tests.dll
+  Nawa.Presentation.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Presentation.Tests/bin/Release/net10.0/Nawa.Presentation.Tests.dll
+  Nawa.Verify -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.Verify/bin/Release/net10.0/Nawa.Verify.dll
+  Nawa.Verify.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.Verify/Tests/bin/Release/net10.0/Nawa.Verify.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:21.48

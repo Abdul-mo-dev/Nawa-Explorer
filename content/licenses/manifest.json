@@ -1,0 +1,3298 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "name": "Copied MarkView Mermaid/SVG source and attribution",
+      "version": "84a078b66b94fd8b0c435f3da589364ac01c0f73",
+      "packages": [
+        {
+          "id": "MarkView.Avalonia",
+          "version": "12.5.0"
+        }
+      ],
+      "sources": [
+        "https://github.com/Kryptos-FR/MarkView.Avalonia/tree/84a078b66b94fd8b0c435f3da589364ac01c0f73"
+      ],
+      "files": [
+        {
+          "path": "MarkView-MIT.txt",
+          "sha256": "882f14eee5721ec56f487cf420a8a4485ab48cb755401d8584f0ada71372f17e"
+        },
+        {
+          "path": "MARKDOWN-COMPATIBILITY.md",
+          "sha256": "5039c6a4cea8dbf7fec4befd5ea3cec2267a74f85062338a737cede78ded5018"
+        }
+      ]
+    },
+    {
+      "name": "miPDFlib attribution",
+      "version": "1.9.0",
+      "packages": [
+        {
+          "id": "miPDFlib",
+          "version": "1.9.0"
+        }
+      ],
+      "sources": [
+        "https://github.com/Mibuw/miPDFlib/tree/12dd671ab5dea61337cdc12ebb700d7a8c77bedb"
+      ],
+      "files": [
+        {
+          "path": "Apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "miPDFlib-NOTICE.txt",
+          "sha256": "becf12c7fb34b32769ba3b530f7adcb05b63c451e18dc242cdfde517759e4bae"
+        },
+        {
+          "path": "PDF-OCR-NOTICES.md",
+          "sha256": "eee8bb5b41bb73d6cd4e3ad652d453fd4b7b18e4f478d91cce6f493a6f7b477e"
+        }
+      ]
+    },
+    {
+      "name": "Noto document rendering fonts",
+      "version": "2.004 (font internal version)",
+      "packages": [],
+      "projects": [
+        "Nawa.Documents"
+      ],
+      "sources": [
+        "https://github.com/notofonts/noto-fonts",
+        "https://github.com/notofonts/noto-cjk/tree/Sans2.004"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoNaskhArabic-Bold.ttf",
+          "sha256": "b5cbcb561b4b540ff11d7b6934577dbbbbb9e1d152d47f6f31f19176d58ff39c"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoNaskhArabic-Regular.ttf",
+          "sha256": "8c67eaa2f0086872628fc3f7f760386f83c8be5c5e9a1ba3a38891237b2ac7cb"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSans-Bold.ttf",
+          "sha256": "e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSans-BoldItalic.ttf",
+          "sha256": "4315b26e5afb62f70f5ffe0edaa3363e57765ff2af2beda12b6fef197e3e5f5a"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSans-Italic.ttf",
+          "sha256": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSans-Regular.ttf",
+          "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+        },
+        {
+          "path": "src/Nawa.Documents/Fonts/NotoSansCJK-Regular.ttc",
+          "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+        }
+      ],
+      "files": [
+        {
+          "path": "Noto/Noto-OFL.txt",
+          "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+        },
+        {
+          "path": "Noto/NotoSansCJK-OFL.txt",
+          "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+        },
+        {
+          "path": "Noto/FONT-METADATA.json",
+          "sha256": "385cd9d7faf7e36be487cb202a03464f1551dc41b9b9ac038b17ee608453ab00"
+        },
+        {
+          "path": "Noto/NOTICE.md",
+          "sha256": "87a8c6c7022faff162c1d4db218d075885db0ed78088a0022813b4b4f8d117a3"
+        }
+      ]
+    },
+    {
+      "name": "Retained ProEdit native renderer and multilingual corrections",
+      "version": "0.1.0 / 3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+      "packages": [],
+      "projects": [
+        "ProEdit.Rendering.Skia",
+        "Nawa.ProEdit.Rendering.Skia"
+      ],
+      "sources": [
+        "https://github.com/wieslawsoltes/ProEdit/tree/3cc576fe8f33eb60866a341f4f10cf8cd754332e"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Charts.cs",
+          "sha256": "a8308712aa6de9a5c8a387230b518f30f440154a7e13d0feb9db9a0528eda2ab"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Equations.cs",
+          "sha256": "0ba308e61f93cf54f3b144c2ea33cd6389305c0f9d17510e94e35f760724b8da"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Images.cs",
+          "sha256": "93c0d98a63e4d821726e02aeb8f0f54fded914c7f8c03b1d6249262d9c12f90d"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Shapes.cs",
+          "sha256": "c714e614002a22ff241da1c9e8a9517de2d6cfc5579d482efdc8a4eae0ea613a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.Tables.cs",
+          "sha256": "03ebad57eb15762d8f41ee0a957fcb0f4195757f043664c041a34bbd765868c1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaDocumentRenderer.cs",
+          "sha256": "2fe7dbe2afd279ea61945205b9396f93e0a8526eff8dfd5fd682e71e5b5a08b1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaFontResolver.cs",
+          "sha256": "c34e5a34b555c07e3cbe838de785fa8b92573518cd8e823e77e754310ee4cd44"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/SkiaTextMeasurer.cs",
+          "sha256": "9a3d170087cd17491bfb94d116080604ceb1b2166d000d27f31c6faa5bd0de80"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Rendering.Skia/upstream-source.json",
+          "sha256": "96b3ca5b1cd75ec53032e1659a0be1e668aa443e70a6d8533c83d397cda1a308"
+        }
+      ],
+      "files": [
+        {
+          "path": "ProEdit-MIT.txt",
+          "sha256": "17797a1c3f504e8a5ed4f4b80fea05f824f9210221b60c644186af80cd0fded5"
+        },
+        {
+          "path": "PROEDIT-COMPATIBILITY.md",
+          "sha256": "a338751b536b5c445049c2c1a00f7ca9992bcce222de782c0e863fe3b22d57fa"
+        },
+        {
+          "path": "ProEdit-source-metadata.json",
+          "sha256": "96b3ca5b1cd75ec53032e1659a0be1e668aa443e70a6d8533c83d397cda1a308"
+        }
+      ]
+    },
+    {
+      "name": "Retained ProEdit Layout source",
+      "version": "0.1.0 / 3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+      "packages": [],
+      "projects": [
+        "Nawa.ProEdit.Layout",
+        "ProEdit.Layout"
+      ],
+      "sources": [
+        "https://github.com/wieslawsoltes/ProEdit/tree/3cc576fe8f33eb60866a341f4f10cf8cd754332e"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.ProEdit.Layout/BreakMarker.cs",
+          "sha256": "5411fd2af38a36aa4c52a79e70c6137f60ebb30e4670fd974a1d329b24d86e31"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/CommentHighlightSpan.cs",
+          "sha256": "9b4cb789c674fd3457069c275c4e8a2518f054e79fc4dfe3144b446b65b4d690"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/DocumentLayout.cs",
+          "sha256": "fefa853dace34c10cc73500e2b35cd652cec3da917db1dccaa3ba26b68b09a32"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/DocumentLayouter.cs",
+          "sha256": "5a1f71a572a3d4ac5350249c601c40e87f031dbea63d0636a94d138ba3ad24fa"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/DocumentStyleResolver.cs",
+          "sha256": "6a6c3fed7e8ef1b237b807db0a051ee9f50de9c87211fa9a507f18a223589242"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/EndnoteLayout.cs",
+          "sha256": "8a56f045390efaee6b7620c4c33241f1a71f459ef1c89d4887f97e95ae7da981"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/FloatingLayoutObject.cs",
+          "sha256": "7949d40f8de35138c211faf8a3f5828586286366a2ad356aa20c663d8d18ee7b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/FloatingWrapContour.cs",
+          "sha256": "ad32c55baa91c6e917512bf4839567a4eeb5c6dfbcd2b831afe7f1abf45b2be3"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/FootnoteLayout.cs",
+          "sha256": "25de45be23d16b8e20f09187dd8b70aa17b8b4c8183ad948d3f86eb1296d5f64"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/HeaderFooterLayout.cs",
+          "sha256": "082ef1581d2832660f5f105353401ce16feebdf7f6dcc0664216e39291d0b0c1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/HeaderFooterLine.cs",
+          "sha256": "97c468473643c3b60bd9fb9427b2ed3222556dbf4d348bf0c765f8494cddb090"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/Hyphenation/HyphenationManager.cs",
+          "sha256": "8432b3cb7a654135c26ddf3e0e0b75fe3d38d4282268f8efbf1da93f1002d797"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/Hyphenation/Hyphenator.cs",
+          "sha256": "325850a28fcbc44c5243d25f6cd585d906ba7c7ea12c428b2f2bbd58c3fafe8c"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/ITextMeasurer.cs",
+          "sha256": "c1d43c7c3d1352a962455074f6f4fa0db813540c9be1a434bfdbbd0774d58f86"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/InlineSpan.cs",
+          "sha256": "739541d2827ec575b8a8a922806587cd02d22e9dca5e30f6557f1af7951219d4"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutChart.cs",
+          "sha256": "9253a04332fb6b999d60a30f0a0a92d7ac5a5ddcf19b54d77b5f7e04b5bbc622"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutEquation.cs",
+          "sha256": "8cbcbfeb922494a6aca9fec66df9027247cbe6b2ebfa296c2e26893d009772c5"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutImage.cs",
+          "sha256": "259bf9234877a2fdf640b0002ac82474cd924286ace126bae996b2be7986d9d1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutLine.cs",
+          "sha256": "70d8ea70f567e7df1997a3b6a8b4fb5209d5dd24316fc432a289abcaad0e654b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutRuby.cs",
+          "sha256": "05c26b73edb527eae42318cda94671eaaabda19fdfcfa82621df3eb362f49f20"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutRun.cs",
+          "sha256": "1354251677d646ddb0060b92fb7bac2b9d63b21b8fb0a53846243c125efe3cfe"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutSettings.cs",
+          "sha256": "64bdb7f2c7e3e074f0a9ab350a4489b28f09e436ff0177db021e9b2cdd1a66c6"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutShape.cs",
+          "sha256": "ec450365479997659d1b792ee659158e28ba7df18ebcae4af539d25dc85fdc73"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LayoutSpacingDefaults.cs",
+          "sha256": "dfe2e116cf54292365218f26168fe8aff20dcaaf05f4ca6d75fe495b72051619"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineBreaking/GreedyLineBreaker.cs",
+          "sha256": "a64931506ee9f60276989e21d4cfb08097ad55a17add68439635dc3a9eb13b43"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineBreaking/KnuthPlassLineBreaker.cs",
+          "sha256": "c02a5c29dd2a7945a81a983bb0fd01a04b8f7a8c9bdbf5217b86c35aaa4430bb"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineBreaking/LineBreakOptions.cs",
+          "sha256": "7cc5f666c751dab5cd40ce58f33abf5e1a163f6abe0d46d9d93a913bf163fd23"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineBreaking/ParagraphLineBreak.cs",
+          "sha256": "1dfae317d96356b85f3b2086b63684456285ebc2bd0578dd80d7c920b06f281d"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineBreaking/ParagraphLineBreaker.cs",
+          "sha256": "dcbd86fa1113e1feacd123362d77e1dfc62f2565b68e9285aa2a4554867cd3ce"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineBreaking/Uax14LineBreaker.cs",
+          "sha256": "d8d5720ad90a03962cf271db61207051ae431fe80fc0a4031e316003e0888539"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineIndex.cs",
+          "sha256": "3fba288c3454df09669675072c141704526ecb33fc4305e2fab085d5aa530cbf"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineJustifier.cs",
+          "sha256": "d6f34ec13435157dfa0a9e1ded62d57bd5801146b46778f0eb32e78ce3dc49bd"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/LineLayout.cs",
+          "sha256": "3b728503d4d5e99dedbd148f22759a8f6c95cc69232a5be5ec6d2df704ed8890"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/MathLayout.cs",
+          "sha256": "47b2935a282d081501312c2833086380cfaefc4d9b219bf3847fd24d07710951"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/MathLayoutEngine.cs",
+          "sha256": "ef784e8ce1540f783ce82e915c9fa52d28d36f06b8e97c0d5490c2fcb6fe0525"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/MathLayoutMetrics.cs",
+          "sha256": "164b82baf17db59dd497466f3bde0062d78d8a1eb28a427a05370f99b8d60aac"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/PageLayout.cs",
+          "sha256": "f9f6410f60c778c82155b2b391ad1ed0bcb075859517ef3d68525c9fe8992712"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/PageSectionSettings.cs",
+          "sha256": "057f2f943bf2114b6c9fa13060ffae88385b3ddb5f2706b2070a88ad72a08914"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/ProofingUnderlineSpan.cs",
+          "sha256": "6042cea236dddd81fe92c00df89f086a95a94a39607aaf99e27788c8df60b712"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/Properties/AssemblyInfo.cs",
+          "sha256": "8cb31dc984f89b1116db026372882d532ab44de8cf40cb592fc0c527aa94b130"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/ShapeTextLayoutMetrics.cs",
+          "sha256": "939606f9852ab8e221662623c67bb17888a5cf22ce7fc38f9fe48bae65764c2a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TableCellLayout.cs",
+          "sha256": "a0f7a439e4c6d8fc341a72f2f4f199145e8311fa40a52896b5cbded608031ef0"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TableCellLine.cs",
+          "sha256": "a9bfc06d05049404b0b9c04d0bf19e5d72b84a99a8ceed98f2983433d3fbe002"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TableLayout.cs",
+          "sha256": "fed7cd6a87f428c3762962f3ed124df178036011568b9a059a8f22bb5f434a6a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextBidi.cs",
+          "sha256": "d5896fe501f9f4a82adfc418dabd637dac5bea7196b95dac6a2468ab42eb1f3f"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextBidiData.Generated.cs",
+          "sha256": "ac743394018f7d4b6114ea259e5789061323aaa6d8ade5f6c74b03e9c40fdd29"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextCluster.cs",
+          "sha256": "4e179abb8d66e1da633fce3bf7faaa794efb272138fad19ad761104e938b082b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextEastAsianWidth.cs",
+          "sha256": "5ffe2b5de07cc467df9b8ccb6359128699b1b275d9961e0083a247164d1c5c48"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextEastAsianWidthData.Generated.cs",
+          "sha256": "07e2af4bd174729231951d061b1e8c3eb654eeaed33296d941fa876158f192b1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextExtendedPictographic.cs",
+          "sha256": "efbca9cbef8b4c4e791e5647fe64db990c341927662f06de7ded520334b310df"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextExtendedPictographicData.Generated.cs",
+          "sha256": "3c6c3b5a3a0fc985bbee1dca6884cdcfe31e707c970b39346a57ff5721e3a0c4"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextGridSnapping.cs",
+          "sha256": "8588d57c27175dd2935ae772edccd87649493f73dc170e2976594436c79ec84f"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextLineBreak.cs",
+          "sha256": "d20ed24d5e41933105d544ef4abed36c89848abbb00b6a4604d15175ad2a2002"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextLineBreakData.Generated.cs",
+          "sha256": "85322a2340303e44a8f158b748cda3a89513f959036934edcb557d2b4b28c9a4"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextMetrics.cs",
+          "sha256": "fc91b6e233f57eea305568dc535964ef8700171ca2580378e20d43174e3fb0d7"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextScript.cs",
+          "sha256": "898ddcd924a6af50deabb0313cc83d95430d033e552bc16081c8806a35430b33"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextScriptData.Generated.cs",
+          "sha256": "dc783c0ead75157569c47f1184cb555510430ba67d76754424d663ef6764ee3b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextShapeInfo.cs",
+          "sha256": "305d8ed9c19482d357f72f975a28db6ad75d1f735505aea8e8f57903eaaca6e8"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextSlice.cs",
+          "sha256": "302b81a4baa60783cda7e02f39abdfe7efb36e3c8eb208638bae9ec0f76b95d3"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextSliceKey.cs",
+          "sha256": "39c382c348770b2a77105be172dc685cfb473e667701d3a4a3048e83ce9c9e9c"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextSliceKeyIgnoreCase.cs",
+          "sha256": "0e3d5913a49ed84ebb9f9c8c183b9e4ef304c10f0e5872eefc2dd44c5383b31b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextStyleKey.cs",
+          "sha256": "4fd06bf7c0482bb35e8a5a8136ff94c800f9a672f65310ce0e5fa92f4c45b31c"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/TextVerticalOrientation.cs",
+          "sha256": "ddd0f7aa31c991144eb74aa71485fd822c9cb63bafdd1317db4082e4bbd2270f"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/Utf16Decoder.cs",
+          "sha256": "7d7c4a297f7ff0a16c0d2836460342d36bca8c360d2f9ad525834b396328bc4b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/WrapInterval.cs",
+          "sha256": "d61b9fc05ccebcdbc27eb74f3d09da81586d003f41bed9e4e7ce33a782edd3ce"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Layout/upstream-source.json",
+          "sha256": "37582f464d0fd393d75989c9e294349972723804200c74620fe85cebd16398aa"
+        }
+      ],
+      "files": [
+        {
+          "path": "ProEdit-MIT.txt",
+          "sha256": "17797a1c3f504e8a5ed4f4b80fea05f824f9210221b60c644186af80cd0fded5"
+        },
+        {
+          "path": "ProEdit-Layout-source.json",
+          "sha256": "37582f464d0fd393d75989c9e294349972723804200c74620fe85cebd16398aa"
+        },
+        {
+          "path": "PROEDIT-COMPATIBILITY.md",
+          "sha256": "a338751b536b5c445049c2c1a00f7ca9992bcce222de782c0e863fe3b22d57fa"
+        }
+      ]
+    },
+    {
+      "name": "Retained ProEdit Editing source",
+      "version": "0.1.0 / 3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+      "packages": [],
+      "projects": [
+        "Nawa.ProEdit.Editing",
+        "ProEdit.Editing"
+      ],
+      "sources": [
+        "https://github.com/wieslawsoltes/ProEdit/tree/3cc576fe8f33eb60866a341f4f10cf8cd754332e"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.ProEdit.Editing/AutoCorrect/AutoCorrectOptions.cs",
+          "sha256": "14b9bb778fc8d84affa5ac5297f472f1460534116e76c6e04d9a35e5bf0c9b4d"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/AutoCorrect/AutoCorrectReplacement.cs",
+          "sha256": "a2ee3eeb6c544980b05cb1af672a20bf16585765cf3f8cda98bc23cbc8cee920"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/AutoCorrect/AutoCorrectRule.cs",
+          "sha256": "fc57670023bf3d29fbd3ea45f2dde4f49292f4392675bfebb8d5be1222dff189"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/AutoCorrect/AutoCorrectService.cs",
+          "sha256": "aeb32ae6f6422c43a62822172be9d22c27cbd04b3b88b5b4213181f9dabcf83e"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/AutoCorrect/IAutoCorrectService.cs",
+          "sha256": "b54da9bbb19aa0ee8500dd74dff336336f242583ea72ac111ec030da63b32333"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/ClipboardContent.cs",
+          "sha256": "4f8f9f797e2cba24fa3c95a125ddae0963728a490ff542c9b14d942b10a0b851"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/ClipboardDocumentConverter.cs",
+          "sha256": "18ffe657a292f794283e25af304ae32e05f08ad764f3d6c5ed70e067a998d2d8"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/ClipboardHtmlSerializer.cs",
+          "sha256": "1c7393e4d1ae30c492e4b1be138f48c258cb89ad1f8f02bb4f5c21d0b60502e8"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/ClipboardPlainTextSerializer.cs",
+          "sha256": "bf4d702587c3cc2496c81f6de04f622a0fdd2ec2474cb6b22a588d7bfa91365a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/ClipboardRtfSerializer.cs",
+          "sha256": "06b3f5ab38256c8d1f514d2eab133896d8ea926d67b20d2f922ef080d7d956e6"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/CompositeCommandExecutionObserver.cs",
+          "sha256": "a9de69272e6be5913cb3df1a73bbcb0a17e666e0ebb6731689a528d1c0b4c0d3"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/ContentControlInteraction.cs",
+          "sha256": "81ed530ee3c0b185abd517f91a4c3b0405f171d990eaaba4d84c2e4ee2e63025"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/DocumentEditHelpers.cs",
+          "sha256": "c3ffa3b6af0bc901734812e1874763d9ee9b4e41c35928c23aa14be8fe15f65b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/DocumentFieldUpdater.cs",
+          "sha256": "ed931f63102755ec9cd5de9d669b22d990abd1a63b338c3bec5c50f20004955d"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorBasicCommandHandlers.cs",
+          "sha256": "11899817d9d995f4bf453cf6190322c7a9bcdf2e47a57f24629371bf30d691ee"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorBasicCommands.cs",
+          "sha256": "58be7a182a5c9373da5e0baa9480b93da7235c96035140328fda0e3f8175342a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorChangeInfo.cs",
+          "sha256": "c2a2f90908555755ff37cbdc1839236badf2ebaa66147f03b0b9ce74d67d58f1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorClipboardController.cs",
+          "sha256": "9600dea9865d97ceed8c96db93969a5bfdf790db0184989f4a409932ae456a1e"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorCommandHistory.cs",
+          "sha256": "54fdd25b25562b5a09ff3faa77a4da0b4d9d3e653b2e2abf63de56d1b27a34a3"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorCommandInputRouter.cs",
+          "sha256": "dd5cb533933f412822e3e6da63037f0184f5012ed5afcbba0bf24139b32c014e"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorCommands.cs",
+          "sha256": "db697c2d4851bb3e7a6055f9ba933bb9429065f64219bc2ef158e17dde745d64"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorContentControlCommands.cs",
+          "sha256": "53d703968826594dbc4dcafda0cc552fb06b09d616954177b22834f4b72c2f8b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorDesignCommandIds.cs",
+          "sha256": "c45b7e0a9fcb96213d86a006fe17d35c4a56d30529a95b3703580e3e564752ae"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorDrawCommandIds.cs",
+          "sha256": "031bc0ab03d0f092ff08f3cb17206ce69a956c3007a328373da3708d81048e6d"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorDrawToolService.cs",
+          "sha256": "7939c762d73c836da346d4670b936239c2c59cac3ff7e7db7a3b243de0593b85"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorFormatProfileService.cs",
+          "sha256": "658e10dbf0292d65f50256dfe4475fc5053b0d2477c1cc37a136cc523c986603"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorHistorySnapshotService.cs",
+          "sha256": "f80850db1b2544a2fbeb7afaa897d42fa9ac3ef2901c59902105e45c39be2e5a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorHomeCommandIds.cs",
+          "sha256": "1a3bd3afb9fe69f78003ea172c12921ac0118f1be8ded681be3e4af33433dfe1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorHomeCommandPayloads.cs",
+          "sha256": "1b4201d8da4f79cec133d75ec6572a6fc2468c13d50178be439530dd10e03ee6"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorInput.cs",
+          "sha256": "d2b281e94f015a57f33fa5400e5d83e402f5a70c5a67e7fa7aefe4e610129bb8"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorInsertCommandIds.cs",
+          "sha256": "a22744cbd37db9094ffd64bef2932b10da0bddaca44db3603052ee4598db1f52"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorInsertCommandPayloads.cs",
+          "sha256": "db6e0aeee36298aebc41fe789c6de9fa913b101965f23997ff7081567ede68bb"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorKernel.cs",
+          "sha256": "136391ec72490a2930f63c242b08c376648f86107066df6faf075d422b742db4"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorLayoutCommandIds.cs",
+          "sha256": "f972800bd370d447fb056b79b6db3c1b283557789ab00036ea088bb19d0b9b0a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorLayoutCommandPayloads.cs",
+          "sha256": "f2e4673a8578981d56cd6177f637e40384c0849e19e66c0439a1501078cec576"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorLayoutService.cs",
+          "sha256": "e8e8b305e14a5745553887c14b821086f94f035282949ad2716185582e55031b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorMailingsCommandIds.cs",
+          "sha256": "786cf123605b9bbd9cd845c44fc5915684b4e8a62432ebf700c15c90874650e4"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorReferencesCommandIds.cs",
+          "sha256": "25ab1d5df5df733919d3cb8cdc397cb976e6076d2b3830e7145a4b2ef7f1e2b7"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorReferencesCommandPayloads.cs",
+          "sha256": "f0aa796237291a67d287942e81541de0d4b82a0e356813db75f00b31034cf2d0"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorReviewCommandIds.cs",
+          "sha256": "5669b95cd1a8512dfcff3b042f1bd315bbe9bb24972f1fc170b5b54be31aa4e8"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorRibbonServices.cs",
+          "sha256": "e367a394ff0237084c55963e2b163f0817d4da78cb4b862772ea41d457a3bf0f"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorSelectionService.cs",
+          "sha256": "ce2607d1985a3abf54dad2c50d6bd5a9f1f2a0fcaa2703c04e9bca6cea959078"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorServices.cs",
+          "sha256": "9ddfaf33f53277ebd4e9bb579cca99b5f0181317c046cf3f8fdf404225788f95"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorSessionParagraphExtensions.cs",
+          "sha256": "da781fd4f4fc2f3bce69caa49c2ed8060fbe30430e2db185082ce3959a883f75"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorStyleManagement.cs",
+          "sha256": "fbaf94844ed4654d890f94890ee68d7422418908d276f3e5f2e1b628450dc7c4"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorTableCommandIds.cs",
+          "sha256": "42ec1fde3cc0f2785a0fb9c23c6ccc670dc446e6f67da3106bad5ed39c018842"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorTableCommandPayloads.cs",
+          "sha256": "aed08e76dbb4b32d7f5bec85c830a279a7decef5cdf514bff408313f60852511"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorViewCommandIds.cs",
+          "sha256": "83cc5e7d7e66c9941ec821aa3531c3b3e347aa9f0c6c2cae18a5201222d6e7b3"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/EditorViewMode.cs",
+          "sha256": "6f7d4ed6c47279f94989c99735f4ecf6a819320945560fa3bfb802ff5f9ca54e"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/HeaderFooterEditService.cs",
+          "sha256": "8527705e8022dc313c5d8106612a9a598b583e50fe0db44229b7aada8bfd0bd0"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/ICollabGestureRecorder.cs",
+          "sha256": "e792e1c368e0ee336e7d250c78beab1fe01f760490d2763c3c7ef035eb84aca7"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/IEditorBatchEdit.cs",
+          "sha256": "32ce931a0755ed2516f89d59d1df5a77e340a89e378357bb2ddad45b1c619e02"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/IEditorCommandObserver.cs",
+          "sha256": "2e3a366f66acde2451abca245958249b5f3c49b26e3625d94f03d1287b2f0d32"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/IEditorDirectTextEdit.cs",
+          "sha256": "636d4fa04f941063807623bf65017d67f0d877e1bde0516dfc3af7ea9763de4c"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/IEditorLayoutRefreshService.cs",
+          "sha256": "e59bbcf12bc0a024a33a5343d7a695eec91572adcfe7734253a48d83e2ea5d26"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/IEditorSession.cs",
+          "sha256": "41d292751d7a5ac9567863b57726411e071427aa56516272eb0776dfba7e6de1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/InkStrokeParser.cs",
+          "sha256": "8e01a9d91b0c4310c182b6fdc75661b13d5a1b0dff54aad7a86e8abec91aa92d"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/EditorProofingService.cs",
+          "sha256": "0ea63caee018969f42a2814d6f878ed7c3958e606f8a399fe77d083c42a5b311"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/HunspellSpellEngine.cs",
+          "sha256": "2ad154c397682dc66b83169d2b8ce9ddb2eff4dbc560a5d67ed21f35d6c07f7a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/HunspellSpellEngineFactory.cs",
+          "sha256": "fa18f408b55c6c028bf28150ce19cfa9076ac9d5e9cd5196f625dfad003c5c85"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IGrammarEngine.cs",
+          "sha256": "70706efc730b5788d574659d9557e9aa717b2a88db081ab146e6757c533e5842"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ILanguageDetector.cs",
+          "sha256": "e09f77ca7ab94afe2166ec5a339deffc732c9a1c579821a617892d93697e5f95"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingEngine.cs",
+          "sha256": "670d9bbe1e958d6afa9952d00811326b294302b1c15b04c22b5d90160f067a44"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingEngineFactory.cs",
+          "sha256": "83ae1b36c9a2c2317cff5acc2b7824f087521c7f843ff065b60592b34aef76e1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingEngineHost.cs",
+          "sha256": "ee3857c2d9a2b78a4e42fd8b8b715a36b684084a10d08101da7cca68b9b07757"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingEngineRegistry.cs",
+          "sha256": "acb8365093d71e8b7267bfc92c1e81ed5e2da18d8c0d4d847e264946bcfde10a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingOptionsStore.cs",
+          "sha256": "8bd8f05370222616da36a0aca9ca3a9fac70de994cece1dfa454d8c9c0760479"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingProfile.cs",
+          "sha256": "07abee46b9da2dc6f0062bb8ba57a9652f20c624608b61cbfbed899fd2c39736"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingProfileManager.cs",
+          "sha256": "2a0ea3c25dca614701eb4cdf004cdecf3ac97bc9ade999500048f39a50ce3b39"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingProfileRegistry.cs",
+          "sha256": "a68cb61d89799f0c809081439455e2befde6b2fa3ca35ecf2070aa37cdb8321e"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingService.cs",
+          "sha256": "4368f97ad0f8d4b3d66dcd9f3353319b7ea40c5f4bdef025110b9d42047a5174"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingSpanProviderHost.cs",
+          "sha256": "d1dfe5afd6f7908fea03cf3a3d048bd3fab522c8869571240fa7a488fedfc3c6"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IProofingToggleService.cs",
+          "sha256": "e5c0e5fe19c69c2854fcf835c414ce80cb84c9d23a1e753e8a700b0e0a8524f5"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ISpellDictionaryRegistry.cs",
+          "sha256": "16769d50a60b5cb1b377f604ccfb5ac33059cf3107afdaa9f9ea6f475f856ee9"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ISpellEngine.cs",
+          "sha256": "c6ccd4ae33a9fb808b4daed11423ae20cddb13c03c80bc4d249317ee724eea8b"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/IStyleEngine.cs",
+          "sha256": "bb5cb96deca7ed9e5599d12c61c0b517a334762e1b604677ce88fd6a3a68cdef"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/LanguageTool/LanguageToolEngine.cs",
+          "sha256": "0fc9e783c5a3eb60df3623e99b4aed5e320cdd68b156134f8f0c17a09f85c002"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/LanguageTool/LanguageToolEngineFactory.cs",
+          "sha256": "f227560763bbe2d77571c5012bd82475a1370e5ee51897a3023eb76b96918ae1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/LanguageTool/LanguageToolEngineOptions.cs",
+          "sha256": "97693f8f2443061041243fdcd4ac5e9817b0e843a4229201898caa65d869b7b1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/LanguageTool/LanguageToolHttpHost.cs",
+          "sha256": "7d9d0c5ba18c927d8a7f24ce91e03bd0da5ac65cfa00956debc4d7e8c3a64fb1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/LanguageTool/LanguageToolHttpHostOptions.cs",
+          "sha256": "cc9f6af431c45bc92952b9e64ae450587602695c8ec8620888bb4325a099cf54"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/NullSpellEngine.cs",
+          "sha256": "303c96c33adcc99cdc6a7e2ba8b2c6a9da0d91fbea41cf6b9ef9d75f3e162d64"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingDiagnostic.cs",
+          "sha256": "c3c753c7396826ec957f0c0fcceee436abba3d5a34a58b6e8690ecbdeb441382"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingEngineContext.cs",
+          "sha256": "9b3e5bce3d2e160c9d70360659c241853bd22980a29add5ef2a6a6c6b607d970"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingEngineDescriptor.cs",
+          "sha256": "3b332137eb32d2d81c04c4ef33e44f27ae94c1c85f441f0ed83bd07102263b98"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingEngineKind.cs",
+          "sha256": "4b8ead39a64410901a62efdd987de13a16aec7ba4c2e37e676ca08221ec1f448"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingEngineRegistry.cs",
+          "sha256": "c6359b46cb118a3319788253ddfed40963de41acac14507a5ba9066233368231"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingHostModels.cs",
+          "sha256": "fc157be1b2de61ee37e7998df4636f60262732382774038799bbfd84a0cc4dc7"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingMatch.cs",
+          "sha256": "939822007ecf9a0a95f5b419ababdb634de44bd0914ba9d39c55b0168c0bb587"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingOptions.cs",
+          "sha256": "9393424c17ac0aaa488e3f33a019898f7cf9446ce94a85b0a8d024b9c0befd5a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingOptionsStore.cs",
+          "sha256": "602efbc97a026e17d9d6e6a3e0c2996a6e7f5e0189dd9ed9875ecab8bed30b2a"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingProfile.cs",
+          "sha256": "562d8e0646580df9715e438f96f1898805fadc45f3cb8e689d61ec9b8f415f6f"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingProfileDefinition.cs",
+          "sha256": "4197f7268fcd929f6d19dd8ec3804d540e8f762ac63dd5e2b8a9e1e68c2f0995"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingProfileManager.cs",
+          "sha256": "b0dc08d6b753c7e9632cdb2e4504c41d35721f2eebe9ba0f231aa7839d0b96e1"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingProfileRegistry.cs",
+          "sha256": "313b57e48ca18d7cb8bb9993ccdba1d95cb02832a63624aa157ad970093ff793"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingRuleSet.cs",
+          "sha256": "ac54e2531b0b0cf4627e78deb274a8f16d420334db8d494f0013b65e0da65747"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingSourceAnalyzer.cs",
+          "sha256": "bc61dda7d4c975f4ee9cf9deb30488e64f19511e208e654f7c275784af375582"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingSourceDiagnostic.cs",
+          "sha256": "8f4bae694dd696bc325e15c68327d1b11351b558fb6a88a05ed770a8cd7d8341"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingSourceSpan.cs",
+          "sha256": "e27cefe4f918e34fd7d1d01b6f14352a0a336e1c5d071b1b8f992aa0d2764513"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingTokenizer.cs",
+          "sha256": "c558daac55e5bcd8afde034353be3a7e5a17f84e63662a13255c230d88c77773"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ProofingUpdatedEventArgs.cs",
+          "sha256": "12b89bce00cd9ec7100e55798f0e3f670fda6dc4ff551241cf45923eb3de0e5f"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/ScriptLanguageDetector.cs",
+          "sha256": "07d8ed9b76c198a6e3c07854c8e2ccf10c622bec181dba83cb62f1350a392b9c"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/SpellDictionary.cs",
+          "sha256": "a1eca83dd90915df13120e21f25fe602b082177e0919ec0eab20428b8d1e1fbf"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/Proofing/SpellDictionaryRegistry.cs",
+          "sha256": "065028ff98481370c73f6cab3a11c4e528200602b1643732af21ed29871e4c99"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/RibbonContextSnapshot.cs",
+          "sha256": "a73311a013a5166d53b9716515ca8480bb8bb1642f2a9316e473d4e02e76c037"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/RibbonContextSnapshotBuilder.cs",
+          "sha256": "dce84de5295d184555080c62b58f21c128e573fd24b1ca63ddbc181047cffea4"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/SelectionUpdateMode.cs",
+          "sha256": "0a8a70fed4ab5bdda0b12bbfbf13391cc7755a86342ac368c8ea792612c89d53"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/TableSelectionRange.cs",
+          "sha256": "94cf40ddf8feaaab61cacc4ff2bb77d05e7ecc9437194d60a88bbc2422922f17"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/TextContainerNormalizer.cs",
+          "sha256": "d67eb230c4703e5703f231c10554e66825d5505d7508e91e069f69ad93e2d80c"
+        },
+        {
+          "path": "src/Nawa.ProEdit.Editing/upstream-source.json",
+          "sha256": "40d25bd482eca11e18c7f7b1c3aa4a6458f90000997255baf37ce71a192f9a59"
+        }
+      ],
+      "files": [
+        {
+          "path": "ProEdit-MIT.txt",
+          "sha256": "17797a1c3f504e8a5ed4f4b80fea05f824f9210221b60c644186af80cd0fded5"
+        },
+        {
+          "path": "ProEdit-Editing-source.json",
+          "sha256": "40d25bd482eca11e18c7f7b1c3aa4a6458f90000997255baf37ce71a192f9a59"
+        },
+        {
+          "path": "PROEDIT-COMPATIBILITY.md",
+          "sha256": "a338751b536b5c445049c2c1a00f7ca9992bcce222de782c0e863fe3b22d57fa"
+        }
+      ]
+    },
+    {
+      "name": "Retained native ProEdit equation editor",
+      "version": "0.1.0 / 3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+      "packages": [],
+      "projects": [
+        "Nawa.Presentation"
+      ],
+      "sources": [
+        "https://github.com/wieslawsoltes/ProEdit/tree/3cc576fe8f33eb60866a341f4f10cf8cd754332e"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.Desktop/Controls/Equation/NativeEquationEditor.axaml.cs",
+          "sha256": "5c1a5767342024fd97b341b568541093bfd134951217cdbc9baf60784080860a"
+        },
+        {
+          "path": "src/Nawa.Desktop/Controls/Equation/upstream-source.json",
+          "sha256": "1cb27d3a7bd09073f997bfeb86f0e60111009505335507b0323ddcd7832277b9"
+        }
+      ],
+      "files": [
+        {
+          "path": "ProEdit-MIT.txt",
+          "sha256": "17797a1c3f504e8a5ed4f4b80fea05f824f9210221b60c644186af80cd0fded5"
+        },
+        {
+          "path": "ProEdit-Equation-source.json",
+          "sha256": "1cb27d3a7bd09073f997bfeb86f0e60111009505335507b0323ddcd7832277b9"
+        }
+      ]
+    },
+    {
+      "name": "Apache POI DrawingML geometry definitions",
+      "version": "REL_5_5_1 / 094968cfc3d48224db08f0b7f0a6fc341b035114",
+      "packages": [],
+      "projects": [
+        "Nawa.Documents"
+      ],
+      "sources": [
+        "https://github.com/apache/poi/tree/094968cfc3d48224db08f0b7f0a6fc341b035114"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.Documents/DrawingML/presetShapeDefinitions.xml",
+          "sha256": "a7dad593d27bd70536b41da9b761fa16409536cc0c25ef2b6c7a61c5d9b3e738"
+        }
+      ],
+      "files": [
+        {
+          "path": "Apache-POI/LICENSE",
+          "sha256": "6e7c918e5a49f677c1b85a9eb2d035cd85c217fc42af6b4a336964a434001a9c"
+        },
+        {
+          "path": "Apache-POI/NOTICE",
+          "sha256": "8e41ec916a59981a28397e2b46d7fb851eea02f7d179d75f030eb248916a4a09"
+        }
+      ]
+    },
+    {
+      "name": "GenOffice C# adaptations",
+      "version": "f444c55a2ca04a8581bf84645a9f95c64d1c65d3",
+      "packages": [],
+      "projects": [
+        "Nawa.Documents"
+      ],
+      "sources": [
+        "https://github.com/genspark-ai/genoffice/tree/f444c55a2ca04a8581bf84645a9f95c64d1c65d3"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.Documents/LegacyDoc/NativeDocDrawings.cs",
+          "sha256": "bb087475d46d8d2be1dab5f89d99a99d4c2416ed972b0ea458bba8c6476bc255"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyDoc/NativeDocFormatting.cs",
+          "sha256": "9b62f300c723f7e01f08d67c8edfa3c8be30991f5a8167b50812f7bb2165abea"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyDoc/NativeDocImporter.cs",
+          "sha256": "a1c6e3c940619e385961f835753a3857f8865527d449e03b2a54e82d8ea42305"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyDoc/NativeDocNumbering.cs",
+          "sha256": "fbff9da7cc99128e1164994488b33480cd3d8337c3d4e8bf0e2a1ed4d7a37104"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyDoc/NativeDocPictures.cs",
+          "sha256": "63a001869e4508c9ff8c8d87569c301ba3e8735e48ce69816558e2fa95069ddc"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyDoc/NativeDocStories.cs",
+          "sha256": "029a5e3cda9e8f02a9ed64fff7e316a0f04feedd9fe535e548efd7d3ca85b63f"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyDoc/NativeDocTextTables.cs",
+          "sha256": "0d6db25e0dd9e62f8e15bfa2787d97886406e14ad1bef43bd6e5b0f6a8d7fd5c"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyDoc/source-provenance.json",
+          "sha256": "7cbc3514a3617b835d929490bc25c9acd7af9ef36f4ad67d87059940f54543b4"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyPpt/NativePptEscher.cs",
+          "sha256": "d49cbef72d9a574b339dbcc527727b7a9f3ee120ac32caa976725cb6f313f301"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyPpt/NativePptGeometryData.cs",
+          "sha256": "28b37f936fe061eb30de29ba82636f6aee37b30ce80e19a29ccfeb95dd78c945"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyPpt/NativePptImporter.cs",
+          "sha256": "93ac891e5128de9d1666525369aafcfc8f2b66b509a09e1bb5344c6d8da3304a"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyPpt/NativePptRecords.cs",
+          "sha256": "0a8177e3cc26c712c79739577f50cae7af231f7a4468b7ceb9433b832e44d264"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyPpt/NativePptShapes.cs",
+          "sha256": "aacb4c6f7bde83440b5fbfa521fb5ee72d52281d6b658da81b6798338279fd23"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyPpt/NativePptText.cs",
+          "sha256": "d2998dacd795e777bef5d54d4c2338abffde6db9966245fb0edb95f67287257b"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyPpt/NativePptWriter.cs",
+          "sha256": "240bb5c3c1500087a6c24c69e5efbf47133ac999e522cc400c18634d0a831cc5"
+        },
+        {
+          "path": "src/Nawa.Documents/LegacyPpt/source-provenance.json",
+          "sha256": "500572378a9d015af254a72235b56cdf4cabc8139b3ed7f918ca1fda5effa43f"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpxBody.cs",
+          "sha256": "2a7a38c3bd797be20ec0c30e8d96db13cdc0fac1c9b4fdb1bec52e73934a07c1"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpxImporter.cs",
+          "sha256": "f7b22742751b1abdb5cb475cbe6710379dff93490f4df9f1d9f9ae4d66a0b50f"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpxPictures.cs",
+          "sha256": "3acf6fa294fe02ddc0fb1ee6db4c2e0e0b3fc6dcee249546236401cf4c00ddf1"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpxStyles.cs",
+          "sha256": "8c72d63f903109ceb74e90ca3af9944032a673ae076e7654db2aec604f77cc8f"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpxTables.cs",
+          "sha256": "92e675f87418b61176cd26cd3898fdff96236a757326e9030690271ddf27f52d"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/source-provenance.json",
+          "sha256": "4e209939d5e2c1e93a012df9eb53f6d1b04b3eecbf8dfd81a2497ed941000238"
+        },
+        {
+          "path": "src/Nawa.Documents/PresentationScene.BuiltinTables.cs",
+          "sha256": "12c12a8f1085d8554fda591794dd25a5a0569de663aa032e391abebeae961aef"
+        },
+        {
+          "path": "src/Nawa.Documents/DrawingMlGeometry.cs",
+          "sha256": "c98f91673636805c90f2fa8bdb8c4259aae723d0702eed290e017284ad97cdc8"
+        }
+      ],
+      "files": [
+        {
+          "path": "GenOffice/Hangul-source-provenance.json",
+          "sha256": "4e209939d5e2c1e93a012df9eb53f6d1b04b3eecbf8dfd81a2497ed941000238"
+        },
+        {
+          "path": "GenOffice/LICENSE",
+          "sha256": "68e32334df324ef4fc79fad3a26487e5abac36055a484bb6c8d7ecf9d8350885"
+        },
+        {
+          "path": "GenOffice/LegacyDoc-source-provenance.json",
+          "sha256": "7cbc3514a3617b835d929490bc25c9acd7af9ef36f4ad67d87059940f54543b4"
+        },
+        {
+          "path": "GenOffice/LegacyPpt-source-provenance.json",
+          "sha256": "500572378a9d015af254a72235b56cdf4cabc8139b3ed7f918ca1fda5effa43f"
+        },
+        {
+          "path": "GenOffice/NAWA-PORTS.txt",
+          "sha256": "de416ddf21157b5930234c286e6b48240c8c67120d741c67c503ef49a3d86ab9"
+        },
+        {
+          "path": "GenOffice/NOTICE",
+          "sha256": "ec93ebce5fd9a848aa4514b651c4f06509e482493549c23e575a62376543a157"
+        }
+      ]
+    },
+    {
+      "name": "Native LibVLC media and contributed components",
+      "version": "LibVLCSharp 3.10.0 / VideoLAN.LibVLC.Windows 3.0.24",
+      "packages": [
+        {
+          "id": "LibVLCSharp",
+          "version": "3.10.0"
+        },
+        {
+          "id": "VideoLAN.LibVLC.Windows",
+          "version": "3.0.24"
+        }
+      ],
+      "sources": [
+        "https://www.videolan.org/vlc/libvlc.html",
+        "https://downloads.videolan.org/videolan/vlc/3.0.24/vlc-3.0.24.tar.xz",
+        "https://code.videolan.org/videolan/LibVLCSharp/-/tree/59d70e96026229e7c232ce5074ecefbf6f8959b6"
+      ],
+      "files": [
+        {
+          "path": "VLC/HRTF-COPYRIGHT.txt",
+          "sha256": "15532622974f8817a6606657d61ea732dda37f0390981a1be4997fdbc1af565e"
+        },
+        {
+          "path": "VLC/PACKAGER-LICENSE",
+          "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+        },
+        {
+          "path": "VLC/PACKAGER-package-nuget-win.txt",
+          "sha256": "15e7cc97f88634fe9c18717b64d38bf9f285d577b9d0058f4ea2c8a451f6d03c"
+        },
+        {
+          "path": "VLC/README.md",
+          "sha256": "fff82469360935a40dffaf1f7aff22cad2e2a23a8e1fdc9706cbd8ddd43510e3"
+        },
+        {
+          "path": "VLC/VLC-AUTHORS.txt",
+          "sha256": "18e4b93b7679fe1f621c0b88d7507a27e9f62d924d9d3eca142de3d31bfe8956"
+        },
+        {
+          "path": "VLC/VLC-COPYING.LIB.txt",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/VLC-COPYING.txt",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "path": "VLC/VLC-README.txt",
+          "sha256": "fe2e0c8f071ab148330e3b4bd375c20031ebb182974016a835809d4eaf749b98"
+        },
+        {
+          "path": "VLC/VLC-THANKS.txt",
+          "sha256": "335a6f84e2ab3f84683707fa1ff4b69f1785afeacb780e13e364090eafb0b9d5"
+        },
+        {
+          "path": "VLC/VLC-WINDOWS-BUILD-SCRIPT.txt",
+          "sha256": "0a4681551843ed646e2fe5c85c598ae1506849bd33f0b9bb5c7601fb1d0afd59"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/SDL_image/SHA512SUMS",
+          "sha256": "00f26fa8109aa2b107909dd0137fb9a12442396b10790122af1849f996ee9902"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/SDL_image/rules.mak",
+          "sha256": "f8caa30a99862f71b0d0a78fb9c6086f57053a2e0480bafc74c84c46d0595eb0"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/a52/SHA512SUMS",
+          "sha256": "0e28d120c4fa79949628cdffceb12ae1045d8be9cd04d9e1cd7eb1c4863e7cfa"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/a52/rules.mak",
+          "sha256": "e54d8a70bbdc9813c45cc81494282a086ce5e8bd4ca8ce980e0cb244ab4b9b3f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/amf/SHA512SUMS",
+          "sha256": "196c40c025b3e4ed385c63e9cb9428354a8da05e9da5d1cdaaa8c267204d1ca2"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/amf/rules.mak",
+          "sha256": "028bfc97c1a60ba912d32537770f6d9045c34cbd200b473e03422dc6755d65d2"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/aom/SHA512SUMS",
+          "sha256": "37a4ae75c5dfdcf849c0dd3d0f1c84efe7763d72c80068c8e1aaf8d127ec8b2c"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/aom/rules.mak",
+          "sha256": "bb951fc4d6a2de8cf353dd2e987dcefa5aa13e23f12c1b4d731cf2cb0e1d1074"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/aribb24/SHA512SUMS",
+          "sha256": "5f8a1f4fe435a777c20675dcbdc7a29601b73e2729ab6dc8c0d78e30726a7703"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/aribb24/rules.mak",
+          "sha256": "8a3ea9a90d994ca548470a0537c3d1cfaf9d3764e25e08d7386a901b145e084e"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/aribb25/SHA512SUMS",
+          "sha256": "a47dccc855e6d17d8a8f0b841ca6db2eb8e41a870ff45e8f3a0632a64c9d7df5"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/aribb25/rules.mak",
+          "sha256": "eb6244eea833a745b3996dbbd9f760a6860b5770154659a084bf3f145ecdac7f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/asdcplib/SHA512SUMS",
+          "sha256": "af4e6085ab3710067a987b62654ef51356aee8e433e31a368e6d6cecece01f8a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/asdcplib/rules.mak",
+          "sha256": "9e09ec648b3420cf1a98e92b78e22960f89d6afb4a61b7c0b80892dea98c4bee"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ass/SHA512SUMS",
+          "sha256": "c3a30f48bfc0ca3f968a6bcaf6d1c7e65edb679e6becfa74653cd42c557ed30b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ass/rules.mak",
+          "sha256": "387469ec5e03af200065b9587a02343a2a0133f46812e332bc610be04cadf800"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/bluray/SHA512SUMS",
+          "sha256": "0bf7e73312038ea6ff9d8cbdbcc87993ba61d85234219109cb08a028846eed89"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/bluray/rules.mak",
+          "sha256": "cd98d5e629258a2dfc485b7d0d18403a4531fe33ae1dfa176814983768ea8540"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/bpg/SHA512SUMS",
+          "sha256": "fa1a30c0b628c8f2c34776d73d612066fbb11f6572399dc84cfff025c214e4b8"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/bpg/rules.mak",
+          "sha256": "5f884093d01c24e14b971ed0b26df9065dbd31909bc70bc5f5ab95346fad9d01"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/breakpad/SHA512SUMS",
+          "sha256": "7003de49d5d8cbee3114d44718eac3bc4c2d56c2d0e9caefdfeaf34ede1e3e0f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/breakpad/rules.mak",
+          "sha256": "8e273be5f56b76ff07e59a752c06e235611aa94fa36aa70340d2ecc880bcaa36"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/caca/SHA512SUMS",
+          "sha256": "318fe0386496a93c3a3f8165dc0f8a6e7507e4113ea4eedb3fcba5c6f153892f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/caca/rules.mak",
+          "sha256": "3e0107be66913891a266026d8099da0aaadad131b9d5775697f7a53a91cbc424"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/cddb/SHA512SUMS",
+          "sha256": "8daaac976bf8c9fd36c97a6179daeadfdbb17127900bf8ac0e8219133fb7688a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/cddb/rules.mak",
+          "sha256": "f66160d5404ff7c35faf4f790cdf4f6f5a49489e785e145c97d6a7ae3cdaba80"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/chromaprint/SHA512SUMS",
+          "sha256": "fca59d3b7fe53cda555eefa15045adf9b83e0d67d58a7926bb3c1bd45f196625"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/chromaprint/rules.mak",
+          "sha256": "47700a93ffd56d72791577e9bfb9ce565eb65e272e6ddd1271bd9ac3cf057015"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/crystalhd/SHA512SUMS",
+          "sha256": "6a16641f83419944098f6d0d69143d2a0d6ca4b73a42c74592b0573d4655763e"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/crystalhd/rules.mak",
+          "sha256": "b08af0d8bb5e56017bd437e7f3e73edea1801e15037cdd3622caeabd3122b112"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/d3d11/SHA512SUMS",
+          "sha256": "b07df1c835a38d51651db9c69b2775935afdbbf5df1ace2d0397e11d545ead5b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/d3d11/rules.mak",
+          "sha256": "94549aa701ef49e0384e8b718d2e94b000ed8f70fcafa7a869565d29cf792280"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/d3d9/SHA512SUMS",
+          "sha256": "250c5b6170985aff9c84a0caea34258dd19a8c8a1d21b158ae361db32c79d35d"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/d3d9/rules.mak",
+          "sha256": "37fc255d2a56913ff0664a712c680896c31aeecf6a3737c2c72013197cfdec1d"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/daala/rules.mak",
+          "sha256": "da791d333111e1e97f579d0972a9017642498dbb3cc0ac7d348f2f81ddb0fc4b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dav1d/SHA512SUMS",
+          "sha256": "9fdbdeb05fd50f9834f058635aac60a9f5fffbe2127b337045535db21cabff07"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dav1d/rules.mak",
+          "sha256": "66bafbdd760b10fa919f2c0324ac90c44e202928b2f2072c251ca5ab287696f5"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dca/SHA512SUMS",
+          "sha256": "5e20b2a985f8e63d9b3ec5fe09174b8f4904747b898ec7a480f267125077ae2b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dca/rules.mak",
+          "sha256": "efb69b3fc119cb06bd6548e936d1144e5e6553d5289fde713885112fc7f19295"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dvbpsi/SHA512SUMS",
+          "sha256": "4f1839c5bcc25234d4f2f491d9c938f3505e2004e491e8640511c5fc7430f926"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dvbpsi/rules.mak",
+          "sha256": "51f47ea4056fe1f9df54da10f8284cb27b5b4a621db0c32761a7f2bfa9cd36fa"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dvdcss/SHA512SUMS",
+          "sha256": "5a765be7d3e2e1f14c2031684621e64091bbeba20c59680df7412d580e3b13d0"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dvdcss/rules.mak",
+          "sha256": "ae47ca441cf5c81e774f3b5417ee1994cfc719db33f31ef8a90a0824211d4316"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dvdnav/SHA512SUMS",
+          "sha256": "9370a27338996c1f6208b7c49377eb1c10f96f90e3fe43a08e3130466bcb563f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dvdnav/rules.mak",
+          "sha256": "0933939605e70d54ff8c8fa7113014e08c7c5f39199d3df16ae0e5a77094fff2"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dvdread/SHA512SUMS",
+          "sha256": "ef9d6eccf5a03ea74f24609856db528033b7fc109797b93c75ff04f9f037a2da"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/dvdread/rules.mak",
+          "sha256": "443026ddd5c1794c9cd158f0414b6b0d1703c3fbbb98a04e06706db1469f71a2"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ebml/SHA512SUMS",
+          "sha256": "09eced52d329575395ac5b3e9e55e2208c441c146ee7f09c564d9aa27cdb18b3"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ebml/rules.mak",
+          "sha256": "d1fa7ad29b0a7971d049f169ebbe5a96725a920e1e82a2bd6b54df04e211d410"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/faad2/SHA512SUMS",
+          "sha256": "6380415000f284a695f7697a48598cfb1a01b2315d6b1447a5ff0aebdc69dfe9"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/faad2/rules.mak",
+          "sha256": "93b5e769792060093b05f1b22d86de623d4b55323f4715abc957f8701b23a54b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ffi/SHA512SUMS",
+          "sha256": "60559c298aa2f3b5e5491cd4f602c6723f14309a8fc8eaac6e3283456c52b1af"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ffi/rules.mak",
+          "sha256": "37ee686a3a94c4e68921dd001c5e1bd6680b8da75b79e4d7a6a05688aab84219"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ffmpeg/SHA512SUMS",
+          "sha256": "1b283f48a425fa04f1b1c003a2b020ea6ec0a94e0dc5fbd2331de3fc8af616ab"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ffmpeg/rules.mak",
+          "sha256": "b2dd1525158463f0164544d74002075734c40e9c38c3c731a09ce21d1541f892"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/flac/SHA512SUMS",
+          "sha256": "a74346c02f2569903d9feb61fb066209de9c509a8ea5e1e0a197fd90fad006b4"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/flac/rules.mak",
+          "sha256": "38d6ae356974ff1997d5bd6ff849b7707fb8f7d890f5d926a00d10be7b8a2e41"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/fluid/SHA512SUMS",
+          "sha256": "cd6ef4c61926eae76573e5ae7c83076880ce5452fdbef34c3ca8bac96b2631cd"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/fluid/rules.mak",
+          "sha256": "a54053730842dce59ca4f1cf8003404b39630100d394d29837342fd8ad2fda58"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/fluidlite/rules.mak",
+          "sha256": "50177ea1bf64ebd37d3afb94c60e96dce67de15fb76b447cd95be0085d93a883"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/fontconfig/SHA512SUMS",
+          "sha256": "7010cce07c2a4cf08756a89f0ebd43a50d3bc3a2c7a86da709783a038bb82db0"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/fontconfig/rules.mak",
+          "sha256": "266c692bf7a776102cdc5bc83516078fe51f88533f2fe5269b35de13f95749d4"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/freetype2/SHA512SUMS",
+          "sha256": "df403d93876fcb5a39b5959e13b056650bd43b28909fe3a3840c6be4a643078e"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/freetype2/rules.mak",
+          "sha256": "d692d32471fed40000730f92fc979506cb717b6f77153e305408bbabc8663ad0"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/fribidi/SHA512SUMS",
+          "sha256": "09eb41b8bc62d10e18e4069d6e7ccc5300a057540ebcba08e25a6361c6a199d1"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/fribidi/rules.mak",
+          "sha256": "0b6d16f2b4a76c23ef9f59122b23af47cabb711c668fbbeb8d2363d8a4650694"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gcrypt/SHA512SUMS",
+          "sha256": "57030ef942fa76c68bfed17ceb42e6d8197903624a8b5b1309dfd1af650c4325"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gcrypt/rules.mak",
+          "sha256": "55f363f7d57ee997105db6e9e25aa01ec55d2ee45b89ac15678663b5a7877eb7"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gettext/SHA512SUMS",
+          "sha256": "8bf67183d4c50812d95d57b85002f29a95e2cb69f7338f84fc2cb88495498279"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gettext/rules.mak",
+          "sha256": "dc6c797e60111592febe8da7132ab893a85fe1ecb2e2a9c1cbe7b2a3bc3ec3e1"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/glew/SHA512SUMS",
+          "sha256": "52d7186956e8cce86c5dfae43817c9699d0bc108a481da8dcbc32a561457f004"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/glew/rules.mak",
+          "sha256": "6ca27721b151aa4783d10e554d37d21545e9996f392a9b0aadd94a588ff01941"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/glib/SHA512SUMS",
+          "sha256": "9201723693aec270f6e0ffe1812c348d482195ee4231f8ebaa1c741e9724fb05"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/glib/rules.mak",
+          "sha256": "1eb0f540d1a4995b3a986fba5a1523c916fcf959d909b5dd3cb95f8e7429689d"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gme/SHA512SUMS",
+          "sha256": "5454b7d0f4f5f7547fb8d32e606a3a7f9ce55e21db0e3dce6df873c549fcfc19"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gme/rules.mak",
+          "sha256": "c0382fcf997e11b37c9a3adb15c84e7acbcd49b746437752f611bb0e10433b66"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gmp/SHA512SUMS",
+          "sha256": "540f2efe625182b13e492bf160a32e69646155c7b7c538e951b3f3767567c893"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gmp/rules.mak",
+          "sha256": "a9783a02481b4ea72a1796305a2c632851dc71e8e33d6eda884dc4fa6b696dd6"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gnutls/SHA512SUMS",
+          "sha256": "6108b4f562d19d02cb3379cca80a74535823cc87cfd5fc4492fbe568e0cf4843"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gnutls/rules.mak",
+          "sha256": "9ce9a389d59f214cf4b6c46d685d25dd18a9385a273443b682dda06756fe1f1d"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/goom/SHA512SUMS",
+          "sha256": "644dd1346dcdfbe70d634c907f5dcbea6df0415734969d59dacf3e0bcb47f593"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/goom/rules.mak",
+          "sha256": "b7880bf541e305370ec5f91583c3930bf3c48f47fcac9f955740c995ee37302c"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gpg-error/SHA512SUMS",
+          "sha256": "3577348ffca4497cce5fc4def9a47780ee3d9e0c8d4d8f9d6d16dba719aeeac4"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gpg-error/rules.mak",
+          "sha256": "dd1b971ecf53a3ed21dbf15ab989363aa81846f06ff452171f3fae4d8595a780"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/growl/SHA512SUMS",
+          "sha256": "4e674f7e4d490b172cdaa5b74d8cbf38b121e9346556c6a6c6f53431fe4eebce"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/growl/rules.mak",
+          "sha256": "c5007a7d1fb3fffba054045217ed89ab60a75ae598110d0ed94b1f0038cca96b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gsm/SHA512SUMS",
+          "sha256": "bfb882284ea4f9a713d1a333ac0fe3046b2b26410b8dec57e04dc9caf3219cd4"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/gsm/rules.mak",
+          "sha256": "dc57344953597785b20feaeafab310b22f9ccd82fffc4308896108310ce0715e"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/harfbuzz/SHA512SUMS",
+          "sha256": "b2858194afd5bc948e6dae384f95da62f355ea62b8301f730917d5c06a4fa001"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/harfbuzz/rules.mak",
+          "sha256": "4b7d6997e9c9e29d69080c169e842857bd70713df50b5ae37c219b1324ee62c2"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/iconv/SHA512SUMS",
+          "sha256": "20f66b6ff8b7d5c9c3732a0de1e4de0b6fe7f8a2cdeea18b02c3eb69361ee88b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/iconv/rules.mak",
+          "sha256": "4156968c20b0e6ee7aa2fb2d4a114cd3ca46baead70270217acc034235eabadc"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/jack/SHA512SUMS",
+          "sha256": "7b845a6da8f24c88f7b47b71168e48f4667b243b87bf53dc2aae07a8d3846a17"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/jack/rules.mak",
+          "sha256": "11d79a29f59e5d2aa96bd3ba1368d535cfa7a8a1fbea2d4479e1cdd6b5f3750a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/jpeg/SHA512SUMS",
+          "sha256": "9641c4273ff32d0c0703e50b07c6de6c3f4a67277c5731d25d99718f16d62adc"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/jpeg/rules.mak",
+          "sha256": "a818795465fda6c6a22d47c01e3dd170c58d9227b734a1d27b61c111b9f07741"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/kate/SHA512SUMS",
+          "sha256": "456f5d765501accf0b7e4b52989dc8ff26d270804737d175b78d79cd85c4b20b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/kate/rules.mak",
+          "sha256": "489370819d95abdbff28bc5e18fe01f0008ec46d4c52915488117f5a4eb60f0e"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/lame/SHA512SUMS",
+          "sha256": "456baf8567821dc357b512b2b5607558cbab8bdc14d3e8f87a5e92190a5f43be"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/lame/rules.mak",
+          "sha256": "0f3f2425838d5be358cfd7d2c6c61180421084f9b068d8404f300be5852d58c0"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libarchive/SHA512SUMS",
+          "sha256": "5ef6d326fd43cda1617e0f9623ae1acc95743a068fb0f817f9bc8546705f9571"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libarchive/rules.mak",
+          "sha256": "52524361b17b42048108fe3975ce1118b4b656d6a193ca26ad93f4958d02b161"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libdsm/SHA512SUMS",
+          "sha256": "d5cd39823290743436f60c8a214c7cc1156daad8ffd99aa18cdc1301aade1666"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libdsm/rules.mak",
+          "sha256": "e4be5679a39ed352191245f7312e14c0568dd16856627c6d07fd666a9a8293c4"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libmpeg2/SHA512SUMS",
+          "sha256": "c7b28478b3824c749bbb12685f5067ea5a5774c5a1f7efd840d19881ab032f9f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libmpeg2/rules.mak",
+          "sha256": "06da52c6c0c14f750511c51867e94ffbe610a3be8954135628908e78f2cce2d7"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libplacebo/SHA512SUMS",
+          "sha256": "08a92a446751fed57217beb5adfdbc2663dbffddf419317ba0abba0f4761c06d"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libplacebo/rules.mak",
+          "sha256": "38cdb8d5e410fb02bdba95bde4c0a5e12b54c5234653cf84df0e9f0094ad17fe"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/librist/SHA512SUMS",
+          "sha256": "f108cf9c7ccc8d724421b19764cb11ca2c11fb025aaface8c0486d65f20799f9"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/librist/rules.mak",
+          "sha256": "8567fb33bcde1aaca13561209df1026e25567e57888ff2422515b906b63bdbbe"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libtasn1/SHA512SUMS",
+          "sha256": "2834c199473a86e38892146f6c3b0ce668a2ac24a1ef027b4c86c7145e56d5e4"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libtasn1/rules.mak",
+          "sha256": "e54563c3ef227f8765de75bc1b3d5b4920f8d37f2944328dd2deb7de6b398950"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libxml2/SHA512SUMS",
+          "sha256": "5baa79cf701f0b72a91ce4defa279d8e6b30277eecd79adef69d4a612d3a6147"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/libxml2/rules.mak",
+          "sha256": "9f8b3fbe863fb16dabeb54c823c618d597eaf03cc366a006845b3f018f0b396e"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/live555/SHA512SUMS",
+          "sha256": "f626feb0e5d0c55e1fa8dd48dd2e94d044fbcb0b0e9e837207030d4eec042849"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/live555/rules.mak",
+          "sha256": "a9bfd337706aed9b44c19587891d4a15b6b3b10b535e16a4f97e157aa1b9252d"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/lua/SHA512SUMS",
+          "sha256": "fe0ec5f035b3235e6358dd7989ae334e7fb81bc422eeab09479ebe0d78f9ece2"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/lua/rules.mak",
+          "sha256": "024feb978c27b00212e6deda6405fe8a26b1afeaa2cb3c2dfd9a67fe559d784a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mad/SHA512SUMS",
+          "sha256": "ab898ea9f25a02d05033c544abb94f7bcabf70cb80c819ab5cfdae84000e8bca"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mad/rules.mak",
+          "sha256": "6fe1985e308ffcfbf83a933f14439d999c6f7e10dff052fa99afeb9268664a9f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/matroska/SHA512SUMS",
+          "sha256": "ca2f967f2450a1e543a9b864f5e56f1fa540bdf8736a28bcac150e4ff19ac8ee"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/matroska/rules.mak",
+          "sha256": "6f39c0b2ac1fba4808135bb7fb540a64ae756c7f602635fed08131c092770f49"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/microdns/SHA512SUMS",
+          "sha256": "0e2b7ef62dbf5545e92fa381d3666d276d47589e8397229357bf4c2e68a71cb5"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/microdns/rules.mak",
+          "sha256": "94d213a77fc21637620f2ca95dace690842210c501d67dd6c14d5b6c3282780c"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mingw64/SHA512SUMS",
+          "sha256": "5632f26fa860a5d85ee6fe22f3421373876c310a19746db5a464a21dc67812e0"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mingw64/rules.mak",
+          "sha256": "36c8bd3995e343a8d681829afd7a287014125c726227af5581761b6ad4e6c8cd"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/modplug/SHA512SUMS",
+          "sha256": "c28912eb89f8e21a0b52c5c6a4aaef8c23b0ca9d20b05aedcab3182ccf9ae6b3"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/modplug/rules.mak",
+          "sha256": "eafcf01b076dea911e2c7284bd1f0baab43958f55ed3deff0de16af745c92ca0"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mpcdec/SHA512SUMS",
+          "sha256": "780ebc665161ac75ccb5c050050a94bc8b7cbf61be0d14dc4bc7f946649dd749"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mpcdec/rules.mak",
+          "sha256": "adaea329ac06dc8df2696c253859611eb915de02abfbc8bc144599c01b567fde"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mpg123/SHA512SUMS",
+          "sha256": "1518066d45ce304706370a15df26d0af8823abd82ceab18585b2901699dd9140"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mpg123/rules.mak",
+          "sha256": "53531bb3784f712f89e324c477371351652c9744a8861387dd2dc70f505118d2"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mysofa/SHA512SUMS",
+          "sha256": "f95ee767995ef2e601e553c7b02a4d6fadb29ef08762e326b9f3d090c8f21074"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/mysofa/rules.mak",
+          "sha256": "efe0a2e7670b0401274229ec6fc713fac530d4e55ff87431096dc96e2034e6fd"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ncurses/SHA512SUMS",
+          "sha256": "ea9d28ec73073e9fc0da1c99391d01af65b01abd116e02c59dce1257fa1fda31"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ncurses/rules.mak",
+          "sha256": "8753e08ce33daf3b23c3d67df9e543de92984b711681400d35f3a11f8aaa65bf"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/nettle/SHA512SUMS",
+          "sha256": "7e54d59b1dd28d948de97715014dead7d06a4349df50d17436089fed7a712e5a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/nettle/rules.mak",
+          "sha256": "ec6f0d57d5c46a54fa99d58dde95b551ba080ddbf040e33b413fb740d22ee072"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/nfs/SHA512SUMS",
+          "sha256": "35cf369295abb360baba678639afaf125147c4450dff9eef6041598ed6f00efb"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/nfs/rules.mak",
+          "sha256": "5f9223e75710fde675db7a2d4d7381edab930b0f41b2d5798a76c757a242a1bf"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ogg/SHA512SUMS",
+          "sha256": "b7f4d05e52afa028ce49de534809170a465bcf682cf7f601134cba6f075b98e3"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ogg/rules.mak",
+          "sha256": "eb842b5f70a4dc4e40185ecf68cebb33984301396eb71386a216f99073b68038"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/openapv/SHA512SUMS",
+          "sha256": "7701361c4d6930e8c9f3784a37c9ef4970e44ef6b8cb13a8d9ea8cf281da7a12"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/openapv/rules.mak",
+          "sha256": "559ee00320ee7176ea2127f66bb1f027557c8cdcb5a077711f8feebad55697ce"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/openjpeg/SHA512SUMS",
+          "sha256": "79b395dd61ee3a8a14b035631177ca46b0bfc60421309cee7c50f7b0f73fcf41"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/openjpeg/rules.mak",
+          "sha256": "8ac749c5752a8dc7406ce50d011a715090d7a6c3822c56f780ef7a57f606a17d"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/opus/SHA512SUMS",
+          "sha256": "a2eda2011ec486d75a97029f1f2c998ed87018021c08fdbcf6c5d5f413f6b5a7"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/opus/rules.mak",
+          "sha256": "88e91acb455f189ec726498f2295d39c9bfdd5f2a927d13afd614855fc839077"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/png/SHA512SUMS",
+          "sha256": "fed5a080f53501314b2f28e09b004d4bd21ef05c1e3847658e68b5a7eabf59ff"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/png/rules.mak",
+          "sha256": "6016088041123fea53189aca8d6bb36121f827da5675d53399b66a9d66466f55"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/postproc/rules.mak",
+          "sha256": "002a837df1162469f0bef081d50a5073651d5a4de83fd6693e3a1d7adf245b51"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/projectM/SHA512SUMS",
+          "sha256": "fd6ec8e87722eb6696744e79a596f9c364517bc1e5c43dea6a9336224e760b33"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/projectM/rules.mak",
+          "sha256": "a15f290aa55c6a74c4ce8f4a8e404ebd7c23f9bd6cc9385d64f6e2c1adc74429"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/protobuf/SHA512SUMS",
+          "sha256": "fbcd354759db4350d8e068afa7879985b6da2f4818de1b82f290f4dbcb0cd573"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/protobuf/rules.mak",
+          "sha256": "bd656e86c1d9f480e0b2511339596ae6985b9e36ad0fdeb53ff998a68d066c02"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/qt/SHA512SUMS",
+          "sha256": "5d87f13aabfc45984e0c50ffbd7b50ae57bbe49d8e105946b4b4bf50dc1946c7"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/qt/rules.mak",
+          "sha256": "82b78321faa3e5c4c86a0a03bea5b0beb737a943f733897f8c28c8ade47de02b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/qtsvg/SHA512SUMS",
+          "sha256": "35f1001e6c8f12a3d4499ff7494d0334b8664e2db8eb73140ea935464ff56100"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/qtsvg/rules.mak",
+          "sha256": "99fdbb25e7e4e8370866c8392b382620a4c11c58aac082e4a1130381073bf3fe"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/regex/SHA512SUMS",
+          "sha256": "5d6a5a7419a3e3a994cc4e4649d3eea57cb5b17e836e1b5ad35876ec757b96f6"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/regex/rules.mak",
+          "sha256": "3e3b0ff1e1d3315b83d6c9b2f634f2018d594a302cb5102465f66d8aef0b1d57"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/samplerate/SHA512SUMS",
+          "sha256": "22821d4e6e6a7462052da9271c501e8d706eca430faf114fd358aceaf02d764c"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/samplerate/rules.mak",
+          "sha256": "97bdd432791fee6bf0a592c8141d070507727613bd3b9df6c4d0ef7bcd7a4150"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/sdl/SHA512SUMS",
+          "sha256": "6461c5119ab1977ef6a87ce7364dad7b96dd890264a535d891311e7142667e6a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/sdl/rules.mak",
+          "sha256": "dbebd739a5b0b8f248b1b64dfefcbe469ae07d4e8855053ea47117cfedeced1a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/shout/SHA512SUMS",
+          "sha256": "3225e47dff3ec695e4ddd7c0ae96a71e5a369912703b509265b151f793c77c4e"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/shout/rules.mak",
+          "sha256": "9344ac0da633fff6873e467b266082e86a014f480fa41ad7e0e9d98f40425c7a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/sidplay2/SHA512SUMS",
+          "sha256": "4447bcfdd34533f8f0f42edde0cb7170b2373065746a61451371a4b18ddce583"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/sidplay2/rules.mak",
+          "sha256": "87777acbbf837f0fed8e2ef0fd50ee44e43cd50e6dbabe7d1741002f5f842ed9"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/smb2/SHA512SUMS",
+          "sha256": "077403fcf0eafdb83d5e4e1cd7a6d39f515ae71aa2422078a132c0797dac28d5"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/smb2/rules.mak",
+          "sha256": "49a9d33747bcb92aefc6084b25ebc8de4fb93f627e746166c7aec96bddf51b0b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/soxr/SHA512SUMS",
+          "sha256": "f55b9bfca8472017f0715a9d18de0445b148b115e1a6b7af7f9d67ab0641e870"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/soxr/rules.mak",
+          "sha256": "af5f6330e7fd29e652b293475b8d4835b37cefe16214d393cc7bf5d2686c2367"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/sparkle/SHA512SUMS",
+          "sha256": "021f35af2594aa3cff9a9254df2c66c7fc8c013c1c6ea9702bd66c8041d04588"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/sparkle/rules.mak",
+          "sha256": "a072be6b65c1ab6eedd66e7e13cda5fb10f32ce893bd8b7ee2943945b411ca14"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/spatialaudio/SHA512SUMS",
+          "sha256": "3b2678f08cbfbb65bf508319b7784830f4cf0fa79a1246e1dd0584aff25252a4"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/spatialaudio/rules.mak",
+          "sha256": "5a5cda4de24a2e2ba1ce84c3fa057bd67922c1b5167353722f2583fae1364cd2"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/speex/SHA512SUMS",
+          "sha256": "6004c925e4fd982baf2a25695b7320d027607da3ca0edb480fb7a595c4efc838"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/speex/rules.mak",
+          "sha256": "bf8a2d6f96779453b46084040d670cd5f63148d0caa74c064c508528c6a8e7ee"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/speexdsp/SHA512SUMS",
+          "sha256": "72ec16725a5ba4883635e9ea5bb59b03069cea9ce6432fae5c92a0425a73db7c"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/speexdsp/rules.mak",
+          "sha256": "8677ad8ae5ca53850489e595b6390b8085ca6f755be6033a14fd74426989301b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/srt/SHA512SUMS",
+          "sha256": "827e0f1be9c0d45213b4d5be9a448632c0faf671e90e725b53811e35dd252451"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/srt/rules.mak",
+          "sha256": "08f07852e5e8498b2376492e06052e050e3d7b142fc262666e470dfbccc8abf7"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ssh2/SHA512SUMS",
+          "sha256": "8fb9cfa4e9ab7df035a5bfcb8fa6151c0ec155cd67837d20f8449a11b7cf571c"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/ssh2/rules.mak",
+          "sha256": "0120e53c927ed3e44258711e7a293b53c725eb67b8dc841af0dedce66942ad18"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/taglib/SHA512SUMS",
+          "sha256": "ecef139949606909b3a8b82761291117b9cd599bbbf2250fe58de533e7d6ba96"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/taglib/rules.mak",
+          "sha256": "920934b802e0fe0370240f779fde38265948b95008e66755e951e227af8b79d3"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/theora/SHA512SUMS",
+          "sha256": "a25f2f3003685c2050bcfcb2decce834f871dd24c0b5da1c53696273bf8ecb58"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/theora/rules.mak",
+          "sha256": "60ce34d0236e22f24a4fbbe14c17dca2aeb09d05baa50c734378c603b2b882e7"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/tiger/SHA512SUMS",
+          "sha256": "32e5756f4c3ef483786bcd16aa0ee32080b0e3fe2a30f7ebaa0d0c81f1df7382"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/tiger/rules.mak",
+          "sha256": "ab432af856174caa40fdb9b1af82a8d872421590ac29d22ba143e24e334cdd49"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/tremor/rules.mak",
+          "sha256": "473c44570036b7e343c77da88c44fa98be16e4845e18f1d031bf9b641275f12c"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/twolame/SHA512SUMS",
+          "sha256": "c20831fe31554e2a2c8b977f17dc1f0b760db1b31047c263237bd756088009de"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/twolame/rules.mak",
+          "sha256": "1066de67d936c032efc6bc78788719d9f627aa9737dd57d796ce3dda43a02753"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/upnp/SHA512SUMS",
+          "sha256": "03bd09c7973e5b73ea65349b172da03871023f9745a06d3c4100fa604760a573"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/upnp/rules.mak",
+          "sha256": "7afe4423a4370ad86468b21fd341b83d11a0217c82f1cb960aa4912c69db579f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/utfcpp/SHA512SUMS",
+          "sha256": "7a8149ed5d94bc430dd05e0606fb29438c87fe738cd3c439fa2c1ef66b529f20"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/utfcpp/rules.mak",
+          "sha256": "18e6e4124c977b380c5cee81fcd32ab55625d0a059ee53d91a86546c61b61c18"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/vncclient/SHA512SUMS",
+          "sha256": "5d70fd53fddb2b669e782e9988a385a35fcda2dfad2cef56c32358c1375d320d"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/vncclient/rules.mak",
+          "sha256": "b1e4a79956b126fb1b032d43d40f30be598cb29dc574d1e6eaf8078061a63279"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/vorbis/SHA512SUMS",
+          "sha256": "f5a4d9e51eec352bf98c092955ef108d07945eaf0b975921b9c6d69a65fba315"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/vorbis/rules.mak",
+          "sha256": "63371e36f50c368299c82b61d7b910e1520280c32b3e2981584fcab3831dfaa5"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/vpl/SHA512SUMS",
+          "sha256": "efbd23fe29efc641a571a0f375d8554c46c300120b1610586f115f0d10a013c3"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/vpl/rules.mak",
+          "sha256": "873ba14f50ec883db983672bb92cf6287b946d7df727d1e84aff188582bfb379"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/vpx/SHA512SUMS",
+          "sha256": "953dc0583f4127a5d0119093b6e0718ba44ea219850eee40400f3cd2065f4ccb"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/vpx/rules.mak",
+          "sha256": "5d6c96917f7f2338629beb87633626bd3b788aaabf49129c1b419e41ad04cfee"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/wix/SHA512SUMS",
+          "sha256": "f502fdbb5170582c9133cfb102ea18684ceb47dd8a880d96bcabbd4b55cc71fe"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/wix/rules.mak",
+          "sha256": "cf93cb02e40bcb54d2ebd8ed25bc9c5080d9b8ef2eb1995f3b8b075510064c0e"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/wixlzx/SHA512SUMS",
+          "sha256": "e922e60237d7e8b269fa55eaa6513c62be5c75f6c1293c00df2c2ce6ca75d010"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/wixlzx/rules.mak",
+          "sha256": "1707dd2f711ea4d74b4dfbd7238d4d63479139b2d9360999df1c1e9e25e51f05"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/x262/rules.mak",
+          "sha256": "7ec96e1fd03e2d1c3ec8cc72bcd1d4a6cc00ec0be171dac97cb5526c1c4c239b"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/x264/rules.mak",
+          "sha256": "5ea4d62a6f34da90f0d9eaef9034e250d9dd04a826dee2be31ec16d49c365577"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/x265/SHA512SUMS",
+          "sha256": "e641fb9f36a8c57ccf01b7f9016f96591f6c4a2f66a7832fb42c3034819b19e7"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/x265/rules.mak",
+          "sha256": "ac2d773531df46905142afeb7352073b5827f1c04ed052d34641dd8515dc20f1"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xau/SHA512SUMS",
+          "sha256": "22afcc3829b52506ba86e25048e582b8aa457afbe474ee744b2e064f56ea0833"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xau/rules.mak",
+          "sha256": "b7f6726e06542887d8766ab43648a807f1b8222d0f1a6ed394a687ce0aaf8a19"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xcb/SHA512SUMS",
+          "sha256": "21d26e3d2bea90f6bb50ed3a744192f7a6b1c77540ca65010909bfc5cbfcd99a"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xcb/rules.mak",
+          "sha256": "3ee6e35f00105913bb9b88d3bbc4808569742eb3f826d273f3bd2748733f60aa"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xcb-proto/SHA512SUMS",
+          "sha256": "72e14e771aec4cc93c4ed714853c070d8e6e33fa276daf8e4515e90e9d13042c"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xcb-proto/rules.mak",
+          "sha256": "af8de8aa991e58240d4def7d95ff2a13c3ae538d6209805e9569fc40e6823fcc"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xorg-macros/SHA512SUMS",
+          "sha256": "fec7826dd68d549b7795bea0b2285bf41aa91bda4ba596a9e0e6b156791a8a78"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xorg-macros/rules.mak",
+          "sha256": "bab4997f1d9ce0ba2fb6bf1cbe4839d6e90b252e66abaac40173a753b53ac51f"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xproto/SHA512SUMS",
+          "sha256": "2f6d895fda057910dec951c64e1e6ed6f804d32a6a183ec5f3b24bf5fea8e3ca"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/xproto/rules.mak",
+          "sha256": "a4e923f590d417ba3c82f62e3e71ab424b7a452eeea73e8dfecf1f6ed04bde76"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/zlib/SHA512SUMS",
+          "sha256": "8cb6222a7aa1c7b062ddcb406b0f76b87ed2efad2d8623155089d1493b89eba3"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/zlib/rules.mak",
+          "sha256": "60c705f89fd79117771a8bf7721ba2a79127735cd05ec5e6993dc29043afa9e7"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/zvbi/SHA512SUMS",
+          "sha256": "93ed1615b6aecb2a70a87427e616c73f88ee503942b129f1de83095b50f159a1"
+        },
+        {
+          "path": "VLC/contrib-build-metadata/zvbi/rules.mak",
+          "sha256": "f8d7626e5a6380a415db175304f83573a300f05f925fb90aeb9bc3704ab99cab"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/0-AUTHORS",
+          "sha256": "c31b80ca48fde06ca03aef2f3dec15413fe0c2661fe6b56e86ccd69dbc6f9a1d"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/1-LICENSE",
+          "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/2-LICENSE",
+          "sha256": "499041ddee5227b6f29ca06c17803e5fe24d60f243c69635cd76b7ba08d0ddd5"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/3-LICENSE",
+          "sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/4-LICENSE-BSD3",
+          "sha256": "d25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/5-LICENSE.TXT",
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/6-LICENSE",
+          "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/7-LICENSE",
+          "sha256": "ff6c857ce2708e87701323078aef115c1872a1f80a9649f86dc899b48083bc60"
+        },
+        {
+          "path": "VLC/contrib-licenses/aom/8-LICENSE",
+          "sha256": "719d8fa235f2068e0ae6d6a7dceb0a7720d7840f0f0ebed29957989e6ded3cd8"
+        },
+        {
+          "path": "VLC/contrib-licenses/aribb24/0-COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/aribb24/aribb24.c.header.txt",
+          "sha256": "d1d0a87d6ba42e3242150251aeb2dde26b6adfa97cf2a525826b15256734a331"
+        },
+        {
+          "path": "VLC/contrib-licenses/aribb24/decoder.c.header.txt",
+          "sha256": "01068f7b3684bc63adc67ea1606b91e5e98ba86e9fa02419cf29ec07cc3656a4"
+        },
+        {
+          "path": "VLC/contrib-licenses/aribb25/0-LICENCE",
+          "sha256": "750b3b2e24518bf1e626f35c01d97dc5acbb7f36c0e2ca967fe39d921db121f9"
+        },
+        {
+          "path": "VLC/contrib-licenses/asdcplib/0-COPYING",
+          "sha256": "a6308c8ab4660d470976b4e1ce2c85daa44002340a917988cdc506df6379696d"
+        },
+        {
+          "path": "VLC/contrib-licenses/ass/0-COPYING",
+          "sha256": "f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c"
+        },
+        {
+          "path": "VLC/contrib-licenses/bluray/0-COPYING",
+          "sha256": "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d"
+        },
+        {
+          "path": "VLC/contrib-licenses/bluray/1-LICENSE.txt",
+          "sha256": "293b6af371eee28b0ff16f0334ea19e20a3d5522143faa4b95b346855507879a"
+        },
+        {
+          "path": "VLC/contrib-licenses/bluray/2-COPYING",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/breakpad/0-AUTHORS",
+          "sha256": "710c0a3a4681c8c40f5a59eb794f61093fa142935c647c92f46ea595f0591833"
+        },
+        {
+          "path": "VLC/contrib-licenses/breakpad/1-LICENSE",
+          "sha256": "f9752a0a4ac5215eaa3a4f0ec29cd52563c883de5d7870525cc0bc3a21cb8e15"
+        },
+        {
+          "path": "VLC/contrib-licenses/breakpad/2-COPYING",
+          "sha256": "4d03f91b94e0db3bdc9ddaf0060dd41cc94a2096094fbc1417713a2f059658c7"
+        },
+        {
+          "path": "VLC/contrib-licenses/breakpad/3-LICENSE",
+          "sha256": "d8eaba95b8d03c5912da9b5823de2c920e84a993133039a22fc8100f9edb33a1"
+        },
+        {
+          "path": "VLC/contrib-licenses/breakpad/4-COPYRIGHT",
+          "sha256": "70ca142d257e2690a1f8eda8a296e64a6d1b16d8aee6784f8ddcf67f3163635d"
+        },
+        {
+          "path": "VLC/contrib-licenses/caca/0-COPYING.GPL",
+          "sha256": "c38aee9e3c8c4d5d594ff548a1be05453023016d6286931f6512db215ec1fd42"
+        },
+        {
+          "path": "VLC/contrib-licenses/caca/1-AUTHORS",
+          "sha256": "3ec83fd70806b29112d06be9e96392ddd439f85a8b9d2b37e1d924039b0e529e"
+        },
+        {
+          "path": "VLC/contrib-licenses/caca/2-COPYING.ISC",
+          "sha256": "7de62d31df6e3d2dacc9e8a6fcdcfc189035493c28a99f717f73a367dc6e1934"
+        },
+        {
+          "path": "VLC/contrib-licenses/caca/3-COPYING",
+          "sha256": "d20ad7990610153b563c52681da860b8302afcf0778f75237f8815c07d05141f"
+        },
+        {
+          "path": "VLC/contrib-licenses/caca/4-COPYING.LGPL",
+          "sha256": "d80c9d084ebfb50ea1ed91bfbc2410d6ce542097a32c43b00781b83adcb8c77f"
+        },
+        {
+          "path": "VLC/contrib-licenses/cddb/0-AUTHORS",
+          "sha256": "af8ae4fe177b21fd947ebd24fa866279d48a2d2f85a8a0192a171d86a980d2e1"
+        },
+        {
+          "path": "VLC/contrib-licenses/cddb/1-COPYING",
+          "sha256": "7a4436f9ec37603356791c87de3bc444989befd2682d29efb3d97604e04c1852"
+        },
+        {
+          "path": "VLC/contrib-licenses/chromaprint/0-LICENSE.md",
+          "sha256": "562cfe59627e0c4e8e3b066f3ff2e9736f83811ffe4c6c2c7796595aa7595ebd"
+        },
+        {
+          "path": "VLC/contrib-licenses/chromaprint/1-LICENSE",
+          "sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+        },
+        {
+          "path": "VLC/contrib-licenses/chromaprint/2-COPYING",
+          "sha256": "a2840585f8411be8e6826a31ef15ae65c950bd74a2437a73b013398a934ad0c6"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/d3d11.h.txt",
+          "sha256": "7081da1c5bd126703f0d187f59a5a03464963285bef8cc9732e63cfa382b4374"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/d3d11_1.h.txt",
+          "sha256": "96eb5f5f75f002206d00c0a191d464d029c4d4175052bc36fac1b378ea65403d"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/d3d11_2.h.txt",
+          "sha256": "8fb822fe8c01a847851f25bceaf4a3106b3da51e4cc38eb7f35c6dbb25e324c7"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/d3d11_3.h.txt",
+          "sha256": "a02ce06264a437c6b823032e48c957b0ec09617a684161f99c87d3b64e4f90b8"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/d3d11_4.h.txt",
+          "sha256": "155ac8d7b8b03f417cd22cb918a2a128679bd626ac93765b0903a187e070cec3"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgi.h.txt",
+          "sha256": "b131631e9c8566a7a633687c8a9cba16d3c296cebb17dabc4b213d81b518cede"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgi1_2.h.txt",
+          "sha256": "2da68f9332da7a3a33fda1a2a76f378ce9fb0bbff038627db19cccf4fb20937f"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgi1_3.h.txt",
+          "sha256": "f72123d319a4aa9e817a1d832dbfc3099fc831e2241c6d23ba7f71a4de9bef61"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgi1_4.h.txt",
+          "sha256": "cae975f1bdc9178118f3f53f7450e65be1a4dbd55b509c3c7c6cc3d85ce974ee"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgi1_5.h.txt",
+          "sha256": "87a05e82915e74aef4aa59d8cd8e7b7138fbcfc9524560843be4d04d79e9504d"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgi1_6.h.txt",
+          "sha256": "dc281e86f5668ebab17a6c9004d346b39106254f9d8001ce7f21fdf955295abd"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgicommon.h.txt",
+          "sha256": "051251d8e0a62434fe00fdb2dc32b6809927ec2aa3001ba0b65d5fc8ff64d254"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgidebug.h.txt",
+          "sha256": "4fd1b4e618a43fad4a5d7eccd5c1417f7d446a42da263b26ff3a72feb2320aa0"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgiformat.h.txt",
+          "sha256": "69958f34f46d3d05572deaf840b187fb0987ad6f4308321723903111bf957eb5"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d11/dxgitype.h.txt",
+          "sha256": "dc69a0690da9a11dbe09c20796434e12d9b22d57f684b4379001ced8b06a95d4"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d9/d3d9.h.txt",
+          "sha256": "16c7ff6d9cbb6ffbf3529fbe9a7745d6995c6b77fbeb0278c229c594d8774502"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d9/d3d9caps.h.txt",
+          "sha256": "0c8dc96d539e575b4a28f2b8d20f4a89dc9e74536a7501bb0d48a367ba45676f"
+        },
+        {
+          "path": "VLC/contrib-licenses/d3d9/dxva2api.h.txt",
+          "sha256": "6052f217d9c48489cbb6e433096be8ae91dacc57f6f99c552d72dbf187164ec7"
+        },
+        {
+          "path": "VLC/contrib-licenses/dav1d/0-COPYING",
+          "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5"
+        },
+        {
+          "path": "VLC/contrib-licenses/dvbpsi/0-COPYING",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/dvbpsi/1-AUTHORS",
+          "sha256": "66ad6934bcf53c8c19cfc854ad95f179f3b5bb3a052d8001f1b2e99167851148"
+        },
+        {
+          "path": "VLC/contrib-licenses/ebml/0-LICENSE.LGPL",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/ffi/0-LICENSE",
+          "sha256": "414f460aed519486beb78e92ea712c9ccf87c1acfb735a82d301f4cdf06f48e3"
+        },
+        {
+          "path": "VLC/contrib-licenses/ffmpeg/0-COPYING.LGPLv2.1",
+          "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+        },
+        {
+          "path": "VLC/contrib-licenses/ffmpeg/1-COPYING.GPLv2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "path": "VLC/contrib-licenses/ffmpeg/2-COPYING.LGPLv3",
+          "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+        },
+        {
+          "path": "VLC/contrib-licenses/ffmpeg/3-COPYING.GPLv3",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/ffmpeg/4-LICENSE.md",
+          "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+        },
+        {
+          "path": "VLC/contrib-licenses/flac/0-AUTHORS",
+          "sha256": "195407de2759edfd405b0f855711b63f3c8911bf3034c55ec3175bb3a2c6e589"
+        },
+        {
+          "path": "VLC/contrib-licenses/flac/1-COPYING.FDL",
+          "sha256": "f45cc81b400a048b56c9edbd4c3317f7a8958463dfd55aa96f268ecfd6baa12c"
+        },
+        {
+          "path": "VLC/contrib-licenses/flac/2-COPYING.GPL",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "path": "VLC/contrib-licenses/flac/3-COPYING.LGPL",
+          "sha256": "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a"
+        },
+        {
+          "path": "VLC/contrib-licenses/flac/4-COPYING.Xiph",
+          "sha256": "6e58d3036f05e2a0d58af854c12a505ddbe75011d71a598a2170987f3b15408d"
+        },
+        {
+          "path": "VLC/contrib-licenses/fluidlite/LICENSE",
+          "sha256": "a5564e99fd7f49e1344152a8c5bc1d420d5f973b30e010946764db0b5b9e668c"
+        },
+        {
+          "path": "VLC/contrib-licenses/fontconfig/0-AUTHORS",
+          "sha256": "db6d73a160bb2de10268f88ef60aae91771fefdeee4992b791c76ce6592a4a4b"
+        },
+        {
+          "path": "VLC/contrib-licenses/fontconfig/1-COPYING",
+          "sha256": "fa4cd9ab005185e10cd8f7504518856c7dd36c01e766c2bac87f4fc638e9f886"
+        },
+        {
+          "path": "VLC/contrib-licenses/freetype2/0-LICENSE.TXT",
+          "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b"
+        },
+        {
+          "path": "VLC/contrib-licenses/fribidi/0-AUTHORS",
+          "sha256": "cb173f55c9514c8f38f4647ac3fedd5f8611358d331e65ab955da931e826861c"
+        },
+        {
+          "path": "VLC/contrib-licenses/fribidi/1-COPYING",
+          "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b"
+        },
+        {
+          "path": "VLC/contrib-licenses/gcrypt/0-COPYING",
+          "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+        },
+        {
+          "path": "VLC/contrib-licenses/gcrypt/1-AUTHORS",
+          "sha256": "481225960dca5cdffc76a5d326f8a8227de869c947c1b2a1e3957cce82156758"
+        },
+        {
+          "path": "VLC/contrib-licenses/gcrypt/2-COPYING.LIB",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        },
+        {
+          "path": "VLC/contrib-licenses/gcrypt/3-LICENSES",
+          "sha256": "289f9561592dbcee8f1f9a1aca26df3cb0dbf3a989dbdd08effac19a8192c834"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/0-AUTHORS",
+          "sha256": "b0a47f17ae2fbe64475d144d03076fe3893f7c2a7bb93af357db41beae4b7bda"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/1-AUTHORS",
+          "sha256": "d013195954f932a5234c357ef74c4e872d0a067c8b60aa1f57ce8e68f8026f4c"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/10-COPYING",
+          "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/11-COPYING",
+          "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/12-COPYING",
+          "sha256": "e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/13-COPYING",
+          "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/14-COPYING.LIB",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/15-COPYING.LIB",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/16-LICENSE",
+          "sha256": "5f9cf9fb6acb1972b35ae29119ce563bb60ec097656bc4b69b9bac2d04c7a147"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/17-LICENSE",
+          "sha256": "ecf206b1a27e8e4ea07f1e1529cb111b4be5ce8420bd27b8269981d9c0c389f8"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/18-LICENSE",
+          "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/19-LICENSE",
+          "sha256": "31d5b6f4243d5c7c6e1c4ebbbb9f6407bd1457a08bcc4f706521710341acba36"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/2-AUTHORS",
+          "sha256": "4bd9e2cd15ab6d68b30965512b63a1d4aae95f4c1dd040657a4d1300252a695f"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/20-LICENSE",
+          "sha256": "49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/3-AUTHORS",
+          "sha256": "590f1c4aa72c2c14dd52b0e230bf652e2109d00099fc7bb272e4594b800913d0"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/4-AUTHORS",
+          "sha256": "4027705b723299dd8e6153939ab73395e22685503994cc8de92fa2ebaa432a49"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/5-AUTHORS",
+          "sha256": "71c0580cb05d28848b341e5a4da2761d4a8eb482592358d646dab104648a8303"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/6-COPYING",
+          "sha256": "e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/7-COPYING",
+          "sha256": "7ef2cdfe58e0c0460657b6598b49af29d4e03c1e41cbaf0e1da1eb8ad74b95d0"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/8-COPYING",
+          "sha256": "03133addae5b99a6148c538300e6d97074453089be1423b741bd081f18e2b298"
+        },
+        {
+          "path": "VLC/contrib-licenses/gettext/9-COPYING",
+          "sha256": "5d4cff30d5038f82a0edc79798456049b61e1752fdb7e9ab1f4bfb9fae3a7303"
+        },
+        {
+          "path": "VLC/contrib-licenses/glew/0-LICENSE.txt",
+          "sha256": "8991cd11befec7c6a63662700f03c0cc42e864b6e77c7e70b80297c951a7f0ff"
+        },
+        {
+          "path": "VLC/contrib-licenses/glib/0-COPYING",
+          "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5"
+        },
+        {
+          "path": "VLC/contrib-licenses/glib/1-COPYING",
+          "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5"
+        },
+        {
+          "path": "VLC/contrib-licenses/glib/2-AUTHORS",
+          "sha256": "28073c8c65c072387b778ba00b6c24a2ff1b573ca4415e151aa91fab5a6454be"
+        },
+        {
+          "path": "VLC/contrib-licenses/glib/3-COPYING",
+          "sha256": "b1ec1d0e5947f81e815d8771f7d4d90671a94bb10a42dc687fb566de461a57aa"
+        },
+        {
+          "path": "VLC/contrib-licenses/glib/4-AUTHORS",
+          "sha256": "b4f60a02b2b1f82764f8295b2eafbfcd4c33f596d70abcf5cb3c3623b1cfbc6d"
+        },
+        {
+          "path": "VLC/contrib-licenses/glib/5-COPYING",
+          "sha256": "17abe1dbb92b21ab173cf9757dd57b0b15cd8d863b2ccdef635fdbef03077fb0"
+        },
+        {
+          "path": "VLC/contrib-licenses/glib/6-AUTHORS",
+          "sha256": "d4635e1b6975b421eab63cea9962254d61306f8575f17827b4332da9a7261db0"
+        },
+        {
+          "path": "VLC/contrib-licenses/gme/0-LICENSE",
+          "sha256": "8fb093f26ed0d78c8ca033bbec7063ac5b34c5d2475e6bd121d03ccfaaf2355f"
+        },
+        {
+          "path": "VLC/contrib-licenses/gme/1-license.gpl2.txt",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "path": "VLC/contrib-licenses/gme/2-license.txt",
+          "sha256": "d2efc89fbb7533572a472d34e07964951810a3a4f8d3159ecc2dcaa1452c5c26"
+        },
+        {
+          "path": "VLC/contrib-licenses/gmp/0-COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/gmp/1-COPYING.LESSERv3",
+          "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+        },
+        {
+          "path": "VLC/contrib-licenses/gmp/2-AUTHORS",
+          "sha256": "da5870e2f0482c5dc15b4cfed8bbfb51ce1279c8f8fc52bdb8c13c7cee949c32"
+        },
+        {
+          "path": "VLC/contrib-licenses/gmp/3-COPYINGv3",
+          "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+        },
+        {
+          "path": "VLC/contrib-licenses/gmp/4-COPYINGv2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "path": "VLC/contrib-licenses/gnutls/0-AUTHORS",
+          "sha256": "79bca1136dc515b930f2f85975c0c4c687e7d430be27a9b59113637c33b8e7a3"
+        },
+        {
+          "path": "VLC/contrib-licenses/gnutls/1-COPYING",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "VLC/contrib-licenses/gnutls/2-COPYING.LESSERv2",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        },
+        {
+          "path": "VLC/contrib-licenses/gnutls/3-LICENSE",
+          "sha256": "b42dbe48110754b99f026ad30e69b1069f826fb07e7c616b526bd1090952fb1b"
+        },
+        {
+          "path": "VLC/contrib-licenses/gnutls/4-license.txt",
+          "sha256": "0c35a52bcfa4da2f0df4a1282a6034e211c976b8b6d43691a639eef9c8aebf7e"
+        },
+        {
+          "path": "VLC/contrib-licenses/gnutls/5-LICENSE",
+          "sha256": "b3c9aed2f5750f6bf698c74916d675d1734e12455b96bfdf6f90e23ab01595cd"
+        },
+        {
+          "path": "VLC/contrib-licenses/gnutls/6-LICENSE.txt",
+          "sha256": "9ae3b39e83e9158e44b67733baa3bb2d84e80efdcfb14a5820210a42c7abdf7f"
+        },
+        {
+          "path": "VLC/contrib-licenses/goom/0-AUTHORS",
+          "sha256": "93dc1df59907b15ac7902ad51ed093896f727e3a7e13e0e32629dc1dbb4d6677"
+        },
+        {
+          "path": "VLC/contrib-licenses/goom/1-COPYING",
+          "sha256": "013ea5bfa603f5f2f6e43103102e077ba8e5b311c8235fe18018f2f17cf15093"
+        },
+        {
+          "path": "VLC/contrib-licenses/goom/3-COPYING",
+          "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
+        },
+        {
+          "path": "VLC/contrib-licenses/gpg-error/0-COPYING",
+          "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c"
+        },
+        {
+          "path": "VLC/contrib-licenses/gpg-error/1-AUTHORS",
+          "sha256": "341d1631ccd3eb5b8a054177cfdaeb5e16357f27fd985486da5f38faf879db3f"
+        },
+        {
+          "path": "VLC/contrib-licenses/gpg-error/2-COPYING.LIB",
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861"
+        },
+        {
+          "path": "VLC/contrib-licenses/gsm/0-COPYRIGHT",
+          "sha256": "81c68a3374937ed9b5e4929c709e81a2c4b35b5d1f450ecf8c473e2daea46ff6"
+        },
+        {
+          "path": "VLC/contrib-licenses/harfbuzz/0-AUTHORS",
+          "sha256": "19bfe8f5ed100636cd24ab0c90a3f71c21d8b02d9ba00719447a0faab364d49f"
+        },
+        {
+          "path": "VLC/contrib-licenses/harfbuzz/1-COPYING",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+        },
+        {
+          "path": "VLC/contrib-licenses/harfbuzz/2-COPYING",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        },
+        {
+          "path": "VLC/contrib-licenses/harfbuzz/3-COPYING",
+          "sha256": "9b35b8485f69cd298fccbb3c40a827dc06cf1185553bef827903497d2944a8d7"
+        },
+        {
+          "path": "VLC/contrib-licenses/iconv/0-COPYING.LIB",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/iconv/1-AUTHORS",
+          "sha256": "ed10ef2a01effb12849006d43262ffde5cf72a7d5423bbc8aa66fc6959774c0c"
+        },
+        {
+          "path": "VLC/contrib-licenses/iconv/2-COPYING.LIB",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/iconv/3-AUTHORS",
+          "sha256": "ed10ef2a01effb12849006d43262ffde5cf72a7d5423bbc8aa66fc6959774c0c"
+        },
+        {
+          "path": "VLC/contrib-licenses/iconv/4-COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/kate/0-copying.txt",
+          "sha256": "a298c93dce08061046b688bfc5e5bbe48d57243bdb06e5f58c092232b4d705de"
+        },
+        {
+          "path": "VLC/contrib-licenses/kate/1-AUTHORS",
+          "sha256": "a08eb8da815d28cb41d46070864b09028628def91f1e61c9ad908e90bcaa1507"
+        },
+        {
+          "path": "VLC/contrib-licenses/kate/2-COPYING",
+          "sha256": "e039f0cf4f81b9bc3bc7a545d9d83ce2304565032d1c7756b1831972cdc5bbb4"
+        },
+        {
+          "path": "VLC/contrib-licenses/lame/0-COPYING",
+          "sha256": "bfe4a52dc4645385f356a8e83cc54216a293e3b6f1cb4f79f5fc0277abf937fd"
+        },
+        {
+          "path": "VLC/contrib-licenses/lame/1-LICENSE",
+          "sha256": "7a40cbd8818c57e5285e83c772a459a996d1662c824a879836b97b473c07cae4"
+        },
+        {
+          "path": "VLC/contrib-licenses/lame/2-AUTHORS",
+          "sha256": "d8ecf9556aafa8c653796d6be3dc43deea374257680e21c30109a5c3c4484263"
+        },
+        {
+          "path": "VLC/contrib-licenses/lame/3-copyright",
+          "sha256": "1f27f9f698183275bd615c1140b7bf6e498750e9280597c6eb39790e54ae809b"
+        },
+        {
+          "path": "VLC/contrib-licenses/libarchive/0-COPYING",
+          "sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229"
+        },
+        {
+          "path": "VLC/contrib-licenses/libdsm/0-AUTHORS",
+          "sha256": "37442d1321e7452b1d7cebce4d7d0caeddf1b18baf967f1dcb1f8c45a7244939"
+        },
+        {
+          "path": "VLC/contrib-licenses/libdsm/1-COPYING",
+          "sha256": "806b80ec9ff3b429533869fd5b0e47cad4e572e2c338f1994fa5f912b44d8008"
+        },
+        {
+          "path": "VLC/contrib-licenses/librist/0-COPYING",
+          "sha256": "b9841591a3452ee30033d8e3586c7b1244a0b2fc1dc6cb04576957c313cb2792"
+        },
+        {
+          "path": "VLC/contrib-licenses/librist/1-LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "VLC/contrib-licenses/libtasn1/0-AUTHORS",
+          "sha256": "34384e8860c713e31e9339a5d4eb0727a9a93d2a5bb74b36053d9a66920bff9e"
+        },
+        {
+          "path": "VLC/contrib-licenses/libtasn1/1-COPYING",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "VLC/contrib-licenses/libtasn1/2-COPYING.LESSERv2",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        },
+        {
+          "path": "VLC/contrib-licenses/libvlcsharp/LICENSE",
+          "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+        },
+        {
+          "path": "VLC/contrib-licenses/libxml2/0-Copyright",
+          "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+        },
+        {
+          "path": "VLC/contrib-licenses/libxml2/1-NOTICE",
+          "sha256": "d6a2cb265a0a249a234b89eeffa7f316ebe5bff546672a0a2b1a861dd2238460"
+        },
+        {
+          "path": "VLC/contrib-licenses/libxml2/2-NOTICE",
+          "sha256": "d6a2cb265a0a249a234b89eeffa7f316ebe5bff546672a0a2b1a861dd2238460"
+        },
+        {
+          "path": "VLC/contrib-licenses/live555/0-COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/live555/1-COPYING.LESSER",
+          "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+        },
+        {
+          "path": "VLC/contrib-licenses/matroska/0-LICENSE.LGPL",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/microdns/0-AUTHORS",
+          "sha256": "23c9bc2b0e5da9c1b08a5392f2b05615b5a85e6e12d0d3331708519aa50ec9d7"
+        },
+        {
+          "path": "VLC/contrib-licenses/microdns/1-COPYING",
+          "sha256": "f764ee3ea10043718c7cc2ce3e2c8a8b3a4e9a3f4b5b4bbb74c603d2a974aabe"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/0-AUTHORS",
+          "sha256": "8f308316e7a94b8410f871868bd3948f126526dc1775aeee97a0e365f9a0fd9f"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/1-COPYING",
+          "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/10-COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/11-COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/2-COPYING.MinGW-w64-runtime.txt",
+          "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/3-COPYING.MinGW-w64.txt",
+          "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/4-COPYING",
+          "sha256": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/5-COPYING",
+          "sha256": "ae7a4090983e6ea0780c60c454016fd5e93b414b0de26ad041608ec66fbb54bb"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/6-COPYING",
+          "sha256": "5ece225da0c7f0dba84dc64d773b5231075e8fee61cbeceb9f774e939918e638"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/7-COPYING",
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/8-COPYING",
+          "sha256": "fa7368d1f93d890c173177475d8ec7aff265a7d08f1f364d66f74d138978ce36"
+        },
+        {
+          "path": "VLC/contrib-licenses/mingw64/9-COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/modplug/0-COPYING",
+          "sha256": "49942e7b3b175f549e751feb08b5270ca6f6c5fb7a1be9f9517db275ec32c92e"
+        },
+        {
+          "path": "VLC/contrib-licenses/modplug/1-AUTHORS",
+          "sha256": "9bf4fdca73ed1f9654ba5930261fd8d31d3874327e9925bf64c4ac7dfd9ac11a"
+        },
+        {
+          "path": "VLC/contrib-licenses/mpg123/0-AUTHORS",
+          "sha256": "fb18c9abae864a20f691e949e4c7871c79f5f0861b3a3dcaf5881c3c02cf5cc2"
+        },
+        {
+          "path": "VLC/contrib-licenses/mpg123/1-COPYING",
+          "sha256": "c22482728a634a8dfdb4ff72a96d4c1ed64cd8f3e79335c401751ac591609366"
+        },
+        {
+          "path": "VLC/contrib-licenses/mpg123/2-LICENSE",
+          "sha256": "cca79ea6fc0a7715e52450df2d86311f990e85067dd13f4d7f5a88d4fd23a07c"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/0-LICENSE",
+          "sha256": "9c8713ccc5d6d93d20c7a1cfcb876e64baf551bfbe67faa4e60d39cda9ffd023"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/1-LICENSE.CIPIC_subject_003_hrir_final",
+          "sha256": "78149b9a8138d9fdcbd77b66e554711a1a2a5451d16b432b5eaec6d642697d85"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/10-LICENSE",
+          "sha256": "05b547d6a157efb1659997b605b63cd36f2e3f30d167b5a6826ecdde052d154f"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/2-LICENSE.D1_48K_24bit_0.3s_FIR_SOFA",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/3-LICENSE.FHK_HRIR_L2354",
+          "sha256": "47c326d67143bb68c008a900c954c8a6779bdafa25d350d12c57d532c3a32200"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/4-LICENSE.H20_44K_16bit_256tap_FIR_SOFA",
+          "sha256": "44ba2315604e3fbe0f11c0d9cbb6114159ba74c3f31b5a72b2493476b3f9b44a"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/5-LICENSE.LISTEN_1002_IRC_1002_C_HRIR",
+          "sha256": "29661b4a131466c1d5cdb786db0e531244c14850af0d3fb80fb8c801bdbe7145"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/6-LICENSE.MIT_KEMAR_pinnae",
+          "sha256": "548b43283652608c38ed82accb918fae135885016de78c969cbd8cd7215d15ec"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/7-LICENSE.TU-Berlin_QU_KEMAR_anechoic",
+          "sha256": "84be1cf7d2cf8ea106fcf1f24e360cd922a05f80c6172e3f70608b0eaed50460"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/8-LICENSE.pulse",
+          "sha256": "fabb8e1099a0812e0be1951a94cdda0def9b3e60f1aa5b649a0dbe01fc637fc0"
+        },
+        {
+          "path": "VLC/contrib-licenses/mysofa/9-LICENSE",
+          "sha256": "818fd40b46dfbe838f4dc0957bfe44afc4b35d450237723b82d793a0403f3c77"
+        },
+        {
+          "path": "VLC/contrib-licenses/nettle/0-COPYINGv3",
+          "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+        },
+        {
+          "path": "VLC/contrib-licenses/nettle/1-COPYING.LESSERv3",
+          "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+        },
+        {
+          "path": "VLC/contrib-licenses/nettle/2-COPYINGv2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "path": "VLC/contrib-licenses/nettle/3-AUTHORS",
+          "sha256": "6fd91e60caa0c33dd22888b710fcfa36532bbbef00d85c78de385dcd97f7b9ee"
+        },
+        {
+          "path": "VLC/contrib-licenses/nfs/0-COPYING",
+          "sha256": "edd960c0142b8ada98b43b6396b78f4e557b0bc70ac601a51e397ad04070e2c5"
+        },
+        {
+          "path": "VLC/contrib-licenses/nfs/1-LICENCE-BSD.txt",
+          "sha256": "d9406ced95457941032aa11d04623b8ab71f2827a3395ebef137aec475be35b1"
+        },
+        {
+          "path": "VLC/contrib-licenses/nfs/2-LICENCE-GPL-3.txt",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "VLC/contrib-licenses/nfs/3-LICENCE-LGPL-2.1.txt",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/ogg/0-COPYING",
+          "sha256": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814"
+        },
+        {
+          "path": "VLC/contrib-licenses/ogg/1-AUTHORS",
+          "sha256": "6fcb33d0cdd60b5054e7df820916388b590427514288c2bab01c626bb8ae9506"
+        },
+        {
+          "path": "VLC/contrib-licenses/openjpeg/0-LICENSE",
+          "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+        },
+        {
+          "path": "VLC/contrib-licenses/openjpeg/1-LICENSE.md",
+          "sha256": "2e8480e753b7a1d100c80920f4250b1bc9f93a18c6a5953c42b11445218cd0fb"
+        },
+        {
+          "path": "VLC/contrib-licenses/openjpeg/2-COPYING",
+          "sha256": "c725daac91a9259ce5e195683c0eeb797d345035c36ac5ba114c9fa80e11639a"
+        },
+        {
+          "path": "VLC/contrib-licenses/openjpeg/3-LICENSE",
+          "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e"
+        },
+        {
+          "path": "VLC/contrib-licenses/opus/0-AUTHORS",
+          "sha256": "f9fd849e652219ce98e008303370b352d37663d0ffb27b8dc514ad93c9c7438b"
+        },
+        {
+          "path": "VLC/contrib-licenses/opus/1-COPYING",
+          "sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551"
+        },
+        {
+          "path": "VLC/contrib-licenses/png/0-AUTHORS",
+          "sha256": "0c777e9f2a67bd4058ab91050eb7a56106c92ed038ba8fe5f54c83344f2d93ca"
+        },
+        {
+          "path": "VLC/contrib-licenses/png/1-LICENSE",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+        },
+        {
+          "path": "VLC/contrib-licenses/png/2-LICENSE_MIT.txt",
+          "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+        },
+        {
+          "path": "VLC/contrib-licenses/png/3-COPYING",
+          "sha256": "d6cb0e9e560f51085556949a84af12b79a00f10ab8b66c752537faf7cd665572"
+        },
+        {
+          "path": "VLC/contrib-licenses/png/4-LICENSE",
+          "sha256": "b6a03c1803eb58ffb1f1278d5c7d4096c4c116e66dce8a7553e8c77d163c3438"
+        },
+        {
+          "path": "VLC/contrib-licenses/png/5-LICENSE_MIT.txt",
+          "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+        },
+        {
+          "path": "VLC/contrib-licenses/png/6-LICENSE.txt",
+          "sha256": "1806f1f10d393e9e377b3a8d1b968452b54f1a90378f14eeef45426946ace330"
+        },
+        {
+          "path": "VLC/contrib-licenses/projectM/0-License.txt",
+          "sha256": "6095e9ffa777dd22839f7801aa845b31c9ed07f3d6bf8a26dc5d2dec8ccc0ef3"
+        },
+        {
+          "path": "VLC/contrib-licenses/projectM/1-COPYING",
+          "sha256": "ffc0dee05d3fd4ecd0defe7fc6684c5d5d64f2125c7329208706128997bbbcf9"
+        },
+        {
+          "path": "VLC/contrib-licenses/protobuf/0-LICENSE",
+          "sha256": "af67c58de2e18677a0b8cb5fffbe2232aabb8eb2930e8cd684769cef3d74a262"
+        },
+        {
+          "path": "VLC/contrib-licenses/protobuf/1-LICENSE",
+          "sha256": "5e0df8c845c742e76f2f64d2d9ce1b7e74a2422fddbc577ae6a56319083de0bf"
+        },
+        {
+          "path": "VLC/contrib-licenses/protobuf/2-LICENSE",
+          "sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+        },
+        {
+          "path": "VLC/contrib-licenses/protobuf/3-LICENSE",
+          "sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+        },
+        {
+          "path": "VLC/contrib-licenses/regex/0-AUTHORS",
+          "sha256": "b6e624096df8700d62306e2a08c2ec7d143119a7ec710b88a54490b9b153a5f3"
+        },
+        {
+          "path": "VLC/contrib-licenses/regex/1-COPYING",
+          "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad"
+        },
+        {
+          "path": "VLC/contrib-licenses/regex/2-COPYING.LIB",
+          "sha256": "5bbcbb737e60fe9deba08ecbd00920cfcc3403ba2e534c64fdeea49d6bb87509"
+        },
+        {
+          "path": "VLC/contrib-licenses/shout/0-COPYING",
+          "sha256": "7a4436f9ec37603356791c87de3bc444989befd2682d29efb3d97604e04c1852"
+        },
+        {
+          "path": "VLC/contrib-licenses/shout/1-COPYING",
+          "sha256": "7a4436f9ec37603356791c87de3bc444989befd2682d29efb3d97604e04c1852"
+        },
+        {
+          "path": "VLC/contrib-licenses/shout/2-COPYING",
+          "sha256": "7a4436f9ec37603356791c87de3bc444989befd2682d29efb3d97604e04c1852"
+        },
+        {
+          "path": "VLC/contrib-licenses/shout/3-COPYING",
+          "sha256": "7a4436f9ec37603356791c87de3bc444989befd2682d29efb3d97604e04c1852"
+        },
+        {
+          "path": "VLC/contrib-licenses/shout/4-COPYING",
+          "sha256": "7a4436f9ec37603356791c87de3bc444989befd2682d29efb3d97604e04c1852"
+        },
+        {
+          "path": "VLC/contrib-licenses/shout/5-COPYING",
+          "sha256": "7a4436f9ec37603356791c87de3bc444989befd2682d29efb3d97604e04c1852"
+        },
+        {
+          "path": "VLC/contrib-licenses/smb2/0-COPYING",
+          "sha256": "749c710c2b3d5c95906c785f28af9abbe4ce909311e72eb72eee5c6873e2fa6f"
+        },
+        {
+          "path": "VLC/contrib-licenses/smb2/1-LICENCE-LGPL-2.1.txt",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/spatialaudio/0-LICENSE",
+          "sha256": "63176449375086d82d675541c56bce8dd1ed7b2e9cff41c9fb8b8b388f2869b6"
+        },
+        {
+          "path": "VLC/contrib-licenses/speex/0-AUTHORS",
+          "sha256": "6e5a9d92c5f9ccd28fe0b15ad59443fbf435bfc6ab2221f532006d3717ddf642"
+        },
+        {
+          "path": "VLC/contrib-licenses/speex/1-COPYING",
+          "sha256": "2654a4264b2bfe298dedc508748d140111840c315cc8eb646a3a68c13fa75b01"
+        },
+        {
+          "path": "VLC/contrib-licenses/speexdsp/0-AUTHORS",
+          "sha256": "6e5a9d92c5f9ccd28fe0b15ad59443fbf435bfc6ab2221f532006d3717ddf642"
+        },
+        {
+          "path": "VLC/contrib-licenses/speexdsp/1-COPYING",
+          "sha256": "2654a4264b2bfe298dedc508748d140111840c315cc8eb646a3a68c13fa75b01"
+        },
+        {
+          "path": "VLC/contrib-licenses/srt/0-LICENSE",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        },
+        {
+          "path": "VLC/contrib-licenses/ssh2/0-COPYING",
+          "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe"
+        },
+        {
+          "path": "VLC/contrib-licenses/ssh2/1-AUTHORS",
+          "sha256": "e161024bacda626cc77bc905db2fcfb0870e83f53b98f9b8b736f22cb48ab862"
+        },
+        {
+          "path": "VLC/contrib-licenses/taglib/0-AUTHORS",
+          "sha256": "047780f6bded3712fc24edc77b9187bfa49ea3826ed090933cb6342458eace85"
+        },
+        {
+          "path": "VLC/contrib-licenses/taglib/1-COPYING.LGPL",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "path": "VLC/contrib-licenses/taglib/2-COPYING.MPL",
+          "sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
+        },
+        {
+          "path": "VLC/contrib-licenses/theora/0-LICENSE",
+          "sha256": "654a0238f789f4435c4818f50005b141d013c5a09a31d861efc1d0d67ba975a4"
+        },
+        {
+          "path": "VLC/contrib-licenses/theora/1-AUTHORS",
+          "sha256": "76ce13651678372266b233e026810a368e2cf0a0d255d19805d268d80ac1dbcd"
+        },
+        {
+          "path": "VLC/contrib-licenses/theora/2-COPYING",
+          "sha256": "8417fad7da775735564e209484a2e011e0fa201e94f01fdbee6e4977e478e6fc"
+        },
+        {
+          "path": "VLC/contrib-licenses/tiger/0-AUTHORS",
+          "sha256": "a08eb8da815d28cb41d46070864b09028628def91f1e61c9ad908e90bcaa1507"
+        },
+        {
+          "path": "VLC/contrib-licenses/tiger/1-COPYING",
+          "sha256": "d80c9d084ebfb50ea1ed91bfbc2410d6ce542097a32c43b00781b83adcb8c77f"
+        },
+        {
+          "path": "VLC/contrib-licenses/twolame/0-AUTHORS",
+          "sha256": "89acea387ca97766b248e553ea68400898669b1637cfa31e4ceefff9efa3744d"
+        },
+        {
+          "path": "VLC/contrib-licenses/twolame/1-COPYING",
+          "sha256": "257a842724705950b07da76ce0e22ffa80ec77b3e9dfc6702522ac342409da0f"
+        },
+        {
+          "path": "VLC/contrib-licenses/upnp/0-COPYING",
+          "sha256": "c8b99423cad48bb44e2cf52a496361404290865eac259a82da6d1e4331ececb3"
+        },
+        {
+          "path": "VLC/contrib-licenses/upnp/1-LICENSE",
+          "sha256": "0375955c8a79d6e8fa0792d45d00fc4e7710d7ac95bcbd27f9225a83f5c946fd"
+        },
+        {
+          "path": "VLC/contrib-licenses/utfcpp/0-LICENSE",
+          "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+        },
+        {
+          "path": "VLC/contrib-licenses/vorbis/0-COPYING",
+          "sha256": "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a"
+        },
+        {
+          "path": "VLC/contrib-licenses/vorbis/1-AUTHORS",
+          "sha256": "f5cab9f16035f770f50299f85cf2938c06dc3a9a30425961067788102ec896d3"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/0-LICENSE",
+          "sha256": "bf1cfac2e2792b6e1e995ce103d70796aecaf2ec7e4c5fe5474f7acec7b4a677"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/1-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/10-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/11-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/12-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/13-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/14-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/2-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/3-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/4-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/5-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/6-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/7-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/8-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpl/9-License.txt",
+          "sha256": "2e35006c345787f7205bdaa86920c8fac86abd19b95d7b4c1ba5531853ea3938"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpx/0-AUTHORS",
+          "sha256": "fd2d1ac03d9d3c864bd98c2042de2d8f7fbd78b298c8d9c506076b6c6a9de889"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpx/1-LICENSE",
+          "sha256": "8267348d5af1262c11d1a08de2f5afc77457755f1ac658627dd9acf71011d615"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpx/2-LICENSE",
+          "sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpx/3-LICENSE.TXT",
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpx/4-LICENSE",
+          "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpx/5-LICENSE",
+          "sha256": "d7dd0396ec46975e1bf9093680068ef301bc0ed204603e623a6f7073ab922ab1"
+        },
+        {
+          "path": "VLC/contrib-licenses/vpx/6-LICENSE",
+          "sha256": "719d8fa235f2068e0ae6d6a7dceb0a7720d7840f0f0ebed29957989e6ded3cd8"
+        },
+        {
+          "path": "VLC/contrib-licenses/zlib/0-LICENSE",
+          "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+        },
+        {
+          "path": "VLC/contrib-licenses/zlib/1-LICENSE_1_0.txt",
+          "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951"
+        },
+        {
+          "path": "VLC/contrib-licenses/zlib/2-LICENSE.Info-Zip",
+          "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
+        },
+        {
+          "path": "VLC/contrib-licenses/zvbi/0-AUTHORS",
+          "sha256": "349107750f8e6a3555e9ad47f625806e70ce6dd108926eb158528b27c2c03586"
+        },
+        {
+          "path": "VLC/contrib-licenses/zvbi/1-COPYING.md",
+          "sha256": "6d679539253897582d38fcd1eabfa670c01c0ece73d8cd3dc97869fcf723f106"
+        },
+        {
+          "path": "VLC/contrib-source-catalog.json",
+          "sha256": "fd384ff08259c99ba627741a96f599d4e709f8d43f76c0474fcc4fceab4e8f3e"
+        },
+        {
+          "path": "VLC/excluded-native-components.json",
+          "sha256": "ac5397158f51b30deb588ce8e5334dd84a423d3b0cb49305f14fcc696385ec6d"
+        },
+        {
+          "path": "VLC/fluidlite-source.json",
+          "sha256": "84a33edf2b9b985615064b1e504d1667805203d21d0ac82e318aca150a0566f7"
+        },
+        {
+          "path": "VLC/native-module-source-map.json",
+          "sha256": "aaa0cb40247596b45f48a8b7a8692da7cb3ba10c199649a3a91236e737e6a912"
+        },
+        {
+          "path": "VLC/native-payload-after-exclusions.json",
+          "sha256": "4a607c75d007cd7e4c200eae5bfeca9c0cd903720caf5d78d67d9c5710dccb04"
+        },
+        {
+          "path": "VLC/native-source-header-review.json",
+          "sha256": "ca0048b90205f0908f23807d2d7e159a3ae5fb64c7ca80bf57b3c43a356a78d7"
+        },
+        {
+          "path": "VLC/native-source-receipt.json",
+          "sha256": "59791fbee8eff2661274a944d7fc999ccb89e1753410f646d627c008867e9421"
+        },
+        {
+          "path": "VLC/windows-contrib-source-coverage.json",
+          "sha256": "0268e8329ad9afbd55a123c38ef295dd236b7efa51b4089ebf000458c411b5eb"
+        },
+        {
+          "path": "VLC/wrapper-source.json",
+          "sha256": "9eee74a2f6d2262d746198d2535abbc91b932fd5e9a53778abb7c362eea3d452"
+        }
+      ]
+    },
+    {
+      "name": "Hancom public format acknowledgment and Hangul test fixture provenance",
+      "version": "HWP5 public format revision 1.3 / fixture pin bc38ff55a7e8acb65aebebe237dca0542480d381",
+      "packages": [],
+      "projects": [
+        "Nawa.Documents"
+      ],
+      "sources": [
+        "https://www.hancom.com/support/downloadCenter/hwpOwpml",
+        "https://tech.hancom.com/hwpxformat/",
+        "https://github.com/edwardkim/rhwp/tree/bc38ff55a7e8acb65aebebe237dca0542480d381"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpBinary.cs",
+          "sha256": "065a8c550374c568332b5c51b6c93379768a9501017c70a9e939113151a28ab7"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpBinaryBody.cs",
+          "sha256": "63cde142c37a335020438d0a175c9d76ba82ab104b3b01c4236ef434cc1310c6"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpBinaryStyles.cs",
+          "sha256": "815c2b706ae69c099348fa2b010915ca5b5aabc12e58a17bdb2fd15d2ddfdd46"
+        },
+        {
+          "path": "src/Nawa.Documents/Hangul/NativeHwpBinaryTables.cs",
+          "sha256": "8a72beeff4b17b8a2e180e3c98a39613e8ab306c71cd7af66cec6e6d49c627f3"
+        }
+      ],
+      "files": [
+        {
+          "path": "Hancom/ACKNOWLEDGMENT.txt",
+          "sha256": "823296476c987693c4ab7f81581a5f19f9d3b50e51a4cbf3bb233e0174e67a79"
+        },
+        {
+          "path": "Hancom/TEST-FIXTURES-MIT.txt",
+          "sha256": "1c3a7d5643b163a3ead4965e1bea33b832caee5bfca265efe42afcd7bc696b5b"
+        },
+        {
+          "path": "Hancom/TEST-FIXTURES-SOURCES.md",
+          "sha256": "48110afe9992177cc593c820a8f75887c9e37306d586ac1341bfe3f055b6300f"
+        }
+      ]
+    }
+  ]
+}

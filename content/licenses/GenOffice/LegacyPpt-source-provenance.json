@@ -1,0 +1,73 @@
+{
+  "upstream": "https://github.com/genspark-ai/genoffice",
+  "commit": "f444c55a2ca04a8581bf84645a9f95c64d1c65d3",
+  "package": "packages/ppt2pptx",
+  "license": "Apache-2.0",
+  "mode": "managed C# adaptation; no upstream JavaScript/TypeScript runtime is included",
+  "sourceFiles": [
+    {
+      "path": "packages/ppt2pptx/src/container.ts",
+      "sha256": "fa6c6d668c17df3c52ec91139f500948ed3371aa2b017a950ba8d777ac9fca11"
+    },
+    {
+      "path": "packages/ppt2pptx/src/escher.ts",
+      "sha256": "50149de53d08ca7f30424c50ccb4af9d5f8dced645b28ecaa58cbb8886ae217a"
+    },
+    {
+      "path": "packages/ppt2pptx/src/metro.ts",
+      "sha256": "e6919f2d8e3cad64b6216f6797cd29bd205966bc73df9c2156e37f3cbe3840e3"
+    },
+    {
+      "path": "packages/ppt2pptx/src/patterns.ts",
+      "sha256": "6b3d07a54bd25fff8dd5c6deab5b528c7603f3a0a085d38821a5777e4d1128f7"
+    },
+    {
+      "path": "packages/ppt2pptx/src/ppt.ts",
+      "sha256": "71ce9ed49293fac712dc053918f4e79ed6d800ce5268dbb128d39fdc1576a54d"
+    },
+    {
+      "path": "packages/ppt2pptx/src/pptx-writer.ts",
+      "sha256": "a2d80d7699b646416b07708565f118b2c64fdd29bc180cb1cdb1f3a95a465066"
+    },
+    {
+      "path": "packages/ppt2pptx/src/records.ts",
+      "sha256": "3ff4761acd449dcccfe7ffcc14fbbda4780222423a153ea54807f60df7dd0e3b"
+    },
+    {
+      "path": "packages/ppt2pptx/src/text-style.ts",
+      "sha256": "07fab77ec1c560ae50ebf3823f006832452177ad5709273902263034c6c18a01"
+    }
+  ],
+  "scope": "NativePptImporter, NativePptRecords, NativePptEscher, NativePptGeometryData, NativePptText, NativePptShapes and NativePptWriter retain the upstream record/Escher/text/style/shape mapping concepts in bounded managed code.",
+  "notice": "content/licenses/GenOffice/NOTICE",
+  "localFiles": [
+    {
+      "path": "NativePptEscher.cs",
+      "sha256": "d49cbef72d9a574b339dbcc527727b7a9f3ee120ac32caa976725cb6f313f301"
+    },
+    {
+      "path": "NativePptGeometryData.cs",
+      "sha256": "28b37f936fe061eb30de29ba82636f6aee37b30ce80e19a29ccfeb95dd78c945"
+    },
+    {
+      "path": "NativePptImporter.cs",
+      "sha256": "93ac891e5128de9d1666525369aafcfc8f2b66b509a09e1bb5344c6d8da3304a"
+    },
+    {
+      "path": "NativePptRecords.cs",
+      "sha256": "0a8177e3cc26c712c79739577f50cae7af231f7a4468b7ceb9433b832e44d264"
+    },
+    {
+      "path": "NativePptShapes.cs",
+      "sha256": "aacb4c6f7bde83440b5fbfa521fb5ee72d52281d6b658da81b6798338279fd23"
+    },
+    {
+      "path": "NativePptText.cs",
+      "sha256": "d2998dacd795e777bef5d54d4c2338abffde6db9966245fb0edb95f67287257b"
+    },
+    {
+      "path": "NativePptWriter.cs",
+      "sha256": "240bb5c3c1500087a6c24c69e5efbf47133ac999e522cc400c18634d0a831cc5"
+    }
+  ]
+}

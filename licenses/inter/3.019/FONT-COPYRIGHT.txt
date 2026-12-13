@@ -1,0 +1,4 @@
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Version 3.019;git-0a5106e0b
+
+This copyright and version text is taken verbatim from the name table of each of the six Inter fonts bundled by Avalonia.Fonts.Inter 12.2.1. The accompanying LICENSE.txt is retained verbatim from the matching Inter source commit.

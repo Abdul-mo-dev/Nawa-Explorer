@@ -1,0 +1,105 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Nawa</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/Nawa.ico</ApplicationIcon>
+    <!-- libvlc's package defaults copy all native CPU architectures for AnyCPU.
+         A distribution needs its matching Windows architecture only. -->
+    <VlcWindowsX64Enabled Condition="'$(RuntimeIdentifier)' == 'win-x64' Or ('$(RuntimeIdentifier)' == '' And '$(OS)' == 'Windows_NT' And '$(PROCESSOR_ARCHITECTURE)' != 'ARM64')">true</VlcWindowsX64Enabled>
+    <VlcWindowsArm64Enabled Condition="'$(RuntimeIdentifier)' == 'win-arm64' Or ('$(RuntimeIdentifier)' == '' And '$(OS)' == 'Windows_NT' And '$(PROCESSOR_ARCHITECTURE)' == 'ARM64')">true</VlcWindowsArm64Enabled>
+    <VlcWindowsX64Enabled Condition="'$(VlcWindowsX64Enabled)' == ''">false</VlcWindowsX64Enabled>
+    <VlcWindowsArm64Enabled Condition="'$(VlcWindowsArm64Enabled)' == ''">false</VlcWindowsArm64Enabled>
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Source-level review found optional GPL components retained in the
+         official package. Evidence: content/licenses/VLC/excluded-native-components.json.
+         Use the package's own architecture-aware exclusion hooks. -->
+    <NawaVlcExcludedFiles Include="plugins\audio_filter\libdolby_surround_decoder_plugin.dll" />
+    <NawaVlcExcludedFiles Include="plugins\audio_filter\libheadphone_channel_mixer_plugin.dll" />
+    <NawaVlcExcludedFiles Include="plugins\codec\libx26410b_plugin.dll" />
+    <NawaVlcExcludedFiles Include="plugins\lua\liblua_plugin.dll" />
+    <NawaVlcExcludedFiles Include="plugins\spu\libremoteosd_plugin.dll" />
+    <NawaVlcExcludedFiles Include="plugins\video_chroma\libi420_rgb_mmx_plugin.dll" />
+    <NawaVlcExcludedFiles Include="plugins\video_filter\libdeinterlace_plugin.dll" />
+    <NawaVlcExcludedFiles Include="plugins\video_filter\libhqdn3d_plugin.dll" />
+    <NawaVlcExcludedFiles Include="plugins\visualization\libvisual_plugin.dll" />
+    <NawaVlcExcludedFiles Include="lua\%2A%2A" />
+    <VlcWindowsX64ExcludeFiles Include="@(NawaVlcExcludedFiles)" />
+    <VlcWindowsArm64ExcludeFiles Include="@(NawaVlcExcludedFiles)" />
+    <VlcWindowsX86ExcludeFiles Include="@(NawaVlcExcludedFiles)" />
+  </ItemGroup>
+  <Target Name="VerifyNawaVlcContent" AfterTargets="CollectVlcFilesToCopyWindows">
+    <Error Condition="'%(Content.Filename)%(Content.Extension)' == 'libdolby_surround_decoder_plugin.dll' Or '%(Content.Filename)%(Content.Extension)' == 'libheadphone_channel_mixer_plugin.dll' Or '%(Content.Filename)%(Content.Extension)' == 'libx26410b_plugin.dll' Or '%(Content.Filename)%(Content.Extension)' == 'liblua_plugin.dll' Or '%(Content.Filename)%(Content.Extension)' == 'libremoteosd_plugin.dll' Or '%(Content.Filename)%(Content.Extension)' == 'libi420_rgb_mmx_plugin.dll' Or '%(Content.Filename)%(Content.Extension)' == 'libdeinterlace_plugin.dll' Or '%(Content.Filename)%(Content.Extension)' == 'libhqdn3d_plugin.dll' Or '%(Content.Filename)%(Content.Extension)' == 'libvisual_plugin.dll'" Text="A source-audited GPL plugin must not be copied into Nawa. Check the LibVLC package exclusion targets." />
+    <Error Condition="$([System.String]::Copy('%(Content.Link)').Replace('\', '/').StartsWith('libvlc/')) And $([System.String]::Copy('%(Content.Link)').Replace('\', '/').Contains('/lua/'))" Text="Unused Lua scripts must not be copied into the native Nawa media bundle." />
+  </Target>
+  <Target Name="VerifyNawaVlcOutput" AfterTargets="Build;Publish">
+    <ItemGroup>
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/libdolby_surround_decoder_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/libheadphone_channel_mixer_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/libx26410b_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/liblua_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/libremoteosd_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/libi420_rgb_mmx_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/libdeinterlace_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/libhqdn3d_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/**/libvisual_plugin.dll" />
+      <_NawaForbiddenVlcOutput Include="$(TargetDir)libvlc/*/lua/**" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/libdolby_surround_decoder_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/libheadphone_channel_mixer_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/libx26410b_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/liblua_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/libremoteosd_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/libi420_rgb_mmx_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/libdeinterlace_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/libhqdn3d_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/**/libvisual_plugin.dll" Condition="'$(PublishDir)' != ''" />
+      <_NawaForbiddenVlcOutput Include="$(PublishDir)libvlc/*/lua/**" Condition="'$(PublishDir)' != ''" />
+    </ItemGroup>
+    <Error Condition="'@(_NawaForbiddenVlcOutput)' != ''" Text="Nawa output contains an excluded native component: @(_NawaForbiddenVlcOutput). Clean the stale output directory and rebuild." />
+  </Target>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="Markdig" Version="[1.6.0]" />
+    <PackageReference Include="MarkView.Avalonia" Version="[12.5.0]" />
+    <!-- SVG/Mermaid extensions are compiled in Nawa.Markdown.*.
+         Published 12.5 extensions require Skia 4; Avalonia 12 uses Skia 3. -->
+    <PackageReference Include="SkiaSharp" Version="[3.119.4]" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" Version="[3.119.4]" />
+    <PackageReference Include="MarkView.Avalonia.Math" Version="[12.5.0]" />
+    <PackageReference Include="MarkView.Avalonia.SyntaxHighlighting" Version="[12.5.0]" />
+    <PackageReference Include="AvaloniaRichEditor" Version="[1.4.1]" />
+    <PackageReference Include="ProEdit.Controls.Skia.Avalonia" Version="[0.1.0]" />
+    <PackageReference Include="ProEdit.OpenXml" Version="[0.1.0]" />
+    <PackageReference Include="OpenMcdf" Version="[3.4.0]" />
+    <PackageReference Include="Avalonia.Controls.WebView" Version="[12.1.2]" />
+    <PackageReference Include="ReverseMarkdown" Version="[6.4.1]" />
+    <PackageReference Include="LibVLCSharp" Version="[3.10.0]" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="[3.0.24]" />
+    <!-- Avalonia 12 uses SkiaSharp 3.119.4. PDFtoImage 5.3+ requires incompatible Skia 4. -->
+    <PackageReference Include="PDFtoImage" Version="5.2.1" />
+    <!-- Keep PDFium current while retaining the compatible managed conversion API. -->
+    <PackageReference Include="bblanchon.PDFium.Linux" Version="160.0.8193" />
+    <PackageReference Include="bblanchon.PDFium.macOS" Version="160.0.8193" />
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="160.0.8193" />
+    <!-- Avalonia already supplies libSkiaSharp.so; do not publish a competing copy. -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.4" ExcludeAssets="all" PrivateAssets="all" />
+    <ProjectReference Include="../Nawa.Markdown.Mermaid/Nawa.Markdown.Mermaid.csproj" />
+    <ProjectReference Include="../Nawa.Markdown.Svg/Nawa.Markdown.Svg.csproj" />
+    <ProjectReference Include="../Nawa.Core/Nawa.Core.csproj" />
+    <ProjectReference Include="../Nawa.Documents/Nawa.Documents.csproj" />
+    <ProjectReference Include="../Nawa.Presentation/Nawa.Presentation.csproj" />
+    <ProjectReference Include="../Nawa.Platform/Nawa.Platform.csproj" />
+    <ProjectReference Include="../Nawa.Licensing/Nawa.Licensing.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+    <Content Include="../../content/guide/**/*.md" Link="Content/Guide/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../content/licenses/**" Link="Content/Licenses/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

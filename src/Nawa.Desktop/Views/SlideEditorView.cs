@@ -1,0 +1,236 @@
+using System.ComponentModel;
+using System.Text.Json.Nodes;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
+using Avalonia.Data;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+using Nawa.Desktop.Controls;
+using Nawa.Documents;
+using Nawa.Presentation.Infrastructure;
+using Nawa.Presentation.ViewModels;
+
+namespace Nawa.Desktop.Views;
+
+public sealed partial class SlideEditorView : UserControl, IDisposable, IPdfDocumentEditor
+{
+    private readonly DocumentTabViewModel vm;
+    private readonly SlideRenderer renderer = new();
+    private readonly ListBox slideList = new() { Width = 160 };
+    private readonly ContentControl inspector = new();
+    private readonly Canvas surface = new() { Focusable = true, Background = Brushes.Transparent };
+    private readonly Image picture = new() { Stretch = Stretch.Fill, IsHitTestVisible = false };
+    private readonly Border selection = new() { BorderBrush = Brush.Parse("#E06446"), BorderThickness = new(2), Background = Brushes.Transparent, IsHitTestVisible = false, IsVisible = false };
+    private Bitmap? bitmap;
+    private JsonObject[] slides = [];
+    private string selectedSlide = "", selectedShape = "";
+    private bool updating, attached;
+    private long loadVersion;
+    private Point? dragStart;
+    private Rect dragBounds;
+    private bool resizing;
+    private double slideWidth = 1280, slideHeight = 720;
+    private TextBox? textEditor;
+    private readonly TextBox notesBox = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 90 };
+    public SlideEditorView(DocumentTabViewModel model)
+    {
+        vm = model; surface.Children.Add(picture); surface.Children.Add(selection);
+        var root = new Grid { RowDefinitions = new("Auto,*,Auto"), ColumnDefinitions = new("160,*,230") };
+        var toolbar = Toolbar(); Grid.SetColumnSpan(toolbar, 3); root.Children.Add(toolbar);
+        Grid.SetRow(slideList, 1); root.Children.Add(slideList);
+        var canvasHost = new Viewbox { Child = surface, Stretch = Stretch.Uniform, Margin = new(20), HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center };
+        Grid.SetRow(canvasHost, 1); Grid.SetColumn(canvasHost, 1); root.Children.Add(canvasHost);
+        var properties = new ScrollViewer { Content = inspector, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new(8) }; Grid.SetRow(properties, 1); Grid.SetColumn(properties, 2); root.Children.Add(properties);
+        var notes = new Expander { Header = L("Speaker notes", "発表者ノート", "ملاحظات المتحدث"), HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new(6) };
+        notesBox.IsReadOnly = !vm.CanSave;
+        notes.Content = notesBox; Grid.SetRow(notes, 2); Grid.SetColumnSpan(notes, 3); root.Children.Add(notes); Content = root;
+        slideList.SelectionChanged += (_, _) => { if (!updating && slideList.SelectedItem is JsonObject slide) { selectedSlide = slide.Text("id"); selectedShape = ""; Render(); UpdateInspector(); UpdateNotes(); } };
+        notesBox.TextChanged += (_, _) => { if (!updating && Current is not null) vm.StageOperation("slides.notes." + selectedSlide, "set_slide_notes", new() { ["slideId"] = selectedSlide, ["text"] = notesBox.Text ?? "" }); };
+        AttachedToVisualTree += async (_, _) => { if (attached) return; attached = true; vm.PropertyChanged += Changed; vm.Text.Changed += LanguageChanged; await Reload(); UpdateNotes(); };
+        DetachedFromVisualTree += (_, _) => { attached = false; vm.PropertyChanged -= Changed; vm.Text.Changed -= LanguageChanged; };
+        surface.PointerPressed += Pressed; surface.PointerMoved += Moved; surface.PointerReleased += Released;
+        surface.KeyDown += async (_, e) => { if (e.Key == Key.Delete && selectedShape.Length > 0) { e.Handled = true; await Guard(() => Run("delete_shape", new() { ["shapeId"] = selectedShape })); } };
+    }
+    private string L(string en, string ja, string ar) => vm.Text.Language switch { "ja" => ja, "ar" => ar, _ => en };
+    private JsonObject? Current => slides.FirstOrDefault(s => s.Text("id") == selectedSlide);
+    private JsonObject? Shape => Current?["shapes"].Objects().FirstOrDefault(s => s.Text("id") == selectedShape);
+    private async void Changed(object? sender, PropertyChangedEventArgs args)
+    {
+        if (args.PropertyName == nameof(DocumentTabViewModel.Structure)) { await Reload(); UpdateNotes(); }
+        else if (args.PropertyName == nameof(DocumentTabViewModel.DraftGeneration)) Render();
+    }
+    private void UpdateNotes() { updating = true; notesBox.Text = vm.PendingOperation("slides.notes." + selectedSlide)?.Text("text") ?? Current?.Text("notes") ?? ""; updating = false; }
+    private void LanguageChanged() { UpdateInspector(); }
+    private async Task Reload()
+    {
+        var request = ++loadVersion; var revision = vm.Revision;
+        try
+        {
+            var bytes = await vm.ReadBytesAsync(); if (request != loadVersion || revision != vm.Revision) return;
+            slides = vm.Structure["slides"].Objects().Select(s => s.Copy()).ToArray();
+            renderer.LoadImages(bytes, slides.SelectMany(s => s["shapes"].Objects()).Select(s => s.Text("imagePart")).Where(p => p.Length > 0));
+            slideWidth = vm.Structure.Number("widthEmu", 12192000) / 9525d; slideHeight = vm.Structure.Number("heightEmu", 6858000) / 9525d;
+            if (slides.All(s => s.Text("id") != selectedSlide)) selectedSlide = slides.FirstOrDefault().Text("id");
+            surface.Width = picture.Width = slideWidth; surface.Height = picture.Height = slideHeight;
+            updating = true;
+            slideList.ItemsSource = slides;
+            slideList.ItemTemplate = new FuncDataTemplate<JsonObject>((slide, _) => new TextBlock { Text = $"{slide?.Number("index") + 1}. {slide?.Text("text").Split('\n').FirstOrDefault()}", TextWrapping = TextWrapping.Wrap, MaxHeight = 90, Margin = new(8) });
+            slideList.SelectedItem = Current; updating = false; Render(); UpdateInspector();
+        }
+        catch (Exception error) { vm.ReportError(error); }
+    }
+    private JsonObject ForRendering(JsonObject slide)
+    {
+        var data = slide.Copy();
+        foreach (var shape in data["shapes"].Objects()) if (vm.Elements.FirstOrDefault(e => e.ParentId == slide.Text("id") && e.Id == shape.Text("id")) is { IsChanged: true } element) shape["text"] = element.Text;
+        return data;
+    }
+    private void Render()
+    {
+        if (Current is not { } slide) return;
+        try { var png = renderer.Png(ForRendering(slide), slideWidth, slideHeight); using var input = new MemoryStream(png); var next = new Bitmap(input); var old = bitmap; bitmap = next; picture.Source = next; old?.Dispose(); UpdateSelection(); }
+        catch (Exception error) { vm.ReportError(error); }
+    }
+    private void UpdateSelection()
+    {
+        selection.IsVisible = Shape is { } && Shape.Bool("editable"); if (!selection.IsVisible || Shape is not { } shape) return;
+        SetSelection(new Rect(shape.Number("x") * 96, shape.Number("y") * 96, shape.Number("width", 4) * 96, shape.Number("height", 1) * 96));
+    }
+    private void SetSelection(Rect rect) { Canvas.SetLeft(selection, rect.X); Canvas.SetTop(selection, rect.Y); selection.Width = rect.Width; selection.Height = rect.Height; }
+    private Control Toolbar() => NativeUi.Wrap(
+        Action(L("Add slide", "スライドを追加", "إضافة شريحة"), async () => { await Run("add_slide", new() { ["title"] = L("New slide", "新しいスライド", "شريحة جديدة"), ["text"] = "" }); selectedSlide = vm.Structure["slides"].Objects().LastOrDefault().Text("id"); await Reload(); }),
+        Action(L("Duplicate", "複製", "تكرار"), () => Run("duplicate_slide", new())),
+        Action(L("Delete slide", "スライドを削除", "حذف شريحة"), () => Run("delete_slide", new())),
+        Action(L("Text", "テキスト", "نص"), () => Run("insert_text_box", new() { ["text"] = L("Type here", "ここに入力", "اكتب هنا"), ["x"] = 1, ["y"] = 1, ["width"] = 5, ["height"] = 1, ["fontSize"] = 24 })),
+        Menu(L("Shapes", "図形", "أشكال"), () => NativeUi.Stack(new[] { ("rect", L("Rectangle", "四角形", "مستطيل")), ("ellipse", L("Ellipse", "楕円", "قطع ناقص")), ("triangle", L("Triangle", "三角形", "مثلث")), ("rightArrow", L("Arrow", "矢印", "سهم")), ("star5", L("Star", "星", "نجمة")) }.Select(item => (Control)Action(item.Item2, () => Run("insert_shape", new() { ["geometry"] = item.Item1, ["x"] = 2, ["y"] = 2, ["width"] = 3, ["height"] = 2, ["fill"] = "#2563EB", ["stroke"] = "#1D4ED8" }))).ToArray())),
+        Action(L("Picture", "画像", "صورة"), InsertPicture), Action(L("3D model", "3D モデル", "نموذج ثلاثي الأبعاد"), InsertModel), Menu(L("Media", "メディア", "وسائط"), () => NativeUi.Stack(Action(L("Insert video", "動画を挿入", "إدراج فيديو"), () => InsertMedia("video")), Action(L("Insert audio", "音声を挿入", "إدراج صوت"), () => InsertMedia("audio")))), Menu(L("Narration", "ナレーション", "تعليق صوتي"), NarrationMenu), Menu(L("Table", "表", "جدول"), TableMenu), Menu(L("Chart", "グラフ", "مخطط"), () => ChartMenu(false)), Menu(L("Slide", "スライド", "شريحة"), SlideMenu),
+        Action(L("Present", "スライドショー", "عرض"), Present, false),
+        Action(L("Export PDF", "PDF に出力", "تصدير PDF"), async () => await vm.ExportAsync("pdf", renderer.Pdf(slides.Select(ForRendering), slideWidth, slideHeight)), false),
+        Action("PNG", async () => { if (Current is { } slide) await vm.ExportAsync("png", renderer.Png(ForRendering(slide), slideWidth, slideHeight, 1.5f)); }, false));
+    private Button Action(string text, Func<Task> action, bool mutating = true)
+    {
+        var button = new Button { Content = text, Padding = new(9, 5), MinHeight = 30, IsEnabled = !mutating || vm.CanSave };
+        button.Click += async (_, _) => await Guard(action); return button;
+    }
+    private Button Menu(string text, Func<Control> create)
+    {
+        var button = new Button { Content = text, Padding = new(9, 5), MinHeight = 30 };
+        button.Click += (_, _) => { button.Flyout = new Flyout { Content = create(), Placement = PlacementMode.Bottom }; button.Flyout.ShowAt(button); }; return button;
+    }
+    private async Task Guard(Func<Task> action) { try { await action(); } catch (Exception error) { vm.ReportError(error); } }
+    private async Task Run(string operation, JsonObject args)
+    {
+        args["slideId"] ??= selectedSlide;
+        if (vm.HasLocalDraft) await vm.ApplyDraftsAsync();
+        await vm.ExecuteAsync(operation, args);
+    }
+    private Control TableMenu()
+    {
+        var rows = new TextBox { AcceptsReturn = true, MinHeight = 160, MinWidth = 350, Text = L("Name\tValue\nRevenue\t1250", "項目\t値\n売上\t1250", "الاسم\tالقيمة\nالإيرادات\t1250") };
+        return NativeUi.Stack(new TextBlock { Text = L("Paste tab-separated rows", "タブ区切りの行を貼り付け", "الصق الصفوف المفصولة بعلامات تبويب") }, rows, Action(L("Insert", "挿入", "إدراج"), () => Run("insert_table", new() { ["rows"] = new JsonArray((rows.Text ?? "").Replace("\r\n", "\n").Split('\n').Select(row => (JsonNode)new JsonArray(row.Split('\t').Select(cell => (JsonNode?)JsonValue.Create(cell)).ToArray())).ToArray()), ["width"] = 8, ["height"] = 3 })));
+    }
+    private Control SlideMenu()
+    {
+        var background = new TextBox { Text = Current?.Text("background", "#FFFFFF"), Width = 150 };
+        var index = Array.FindIndex(slides, s => s.Text("id") == selectedSlide);
+        return NativeUi.Stack(NativeUi.Row(background, Action(L("Background", "背景", "الخلفية"), () => Run("set_background", new() { ["color"] = background.Text }))),
+            Action(L("Move earlier", "前へ移動", "نقل إلى السابق"), () => Run("move_slide", new() { ["index"] = Math.Max(0, index - 1) })), Action(L("Move later", "後へ移動", "نقل إلى التالي"), () => Run("move_slide", new() { ["index"] = Math.Min(slides.Length - 1, index + 1) })),
+            Menu(L("Transition and timing", "切り替えとタイミング", "الانتقال والتوقيت"), TransitionMenu), Menu(L("Master layout", "マスターレイアウト", "التخطيط الرئيسي"), LayoutMenu),
+            Action("16:9", () => Run("set_slide_size", new() { ["width"] = 13.333333, ["height"] = 7.5 })), Action("4:3", () => Run("set_slide_size", new() { ["width"] = 10, ["height"] = 7.5 })));
+    }
+    private Control ChartMenu(bool update)
+    {
+        var existing = update ? Shape?["chart"] as JsonObject : null;
+        var type = new ComboBox { ItemsSource = ChartEditorData.Labels(vm.Text.Language), SelectedIndex = Math.Max(0, Array.IndexOf(ChartEditorData.Types, existing?["type"]?.ToString() ?? "column")) };
+        var title = new TextBox { Text = existing?["title"]?.ToString() ?? L("Chart", "グラフ", "مخطط"), PlaceholderText = L("Title", "タイトル", "العنوان") };
+        var data = new TextBox { AcceptsReturn = true, MinHeight = 160, MinWidth = 350, Text = existing is not null ? ChartEditorData.ToTable(existing) : L("Category\tSales\nQ1\t10\nQ2\t20", "項目\t売上\n第1期\t10\n第2期\t20", "الفئة\tالمبيعات\nالربع الأول\t10\nالربع الثاني\t20") };
+        return NativeUi.Stack(type, title, new TextBlock { Text = L("Tab-separated table with a header. Scatter: X then Y. Bubble: X then Y/size pairs. Stock: category then Open/High/Low/Close. Combination: columns plus lines.", "見出し付きのタブ区切り表です。散布図：X・Y。バブル：X と Y・サイズの組。株価：項目と始値・高値・安値・終値。組み合わせ：縦棒と折れ線。", "جدول مفصول بعلامات تبويب مع رأس. المبعثر: X ثم Y. الفقاعي: X ثم أزواج Y والحجم. الأسهم: الفئة ثم الافتتاح/الأعلى/الأدنى/الإغلاق. المركب: أعمدة وخطوط."), TextWrapping = TextWrapping.Wrap, MaxWidth = 450 }, data,
+            Action(L("Apply chart", "グラフを適用", "تطبيق المخطط"), () =>
+            {
+                var args = ChartEditorData.Parse(ChartEditorData.Types[Math.Max(0, type.SelectedIndex)], title.Text ?? "", data.Text ?? "");
+                if (update) args["shapeId"] = selectedShape; else { args["x"] = 1; args["y"] = 1.5; args["width"] = 9; args["height"] = 5; }
+                return Run(update ? "update_chart" : "insert_chart", args);
+            }));
+    }
+    private void UpdateInspector()
+    {
+        textEditor = null;
+        if (Shape is not { } shape || !shape.Bool("editable")) { inspector.Content = new TextBlock { Text = L("Select an object to edit. Drag to move; drag its bottom-right corner to resize.", "オブジェクトを選択して編集します。ドラッグで移動、右下隅をドラッグしてサイズを変更します。", "حدد عنصرًا لتحريره. اسحبه لنقله، واسحب زاويته السفلية اليمنى لتغيير الحجم."), TextWrapping = TextWrapping.Wrap }; return; }
+        var panel = NativeUi.Stack(new TextBlock { Text = shape.Text("name"), FontWeight = FontWeight.SemiBold });
+        panel.Children.Add(Menu(L("Animation", "アニメーション", "حركة"), AnimationMenu));
+        if (shape.Text("kind") == "image") panel.Children.Add(Menu(L("Crop picture", "画像をトリミング", "اقتصاص الصورة"), CropMenu));
+        if (shape.Text("kind") == "model3d") panel.Children.Add(Action(L("Rotate 3D model", "3D モデルを回転", "تدوير النموذج ثلاثي الأبعاد"), ModelView, false));
+        if (shape.Text("kind") == "media") panel.Children.Add(Action(L("Play media", "メディアを再生", "تشغيل الوسائط"), PreviewMedia, false));
+        if (shape.Text("kind") == "chart") panel.Children.Add(Menu(L("Edit chart data", "グラフデータを編集", "تحرير بيانات المخطط"), () => ChartMenu(true)));
+        if (shape.Text("kind") == "table")
+        {
+            var rows = shape["rows"].Array();
+            var row = new NumericUpDown { Minimum = 1, Maximum = Math.Max(1, rows.Count), Value = 1, Width = 75, ShowButtonSpinner = false };
+            var column = new NumericUpDown { Minimum = 1, Maximum = Math.Max(1, (rows.FirstOrDefault() as JsonArray)?.Count ?? 1), Value = 1, Width = 75, ShowButtonSpinner = false };
+            var cell = new TextBox { PlaceholderText = L("Cell text", "セルのテキスト", "نص الخلية") };
+            panel.Children.Add(NativeUi.Stack(NativeUi.Row(Field(L("Row", "行", "صف"), row), Field(L("Column", "列", "عمود"), column)), cell, Action(L("Update cell", "セルを更新", "تحديث الخلية"), () => Run("set_table_cell", new() { ["shapeId"] = selectedShape, ["row"] = (int)(row.Value ?? 1) - 1, ["column"] = (int)(column.Value ?? 1) - 1, ["text"] = cell.Text ?? "" }))));
+        }
+        if (vm.Elements.FirstOrDefault(e => e.ParentId == selectedSlide && e.Id == selectedShape) is { } element)
+        {
+            textEditor = new TextBox { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, MinHeight = 130, IsReadOnly = !vm.CanSave };
+            textEditor.Bind(TextBox.TextProperty, new Binding("Text") { Source = element, Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged }); panel.Children.Add(textEditor);
+        }
+        NumericUpDown Number(double value) => new() { Value = (decimal)value, Minimum = -100, Maximum = 100, Increment = .1m, FormatString = "0.##", Width = 92, ShowButtonSpinner = false };
+        var x = Number(shape.Number("x")); var y = Number(shape.Number("y")); var width = Number(shape.Number("width", 4)); var height = Number(shape.Number("height", 1));
+        panel.Children.Add(NativeUi.Row(Field("X", x), Field("Y", y))); panel.Children.Add(NativeUi.Row(Field(L("Width", "幅", "العرض"), width), Field(L("Height", "高さ", "الارتفاع"), height)));
+        panel.Children.Add(Action(L("Apply position", "位置を適用", "تطبيق الموضع"), () => Run("set_shape_bounds", new() { ["shapeId"] = selectedShape, ["x"] = (double)(x.Value ?? 0), ["y"] = (double)(y.Value ?? 0), ["width"] = (double)(width.Value ?? 4), ["height"] = (double)(height.Value ?? 1) })));
+        var fill = new TextBox { Text = shape.Text("fill", "transparent") }; var color = new TextBox { Text = "#111111" }; var size = new NumericUpDown { Minimum = 1, Maximum = 400, Value = 24, Width = 100, ShowButtonSpinner = false };
+        panel.Children.Add(Field(L("Fill · RGB or transparent", "塗りつぶし · RGB または transparent", "التعبئة · RGB أو transparent"), fill)); panel.Children.Add(Field(L("Text color", "文字色", "لون النص"), color)); panel.Children.Add(Field(L("Font size", "文字サイズ", "حجم الخط"), size));
+        panel.Children.Add(Action(L("Apply style", "書式を適用", "تطبيق النمط"), () => Run("format_shape", new() { ["shapeId"] = selectedShape, ["fill"] = fill.Text, ["color"] = color.Text, ["fontSize"] = (double)(size.Value ?? 24) })));
+        panel.Children.Add(Action(L("Bring to front", "最前面へ", "إحضار إلى الأمام"), () => Run("order_shape", new() { ["shapeId"] = selectedShape, ["direction"] = "front" }))); panel.Children.Add(Action(L("Send to back", "最背面へ", "إرسال إلى الخلف"), () => Run("order_shape", new() { ["shapeId"] = selectedShape, ["direction"] = "back" })));
+        panel.Children.Add(Action(L("Duplicate object", "オブジェクトを複製", "تكرار العنصر"), () => Run("duplicate_shape", new() { ["shapeId"] = selectedShape }))); panel.Children.Add(Action(L("Delete object", "オブジェクトを削除", "حذف العنصر"), () => Run("delete_shape", new() { ["shapeId"] = selectedShape })));
+        inspector.Content = panel;
+    }
+    private static Control Field(string label, Control control) => new StackPanel { Spacing = 3, Children = { new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap }, control } };
+    private void Pressed(object? sender, PointerPressedEventArgs args)
+    {
+        if (!args.GetCurrentPoint(surface).Properties.IsLeftButtonPressed || Current is null) return;
+        var point = args.GetPosition(surface); var shape = Current["shapes"].Objects().Reverse().FirstOrDefault(s => s.Bool("editable") && new Rect(s.Number("x") * 96, s.Number("y") * 96, s.Number("width", 4) * 96, s.Number("height", 1) * 96).Contains(point));
+        selectedShape = shape.Text("id"); UpdateSelection(); UpdateInspector();
+        if (shape is null) return;
+        if (args.ClickCount == 2 && textEditor is not null) { textEditor.Focus(); textEditor.SelectAll(); return; }
+        if (!vm.CanSave) return;
+        surface.Focus(); dragBounds = new Rect(shape.Number("x") * 96, shape.Number("y") * 96, shape.Number("width", 4) * 96, shape.Number("height", 1) * 96); resizing = point.X > dragBounds.Right - 18 && point.Y > dragBounds.Bottom - 18;
+        dragStart = point; args.Pointer.Capture(surface); args.Handled = true;
+    }
+    private void Moved(object? sender, PointerEventArgs args)
+    {
+        if (dragStart is not { } start) return;
+        var delta = args.GetPosition(surface) - start;
+        SetSelection(resizing ? new Rect(dragBounds.Position, new Size(Math.Max(16, dragBounds.Width + delta.X), Math.Max(16, dragBounds.Height + delta.Y))) : new Rect(dragBounds.Position + delta, dragBounds.Size));
+    }
+    private async void Released(object? sender, PointerReleasedEventArgs args)
+    {
+        if (dragStart is not { } start) return;
+        dragStart = null; args.Pointer.Capture(null); var delta = args.GetPosition(surface) - start;
+        if (Math.Abs(delta.X) + Math.Abs(delta.Y) < 3) return;
+        await Guard(() => Run("set_shape_bounds", new() { ["shapeId"] = selectedShape, ["x"] = Canvas.GetLeft(selection) / 96, ["y"] = Canvas.GetTop(selection) / 96, ["width"] = selection.Width / 96, ["height"] = selection.Height / 96 }));
+    }
+    private async Task InsertPicture()
+    {
+        if (TopLevel.GetTopLevel(this) is not { } top) return;
+        var files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = L("Insert picture", "画像を挿入", "إدراج صورة"), FileTypeFilter = [FilePickerFileTypes.ImageAll] }); if (files.Count == 0) return;
+        await using var input = await files[0].OpenReadAsync(); var data = await ReadBounded(input, 16 * 1024 * 1024);
+        await Run("insert_image", new() { ["base64"] = Convert.ToBase64String(data), ["extension"] = Path.GetExtension(files[0].Name).TrimStart('.'), ["name"] = files[0].Name, ["x"] = 1, ["y"] = 1, ["width"] = 5, ["height"] = 3 });
+    }
+    private async Task Present()
+    {
+        if (slides.Length == 0) return;
+        if (vm.HasLocalDraft) { await vm.ApplyDraftsAsync(); await Reload(); }
+        var bytes = await vm.ReadBytesAsync(); var deck = slides.Select(ForRendering).ToArray();
+        var window = new SlideShowWindow(bytes, deck, slideWidth, slideHeight, Math.Max(0, Array.FindIndex(slides, s => s.Text("id") == selectedSlide)), vm.Title, vm.Text.Language); window.Show();
+    }
+    public void Dispose() { bitmap?.Dispose(); renderer.Dispose(); }
+    public Task<byte[]> GetPdfAsync(CancellationToken cancellationToken = default) { cancellationToken.ThrowIfCancellationRequested(); return Task.FromResult(renderer.Pdf(slides.Select(ForRendering), slideWidth, slideHeight)); }
+}

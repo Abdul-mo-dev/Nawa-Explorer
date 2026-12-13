@@ -1,0 +1,119 @@
+{
+  "repository": "https://github.com/genspark-ai/genoffice",
+  "commit": "f444c55a2ca04a8581bf84645a9f95c64d1c65d3",
+  "license": "Apache-2.0",
+  "notice": "content/licenses/GenOffice/NOTICE",
+  "description": "Managed C# MS-DOC FIB/CLX/FKP/style/table/list/story/OfficeArt port using existing OpenMcdf and native OPC output. Explicit size, nesting, cancellation and source-preserving guards replace JavaScript/Node APIs. No GenOffice runtime is shipped.",
+  "upstream": [
+    {
+      "path": "packages/doc2docx/src/fib.ts",
+      "sha256": "a390e0a6b57559ce60a21e1856aa1a3fa1f6317cba16bd46de68bd322fc3fa09"
+    },
+    {
+      "path": "packages/doc2docx/src/clx.ts",
+      "sha256": "dc5497c0b50987ebb886e1d25db32854316a60a76ba9f99c1e7f686542b5cd0f"
+    },
+    {
+      "path": "packages/doc2docx/src/plcf.ts",
+      "sha256": "369581a05962f8be32f882f84b38c295998be4468ff29c0712ce1f57772ecd67"
+    },
+    {
+      "path": "packages/doc2docx/src/fkp.ts",
+      "sha256": "055cadd2aa8197b5868b7aa58888485ae69c59558f042231a14bdf783e040a0c"
+    },
+    {
+      "path": "packages/doc2docx/src/sprm.ts",
+      "sha256": "ba05c10310a65ee839173bc345e02fac1862656c516a0169f62ad3aef241d4b7"
+    },
+    {
+      "path": "packages/doc2docx/src/fonts.ts",
+      "sha256": "507f6f3d95555f44a0151c5d79a5e69d8b8f4fb1342373384a7ce965814667ba"
+    },
+    {
+      "path": "packages/doc2docx/src/styles.ts",
+      "sha256": "4bb8e9b9489ee5398b7e635c9c238c72997381d13714a273490b59dc5c842076"
+    },
+    {
+      "path": "packages/doc2docx/src/resolve.ts",
+      "sha256": "d55353aafa3c898ccccf2cb77ad71987e522cf63754353da8d97d8e5822ee203"
+    },
+    {
+      "path": "packages/doc2docx/src/formatting.ts",
+      "sha256": "87b9aded5658d7b8f30dbc3153b6fe553225b5d00b21ebd5541838c43c0b7ebc"
+    },
+    {
+      "path": "packages/doc2docx/src/text.ts",
+      "sha256": "fd1dda4737baa2395a2f14526ed2eb595480959cc48eefd25bee0cfb30b259c8"
+    },
+    {
+      "path": "packages/doc2docx/src/tables.ts",
+      "sha256": "e573d1dd005f4a6e9413c89436b1846e02c88acc163b588d12c4812fd92fbbd7"
+    },
+    {
+      "path": "packages/doc2docx/src/sections.ts",
+      "sha256": "76095b3fad7f2374d7a1fb597e5236f473a2bf200e96fd74adc4abb9fb640ad9"
+    },
+    {
+      "path": "packages/doc2docx/src/headers.ts",
+      "sha256": "cd252ea2eb4ea3108927160f135fef2833e8a003ac5f7b416326ab4dc6b10d30"
+    },
+    {
+      "path": "packages/doc2docx/src/lists.ts",
+      "sha256": "0c056dd441d30deb99dc7156a15aa50afadcd691f9caf267683b46afdf3a3afb"
+    },
+    {
+      "path": "packages/doc2docx/src/notes.ts",
+      "sha256": "f9675a6e9fbd6ddf4f7f7bf3e49af9614529b8d0746bb11888342fdaf01bba7c"
+    },
+    {
+      "path": "packages/doc2docx/src/comments.ts",
+      "sha256": "116b979e12591f23b87e8b536b65e2a6583d7c40533ffd82ed40e52c1851c2c9"
+    },
+    {
+      "path": "packages/doc2docx/src/images.ts",
+      "sha256": "04be72ec2099823dfdc7a3e7b620dad5038c1c04ad905c940591fff239ecf4b9"
+    },
+    {
+      "path": "packages/doc2docx/src/drawings.ts",
+      "sha256": "138da9d5968704c2e44f0c949433622ac7a206f1f5b7a3c2804dbf481de1d49b"
+    },
+    {
+      "path": "packages/doc2docx/src/textboxes.ts",
+      "sha256": "d94d6f94f16160009af425764bb132590652ad916be9da3d868cd674ad3f120f"
+    },
+    {
+      "path": "packages/doc2docx/src/docx-writer.ts",
+      "sha256": "68459d773e6ec7eccadb27979a2fb86217dd2a83cb70ee03e49db072fcecb217"
+    }
+  ],
+  "local": [
+    {
+      "path": "NativeDocDrawings.cs",
+      "sha256": "bb087475d46d8d2be1dab5f89d99a99d4c2416ed972b0ea458bba8c6476bc255"
+    },
+    {
+      "path": "NativeDocFormatting.cs",
+      "sha256": "9b62f300c723f7e01f08d67c8edfa3c8be30991f5a8167b50812f7bb2165abea"
+    },
+    {
+      "path": "NativeDocImporter.cs",
+      "sha256": "a1c6e3c940619e385961f835753a3857f8865527d449e03b2a54e82d8ea42305"
+    },
+    {
+      "path": "NativeDocNumbering.cs",
+      "sha256": "fbff9da7cc99128e1164994488b33480cd3d8337c3d4e8bf0e2a1ed4d7a37104"
+    },
+    {
+      "path": "NativeDocPictures.cs",
+      "sha256": "63a001869e4508c9ff8c8d87569c301ba3e8735e48ce69816558e2fa95069ddc"
+    },
+    {
+      "path": "NativeDocStories.cs",
+      "sha256": "029a5e3cda9e8f02a9ed64fff7e316a0f04feedd9fe535e548efd7d3ca85b63f"
+    },
+    {
+      "path": "NativeDocTextTables.cs",
+      "sha256": "0d6db25e0dd9e62f8e15bfa2787d97886406e14ad1bef43bd6e5b0f6a8d7fd5c"
+    }
+  ]
+}

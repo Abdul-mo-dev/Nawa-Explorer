@@ -1,0 +1,5 @@
+Test run for /workspace/scratch/f81e8e222b3f/nawa-agent/apps/standalone/tests/Nawa.Documents.Tests/bin/Debug/net10.0/Nawa.Documents.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 1 s - Nawa.Documents.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

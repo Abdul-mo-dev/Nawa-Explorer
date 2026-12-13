@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ProEdit.Rendering.Skia</AssemblyName>
+    <PackageId>ProEdit.Rendering.Skia</PackageId>
+    <Version>0.1.0</Version>
+    <IsPackable>false</IsPackable>
+    <!-- Unchanged upstream renderer uses the Skia 3 paint overloads. -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ProEdit.Primitives" Version="[0.1.0]" />
+    <PackageReference Include="ProEdit.Documents" Version="[0.1.0]" />
+    <ProjectReference Include="../Nawa.ProEdit.Layout/Nawa.ProEdit.Layout.csproj" />
+    <PackageReference Include="ProEdit.Rendering" Version="[0.1.0]" />
+    <PackageReference Include="SkiaSharp" Version="[3.119.4]" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" Version="[3.119.4]" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="[3.119.4]" />
+    <PackageReference Include="Svg.Skia" Version="[4.3.0]" />
+  </ItemGroup>
+</Project>

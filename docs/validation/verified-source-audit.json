@@ -1,0 +1,244 @@
+{
+  "root": "/workspace/scratch/f81e8e222b3f/nawa-native-release",
+  "projects": [
+    "src/Nawa.Cli/Nawa.Cli.csproj",
+    "src/Nawa.Core/Nawa.Core.csproj",
+    "src/Nawa.Desktop/Nawa.Desktop.csproj",
+    "src/Nawa.Documents/Nawa.Documents.csproj",
+    "src/Nawa.Licensing/Nawa.Licensing.csproj",
+    "src/Nawa.Markdown.Mermaid/Nawa.Markdown.Mermaid.csproj",
+    "src/Nawa.Markdown.Svg/Nawa.Markdown.Svg.csproj",
+    "src/Nawa.Platform/Nawa.Platform.csproj",
+    "src/Nawa.Presentation/Nawa.Presentation.csproj",
+    "src/Nawa.ProEdit.Rendering.Skia/Nawa.ProEdit.Rendering.Skia.csproj",
+    "tests/Nawa.Cli.Tests/Nawa.Cli.Tests.csproj",
+    "tests/Nawa.Core.Tests/Nawa.Core.Tests.csproj",
+    "tests/Nawa.Desktop.Smoke/Nawa.Desktop.Smoke.csproj",
+    "tests/Nawa.Documents.Tests/Nawa.Documents.Tests.csproj",
+    "tests/Nawa.McpFixture/Nawa.McpFixture.csproj",
+    "tests/Nawa.Platform.Tests/Nawa.Platform.Tests.csproj",
+    "tests/Nawa.Presentation.Tests/Nawa.Presentation.Tests.csproj",
+    "tools/Nawa.ApprovalAdmin/Nawa.ApprovalAdmin.csproj",
+    "tools/Nawa.Verify/Nawa.Verify.csproj",
+    "tools/Nawa.Verify/Tests/Nawa.Verify.Tests.csproj"
+  ],
+  "projectReferences": [
+    {
+      "project": "tools/Nawa.Verify/Tests/Nawa.Verify.Tests.csproj",
+      "target": "tools/Nawa.Verify/Nawa.Verify.csproj"
+    },
+    {
+      "project": "tools/Nawa.ApprovalAdmin/Nawa.ApprovalAdmin.csproj",
+      "target": "src/Nawa.Licensing/Nawa.Licensing.csproj"
+    },
+    {
+      "project": "tests/Nawa.Presentation.Tests/Nawa.Presentation.Tests.csproj",
+      "target": "src/Nawa.Presentation/Nawa.Presentation.csproj"
+    },
+    {
+      "project": "tests/Nawa.Presentation.Tests/Nawa.Presentation.Tests.csproj",
+      "target": "src/Nawa.Documents/Nawa.Documents.csproj"
+    },
+    {
+      "project": "tests/Nawa.Platform.Tests/Nawa.Platform.Tests.csproj",
+      "target": "src/Nawa.Platform/Nawa.Platform.csproj"
+    },
+    {
+      "project": "tests/Nawa.Platform.Tests/Nawa.Platform.Tests.csproj",
+      "target": "src/Nawa.Licensing/Nawa.Licensing.csproj"
+    },
+    {
+      "project": "tests/Nawa.Platform.Tests/Nawa.Platform.Tests.csproj",
+      "target": "tools/Nawa.ApprovalAdmin/Nawa.ApprovalAdmin.csproj"
+    },
+    {
+      "project": "tests/Nawa.Documents.Tests/Nawa.Documents.Tests.csproj",
+      "target": "src/Nawa.Documents/Nawa.Documents.csproj"
+    },
+    {
+      "project": "tests/Nawa.Desktop.Smoke/Nawa.Desktop.Smoke.csproj",
+      "target": "src/Nawa.Desktop/Nawa.Desktop.csproj"
+    },
+    {
+      "project": "tests/Nawa.Core.Tests/Nawa.Core.Tests.csproj",
+      "target": "src/Nawa.Core/Nawa.Core.csproj"
+    },
+    {
+      "project": "tests/Nawa.Core.Tests/Nawa.Core.Tests.csproj",
+      "target": "tests/Nawa.McpFixture/Nawa.McpFixture.csproj"
+    },
+    {
+      "project": "tests/Nawa.Cli.Tests/Nawa.Cli.Tests.csproj",
+      "target": "src/Nawa.Cli/Nawa.Cli.csproj"
+    },
+    {
+      "project": "src/Nawa.Presentation/Nawa.Presentation.csproj",
+      "target": "src/Nawa.Core/Nawa.Core.csproj"
+    },
+    {
+      "project": "src/Nawa.Platform/Nawa.Platform.csproj",
+      "target": "src/Nawa.Core/Nawa.Core.csproj"
+    },
+    {
+      "project": "src/Nawa.Markdown.Mermaid/Nawa.Markdown.Mermaid.csproj",
+      "target": "src/Nawa.Markdown.Svg/Nawa.Markdown.Svg.csproj"
+    },
+    {
+      "project": "src/Nawa.Documents/Nawa.Documents.csproj",
+      "target": "src/Nawa.Core/Nawa.Core.csproj"
+    },
+    {
+      "project": "src/Nawa.Documents/Nawa.Documents.csproj",
+      "target": "src/Nawa.ProEdit.Rendering.Skia/Nawa.ProEdit.Rendering.Skia.csproj"
+    },
+    {
+      "project": "src/Nawa.Desktop/Nawa.Desktop.csproj",
+      "target": "src/Nawa.Markdown.Mermaid/Nawa.Markdown.Mermaid.csproj"
+    },
+    {
+      "project": "src/Nawa.Desktop/Nawa.Desktop.csproj",
+      "target": "src/Nawa.Markdown.Svg/Nawa.Markdown.Svg.csproj"
+    },
+    {
+      "project": "src/Nawa.Desktop/Nawa.Desktop.csproj",
+      "target": "src/Nawa.Core/Nawa.Core.csproj"
+    },
+    {
+      "project": "src/Nawa.Desktop/Nawa.Desktop.csproj",
+      "target": "src/Nawa.Documents/Nawa.Documents.csproj"
+    },
+    {
+      "project": "src/Nawa.Desktop/Nawa.Desktop.csproj",
+      "target": "src/Nawa.Presentation/Nawa.Presentation.csproj"
+    },
+    {
+      "project": "src/Nawa.Desktop/Nawa.Desktop.csproj",
+      "target": "src/Nawa.Platform/Nawa.Platform.csproj"
+    },
+    {
+      "project": "src/Nawa.Desktop/Nawa.Desktop.csproj",
+      "target": "src/Nawa.Licensing/Nawa.Licensing.csproj"
+    },
+    {
+      "project": "src/Nawa.Cli/Nawa.Cli.csproj",
+      "target": "src/Nawa.Core/Nawa.Core.csproj"
+    },
+    {
+      "project": "src/Nawa.Cli/Nawa.Cli.csproj",
+      "target": "src/Nawa.Documents/Nawa.Documents.csproj"
+    },
+    {
+      "project": "src/Nawa.Cli/Nawa.Cli.csproj",
+      "target": "src/Nawa.Platform/Nawa.Platform.csproj"
+    },
+    {
+      "project": "src/Nawa.Cli/Nawa.Cli.csproj",
+      "target": "src/Nawa.Licensing/Nawa.Licensing.csproj"
+    }
+  ],
+  "packageReferences": [
+    "Avalonia.Controls.WebView",
+    "Avalonia.Desktop",
+    "Avalonia.Fonts.Inter",
+    "Avalonia.Headless",
+    "Avalonia.Themes.Fluent",
+    "AvaloniaRichEditor",
+    "ClosedXML",
+    "DocumentFormat.OpenXml",
+    "ExcelDataReader",
+    "HarfBuzzSharp.NativeAssets.Linux",
+    "MarkView.Avalonia",
+    "MarkView.Avalonia.Math",
+    "MarkView.Avalonia.SyntaxHighlighting",
+    "Markdig",
+    "Mermaider",
+    "Microsoft.Data.Sqlite",
+    "Microsoft.NET.Test.Sdk",
+    "MimeKit",
+    "OpenMcdf",
+    "PDFsharp",
+    "PDFtoImage",
+    "PdfPig",
+    "ProEdit.Controls.Skia",
+    "ProEdit.Controls.Skia.Avalonia",
+    "ProEdit.Documents",
+    "ProEdit.Layout",
+    "ProEdit.OpenXml",
+    "ProEdit.Primitives",
+    "ProEdit.Rendering",
+    "ReverseMarkdown",
+    "SQLitePCLRaw.bundle_e_sqlite3",
+    "SkiaSharp",
+    "SkiaSharp.HarfBuzz",
+    "SkiaSharp.NativeAssets.Linux.NoDependencies",
+    "Svg.Controls.Skia.Avalonia",
+    "Svg.Skia",
+    "System.Management",
+    "System.Security.Cryptography.Pkcs",
+    "System.Security.Cryptography.ProtectedData",
+    "System.Text.Encoding.CodePages",
+    "TesseractOCR",
+    "TesseractOCR.Languages.Arabic",
+    "TesseractOCR.Languages.English",
+    "TesseractOCR.Languages.Japanese",
+    "bblanchon.PDFium.Linux",
+    "bblanchon.PDFium.Win32",
+    "bblanchon.PDFium.macOS",
+    "miPDFlib",
+    "xunit",
+    "xunit.runner.visualstudio"
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "code": "OPTIONAL_OS_HTML_PREVIEW",
+      "file": "src/Nawa.Desktop/Nawa.Desktop.csproj",
+      "line": 26,
+      "message": "The HTML preview uses the operating-system web component on demand. The native shell, agent and Office editors do not use this control. Verify that no privileged bridge is exposed to document scripts."
+    },
+    {
+      "severity": "info",
+      "code": "OPTIONAL_LEGACY_OFFICE_CONVERTER",
+      "file": "src/Nawa.Documents/LegacyOfficeImporter.cs",
+      "line": 0,
+      "message": "Old DOC/PPT/RTF import may invoke an installed LibreOffice converter only when that import is requested. Native modern Office and managed ODF imports do not require it."
+    },
+    {
+      "severity": "info",
+      "code": "OPTIONAL_OS_PRINT_SERVICE",
+      "file": "src/Nawa.Desktop/Printing/NativePrintService.cs",
+      "line": 0,
+      "message": "User-requested Unix printing uses CUPS lp/lpstat; Windows printing uses system dialogs/GDI. No printer process is a startup dependency."
+    },
+    {
+      "severity": "info",
+      "code": "USER_REQUESTED_OS_LAUNCH",
+      "file": "src/Nawa.Desktop/Hosting/AvaloniaNativeHost.cs",
+      "line": 0,
+      "message": "The native host opens reviewed files, folders and allowed links through the operating-system handler after the corresponding user action."
+    },
+    {
+      "severity": "info",
+      "code": "OPTIONAL_MODEL_PROCESS",
+      "file": "src/Nawa.Core/Models/ModelService.cs",
+      "line": 0,
+      "message": "Local model executables are launched only through the configured model service; hosted models need no local server."
+    },
+    {
+      "severity": "info",
+      "code": "OPTIONAL_MCP_PROCESS",
+      "file": "src/Nawa.Core/Mcp/McpService.cs",
+      "line": 0,
+      "message": "Configured stdio MCP servers may require their own installed runtime; no server is required to start Nawa."
+    },
+    {
+      "severity": "info",
+      "code": "APPROVED_SHELL_TOOL",
+      "file": "src/Nawa.Core/Agents/AgentTools.cs",
+      "line": 0,
+      "message": "The approved command tool uses the operating-system shell; its requested commands may invoke optional programs."
+    }
+  ],
+  "sourceFileCount": 181,
+  "passed": true
+}

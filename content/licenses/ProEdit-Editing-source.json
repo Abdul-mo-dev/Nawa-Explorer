@@ -1,0 +1,678 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/wieslawsoltes/ProEdit",
+  "commit": "3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+  "version": "0.1.0",
+  "changes": [
+    "Build visual caret stops with the renderer's logical-boundary affinity; use the same physical stops for pointer hit testing, keyboard arrows, selection collapse and RTL paragraph transitions.",
+    "Preserve an existing table-cell selection on a secondary click inside that selected region, including nested tables."
+  ],
+  "files": [
+    {
+      "path": "AutoCorrect/AutoCorrectOptions.cs",
+      "upstreamPath": "src/ProEdit.Editing/AutoCorrect/AutoCorrectOptions.cs",
+      "upstreamSha256": "14b9bb778fc8d84affa5ac5297f472f1460534116e76c6e04d9a35e5bf0c9b4d",
+      "sha256": "14b9bb778fc8d84affa5ac5297f472f1460534116e76c6e04d9a35e5bf0c9b4d"
+    },
+    {
+      "path": "AutoCorrect/AutoCorrectReplacement.cs",
+      "upstreamPath": "src/ProEdit.Editing/AutoCorrect/AutoCorrectReplacement.cs",
+      "upstreamSha256": "a2ee3eeb6c544980b05cb1af672a20bf16585765cf3f8cda98bc23cbc8cee920",
+      "sha256": "a2ee3eeb6c544980b05cb1af672a20bf16585765cf3f8cda98bc23cbc8cee920"
+    },
+    {
+      "path": "AutoCorrect/AutoCorrectRule.cs",
+      "upstreamPath": "src/ProEdit.Editing/AutoCorrect/AutoCorrectRule.cs",
+      "upstreamSha256": "fc57670023bf3d29fbd3ea45f2dde4f49292f4392675bfebb8d5be1222dff189",
+      "sha256": "fc57670023bf3d29fbd3ea45f2dde4f49292f4392675bfebb8d5be1222dff189"
+    },
+    {
+      "path": "AutoCorrect/AutoCorrectService.cs",
+      "upstreamPath": "src/ProEdit.Editing/AutoCorrect/AutoCorrectService.cs",
+      "upstreamSha256": "aeb32ae6f6422c43a62822172be9d22c27cbd04b3b88b5b4213181f9dabcf83e",
+      "sha256": "aeb32ae6f6422c43a62822172be9d22c27cbd04b3b88b5b4213181f9dabcf83e"
+    },
+    {
+      "path": "AutoCorrect/IAutoCorrectService.cs",
+      "upstreamPath": "src/ProEdit.Editing/AutoCorrect/IAutoCorrectService.cs",
+      "upstreamSha256": "b54da9bbb19aa0ee8500dd74dff336336f242583ea72ac111ec030da63b32333",
+      "sha256": "b54da9bbb19aa0ee8500dd74dff336336f242583ea72ac111ec030da63b32333"
+    },
+    {
+      "path": "ClipboardContent.cs",
+      "upstreamPath": "src/ProEdit.Editing/ClipboardContent.cs",
+      "upstreamSha256": "4f8f9f797e2cba24fa3c95a125ddae0963728a490ff542c9b14d942b10a0b851",
+      "sha256": "4f8f9f797e2cba24fa3c95a125ddae0963728a490ff542c9b14d942b10a0b851"
+    },
+    {
+      "path": "ClipboardDocumentConverter.cs",
+      "upstreamPath": "src/ProEdit.Editing/ClipboardDocumentConverter.cs",
+      "upstreamSha256": "18ffe657a292f794283e25af304ae32e05f08ad764f3d6c5ed70e067a998d2d8",
+      "sha256": "18ffe657a292f794283e25af304ae32e05f08ad764f3d6c5ed70e067a998d2d8"
+    },
+    {
+      "path": "ClipboardHtmlSerializer.cs",
+      "upstreamPath": "src/ProEdit.Editing/ClipboardHtmlSerializer.cs",
+      "upstreamSha256": "1c7393e4d1ae30c492e4b1be138f48c258cb89ad1f8f02bb4f5c21d0b60502e8",
+      "sha256": "1c7393e4d1ae30c492e4b1be138f48c258cb89ad1f8f02bb4f5c21d0b60502e8"
+    },
+    {
+      "path": "ClipboardPlainTextSerializer.cs",
+      "upstreamPath": "src/ProEdit.Editing/ClipboardPlainTextSerializer.cs",
+      "upstreamSha256": "bf4d702587c3cc2496c81f6de04f622a0fdd2ec2474cb6b22a588d7bfa91365a",
+      "sha256": "bf4d702587c3cc2496c81f6de04f622a0fdd2ec2474cb6b22a588d7bfa91365a"
+    },
+    {
+      "path": "ClipboardRtfSerializer.cs",
+      "upstreamPath": "src/ProEdit.Editing/ClipboardRtfSerializer.cs",
+      "upstreamSha256": "06b3f5ab38256c8d1f514d2eab133896d8ea926d67b20d2f922ef080d7d956e6",
+      "sha256": "06b3f5ab38256c8d1f514d2eab133896d8ea926d67b20d2f922ef080d7d956e6"
+    },
+    {
+      "path": "CompositeCommandExecutionObserver.cs",
+      "upstreamPath": "src/ProEdit.Editing/CompositeCommandExecutionObserver.cs",
+      "upstreamSha256": "a9de69272e6be5913cb3df1a73bbcb0a17e666e0ebb6731689a528d1c0b4c0d3",
+      "sha256": "a9de69272e6be5913cb3df1a73bbcb0a17e666e0ebb6731689a528d1c0b4c0d3"
+    },
+    {
+      "path": "ContentControlInteraction.cs",
+      "upstreamPath": "src/ProEdit.Editing/ContentControlInteraction.cs",
+      "upstreamSha256": "81ed530ee3c0b185abd517f91a4c3b0405f171d990eaaba4d84c2e4ee2e63025",
+      "sha256": "81ed530ee3c0b185abd517f91a4c3b0405f171d990eaaba4d84c2e4ee2e63025"
+    },
+    {
+      "path": "DocumentEditHelpers.cs",
+      "upstreamPath": "src/ProEdit.Editing/DocumentEditHelpers.cs",
+      "upstreamSha256": "c3ffa3b6af0bc901734812e1874763d9ee9b4e41c35928c23aa14be8fe15f65b",
+      "sha256": "c3ffa3b6af0bc901734812e1874763d9ee9b4e41c35928c23aa14be8fe15f65b"
+    },
+    {
+      "path": "DocumentFieldUpdater.cs",
+      "upstreamPath": "src/ProEdit.Editing/DocumentFieldUpdater.cs",
+      "upstreamSha256": "ed931f63102755ec9cd5de9d669b22d990abd1a63b338c3bec5c50f20004955d",
+      "sha256": "ed931f63102755ec9cd5de9d669b22d990abd1a63b338c3bec5c50f20004955d"
+    },
+    {
+      "path": "EditorBasicCommandHandlers.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorBasicCommandHandlers.cs",
+      "upstreamSha256": "11899817d9d995f4bf453cf6190322c7a9bcdf2e47a57f24629371bf30d691ee",
+      "sha256": "11899817d9d995f4bf453cf6190322c7a9bcdf2e47a57f24629371bf30d691ee"
+    },
+    {
+      "path": "EditorBasicCommands.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorBasicCommands.cs",
+      "upstreamSha256": "58be7a182a5c9373da5e0baa9480b93da7235c96035140328fda0e3f8175342a",
+      "sha256": "58be7a182a5c9373da5e0baa9480b93da7235c96035140328fda0e3f8175342a"
+    },
+    {
+      "path": "EditorChangeInfo.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorChangeInfo.cs",
+      "upstreamSha256": "c2a2f90908555755ff37cbdc1839236badf2ebaa66147f03b0b9ce74d67d58f1",
+      "sha256": "c2a2f90908555755ff37cbdc1839236badf2ebaa66147f03b0b9ce74d67d58f1"
+    },
+    {
+      "path": "EditorClipboardController.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorClipboardController.cs",
+      "upstreamSha256": "9600dea9865d97ceed8c96db93969a5bfdf790db0184989f4a409932ae456a1e",
+      "sha256": "9600dea9865d97ceed8c96db93969a5bfdf790db0184989f4a409932ae456a1e"
+    },
+    {
+      "path": "EditorCommandHistory.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorCommandHistory.cs",
+      "upstreamSha256": "54fdd25b25562b5a09ff3faa77a4da0b4d9d3e653b2e2abf63de56d1b27a34a3",
+      "sha256": "54fdd25b25562b5a09ff3faa77a4da0b4d9d3e653b2e2abf63de56d1b27a34a3"
+    },
+    {
+      "path": "EditorCommandInputRouter.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorCommandInputRouter.cs",
+      "upstreamSha256": "b471f25678571ccf86a5209e1840eb6d53b7c24275c5a87de8c4466ebb317700",
+      "sha256": "dd5cb533933f412822e3e6da63037f0184f5012ed5afcbba0bf24139b32c014e"
+    },
+    {
+      "path": "EditorCommands.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorCommands.cs",
+      "upstreamSha256": "db697c2d4851bb3e7a6055f9ba933bb9429065f64219bc2ef158e17dde745d64",
+      "sha256": "db697c2d4851bb3e7a6055f9ba933bb9429065f64219bc2ef158e17dde745d64"
+    },
+    {
+      "path": "EditorContentControlCommands.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorContentControlCommands.cs",
+      "upstreamSha256": "53d703968826594dbc4dcafda0cc552fb06b09d616954177b22834f4b72c2f8b",
+      "sha256": "53d703968826594dbc4dcafda0cc552fb06b09d616954177b22834f4b72c2f8b"
+    },
+    {
+      "path": "EditorDesignCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorDesignCommandIds.cs",
+      "upstreamSha256": "c45b7e0a9fcb96213d86a006fe17d35c4a56d30529a95b3703580e3e564752ae",
+      "sha256": "c45b7e0a9fcb96213d86a006fe17d35c4a56d30529a95b3703580e3e564752ae"
+    },
+    {
+      "path": "EditorDrawCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorDrawCommandIds.cs",
+      "upstreamSha256": "031bc0ab03d0f092ff08f3cb17206ce69a956c3007a328373da3708d81048e6d",
+      "sha256": "031bc0ab03d0f092ff08f3cb17206ce69a956c3007a328373da3708d81048e6d"
+    },
+    {
+      "path": "EditorDrawToolService.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorDrawToolService.cs",
+      "upstreamSha256": "7939c762d73c836da346d4670b936239c2c59cac3ff7e7db7a3b243de0593b85",
+      "sha256": "7939c762d73c836da346d4670b936239c2c59cac3ff7e7db7a3b243de0593b85"
+    },
+    {
+      "path": "EditorFormatProfileService.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorFormatProfileService.cs",
+      "upstreamSha256": "658e10dbf0292d65f50256dfe4475fc5053b0d2477c1cc37a136cc523c986603",
+      "sha256": "658e10dbf0292d65f50256dfe4475fc5053b0d2477c1cc37a136cc523c986603"
+    },
+    {
+      "path": "EditorHistorySnapshotService.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorHistorySnapshotService.cs",
+      "upstreamSha256": "f80850db1b2544a2fbeb7afaa897d42fa9ac3ef2901c59902105e45c39be2e5a",
+      "sha256": "f80850db1b2544a2fbeb7afaa897d42fa9ac3ef2901c59902105e45c39be2e5a"
+    },
+    {
+      "path": "EditorHomeCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorHomeCommandIds.cs",
+      "upstreamSha256": "1a3bd3afb9fe69f78003ea172c12921ac0118f1be8ded681be3e4af33433dfe1",
+      "sha256": "1a3bd3afb9fe69f78003ea172c12921ac0118f1be8ded681be3e4af33433dfe1"
+    },
+    {
+      "path": "EditorHomeCommandPayloads.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorHomeCommandPayloads.cs",
+      "upstreamSha256": "1b4201d8da4f79cec133d75ec6572a6fc2468c13d50178be439530dd10e03ee6",
+      "sha256": "1b4201d8da4f79cec133d75ec6572a6fc2468c13d50178be439530dd10e03ee6"
+    },
+    {
+      "path": "EditorInput.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorInput.cs",
+      "upstreamSha256": "d2b281e94f015a57f33fa5400e5d83e402f5a70c5a67e7fa7aefe4e610129bb8",
+      "sha256": "d2b281e94f015a57f33fa5400e5d83e402f5a70c5a67e7fa7aefe4e610129bb8"
+    },
+    {
+      "path": "EditorInsertCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorInsertCommandIds.cs",
+      "upstreamSha256": "a22744cbd37db9094ffd64bef2932b10da0bddaca44db3603052ee4598db1f52",
+      "sha256": "a22744cbd37db9094ffd64bef2932b10da0bddaca44db3603052ee4598db1f52"
+    },
+    {
+      "path": "EditorInsertCommandPayloads.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorInsertCommandPayloads.cs",
+      "upstreamSha256": "db6e0aeee36298aebc41fe789c6de9fa913b101965f23997ff7081567ede68bb",
+      "sha256": "db6e0aeee36298aebc41fe789c6de9fa913b101965f23997ff7081567ede68bb"
+    },
+    {
+      "path": "EditorKernel.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorKernel.cs",
+      "upstreamSha256": "136391ec72490a2930f63c242b08c376648f86107066df6faf075d422b742db4",
+      "sha256": "136391ec72490a2930f63c242b08c376648f86107066df6faf075d422b742db4"
+    },
+    {
+      "path": "EditorLayoutCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorLayoutCommandIds.cs",
+      "upstreamSha256": "f972800bd370d447fb056b79b6db3c1b283557789ab00036ea088bb19d0b9b0a",
+      "sha256": "f972800bd370d447fb056b79b6db3c1b283557789ab00036ea088bb19d0b9b0a"
+    },
+    {
+      "path": "EditorLayoutCommandPayloads.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorLayoutCommandPayloads.cs",
+      "upstreamSha256": "f2e4673a8578981d56cd6177f637e40384c0849e19e66c0439a1501078cec576",
+      "sha256": "f2e4673a8578981d56cd6177f637e40384c0849e19e66c0439a1501078cec576"
+    },
+    {
+      "path": "EditorLayoutService.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorLayoutService.cs",
+      "upstreamSha256": "e8e8b305e14a5745553887c14b821086f94f035282949ad2716185582e55031b",
+      "sha256": "e8e8b305e14a5745553887c14b821086f94f035282949ad2716185582e55031b"
+    },
+    {
+      "path": "EditorMailingsCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorMailingsCommandIds.cs",
+      "upstreamSha256": "786cf123605b9bbd9cd845c44fc5915684b4e8a62432ebf700c15c90874650e4",
+      "sha256": "786cf123605b9bbd9cd845c44fc5915684b4e8a62432ebf700c15c90874650e4"
+    },
+    {
+      "path": "EditorReferencesCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorReferencesCommandIds.cs",
+      "upstreamSha256": "25ab1d5df5df733919d3cb8cdc397cb976e6076d2b3830e7145a4b2ef7f1e2b7",
+      "sha256": "25ab1d5df5df733919d3cb8cdc397cb976e6076d2b3830e7145a4b2ef7f1e2b7"
+    },
+    {
+      "path": "EditorReferencesCommandPayloads.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorReferencesCommandPayloads.cs",
+      "upstreamSha256": "f0aa796237291a67d287942e81541de0d4b82a0e356813db75f00b31034cf2d0",
+      "sha256": "f0aa796237291a67d287942e81541de0d4b82a0e356813db75f00b31034cf2d0"
+    },
+    {
+      "path": "EditorReviewCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorReviewCommandIds.cs",
+      "upstreamSha256": "5669b95cd1a8512dfcff3b042f1bd315bbe9bb24972f1fc170b5b54be31aa4e8",
+      "sha256": "5669b95cd1a8512dfcff3b042f1bd315bbe9bb24972f1fc170b5b54be31aa4e8"
+    },
+    {
+      "path": "EditorRibbonServices.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorRibbonServices.cs",
+      "upstreamSha256": "e367a394ff0237084c55963e2b163f0817d4da78cb4b862772ea41d457a3bf0f",
+      "sha256": "e367a394ff0237084c55963e2b163f0817d4da78cb4b862772ea41d457a3bf0f"
+    },
+    {
+      "path": "EditorSelectionService.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorSelectionService.cs",
+      "upstreamSha256": "2f312111bf0f367130a95cddcf13370f68a8b0ecc64ce82a67271f1a6217ba10",
+      "sha256": "ce2607d1985a3abf54dad2c50d6bd5a9f1f2a0fcaa2703c04e9bca6cea959078"
+    },
+    {
+      "path": "EditorServices.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorServices.cs",
+      "upstreamSha256": "9ddfaf33f53277ebd4e9bb579cca99b5f0181317c046cf3f8fdf404225788f95",
+      "sha256": "9ddfaf33f53277ebd4e9bb579cca99b5f0181317c046cf3f8fdf404225788f95"
+    },
+    {
+      "path": "EditorSessionParagraphExtensions.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorSessionParagraphExtensions.cs",
+      "upstreamSha256": "da781fd4f4fc2f3bce69caa49c2ed8060fbe30430e2db185082ce3959a883f75",
+      "sha256": "da781fd4f4fc2f3bce69caa49c2ed8060fbe30430e2db185082ce3959a883f75"
+    },
+    {
+      "path": "EditorStyleManagement.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorStyleManagement.cs",
+      "upstreamSha256": "fbaf94844ed4654d890f94890ee68d7422418908d276f3e5f2e1b628450dc7c4",
+      "sha256": "fbaf94844ed4654d890f94890ee68d7422418908d276f3e5f2e1b628450dc7c4"
+    },
+    {
+      "path": "EditorTableCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorTableCommandIds.cs",
+      "upstreamSha256": "42ec1fde3cc0f2785a0fb9c23c6ccc670dc446e6f67da3106bad5ed39c018842",
+      "sha256": "42ec1fde3cc0f2785a0fb9c23c6ccc670dc446e6f67da3106bad5ed39c018842"
+    },
+    {
+      "path": "EditorTableCommandPayloads.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorTableCommandPayloads.cs",
+      "upstreamSha256": "aed08e76dbb4b32d7f5bec85c830a279a7decef5cdf514bff408313f60852511",
+      "sha256": "aed08e76dbb4b32d7f5bec85c830a279a7decef5cdf514bff408313f60852511"
+    },
+    {
+      "path": "EditorViewCommandIds.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorViewCommandIds.cs",
+      "upstreamSha256": "83cc5e7d7e66c9941ec821aa3531c3b3e347aa9f0c6c2cae18a5201222d6e7b3",
+      "sha256": "83cc5e7d7e66c9941ec821aa3531c3b3e347aa9f0c6c2cae18a5201222d6e7b3"
+    },
+    {
+      "path": "EditorViewMode.cs",
+      "upstreamPath": "src/ProEdit.Editing/EditorViewMode.cs",
+      "upstreamSha256": "6f7d4ed6c47279f94989c99735f4ecf6a819320945560fa3bfb802ff5f9ca54e",
+      "sha256": "6f7d4ed6c47279f94989c99735f4ecf6a819320945560fa3bfb802ff5f9ca54e"
+    },
+    {
+      "path": "HeaderFooterEditService.cs",
+      "upstreamPath": "src/ProEdit.Editing/HeaderFooterEditService.cs",
+      "upstreamSha256": "8527705e8022dc313c5d8106612a9a598b583e50fe0db44229b7aada8bfd0bd0",
+      "sha256": "8527705e8022dc313c5d8106612a9a598b583e50fe0db44229b7aada8bfd0bd0"
+    },
+    {
+      "path": "ICollabGestureRecorder.cs",
+      "upstreamPath": "src/ProEdit.Editing/ICollabGestureRecorder.cs",
+      "upstreamSha256": "e792e1c368e0ee336e7d250c78beab1fe01f760490d2763c3c7ef035eb84aca7",
+      "sha256": "e792e1c368e0ee336e7d250c78beab1fe01f760490d2763c3c7ef035eb84aca7"
+    },
+    {
+      "path": "IEditorBatchEdit.cs",
+      "upstreamPath": "src/ProEdit.Editing/IEditorBatchEdit.cs",
+      "upstreamSha256": "32ce931a0755ed2516f89d59d1df5a77e340a89e378357bb2ddad45b1c619e02",
+      "sha256": "32ce931a0755ed2516f89d59d1df5a77e340a89e378357bb2ddad45b1c619e02"
+    },
+    {
+      "path": "IEditorCommandObserver.cs",
+      "upstreamPath": "src/ProEdit.Editing/IEditorCommandObserver.cs",
+      "upstreamSha256": "2e3a366f66acde2451abca245958249b5f3c49b26e3625d94f03d1287b2f0d32",
+      "sha256": "2e3a366f66acde2451abca245958249b5f3c49b26e3625d94f03d1287b2f0d32"
+    },
+    {
+      "path": "IEditorDirectTextEdit.cs",
+      "upstreamPath": "src/ProEdit.Editing/IEditorDirectTextEdit.cs",
+      "upstreamSha256": "636d4fa04f941063807623bf65017d67f0d877e1bde0516dfc3af7ea9763de4c",
+      "sha256": "636d4fa04f941063807623bf65017d67f0d877e1bde0516dfc3af7ea9763de4c"
+    },
+    {
+      "path": "IEditorLayoutRefreshService.cs",
+      "upstreamPath": "src/ProEdit.Editing/IEditorLayoutRefreshService.cs",
+      "upstreamSha256": "e59bbcf12bc0a024a33a5343d7a695eec91572adcfe7734253a48d83e2ea5d26",
+      "sha256": "e59bbcf12bc0a024a33a5343d7a695eec91572adcfe7734253a48d83e2ea5d26"
+    },
+    {
+      "path": "IEditorSession.cs",
+      "upstreamPath": "src/ProEdit.Editing/IEditorSession.cs",
+      "upstreamSha256": "41d292751d7a5ac9567863b57726411e071427aa56516272eb0776dfba7e6de1",
+      "sha256": "41d292751d7a5ac9567863b57726411e071427aa56516272eb0776dfba7e6de1"
+    },
+    {
+      "path": "InkStrokeParser.cs",
+      "upstreamPath": "src/ProEdit.Editing/InkStrokeParser.cs",
+      "upstreamSha256": "8e01a9d91b0c4310c182b6fdc75661b13d5a1b0dff54aad7a86e8abec91aa92d",
+      "sha256": "8e01a9d91b0c4310c182b6fdc75661b13d5a1b0dff54aad7a86e8abec91aa92d"
+    },
+    {
+      "path": "Proofing/EditorProofingService.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/EditorProofingService.cs",
+      "upstreamSha256": "0ea63caee018969f42a2814d6f878ed7c3958e606f8a399fe77d083c42a5b311",
+      "sha256": "0ea63caee018969f42a2814d6f878ed7c3958e606f8a399fe77d083c42a5b311"
+    },
+    {
+      "path": "Proofing/HunspellSpellEngine.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/HunspellSpellEngine.cs",
+      "upstreamSha256": "2ad154c397682dc66b83169d2b8ce9ddb2eff4dbc560a5d67ed21f35d6c07f7a",
+      "sha256": "2ad154c397682dc66b83169d2b8ce9ddb2eff4dbc560a5d67ed21f35d6c07f7a"
+    },
+    {
+      "path": "Proofing/HunspellSpellEngineFactory.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/HunspellSpellEngineFactory.cs",
+      "upstreamSha256": "fa18f408b55c6c028bf28150ce19cfa9076ac9d5e9cd5196f625dfad003c5c85",
+      "sha256": "fa18f408b55c6c028bf28150ce19cfa9076ac9d5e9cd5196f625dfad003c5c85"
+    },
+    {
+      "path": "Proofing/IGrammarEngine.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IGrammarEngine.cs",
+      "upstreamSha256": "70706efc730b5788d574659d9557e9aa717b2a88db081ab146e6757c533e5842",
+      "sha256": "70706efc730b5788d574659d9557e9aa717b2a88db081ab146e6757c533e5842"
+    },
+    {
+      "path": "Proofing/ILanguageDetector.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ILanguageDetector.cs",
+      "upstreamSha256": "e09f77ca7ab94afe2166ec5a339deffc732c9a1c579821a617892d93697e5f95",
+      "sha256": "e09f77ca7ab94afe2166ec5a339deffc732c9a1c579821a617892d93697e5f95"
+    },
+    {
+      "path": "Proofing/IProofingEngine.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingEngine.cs",
+      "upstreamSha256": "670d9bbe1e958d6afa9952d00811326b294302b1c15b04c22b5d90160f067a44",
+      "sha256": "670d9bbe1e958d6afa9952d00811326b294302b1c15b04c22b5d90160f067a44"
+    },
+    {
+      "path": "Proofing/IProofingEngineFactory.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingEngineFactory.cs",
+      "upstreamSha256": "83ae1b36c9a2c2317cff5acc2b7824f087521c7f843ff065b60592b34aef76e1",
+      "sha256": "83ae1b36c9a2c2317cff5acc2b7824f087521c7f843ff065b60592b34aef76e1"
+    },
+    {
+      "path": "Proofing/IProofingEngineHost.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingEngineHost.cs",
+      "upstreamSha256": "ee3857c2d9a2b78a4e42fd8b8b715a36b684084a10d08101da7cca68b9b07757",
+      "sha256": "ee3857c2d9a2b78a4e42fd8b8b715a36b684084a10d08101da7cca68b9b07757"
+    },
+    {
+      "path": "Proofing/IProofingEngineRegistry.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingEngineRegistry.cs",
+      "upstreamSha256": "acb8365093d71e8b7267bfc92c1e81ed5e2da18d8c0d4d847e264946bcfde10a",
+      "sha256": "acb8365093d71e8b7267bfc92c1e81ed5e2da18d8c0d4d847e264946bcfde10a"
+    },
+    {
+      "path": "Proofing/IProofingOptionsStore.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingOptionsStore.cs",
+      "upstreamSha256": "8bd8f05370222616da36a0aca9ca3a9fac70de994cece1dfa454d8c9c0760479",
+      "sha256": "8bd8f05370222616da36a0aca9ca3a9fac70de994cece1dfa454d8c9c0760479"
+    },
+    {
+      "path": "Proofing/IProofingProfile.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingProfile.cs",
+      "upstreamSha256": "07abee46b9da2dc6f0062bb8ba57a9652f20c624608b61cbfbed899fd2c39736",
+      "sha256": "07abee46b9da2dc6f0062bb8ba57a9652f20c624608b61cbfbed899fd2c39736"
+    },
+    {
+      "path": "Proofing/IProofingProfileManager.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingProfileManager.cs",
+      "upstreamSha256": "2a0ea3c25dca614701eb4cdf004cdecf3ac97bc9ade999500048f39a50ce3b39",
+      "sha256": "2a0ea3c25dca614701eb4cdf004cdecf3ac97bc9ade999500048f39a50ce3b39"
+    },
+    {
+      "path": "Proofing/IProofingProfileRegistry.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingProfileRegistry.cs",
+      "upstreamSha256": "a68cb61d89799f0c809081439455e2befde6b2fa3ca35ecf2070aa37cdb8321e",
+      "sha256": "a68cb61d89799f0c809081439455e2befde6b2fa3ca35ecf2070aa37cdb8321e"
+    },
+    {
+      "path": "Proofing/IProofingService.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingService.cs",
+      "upstreamSha256": "4368f97ad0f8d4b3d66dcd9f3353319b7ea40c5f4bdef025110b9d42047a5174",
+      "sha256": "4368f97ad0f8d4b3d66dcd9f3353319b7ea40c5f4bdef025110b9d42047a5174"
+    },
+    {
+      "path": "Proofing/IProofingSpanProviderHost.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingSpanProviderHost.cs",
+      "upstreamSha256": "d1dfe5afd6f7908fea03cf3a3d048bd3fab522c8869571240fa7a488fedfc3c6",
+      "sha256": "d1dfe5afd6f7908fea03cf3a3d048bd3fab522c8869571240fa7a488fedfc3c6"
+    },
+    {
+      "path": "Proofing/IProofingToggleService.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IProofingToggleService.cs",
+      "upstreamSha256": "e5c0e5fe19c69c2854fcf835c414ce80cb84c9d23a1e753e8a700b0e0a8524f5",
+      "sha256": "e5c0e5fe19c69c2854fcf835c414ce80cb84c9d23a1e753e8a700b0e0a8524f5"
+    },
+    {
+      "path": "Proofing/ISpellDictionaryRegistry.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ISpellDictionaryRegistry.cs",
+      "upstreamSha256": "16769d50a60b5cb1b377f604ccfb5ac33059cf3107afdaa9f9ea6f475f856ee9",
+      "sha256": "16769d50a60b5cb1b377f604ccfb5ac33059cf3107afdaa9f9ea6f475f856ee9"
+    },
+    {
+      "path": "Proofing/ISpellEngine.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ISpellEngine.cs",
+      "upstreamSha256": "c6ccd4ae33a9fb808b4daed11423ae20cddb13c03c80bc4d249317ee724eea8b",
+      "sha256": "c6ccd4ae33a9fb808b4daed11423ae20cddb13c03c80bc4d249317ee724eea8b"
+    },
+    {
+      "path": "Proofing/IStyleEngine.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/IStyleEngine.cs",
+      "upstreamSha256": "bb5cb96deca7ed9e5599d12c61c0b517a334762e1b604677ce88fd6a3a68cdef",
+      "sha256": "bb5cb96deca7ed9e5599d12c61c0b517a334762e1b604677ce88fd6a3a68cdef"
+    },
+    {
+      "path": "Proofing/LanguageTool/LanguageToolEngine.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/LanguageTool/LanguageToolEngine.cs",
+      "upstreamSha256": "0fc9e783c5a3eb60df3623e99b4aed5e320cdd68b156134f8f0c17a09f85c002",
+      "sha256": "0fc9e783c5a3eb60df3623e99b4aed5e320cdd68b156134f8f0c17a09f85c002"
+    },
+    {
+      "path": "Proofing/LanguageTool/LanguageToolEngineFactory.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/LanguageTool/LanguageToolEngineFactory.cs",
+      "upstreamSha256": "f227560763bbe2d77571c5012bd82475a1370e5ee51897a3023eb76b96918ae1",
+      "sha256": "f227560763bbe2d77571c5012bd82475a1370e5ee51897a3023eb76b96918ae1"
+    },
+    {
+      "path": "Proofing/LanguageTool/LanguageToolEngineOptions.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/LanguageTool/LanguageToolEngineOptions.cs",
+      "upstreamSha256": "97693f8f2443061041243fdcd4ac5e9817b0e843a4229201898caa65d869b7b1",
+      "sha256": "97693f8f2443061041243fdcd4ac5e9817b0e843a4229201898caa65d869b7b1"
+    },
+    {
+      "path": "Proofing/LanguageTool/LanguageToolHttpHost.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/LanguageTool/LanguageToolHttpHost.cs",
+      "upstreamSha256": "7d9d0c5ba18c927d8a7f24ce91e03bd0da5ac65cfa00956debc4d7e8c3a64fb1",
+      "sha256": "7d9d0c5ba18c927d8a7f24ce91e03bd0da5ac65cfa00956debc4d7e8c3a64fb1"
+    },
+    {
+      "path": "Proofing/LanguageTool/LanguageToolHttpHostOptions.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/LanguageTool/LanguageToolHttpHostOptions.cs",
+      "upstreamSha256": "cc9f6af431c45bc92952b9e64ae450587602695c8ec8620888bb4325a099cf54",
+      "sha256": "cc9f6af431c45bc92952b9e64ae450587602695c8ec8620888bb4325a099cf54"
+    },
+    {
+      "path": "Proofing/NullSpellEngine.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/NullSpellEngine.cs",
+      "upstreamSha256": "303c96c33adcc99cdc6a7e2ba8b2c6a9da0d91fbea41cf6b9ef9d75f3e162d64",
+      "sha256": "303c96c33adcc99cdc6a7e2ba8b2c6a9da0d91fbea41cf6b9ef9d75f3e162d64"
+    },
+    {
+      "path": "Proofing/ProofingDiagnostic.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingDiagnostic.cs",
+      "upstreamSha256": "c3c753c7396826ec957f0c0fcceee436abba3d5a34a58b6e8690ecbdeb441382",
+      "sha256": "c3c753c7396826ec957f0c0fcceee436abba3d5a34a58b6e8690ecbdeb441382"
+    },
+    {
+      "path": "Proofing/ProofingEngineContext.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingEngineContext.cs",
+      "upstreamSha256": "9b3e5bce3d2e160c9d70360659c241853bd22980a29add5ef2a6a6c6b607d970",
+      "sha256": "9b3e5bce3d2e160c9d70360659c241853bd22980a29add5ef2a6a6c6b607d970"
+    },
+    {
+      "path": "Proofing/ProofingEngineDescriptor.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingEngineDescriptor.cs",
+      "upstreamSha256": "3b332137eb32d2d81c04c4ef33e44f27ae94c1c85f441f0ed83bd07102263b98",
+      "sha256": "3b332137eb32d2d81c04c4ef33e44f27ae94c1c85f441f0ed83bd07102263b98"
+    },
+    {
+      "path": "Proofing/ProofingEngineKind.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingEngineKind.cs",
+      "upstreamSha256": "4b8ead39a64410901a62efdd987de13a16aec7ba4c2e37e676ca08221ec1f448",
+      "sha256": "4b8ead39a64410901a62efdd987de13a16aec7ba4c2e37e676ca08221ec1f448"
+    },
+    {
+      "path": "Proofing/ProofingEngineRegistry.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingEngineRegistry.cs",
+      "upstreamSha256": "c6359b46cb118a3319788253ddfed40963de41acac14507a5ba9066233368231",
+      "sha256": "c6359b46cb118a3319788253ddfed40963de41acac14507a5ba9066233368231"
+    },
+    {
+      "path": "Proofing/ProofingHostModels.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingHostModels.cs",
+      "upstreamSha256": "fc157be1b2de61ee37e7998df4636f60262732382774038799bbfd84a0cc4dc7",
+      "sha256": "fc157be1b2de61ee37e7998df4636f60262732382774038799bbfd84a0cc4dc7"
+    },
+    {
+      "path": "Proofing/ProofingMatch.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingMatch.cs",
+      "upstreamSha256": "939822007ecf9a0a95f5b419ababdb634de44bd0914ba9d39c55b0168c0bb587",
+      "sha256": "939822007ecf9a0a95f5b419ababdb634de44bd0914ba9d39c55b0168c0bb587"
+    },
+    {
+      "path": "Proofing/ProofingOptions.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingOptions.cs",
+      "upstreamSha256": "9393424c17ac0aaa488e3f33a019898f7cf9446ce94a85b0a8d024b9c0befd5a",
+      "sha256": "9393424c17ac0aaa488e3f33a019898f7cf9446ce94a85b0a8d024b9c0befd5a"
+    },
+    {
+      "path": "Proofing/ProofingOptionsStore.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingOptionsStore.cs",
+      "upstreamSha256": "602efbc97a026e17d9d6e6a3e0c2996a6e7f5e0189dd9ed9875ecab8bed30b2a",
+      "sha256": "602efbc97a026e17d9d6e6a3e0c2996a6e7f5e0189dd9ed9875ecab8bed30b2a"
+    },
+    {
+      "path": "Proofing/ProofingProfile.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingProfile.cs",
+      "upstreamSha256": "562d8e0646580df9715e438f96f1898805fadc45f3cb8e689d61ec9b8f415f6f",
+      "sha256": "562d8e0646580df9715e438f96f1898805fadc45f3cb8e689d61ec9b8f415f6f"
+    },
+    {
+      "path": "Proofing/ProofingProfileDefinition.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingProfileDefinition.cs",
+      "upstreamSha256": "4197f7268fcd929f6d19dd8ec3804d540e8f762ac63dd5e2b8a9e1e68c2f0995",
+      "sha256": "4197f7268fcd929f6d19dd8ec3804d540e8f762ac63dd5e2b8a9e1e68c2f0995"
+    },
+    {
+      "path": "Proofing/ProofingProfileManager.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingProfileManager.cs",
+      "upstreamSha256": "b0dc08d6b753c7e9632cdb2e4504c41d35721f2eebe9ba0f231aa7839d0b96e1",
+      "sha256": "b0dc08d6b753c7e9632cdb2e4504c41d35721f2eebe9ba0f231aa7839d0b96e1"
+    },
+    {
+      "path": "Proofing/ProofingProfileRegistry.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingProfileRegistry.cs",
+      "upstreamSha256": "313b57e48ca18d7cb8bb9993ccdba1d95cb02832a63624aa157ad970093ff793",
+      "sha256": "313b57e48ca18d7cb8bb9993ccdba1d95cb02832a63624aa157ad970093ff793"
+    },
+    {
+      "path": "Proofing/ProofingRuleSet.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingRuleSet.cs",
+      "upstreamSha256": "ac54e2531b0b0cf4627e78deb274a8f16d420334db8d494f0013b65e0da65747",
+      "sha256": "ac54e2531b0b0cf4627e78deb274a8f16d420334db8d494f0013b65e0da65747"
+    },
+    {
+      "path": "Proofing/ProofingSourceAnalyzer.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingSourceAnalyzer.cs",
+      "upstreamSha256": "bc61dda7d4c975f4ee9cf9deb30488e64f19511e208e654f7c275784af375582",
+      "sha256": "bc61dda7d4c975f4ee9cf9deb30488e64f19511e208e654f7c275784af375582"
+    },
+    {
+      "path": "Proofing/ProofingSourceDiagnostic.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingSourceDiagnostic.cs",
+      "upstreamSha256": "8f4bae694dd696bc325e15c68327d1b11351b558fb6a88a05ed770a8cd7d8341",
+      "sha256": "8f4bae694dd696bc325e15c68327d1b11351b558fb6a88a05ed770a8cd7d8341"
+    },
+    {
+      "path": "Proofing/ProofingSourceSpan.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingSourceSpan.cs",
+      "upstreamSha256": "e27cefe4f918e34fd7d1d01b6f14352a0a336e1c5d071b1b8f992aa0d2764513",
+      "sha256": "e27cefe4f918e34fd7d1d01b6f14352a0a336e1c5d071b1b8f992aa0d2764513"
+    },
+    {
+      "path": "Proofing/ProofingTokenizer.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingTokenizer.cs",
+      "upstreamSha256": "c558daac55e5bcd8afde034353be3a7e5a17f84e63662a13255c230d88c77773",
+      "sha256": "c558daac55e5bcd8afde034353be3a7e5a17f84e63662a13255c230d88c77773"
+    },
+    {
+      "path": "Proofing/ProofingUpdatedEventArgs.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ProofingUpdatedEventArgs.cs",
+      "upstreamSha256": "12b89bce00cd9ec7100e55798f0e3f670fda6dc4ff551241cf45923eb3de0e5f",
+      "sha256": "12b89bce00cd9ec7100e55798f0e3f670fda6dc4ff551241cf45923eb3de0e5f"
+    },
+    {
+      "path": "Proofing/Resources/en-US.aff",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/Resources/en-US.aff",
+      "upstreamSha256": "5fd9558597cc1594109dcf78e78a759a976f851984c8f2989b20fdf6bcaf6467",
+      "sha256": "5fd9558597cc1594109dcf78e78a759a976f851984c8f2989b20fdf6bcaf6467"
+    },
+    {
+      "path": "Proofing/Resources/en-US.dic",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/Resources/en-US.dic",
+      "upstreamSha256": "e4610c1b50cf96a5d56cfab6cbaf4f074ef231409b5de5234b79535eb75fb0e0",
+      "sha256": "e4610c1b50cf96a5d56cfab6cbaf4f074ef231409b5de5234b79535eb75fb0e0"
+    },
+    {
+      "path": "Proofing/ScriptLanguageDetector.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/ScriptLanguageDetector.cs",
+      "upstreamSha256": "07d8ed9b76c198a6e3c07854c8e2ccf10c622bec181dba83cb62f1350a392b9c",
+      "sha256": "07d8ed9b76c198a6e3c07854c8e2ccf10c622bec181dba83cb62f1350a392b9c"
+    },
+    {
+      "path": "Proofing/SpellDictionary.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/SpellDictionary.cs",
+      "upstreamSha256": "a1eca83dd90915df13120e21f25fe602b082177e0919ec0eab20428b8d1e1fbf",
+      "sha256": "a1eca83dd90915df13120e21f25fe602b082177e0919ec0eab20428b8d1e1fbf"
+    },
+    {
+      "path": "Proofing/SpellDictionaryRegistry.cs",
+      "upstreamPath": "src/ProEdit.Editing/Proofing/SpellDictionaryRegistry.cs",
+      "upstreamSha256": "065028ff98481370c73f6cab3a11c4e528200602b1643732af21ed29871e4c99",
+      "sha256": "065028ff98481370c73f6cab3a11c4e528200602b1643732af21ed29871e4c99"
+    },
+    {
+      "path": "RibbonContextSnapshot.cs",
+      "upstreamPath": "src/ProEdit.Editing/RibbonContextSnapshot.cs",
+      "upstreamSha256": "a73311a013a5166d53b9716515ca8480bb8bb1642f2a9316e473d4e02e76c037",
+      "sha256": "a73311a013a5166d53b9716515ca8480bb8bb1642f2a9316e473d4e02e76c037"
+    },
+    {
+      "path": "RibbonContextSnapshotBuilder.cs",
+      "upstreamPath": "src/ProEdit.Editing/RibbonContextSnapshotBuilder.cs",
+      "upstreamSha256": "dce84de5295d184555080c62b58f21c128e573fd24b1ca63ddbc181047cffea4",
+      "sha256": "dce84de5295d184555080c62b58f21c128e573fd24b1ca63ddbc181047cffea4"
+    },
+    {
+      "path": "SelectionUpdateMode.cs",
+      "upstreamPath": "src/ProEdit.Editing/SelectionUpdateMode.cs",
+      "upstreamSha256": "0a8a70fed4ab5bdda0b12bbfbf13391cc7755a86342ac368c8ea792612c89d53",
+      "sha256": "0a8a70fed4ab5bdda0b12bbfbf13391cc7755a86342ac368c8ea792612c89d53"
+    },
+    {
+      "path": "TableSelectionRange.cs",
+      "upstreamPath": "src/ProEdit.Editing/TableSelectionRange.cs",
+      "upstreamSha256": "94cf40ddf8feaaab61cacc4ff2bb77d05e7ecc9437194d60a88bbc2422922f17",
+      "sha256": "94cf40ddf8feaaab61cacc4ff2bb77d05e7ecc9437194d60a88bbc2422922f17"
+    },
+    {
+      "path": "TextContainerNormalizer.cs",
+      "upstreamPath": "src/ProEdit.Editing/TextContainerNormalizer.cs",
+      "upstreamSha256": "d67eb230c4703e5703f231c10554e66825d5505d7508e91e069f69ad93e2d80c",
+      "sha256": "d67eb230c4703e5703f231c10554e66825d5505d7508e91e069f69ad93e2d80c"
+    }
+  ]
+}

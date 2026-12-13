@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b70e6871-2de5-4ed8-bd59-5d182a6f242d" name="@0bcd5c0d6750 2026-12-12 22:05:45" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-12T22:05:45.7404785+09:00" queuing="2026-12-12T22:05:45.7404785+09:00" start="2026-12-12T22:05:44.7840517+09:00" finish="2026-12-12T22:05:47.2248631+09:00" />
+  <TestSettings name="default" id="ef1f306d-f532-4768-87bc-93d9e11d0085">
+    <Deployment runDeploymentRoot="_0bcd5c0d6750_2026-12-12_22_05_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b63b8853-7f60-4701-bb57-35379638a8f6" testId="c4a6eada-9fd5-28ab-1ae0-2d1a1d6baee5" testName="Nawa.Cli.Tests.NativeAutomationTests.McpNegotiatesListsResourcesAndEnforcesStartupWriteGrant" computerName="0bcd5c0d6750" duration="00:00:00.0145220" startTime="2026-12-12T22:05:45.6564803+09:00" endTime="2026-12-12T22:05:45.6713987+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b63b8853-7f60-4701-bb57-35379638a8f6" />
+    <UnitTestResult executionId="1bff49f6-6160-4893-b6c9-58b7eccb3b04" testId="52eef573-d65a-4f97-1385-5bfe17144bdf" testName="Nawa.Cli.Tests.NativeAutomationTests.AnalyticsMcpRejectsSourcesOutsideRootsBeforeInvokingQuery" computerName="0bcd5c0d6750" duration="00:00:00.0054889" startTime="2026-12-12T22:05:45.6940770+09:00" endTime="2026-12-12T22:05:45.6950069+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1bff49f6-6160-4893-b6c9-58b7eccb3b04" />
+    <UnitTestResult executionId="01f28a4c-b9d8-4840-b49e-a81aad01ec26" testId="dc87cb72-e2e8-0d99-42df-769e84116fa4" testName="Nawa.Cli.Tests.NativeAutomationTests.McpCannotExpandRootsOrPassThroughArbitraryApiCalls" computerName="0bcd5c0d6750" duration="00:00:00.0053432" startTime="2026-12-12T22:05:45.6716640+09:00" endTime="2026-12-12T22:05:45.6774495+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01f28a4c-b9d8-4840-b49e-a81aad01ec26" />
+    <UnitTestResult executionId="c6bb421d-b08e-46bb-95b2-38e0daa4f17a" testId="8019eada-5b47-e5e1-a814-be657c7acb4d" testName="Nawa.Cli.Tests.NativeAutomationTests.CheckReportsRealParserAndHashEvidenceWithoutClaimingVisualProof" computerName="0bcd5c0d6750" duration="00:00:00.0130227" startTime="2026-12-12T22:05:45.7015585+09:00" endTime="2026-12-12T22:05:45.7151514+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6bb421d-b08e-46bb-95b2-38e0daa4f17a" />
+    <UnitTestResult executionId="b0afbc32-a668-4571-b576-d8b09c6b1f4b" testId="1fe5f730-ec62-e914-ca01-0a61ebc5d3cf" testName="Nawa.Cli.Tests.NativeExportTests.NativeWordExportWritesRealPdfWithoutChangingSource" computerName="0bcd5c0d6750" duration="00:00:01.3473153" startTime="2026-12-12T22:05:45.7996802+09:00" endTime="2026-12-12T22:05:47.1476115+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b0afbc32-a668-4571-b576-d8b09c6b1f4b" />
+    <UnitTestResult executionId="7118b30a-9352-4962-8270-185b1f84969c" testId="2536e7c6-8f62-ab36-430f-d6583e94809c" testName="Nawa.Cli.Tests.ReviewedAnalyticsImportTests.SeparateCommandRepreviewsExactSourceAndCommitsOnlyReviewedSchema" computerName="0bcd5c0d6750" duration="00:00:00.0022838" startTime="2026-12-12T22:05:45.4781337+09:00" endTime="2026-12-12T22:05:45.4783142+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7118b30a-9352-4962-8270-185b1f84969c" />
+    <UnitTestResult executionId="d1a1dff1-9500-4eb8-9bae-d52eefce6570" testId="1e797f39-f46d-f25b-a39c-6380f668bf05" testName="Nawa.Cli.Tests.NativeExportTests.CommandLineExportsSelectedWorksheetWithQuotedValues" computerName="0bcd5c0d6750" duration="00:00:00.3568683" startTime="2026-12-12T22:05:45.4370506+09:00" endTime="2026-12-12T22:05:45.7995169+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d1a1dff1-9500-4eb8-9bae-d52eefce6570" />
+    <UnitTestResult executionId="30862995-c86a-4ada-8d75-16bdacafd450" testId="246c6001-4901-b115-4cac-c497deef1428" testName="Nawa.Cli.Tests.NativeAutomationTests.RootGrantRejectsTraversalSymlinkEscapeAndRedirectedRoot" computerName="0bcd5c0d6750" duration="00:00:00.0040689" startTime="2026-12-12T22:05:45.6963602+09:00" endTime="2026-12-12T22:05:45.7014039+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="30862995-c86a-4ada-8d75-16bdacafd450" />
+    <UnitTestResult executionId="9ee425ae-ea42-4554-bb50-476f44db50d3" testId="9c6e6dfc-5adf-f134-9e28-a4a649cbb694" testName="Nawa.Cli.Tests.NativeAutomationTests.CreateAndApplyAreAtomicAndNative" computerName="0bcd5c0d6750" duration="00:00:00.0819944" startTime="2026-12-12T22:05:45.5357111+09:00" endTime="2026-12-12T22:05:45.6181987+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ee425ae-ea42-4554-bb50-476f44db50d3" />
+    <UnitTestResult executionId="23e68c07-86b1-43af-b66d-620035686f2d" testId="69dd9532-76f7-2907-f65d-ceec1497cdb7" testName="Nawa.Cli.Tests.NativeAutomationTests.AnalyticalJoinCannotReadAnUnscopedLookupDataset" computerName="0bcd5c0d6750" duration="00:00:00.0011557" startTime="2026-12-12T22:05:45.6951420+09:00" endTime="2026-12-12T22:05:45.6962483+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23e68c07-86b1-43af-b66d-620035686f2d" />
+    <UnitTestResult executionId="b9db094c-c255-4038-ac93-3f0e654ae76f" testId="dcb81c3a-e36f-b0fe-f3b0-27eeaadcd3a0" testName="Nawa.Cli.Tests.ReviewedAnalyticsImportTests.ChangedSourceAndUnreviewedSchemasNeverCommit" computerName="0bcd5c0d6750" duration="00:00:00.0167272" startTime="2026-12-12T22:05:45.4354158+09:00" endTime="2026-12-12T22:05:45.4618657+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b9db094c-c255-4038-ac93-3f0e654ae76f" />
+    <UnitTestResult executionId="dd933787-6d7b-41c6-b45a-4232992e70f1" testId="c55f27e7-2275-3689-bad3-52f330440cf8" testName="Nawa.Cli.Tests.NativeAutomationTests.CommandLineUsesSharedOperationsAndStructuredErrors" computerName="0bcd5c0d6750" duration="00:00:00.0274108" startTime="2026-12-12T22:05:45.5074268+09:00" endTime="2026-12-12T22:05:45.5355386+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dd933787-6d7b-41c6-b45a-4232992e70f1" />
+    <UnitTestResult executionId="2fe0b6ba-820e-438a-a914-8e318c6f1fe0" testId="959688e8-2293-7cfb-60cb-552a25fef0e7" testName="Nawa.Cli.Tests.NativeAutomationTests.ReadOnlyDryRunCannotWriteOrOverwriteAndStaleReviewIsRejected" computerName="0bcd5c0d6750" duration="00:00:00.0611132" startTime="2026-12-12T22:05:45.4371183+09:00" endTime="2026-12-12T22:05:45.5060231+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fe0b6ba-820e-438a-a914-8e318c6f1fe0" />
+    <UnitTestResult executionId="edc3a7fb-e56c-455a-9dcc-5c9417fd0f1e" testId="d0ccc828-07b6-06f9-8793-b4620dc49bcb" testName="Nawa.Cli.Tests.NativeExportTests.ExportRequiresWriteGrantNewDestinationAndPinnedRoot" computerName="0bcd5c0d6750" duration="00:00:00.0055865" startTime="2026-12-12T22:05:47.1478697+09:00" endTime="2026-12-12T22:05:47.1531411+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="edc3a7fb-e56c-455a-9dcc-5c9417fd0f1e" />
+    <UnitTestResult executionId="4994328e-6606-4113-a0c1-fa86657f2991" testId="7d374fd2-8acc-3ec9-05e9-4c0c9ffdc0fa" testName="Nawa.Cli.Tests.NativeAutomationTests.McpRejectsDuplicateKeysAndBoundlessUnterminatedInput" computerName="0bcd5c0d6750" duration="00:00:00.0372328" startTime="2026-12-12T22:05:45.6184096+09:00" endTime="2026-12-12T22:05:45.6562452+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4994328e-6606-4113-a0c1-fa86657f2991" />
+    <UnitTestResult executionId="a23c7688-3462-47ba-b193-fc93fdb8992e" testId="623be087-186e-afa4-9d6d-d01c2c75dd55" testName="Nawa.Cli.Tests.NativeAutomationTests.McpCancellationInterruptsWorkWhileInputLoopRemainsResponsive" computerName="0bcd5c0d6750" duration="00:00:00.0112720" startTime="2026-12-12T22:05:45.6933598+09:00" endTime="2026-12-12T22:05:45.6934320+09:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a23c7688-3462-47ba-b193-fc93fdb8992e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.CheckReportsRealParserAndHashEvidenceWithoutClaimingVisualProof" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="8019eada-5b47-e5e1-a814-be657c7acb4d">
+      <Execution id="c6bb421d-b08e-46bb-95b2-38e0daa4f17a" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="CheckReportsRealParserAndHashEvidenceWithoutClaimingVisualProof" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.ReviewedAnalyticsImportTests.SeparateCommandRepreviewsExactSourceAndCommitsOnlyReviewedSchema" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="2536e7c6-8f62-ab36-430f-d6583e94809c">
+      <Execution id="7118b30a-9352-4962-8270-185b1f84969c" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.ReviewedAnalyticsImportTests" name="SeparateCommandRepreviewsExactSourceAndCommitsOnlyReviewedSchema" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.ReadOnlyDryRunCannotWriteOrOverwriteAndStaleReviewIsRejected" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="959688e8-2293-7cfb-60cb-552a25fef0e7">
+      <Execution id="2fe0b6ba-820e-438a-a914-8e318c6f1fe0" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="ReadOnlyDryRunCannotWriteOrOverwriteAndStaleReviewIsRejected" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.McpRejectsDuplicateKeysAndBoundlessUnterminatedInput" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="7d374fd2-8acc-3ec9-05e9-4c0c9ffdc0fa">
+      <Execution id="4994328e-6606-4113-a0c1-fa86657f2991" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="McpRejectsDuplicateKeysAndBoundlessUnterminatedInput" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.McpNegotiatesListsResourcesAndEnforcesStartupWriteGrant" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="c4a6eada-9fd5-28ab-1ae0-2d1a1d6baee5">
+      <Execution id="b63b8853-7f60-4701-bb57-35379638a8f6" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="McpNegotiatesListsResourcesAndEnforcesStartupWriteGrant" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.McpCancellationInterruptsWorkWhileInputLoopRemainsResponsive" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="623be087-186e-afa4-9d6d-d01c2c75dd55">
+      <Execution id="a23c7688-3462-47ba-b193-fc93fdb8992e" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="McpCancellationInterruptsWorkWhileInputLoopRemainsResponsive" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeExportTests.NativeWordExportWritesRealPdfWithoutChangingSource" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="1fe5f730-ec62-e914-ca01-0a61ebc5d3cf">
+      <Execution id="b0afbc32-a668-4571-b576-d8b09c6b1f4b" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeExportTests" name="NativeWordExportWritesRealPdfWithoutChangingSource" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.AnalyticsMcpRejectsSourcesOutsideRootsBeforeInvokingQuery" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="52eef573-d65a-4f97-1385-5bfe17144bdf">
+      <Execution id="1bff49f6-6160-4893-b6c9-58b7eccb3b04" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="AnalyticsMcpRejectsSourcesOutsideRootsBeforeInvokingQuery" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.CreateAndApplyAreAtomicAndNative" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="9c6e6dfc-5adf-f134-9e28-a4a649cbb694">
+      <Execution id="9ee425ae-ea42-4554-bb50-476f44db50d3" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="CreateAndApplyAreAtomicAndNative" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.RootGrantRejectsTraversalSymlinkEscapeAndRedirectedRoot" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="246c6001-4901-b115-4cac-c497deef1428">
+      <Execution id="30862995-c86a-4ada-8d75-16bdacafd450" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="RootGrantRejectsTraversalSymlinkEscapeAndRedirectedRoot" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.AnalyticalJoinCannotReadAnUnscopedLookupDataset" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="69dd9532-76f7-2907-f65d-ceec1497cdb7">
+      <Execution id="23e68c07-86b1-43af-b66d-620035686f2d" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="AnalyticalJoinCannotReadAnUnscopedLookupDataset" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeExportTests.ExportRequiresWriteGrantNewDestinationAndPinnedRoot" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="d0ccc828-07b6-06f9-8793-b4620dc49bcb">
+      <Execution id="edc3a7fb-e56c-455a-9dcc-5c9417fd0f1e" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeExportTests" name="ExportRequiresWriteGrantNewDestinationAndPinnedRoot" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeExportTests.CommandLineExportsSelectedWorksheetWithQuotedValues" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="1e797f39-f46d-f25b-a39c-6380f668bf05">
+      <Execution id="d1a1dff1-9500-4eb8-9bae-d52eefce6570" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeExportTests" name="CommandLineExportsSelectedWorksheetWithQuotedValues" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.ReviewedAnalyticsImportTests.ChangedSourceAndUnreviewedSchemasNeverCommit" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="dcb81c3a-e36f-b0fe-f3b0-27eeaadcd3a0">
+      <Execution id="b9db094c-c255-4038-ac93-3f0e654ae76f" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.ReviewedAnalyticsImportTests" name="ChangedSourceAndUnreviewedSchemasNeverCommit" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.CommandLineUsesSharedOperationsAndStructuredErrors" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="c55f27e7-2275-3689-bad3-52f330440cf8">
+      <Execution id="dd933787-6d7b-41c6-b45a-4232992e70f1" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="CommandLineUsesSharedOperationsAndStructuredErrors" />
+    </UnitTest>
+    <UnitTest name="Nawa.Cli.Tests.NativeAutomationTests.McpCannotExpandRootsOrPassThroughArbitraryApiCalls" storage="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/nawa.cli.tests/bin/release/net10.0/nawa.cli.tests.dll" id="dc87cb72-e2e8-0d99-42df-769e84116fa4">
+      <Execution id="01f28a4c-b9d8-4840-b49e-a81aad01ec26" />
+      <TestMethod codeBase="/workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Nawa.Cli.Tests.NativeAutomationTests" name="McpCannotExpandRootsOrPassThroughArbitraryApiCalls" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c4a6eada-9fd5-28ab-1ae0-2d1a1d6baee5" executionId="b63b8853-7f60-4701-bb57-35379638a8f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52eef573-d65a-4f97-1385-5bfe17144bdf" executionId="1bff49f6-6160-4893-b6c9-58b7eccb3b04" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc87cb72-e2e8-0d99-42df-769e84116fa4" executionId="01f28a4c-b9d8-4840-b49e-a81aad01ec26" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8019eada-5b47-e5e1-a814-be657c7acb4d" executionId="c6bb421d-b08e-46bb-95b2-38e0daa4f17a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1fe5f730-ec62-e914-ca01-0a61ebc5d3cf" executionId="b0afbc32-a668-4571-b576-d8b09c6b1f4b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2536e7c6-8f62-ab36-430f-d6583e94809c" executionId="7118b30a-9352-4962-8270-185b1f84969c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e797f39-f46d-f25b-a39c-6380f668bf05" executionId="d1a1dff1-9500-4eb8-9bae-d52eefce6570" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="246c6001-4901-b115-4cac-c497deef1428" executionId="30862995-c86a-4ada-8d75-16bdacafd450" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9c6e6dfc-5adf-f134-9e28-a4a649cbb694" executionId="9ee425ae-ea42-4554-bb50-476f44db50d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69dd9532-76f7-2907-f65d-ceec1497cdb7" executionId="23e68c07-86b1-43af-b66d-620035686f2d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dcb81c3a-e36f-b0fe-f3b0-27eeaadcd3a0" executionId="b9db094c-c255-4038-ac93-3f0e654ae76f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c55f27e7-2275-3689-bad3-52f330440cf8" executionId="dd933787-6d7b-41c6-b45a-4232992e70f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="959688e8-2293-7cfb-60cb-552a25fef0e7" executionId="2fe0b6ba-820e-438a-a914-8e318c6f1fe0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0ccc828-07b6-06f9-8793-b4620dc49bcb" executionId="edc3a7fb-e56c-455a-9dcc-5c9417fd0f1e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d374fd2-8acc-3ec9-05e9-4c0c9ffdc0fa" executionId="4994328e-6606-4113-a0c1-fa86657f2991" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="623be087-186e-afa4-9d6d-d01c2c75dd55" executionId="a23c7688-3462-47ba-b193-fc93fdb8992e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="16" executed="16" passed="16" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.10]   Discovering: Nawa.Cli.Tests
+[xUnit.net 00:00:00.15]   Discovered:  Nawa.Cli.Tests
+[xUnit.net 00:00:00.18]   Starting:    Nawa.Cli.Tests
+[xUnit.net 00:00:01.93]   Finished:    Nawa.Cli.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

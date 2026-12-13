@@ -1,0 +1,8 @@
+{
+  "directory": "/workspace/scratch/f81e8e222b3f/nawa-native-release/publish/win-x64/admin",
+  "runtime": "win-x64",
+  "application": "nawa-approval",
+  "fileCount": 208,
+  "findings": [],
+  "passed": true
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Nawa.Remote</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nawa.Core/Nawa.Core.csproj" />
+    <ProjectReference Include="../Nawa.Documents/Nawa.Documents.csproj" />
+    <ProjectReference Include="../Nawa.Licensing/Nawa.Licensing.csproj" />
+    <Content Include="../../content/guide/**/*.md" Link="Content/Guide/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../content/licenses/**" Link="Content/Licenses/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+Hancom public HWP format acknowledgment
+
+본 제품은 한글과컴퓨터의 글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.
+
+English explanation: this product was developed with reference to Hancom Inc.’s public Hangeul document (.hwp) file format documentation. The Korean statement above is retained as requested by the published specification.
+
+Nawa’s HWP/HWPX importers are native C# implementations. This acknowledgment does not imply endorsement or certification by Hancom, nor does it assert full fidelity for every Hangeul document feature. Format support and explicit import warnings are documented in docs/HANGUL-IMPORT.md.
+
+Public format references:
+https://www.hancom.com/support/downloadCenter/hwpOwpml
+https://tech.hancom.com/hwpxformat/

@@ -1,0 +1,207 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Native Windows 11 Explorer composition. Solid theme colors are deliberate
+       fallbacks for hosts without the operating system's Mica backdrop. -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="ExplorerChrome">#F3F3F3</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerContent">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerNavigation">#F9F9F9</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerAddress">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerBorder">#D3D3D3</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerSeparator">#E6E6E6</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerText">#1A1A1A</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerSecondaryText">#606060</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerDisabledText">#9B9B9B</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerHover">#EBEBEB</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerPressed">#E2E2E2</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerSelection">#CFE8FF</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerSelectionInactive">#E9E9E9</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerAccent">#0067C0</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerHeader">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerTabStrip">#F3F3F3</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerTab">#FCFCFC</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="ExplorerChrome">#202020</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerContent">#191919</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerNavigation">#202020</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerAddress">#2C2C2C</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerBorder">#454545</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerSeparator">#303030</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerText">#F3F3F3</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerSecondaryText">#BCBCBC</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerDisabledText">#777777</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerHover">#303030</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerPressed">#383838</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerSelection">#244C6A</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerSelectionInactive">#383838</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerAccent">#60CDFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerHeader">#202020</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerTabStrip">#202020</SolidColorBrush>
+          <SolidColorBrush x:Key="ExplorerTab">#2B2B2B</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="Window.explorer-window">
+    <Setter Property="Background" Value="{DynamicResource ExplorerChrome}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ExplorerText}"/>
+    <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI, Inter, Yu Gothic UI, Noto Sans CJK JP, Noto Sans Arabic, sans-serif"/>
+  </Style>
+  <!-- Add mica only after the native host reports an actual Mica backdrop.
+       Otherwise the opaque light/dark colors above remain the stable fallback. -->
+  <Style Selector="Window.explorer-window.mica"><Setter Property="Background" Value="Transparent"/></Style>
+  <Style Selector="Border.explorer-titlebar, Border.explorer-tabstrip">
+    <Setter Property="Background" Value="{DynamicResource ExplorerTabStrip}"/>
+  </Style>
+  <Style Selector="Grid.explorer-titlebar, Grid.explorer-tabstrip"><Setter Property="Background" Value="{DynamicResource ExplorerTabStrip}"/></Style>
+  <Style Selector="Border.explorer-address-row">
+    <Setter Property="Background" Value="{DynamicResource ExplorerChrome}"/>
+  </Style>
+  <Style Selector="Grid.explorer-address-row"><Setter Property="Background" Value="{DynamicResource ExplorerChrome}"/></Style>
+  <Style Selector="Window.explorer-window.mica Border.explorer-titlebar, Window.explorer-window.mica Border.explorer-tabstrip, Window.explorer-window.mica Border.explorer-address-row">
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector="Window.explorer-window.mica Grid.explorer-titlebar, Window.explorer-window.mica Grid.explorer-tabstrip, Window.explorer-window.mica Grid.explorer-address-row"><Setter Property="Background" Value="Transparent"/></Style>
+  <Style Selector="Border.explorer-toolbar">
+    <Setter Property="Background" Value="{DynamicResource ExplorerHeader}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ExplorerSeparator}"/>
+    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+  </Style>
+  <Style Selector="Grid.explorer-toolbar"><Setter Property="Background" Value="{DynamicResource ExplorerHeader}"/></Style>
+  <Style Selector="Border.explorer-navigation">
+    <Setter Property="Background" Value="{DynamicResource ExplorerNavigation}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ExplorerSeparator}"/>
+    <Setter Property="BorderThickness" Value="0,0,1,0"/>
+  </Style>
+  <Style Selector="Grid.explorer-navigation"><Setter Property="Background" Value="{DynamicResource ExplorerNavigation}"/></Style>
+  <Style Selector="Grid.explorer-file-content, Grid.explorer-file-grid">
+    <Setter Property="Background" Value="{DynamicResource ExplorerContent}"/>
+  </Style>
+  <Style Selector="Border.explorer-file-content"><Setter Property="Background" Value="{DynamicResource ExplorerContent}"/></Style>
+  <Style Selector="Border.explorer-details">
+    <Setter Property="Background" Value="{DynamicResource ExplorerContent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ExplorerSeparator}"/>
+    <Setter Property="BorderThickness" Value="1,0,0,0"/>
+    <Setter Property="Padding" Value="20,16"/>
+  </Style>
+  <Style Selector="Border.explorer-statusbar">
+    <Setter Property="Background" Value="{DynamicResource ExplorerContent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ExplorerSeparator}"/>
+    <Setter Property="BorderThickness" Value="0,1,0,0"/>
+  </Style>
+  <Style Selector="Grid.explorer-statusbar"><Setter Property="Background" Value="{DynamicResource ExplorerContent}"/></Style>
+  <Style Selector="Border.explorer-address, Border.explorer-search">
+    <Setter Property="Background" Value="{DynamicResource ExplorerAddress}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ExplorerBorder}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="4"/>
+  </Style>
+  <Style Selector="TextBox.explorer-address, TextBox.explorer-search">
+    <Setter Property="Background" Value="{DynamicResource ExplorerAddress}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ExplorerText}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ExplorerBorder}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="Padding" Value="9,6"/>
+  </Style>
+  <Style Selector="TextBox.explorer-address:focus, TextBox.explorer-search:focus">
+    <Setter Property="BorderBrush" Value="{DynamicResource ExplorerAccent}"/>
+  </Style>
+  <Style Selector="Button.explorer-command, Button.explorer-icon-button, Button.explorer-breadcrumb, Button.explorer-nav-item, Button.explorer-file-row, Button.explorer-file-tile, Button.explorer-column-header, Button.explorer-caption, Button.explorer-tab">
+    <Setter Property="Foreground" Value="{DynamicResource ExplorerText}"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Padding" Value="10,5"/>
+  </Style>
+  <Style Selector="Button.explorer-command:pointerover, Button.explorer-icon-button:pointerover, Button.explorer-breadcrumb:pointerover, Button.explorer-nav-item:pointerover, Button.explorer-file-row:pointerover, Button.explorer-file-tile:pointerover, Button.explorer-column-header:pointerover, Button.explorer-tab:pointerover">
+    <Setter Property="Background" Value="{DynamicResource ExplorerHover}"/>
+  </Style>
+  <Style Selector="Button.explorer-command:pressed, Button.explorer-icon-button:pressed, Button.explorer-breadcrumb:pressed, Button.explorer-nav-item:pressed">
+    <Setter Property="Background" Value="{DynamicResource ExplorerPressed}"/>
+  </Style>
+  <Style Selector="Button.explorer-command:disabled, Button.explorer-icon-button:disabled, Button.explorer-breadcrumb:disabled, Button.explorer-nav-item:disabled">
+    <Setter Property="Foreground" Value="{DynamicResource ExplorerDisabledText}"/>
+    <Setter Property="Opacity" Value="0.55"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector="Button.explorer-command:disabled /template/ ContentPresenter#PART_ContentPresenter, Button.explorer-icon-button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+  <Style Selector="Button.explorer-icon-button"><Setter Property="Width" Value="32"/><Setter Property="Height" Value="32"/><Setter Property="Padding" Value="8"/></Style>
+  <Style Selector="Button.explorer-breadcrumb"><Setter Property="Padding" Value="8,4"/><Setter Property="MinHeight" Value="28"/></Style>
+  <Style Selector="Button.explorer-command.active, Button.explorer-icon-button.active"><Setter Property="Background" Value="{DynamicResource ExplorerSelectionInactive}"/></Style>
+  <Style Selector="Button.explorer-tab">
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="MinHeight" Value="34"/>
+    <Setter Property="Height" Value="34"/>
+    <Setter Property="CornerRadius" Value="7,7,0,0"/>
+    <Setter Property="Padding" Value="12,7"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+  </Style>
+  <Style Selector="Button.explorer-tab.active"><Setter Property="Background" Value="{DynamicResource ExplorerTab}"/></Style>
+  <Style Selector="Button.explorer-nav-item">
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="MinHeight" Value="34"/>
+    <Setter Property="Padding" Value="10,6"/>
+    <Setter Property="Margin" Value="4,1"/>
+    <Setter Property="CornerRadius" Value="4"/>
+  </Style>
+  <Style Selector="Button.explorer-nav-item.active"><Setter Property="Background" Value="{DynamicResource ExplorerSelectionInactive}"/></Style>
+  <Style Selector="Button.explorer-file-row">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="MinHeight" Value="30"/>
+    <Setter Property="Padding" Value="7,4"/>
+    <Setter Property="CornerRadius" Value="3"/>
+  </Style>
+  <Style Selector="Button.explorer-file-row.selected, Button.explorer-file-row.active, Button.explorer-file-tile.selected, Button.explorer-file-tile.active">
+    <Setter Property="Background" Value="{DynamicResource ExplorerSelection}"/>
+  </Style>
+  <Style Selector="Button.explorer-file-tile"><Setter Property="Padding" Value="10"/><Setter Property="MinHeight" Value="96"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="Button.explorer-column-header">
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="Padding" Value="8,5"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    <Setter Property="Foreground" Value="{DynamicResource ExplorerSecondaryText}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ExplorerSeparator}"/>
+    <Setter Property="BorderThickness" Value="0,0,1,0"/>
+  </Style>
+  <Style Selector="Border.explorer-column-header"><Setter Property="Background" Value="{DynamicResource ExplorerHeader}"/><Setter Property="BorderBrush" Value="{DynamicResource ExplorerSeparator}"/><Setter Property="BorderThickness" Value="0,0,0,1"/></Style>
+  <Style Selector="ListBox.explorer-file-list"><Setter Property="Background" Value="{DynamicResource ExplorerContent}"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="ListBox.explorer-file-list ListBoxItem"><Setter Property="Padding" Value="8,3"/><Setter Property="MinHeight" Value="30"/><Setter Property="CornerRadius" Value="3"/><Setter Property="FontSize" Value="13"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style>
+  <Style Selector="ListBox.explorer-file-list ListBoxItem:pointerover"><Setter Property="Background" Value="{DynamicResource ExplorerHover}"/></Style>
+  <Style Selector="ListBox.explorer-file-list ListBoxItem:selected"><Setter Property="Background" Value="{DynamicResource ExplorerSelection}"/></Style>
+  <Style Selector="ListBox.explorer-file-list ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource ExplorerHover}"/></Style>
+  <Style Selector="ListBox.explorer-file-list ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBox.explorer-file-list ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource ExplorerSelection}"/></Style>
+  <Style Selector="TextBlock.explorer-secondary, TextBlock.explorer-empty"><Setter Property="Foreground" Value="{DynamicResource ExplorerSecondaryText}"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style Selector="TextBlock.explorer-status"><Setter Property="Foreground" Value="{DynamicResource ExplorerSecondaryText}"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style Selector="TextBlock.explorer-heading"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="TextBlock.explorer-section"><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Button.explorer-caption"><Setter Property="Width" Value="46"/><Setter Property="Height" Value="40"/><Setter Property="MinHeight" Value="40"/><Setter Property="CornerRadius" Value="0"/><Setter Property="Padding" Value="16,12"/></Style>
+  <Style Selector="Button.explorer-caption:pointerover"><Setter Property="Background" Value="{DynamicResource ExplorerHover}"/></Style>
+  <Style Selector="Button.explorer-caption:pressed"><Setter Property="Background" Value="{DynamicResource ExplorerPressed}"/></Style>
+  <Style Selector="Button.explorer-caption.close:pointerover"><Setter Property="Background" Value="#C42B1C"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.explorer-caption.close:pressed"><Setter Property="Background" Value="#A42216"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.explorer-caption.close:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#C42B1C"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.explorer-caption.close:pressed /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#A42216"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Separator.explorer-command-separator"><Setter Property="Background" Value="{DynamicResource ExplorerBorder}"/><Setter Property="Width" Value="1"/><Setter Property="Height" Value="20"/><Setter Property="Margin" Value="8,0"/></Style>
+  <Style Selector="GridSplitter.explorer-splitter"><Setter Property="Background" Value="Transparent"/></Style>
+  <Style Selector="GridSplitter.explorer-splitter:pointerover"><Setter Property="Background" Value="{DynamicResource ExplorerBorder}"/></Style>
+  <Style Selector="Window.explorer-window MenuItem"><Setter Property="FontSize" Value="13"/><Setter Property="MinHeight" Value="30"/></Style>
+  <Style Selector="Window.explorer-window Border.error, Window.explorer-window Border.notice"><Setter Property="CornerRadius" Value="4"/><Setter Property="Padding" Value="10,6"/></Style>
+</Styles>

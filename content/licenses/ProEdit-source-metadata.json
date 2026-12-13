@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/wieslawsoltes/ProEdit",
+  "commit": "3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+  "version": "0.1.0",
+  "changes": [
+    "Correct left-edge origins for shaped RTL text in document and shape runs, including fallback subruns.",
+    "Map logical selections and comment highlights to disjoint visual bidi spans; align logical offset-zero caret and formatting marks with shaped runs.",
+    "Draw distinct nonbreaking-space degree marks and correctly directed tab arrows without modifying document content or measured advances."
+  ],
+  "files": [
+    {
+      "path": "SkiaDocumentRenderer.Charts.cs",
+      "upstreamPath": "src/ProEdit.Rendering.Skia/SkiaDocumentRenderer.Charts.cs",
+      "upstreamSha256": "a8308712aa6de9a5c8a387230b518f30f440154a7e13d0feb9db9a0528eda2ab",
+      "sha256": "a8308712aa6de9a5c8a387230b518f30f440154a7e13d0feb9db9a0528eda2ab"
+    },
+    {
+      "path": "SkiaDocumentRenderer.Equations.cs",
+      "upstreamPath": "src/ProEdit.Rendering.Skia/SkiaDocumentRenderer.Equations.cs",
+      "upstreamSha256": "0ba308e61f93cf54f3b144c2ea33cd6389305c0f9d17510e94e35f760724b8da",
+      "sha256": "0ba308e61f93cf54f3b144c2ea33cd6389305c0f9d17510e94e35f760724b8da"
+    },
+    {
+      "path": "SkiaDocumentRenderer.Images.cs",
+      "upstreamPath": "src/ProEdit.Rendering.Skia/SkiaDocumentRenderer.Images.cs",
+      "upstreamSha256": "93c0d98a63e4d821726e02aeb8f0f54fded914c7f8c03b1d6249262d9c12f90d",
+      "sha256": "93c0d98a63e4d821726e02aeb8f0f54fded914c7f8c03b1d6249262d9c12f90d"
+    },
+    {
+      "path": "SkiaDocumentRenderer.Shapes.cs",
+      "upstreamPath": "src/ProEdit.Rendering.Skia/SkiaDocumentRenderer.Shapes.cs",
+      "upstreamSha256": "d5b03b890dcb9a2793873fafd7a469f4b96fee2c71cc70502d593420912cc1fd",
+      "sha256": "c714e614002a22ff241da1c9e8a9517de2d6cfc5579d482efdc8a4eae0ea613a"
+    },
+    {
+      "path": "SkiaDocumentRenderer.Tables.cs",
+      "upstreamPath": "src/ProEdit.Rendering.Skia/SkiaDocumentRenderer.Tables.cs",
+      "upstreamSha256": "03ebad57eb15762d8f41ee0a957fcb0f4195757f043664c041a34bbd765868c1",
+      "sha256": "03ebad57eb15762d8f41ee0a957fcb0f4195757f043664c041a34bbd765868c1"
+    },
+    {
+      "path": "SkiaDocumentRenderer.cs",
+      "upstreamPath": "src/ProEdit.Rendering.Skia/SkiaDocumentRenderer.cs",
+      "upstreamSha256": "bf925bb9945a6ae54c0b1aa55e914f6569e419ab1c28dcd5bd9c3c8d0ccbee39",
+      "sha256": "2fe7dbe2afd279ea61945205b9396f93e0a8526eff8dfd5fd682e71e5b5a08b1"
+    },
+    {
+      "path": "SkiaFontResolver.cs",
+      "upstreamPath": "src/ProEdit.Rendering.Skia/SkiaFontResolver.cs",
+      "upstreamSha256": "c34e5a34b555c07e3cbe838de785fa8b92573518cd8e823e77e754310ee4cd44",
+      "sha256": "c34e5a34b555c07e3cbe838de785fa8b92573518cd8e823e77e754310ee4cd44"
+    },
+    {
+      "path": "SkiaTextMeasurer.cs",
+      "upstreamPath": "src/ProEdit.Rendering.Skia/SkiaTextMeasurer.cs",
+      "upstreamSha256": "9a3d170087cd17491bfb94d116080604ceb1b2166d000d27f31c6faa5bd0de80",
+      "sha256": "9a3d170087cd17491bfb94d116080604ceb1b2166d000d27f31c6faa5bd0de80"
+    }
+  ]
+}

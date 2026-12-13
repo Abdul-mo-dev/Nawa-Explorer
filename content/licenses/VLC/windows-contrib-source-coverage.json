@@ -1,0 +1,1010 @@
+{
+  "schema": 1,
+  "package": "VideoLAN.LibVLC.Windows",
+  "version": "3.0.24",
+  "sourceRevision": "3.0.24-rc1-0-g6de05adcba",
+  "method": "Conservative Windows source closure from exact release Makefile.am LIBADD and contrib rules, plus aliases. Archive hashes verified against release SHA512SUMS. This records source and license delivery, not independent reconstruction of the publisher binary toolchain.",
+  "selectedComponents": [
+    "amf",
+    "aom",
+    "aribb24",
+    "aribb25",
+    "asdcplib",
+    "ass",
+    "bluray",
+    "breakpad",
+    "caca",
+    "cddb",
+    "chromaprint",
+    "crystalhd",
+    "d3d11",
+    "d3d9",
+    "dav1d",
+    "dvbpsi",
+    "ebml",
+    "ffi",
+    "ffmpeg",
+    "flac",
+    "fluidlite",
+    "fontconfig",
+    "freetype2",
+    "fribidi",
+    "gcrypt",
+    "gettext",
+    "glew",
+    "glib",
+    "gme",
+    "gmp",
+    "gnutls",
+    "goom",
+    "gpg-error",
+    "gsm",
+    "harfbuzz",
+    "iconv",
+    "jpeg",
+    "kate",
+    "lame",
+    "libarchive",
+    "libdsm",
+    "librist",
+    "libtasn1",
+    "libvlcsharp",
+    "libxml2",
+    "live555",
+    "matroska",
+    "microdns",
+    "mingw64",
+    "modplug",
+    "mpg123",
+    "mysofa",
+    "nettle",
+    "nfs",
+    "ogg",
+    "openjpeg",
+    "opus",
+    "png",
+    "projectM",
+    "protobuf",
+    "regex",
+    "shout",
+    "smb2",
+    "spatialaudio",
+    "speex",
+    "speexdsp",
+    "srt",
+    "ssh2",
+    "taglib",
+    "theora",
+    "tiger",
+    "twolame",
+    "upnp",
+    "utfcpp",
+    "vorbis",
+    "vpl",
+    "vpx",
+    "zlib",
+    "zvbi"
+  ],
+  "aliases": {
+    "mkv": [
+      "ebml",
+      "matroska"
+    ],
+    "mod": [
+      "modplug"
+    ],
+    "fluidsynth": [
+      "fluidlite"
+    ],
+    "chromecast": [
+      "protobuf"
+    ],
+    "z": [
+      "zlib"
+    ],
+    "oggspots": [
+      "ogg",
+      "png",
+      "jpeg"
+    ],
+    "ldflags_xml": [
+      "libxml2"
+    ],
+    "ldflags_live555": [
+      "live555"
+    ],
+    "winpthreads": [
+      "mingw64"
+    ],
+    "mingw12-fixes": [
+      "mingw64"
+    ],
+    "alloweduwp": [
+      "mingw64"
+    ]
+  },
+  "systemLibraries": [
+    "Windows netapi32/mpr for SMB",
+    "Windows dsound",
+    "Windows d3dcompiler_47",
+    "Windows OpenGL32 and graphics APIs",
+    "compiler C/C++ runtime with its runtime exception"
+  ],
+  "excludedPlatformSymbols": [
+    "x",
+    "x11",
+    "x_pre",
+    "xcb_randr"
+  ],
+  "excludedCodecs": [
+    "x264",
+    "x26410b",
+    "Lua runtime/scripts"
+  ],
+  "archives": [
+    {
+      "component": "amf",
+      "file": "AMF-1.5.2.tar.gz",
+      "sha512": "b992d4a1f59f7b1c789d03e7bd9876417a569fb239bfe2e2178f2434ae18653bbacc912de2b8a5f8ff0a85fad28b0c1091c2a8d3417407a37c22c1e907e4c159",
+      "sha256": "d3c12eb324edf05e214608b6a395a51dd95770ed9d45520185d6c3a206811c99",
+      "bytes": 83716,
+      "verifiedUrl": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF/releases/download/v1.5.2/AMF-headers-v1.5.2.tar.gz",
+      "sourceRule": "contrib/src/amf/rules.mak"
+    },
+    {
+      "component": "aom",
+      "file": "libaom-3.15.0.tar.gz",
+      "sha512": "68712a22e6912cdc16a208a62b4bd3a21fd4840924ed09191a4b85717bb6412b306ef302037e2ec4b524cdfb3c63ea2743671b989d84e45eca9c962eaa4d466b",
+      "sha256": "ea08c38ecc078bc85bb1b691020e52b06250f1a81fe7ca5b624629225081af96",
+      "bytes": 6622801,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/aom/libaom-3.15.0.tar.gz",
+      "sourceRule": "contrib/src/aom/rules.mak"
+    },
+    {
+      "component": "aribb24",
+      "file": "aribb24-1.0.3.tar.gz",
+      "sha512": "622cc0c3928fd6db0b5ab3921f27348c956af20f8c0133ad5d9bf4de3d199077d9f23cc86ae149a9f0d13c7ee5906ec95de3fb8388207160cebd1f0c59078c8f",
+      "sha256": "f61560738926e57f9173510389634d8c06cabedfa857db4b28fb7704707ff128",
+      "bytes": 57378,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/aribb24/aribb24-1.0.3.tar.gz",
+      "sourceRule": "contrib/src/aribb24/rules.mak"
+    },
+    {
+      "component": "aribb25",
+      "file": "aribb25-0.2.7.tar.gz",
+      "sha512": "24eda8c610bb8775847420023d2a35135fbcd03296cb69c80b1f8745bb6c1ee5f33199ed980d86e6c9f26a6ca3a2029b16ca2c6ab36fdbfd91a3f69cca5f3dad",
+      "sha256": "a437d3b7975db1732c18dcdc66f92bb11e21f0a0b33b95fab4e60f3a40508301",
+      "bytes": 367883,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/aribb25/aribb25-0.2.7.tar.gz",
+      "sourceRule": "contrib/src/aribb25/rules.mak"
+    },
+    {
+      "component": "asdcplib",
+      "file": "asdcplib-rel_2_13_2.tar.gz",
+      "sha512": "aa98f3a3dfc2d19e9dbe7aaeb487201a09ec658a9cd1a48f88443993a69f6951a43ca4788ef52120ce8604aa72e8f134af6a9656106a64a8b660baa5c4a79a1f",
+      "sha256": "ee40998f737d5751cf9157c4c416f2ef4f63fc5bdae579afefbb91a3265e6039",
+      "bytes": 443888,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/asdcplib/asdcplib-rel_2_13_2.tar.gz",
+      "sourceRule": "contrib/src/asdcplib/rules.mak"
+    },
+    {
+      "component": "ass",
+      "file": "libass-0.17.5.tar.xz",
+      "sha512": "b9e06023e9f5760ba1946f8dbcd8c411908bc6c77030099098f8252edabd31c98a6523cffb7cccf7b62e12bb374d136600a98e29a7916ccc218100ff694bfb7c",
+      "sha256": "2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc",
+      "bytes": 460148,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/ass/libass-0.17.5.tar.xz",
+      "sourceRule": "contrib/src/ass/rules.mak"
+    },
+    {
+      "component": "bluray",
+      "file": "libbluray-1.4.1.tar.xz",
+      "sha512": "76d686260b7cceb9e9e0272e4b9c4a815511925240dc4b69107c0816131728912f5cf3d08d5eab769024e024377f6591d1bbd51a459039a521639d569473cec6",
+      "sha256": "76b5dc40097f28dca4ebb009c98ed51321b2927453f75cc72cf74acd09b9f449",
+      "bytes": 468052,
+      "verifiedUrl": "https://download.videolan.org/pub/videolan/libbluray/1.4.1/libbluray-1.4.1.tar.xz",
+      "sourceRule": "contrib/src/bluray/rules.mak"
+    },
+    {
+      "component": "breakpad",
+      "file": "breakpad-0.1.3.tar.gz",
+      "sha512": "63b4e963d46eaf1ca3e4d0a93f5e02282992b48a730da613e987fcbd3d0135f8cfea32a52014e4e0e76ddabe1879950e110b4067b49e46f6fd739cbc7f461e0e",
+      "sha256": "97c2e3e770446649d10d3fbfbc2dafba8034290e20fbbdbea7be792f16c01590",
+      "bytes": 4804021,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/breakpad/breakpad-0.1.3.tar.gz",
+      "sourceRule": "contrib/src/breakpad/rules.mak"
+    },
+    {
+      "component": "caca",
+      "file": "libcaca-0.99.beta20.tar.gz",
+      "sha512": "ab03e6c7d17fd152b2d5e9161799531f5e87322e174cb9d25874700f5bc1acfaf8bc2736e733998dad906f793c5a0304740dd39eec04a5e4c3d181bb109b4f23",
+      "sha256": "8ad74babc63bf665b0b2378d95b4da65b7493c11bd9f3ac600517085b0c4acf2",
+      "bytes": 1099916,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/caca/libcaca-0.99.beta20.tar.gz",
+      "sourceRule": "contrib/src/caca/rules.mak"
+    },
+    {
+      "component": "cddb",
+      "file": "libcddb-1.3.2.tar.bz2",
+      "sha512": "0e07e7d37f2013164d75b530a5528f54847271fd20f3b7bedb192a05d1f61dcf006d10dc2927efe155a01eddcc57b940bc31d8ac88d5dfc4f1a09771caa84e0a",
+      "sha256": "35ce0ee1741ea38def304ddfe84a958901413aa829698357f0bee5bb8f0a223b",
+      "bytes": 352909,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/cddb/libcddb-1.3.2.tar.bz2",
+      "sourceRule": "contrib/src/cddb/rules.mak"
+    },
+    {
+      "component": "chromaprint",
+      "file": "chromaprint-1.6.0.tar.gz",
+      "sha512": "517936826be34f492a63677b0f009985a802432ed906d08f9e6d48ef6fc67744a8f8bef579407eecc49d1948430442b7505445e8674389c17bb9e18ac1d259cf",
+      "sha256": "9d33482e56a1389a37a0d6742c376139fa43e3b8a63d29003222b93db2cb40da",
+      "bytes": 1577695,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/chromaprint/chromaprint-1.6.0.tar.gz",
+      "sourceRule": "contrib/src/chromaprint/rules.mak"
+    },
+    {
+      "component": "crystalhd",
+      "file": "crystalhd_lgpl_includes_v1.zip",
+      "sha512": "26a7443b8f3867742b519fac13552e0b4e7b8d5310223b5c73160a679ed777d7917b6d9ac0ed5629f23baa7d9db98425dd1d90c2893f9640c7890aebab4867db",
+      "sha256": "818d72fdbebcfc0a449d9e39153370c80325f2490798f82f1ed98c6bb60bc18c",
+      "bytes": 24169,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/crystalhd/crystalhd_lgpl_includes_v1.zip",
+      "sourceRule": "contrib/src/crystalhd/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11.h",
+      "sha512": "47f35cd2cc5429f50bcc468af8fb5282e59840f1faca29b90fa2b12e2224e8b9631523d2555d15936fc7722d6adf7285bd10e80d359f38d3bedfd1a809b6df00",
+      "sha256": "7081da1c5bd126703f0d187f59a5a03464963285bef8cc9732e63cfa382b4374",
+      "bytes": 463136,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/f701c4c8cc9a881e660904f8c0047908a7b2ed04/mingw-w64-headers/include/d3d11.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11_1.h",
+      "sha512": "d309fc35b655213673ca2e79776a41088009cca845a7fe1968f0683093587de771039a3f2acd59f778e382ddb558309f728bbebbc4ffd1cfacc08bf57a223a89",
+      "sha256": "96eb5f5f75f002206d00c0a191d464d029c4d4175052bc36fac1b378ea65403d",
+      "bytes": 249308,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/aa6ab47929a9cac6897f38e630ce0bb88458e288/mingw-w64-headers/direct-x/include/d3d11_1.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11_2.h",
+      "sha512": "9cd0805fb4ede1b6269455ac44f309b1f3e60a64c401e157f9866ce41427324c05717f3dc166aef12bd865ffca0c96696de8a9e4b549836a47c322aeae955f4e",
+      "sha256": "8fb822fe8c01a847851f25bceaf4a3106b3da51e4cc38eb7f35c6dbb25e324c7",
+      "bytes": 133328,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/aa6ab47929a9cac6897f38e630ce0bb88458e288/mingw-w64-headers/direct-x/include/d3d11_2.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11_3.h",
+      "sha512": "5c9b2d3ca071d555f61d45c839b3a474a8e3a440cb386c65303f0e9c95da74565ac7bdc6430582bdd506c192fc259707f10fd2b111ca0374e487e6bbd5ffc3ee",
+      "sha256": "a02ce06264a437c6b823032e48c957b0ec09617a684161f99c87d3b64e4f90b8",
+      "bytes": 285631,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/aa6ab47929a9cac6897f38e630ce0bb88458e288/mingw-w64-headers/direct-x/include/d3d11_3.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "d3d11_4.h",
+      "sha512": "f87eadc5c9a16a2e38d6a5615bd4e6d338df6a8b35879f315bcec39c876ebe9be47b0ce4174a5c259e6166895352a2403e503ae852218702fd7ed97b7aa3b142",
+      "sha256": "155ac8d7b8b03f417cd22cb918a2a128679bd626ac93765b0903a187e070cec3",
+      "bytes": 147769,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/6a1e782bb60bb1a93b5ab20fe895394d9c0904c2/mingw-w64-headers/direct-x/include/d3d11_4.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgidebug.h",
+      "sha512": "baa4e380e41467c7d53191756376e8a60b9a2173ab3db08d5736416d89b6ca0b2b9d8eccce24e88731fdfbb9711ac36782a7fac03733de1342684a8557d2efbf",
+      "sha256": "4fd1b4e618a43fad4a5d7eccd5c1417f7d446a42da263b26ff3a72feb2320aa0",
+      "bytes": 3850,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/22333acf22f89b9709c718467e04735157b5d27a/mingw-w64-headers/include/dxgidebug.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_2.h",
+      "sha512": "3d1fa12e80b8ce7d54568439b1229b08356ba07b8d35a73971b9ba9fe8efe2b3e05e05bf343663fc921d421a0deb4b2355af49a6dbf20d30e7fafdc898537510",
+      "sha256": "2da68f9332da7a3a33fda1a2a76f378ce9fb0bbff038627db19cccf4fb20937f",
+      "bytes": 89657,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_2.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_3.h",
+      "sha512": "b843e74266fdfdf4b6fdb121d75db441c48ab09282e20b1b9b81d816e9f2130b1404e9e4065bae69868e32b687c58a13d83f057a882b8cb4f897944b6330a22a",
+      "sha256": "f72123d319a4aa9e817a1d832dbfc3099fc831e2241c6d23ba7f71a4de9bef61",
+      "bytes": 82385,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_3.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_4.h",
+      "sha512": "22c658dc1a9c1a047f429cc27b46b81c42f0d44e35b5936dcfb74ed3d1dcd5aae53beb0a9e3f1285493e2f03ac85544b5bc3d0a91d37ef537a430cbbe89c1173",
+      "sha256": "cae975f1bdc9178118f3f53f7450e65be1a4dbd55b509c3c7c6cc3d85ce974ee",
+      "bytes": 59125,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_4.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_5.h",
+      "sha512": "bcbb0b2929a512137b1298b160e265141b8405e336dd347e6131a938edc62f2906e19f1451fef07ecae328824533445a90c8dffe10d3eab1ef5c93219b61a082",
+      "sha256": "87a05e82915e74aef4aa59d8cd8e7b7138fbcfc9524560843be4d04d79e9504d",
+      "bytes": 61562,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_5.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi1_6.h",
+      "sha512": "5ab157d2c41e9fc070a7eeb31479ffd0d3a259a4cd60b747077fe0e4fcd67aa79da9232058127158316332b0d672e6c78ef224d3c17fdda1307074e4f4f09902",
+      "sha256": "dc281e86f5668ebab17a6c9004d346b39106254f9d8001ce7f21fdf955295abd",
+      "bytes": 60963,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi1_6.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgitype.h",
+      "sha512": "7887819e18867f793448e21e5a2a73305d4685ad2b80a4499b5a5710f2c7d0dc9079184e7e82aa5f1837c7a1b2d621ca392a9b8a903f0d135b29969be51d508a",
+      "sha256": "dc69a0690da9a11dbe09c20796434e12d9b22d57f684b4379001ced8b06a95d4",
+      "bytes": 2281,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgitype.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgicommon.h",
+      "sha512": "6c4929f4a4b262d901aa0b1a7b47ffc739ee8e1ecd82f20627c43ad0ee5367aa7c8b6f374a25273b6928d5d1e3c735fbb84404107e6e4d2f2965252a6d91c0c3",
+      "sha256": "051251d8e0a62434fe00fdb2dc32b6809927ec2aa3001ba0b65d5fc8ff64d254",
+      "bytes": 2138,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgicommon.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgiformat.h",
+      "sha512": "3b1ccecaca5223a870a6195d4924908cfbc874d00e4dcb1e6415ec29323a15d36fae410049e86f25462dba996cc033f8ab716d9554c34f01ce061282b93c6f6e",
+      "sha256": "69958f34f46d3d05572deaf840b187fb0987ad6f4308321723903111bf957eb5",
+      "bytes": 5098,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgiformat.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d11",
+      "file": "dxgi.h",
+      "sha512": "cb0120badd7671f0cda1055971554950fc39c77e92c1acc2ab98f8c9e0398456799d2fb49a3c73e4d4452deaffd551d8754ad0665803feb3cf0711841e297c1c",
+      "sha256": "b131631e9c8566a7a633687c8a9cba16d3c296cebb17dabc4b213d81b518cede",
+      "bytes": 98855,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/3419b2d4b2b7e8b378696dc79546e3593f00ade6/mingw-w64-headers/include/dxgi.h",
+      "sourceRule": "contrib/src/d3d11/rules.mak"
+    },
+    {
+      "component": "d3d9",
+      "file": "d3d9caps.h",
+      "sha512": "8acaaa8d62e5844e5fe42fc71a4337b6b8133ff13bfb2db0402474c9241cd70a50c942f0348d167ef6890fea593186f5505bd03ddc10a3fbbd8f34a8858d7a65",
+      "sha256": "0c8dc96d539e575b4a28f2b8d20f4a89dc9e74536a7501bb0d48a367ba45676f",
+      "bytes": 21050,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/49e9a673b36a1241747bf3ea95d040f127753f81/mingw-w64-headers/direct-x/include/d3d9caps.h",
+      "sourceRule": "contrib/src/d3d9/rules.mak"
+    },
+    {
+      "component": "d3d9",
+      "file": "d3d9.h",
+      "sha512": "8f13fea86872a8736e0802ac5900a39e2c93c2811de8dd6bcf26edac5daad2d8d137bd255f44c36ef11b0ea5bc241676aac8fda060b5f6fd737dd9697e4f7857",
+      "sha256": "16c7ff6d9cbb6ffbf3529fbe9a7745d6995c6b77fbeb0278c229c594d8774502",
+      "bytes": 161598,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/49e9a673b36a1241747bf3ea95d040f127753f81/mingw-w64-headers/direct-x/include/d3d9.h",
+      "sourceRule": "contrib/src/d3d9/rules.mak"
+    },
+    {
+      "component": "d3d9",
+      "file": "dxva2api.h",
+      "sha512": "fc601b4279fcc24ff1f0da8a0f451139b00b4c7945d5e7a83e896f6132380cea632a035c150525f36292e2cd7ae31aad56ecad8b1647e1576ae45103fc7cb598",
+      "sha256": "6052f217d9c48489cbb6e433096be8ae91dacc57f6f99c552d72dbf187164ec7",
+      "bytes": 67503,
+      "verifiedUrl": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/45def5d7a10885dfb87af3c7996f8de7197183b5/mingw-w64-headers/include/dxva2api.h",
+      "sourceRule": "contrib/src/d3d9/rules.mak"
+    },
+    {
+      "component": "dav1d",
+      "file": "dav1d-1.5.4.tar.xz",
+      "sha512": "75ab7c922bc9647d73534c9f6c95a514748557adbf7a4debf95eee52ef1db681012cbaad165a46141d904cdd01c1e6319cdea33d254afb5c6b3d968679e55b98",
+      "sha256": "686616b7c69eb88d44459391ab25cac13b6647a3b288835c5784e71c1514a5c5",
+      "bytes": 1038852,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/dav1d/dav1d-1.5.4.tar.xz",
+      "sourceRule": "contrib/src/dav1d/rules.mak"
+    },
+    {
+      "component": "dvbpsi",
+      "file": "libdvbpsi-1.3.3.tar.bz2",
+      "sha512": "70f9e783a947e026ea50afe98ad2b3bfce075bd8d76932f73a6253b077a3a180aa632e9a1fff20308e2f0f3f881d727b4e4aad9b8da2b384edf9a3a0f9eacc69",
+      "sha256": "02b5998bcf289cdfbd8757bedd5987e681309b0a25b3ffe6cebae599f7a00112",
+      "bytes": 488020,
+      "verifiedUrl": "https://download.videolan.org/pub/videolan/libdvbpsi/1.3.3/libdvbpsi-1.3.3.tar.bz2",
+      "sourceRule": "contrib/src/dvbpsi/rules.mak"
+    },
+    {
+      "component": "ebml",
+      "file": "libebml-1.4.6.tar.xz",
+      "sha512": "86b469a1c1352e9ea6f581267ab8fc357575f2e410a3a732b12203575744667b152c135cf314978500d6a19fac4ef4015b89fdcfcca43f5bfc49f63e27ecbce2",
+      "sha256": "d06cf1d5ad89390389eeb1eb7d50f70b55ac7538b19aeac8859eed3f2a9908dc",
+      "bytes": 52424,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/ebml/libebml-1.4.6.tar.xz",
+      "sourceRule": "contrib/src/ebml/rules.mak"
+    },
+    {
+      "component": "ffi",
+      "file": "libffi-3.0.13.tar.gz",
+      "sha512": "fc47f5d25197c631754efe05a349edb556d072807ecef19b41f17c1a8f39c95221be64926fbd05b1f8439181df1ddff8fc01462ce3a26005b75159ddc27e6f6a",
+      "sha256": "1dddde1400c3bcb7749d398071af88c3e4754058d2d4c0b3696c2f82dc5cf11c",
+      "bytes": 845747,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/ffi/libffi-3.0.13.tar.gz",
+      "sourceRule": "contrib/src/ffi/rules.mak"
+    },
+    {
+      "component": "ffmpeg",
+      "file": "ffmpeg-8.1.2.tar.xz",
+      "sha512": "b3adc16fe426217bb607da01c4137cee0a9788fc08e077874336db185d2b7287746a7dc94cf0181ea92cd8afcdb06094ee9456e2986112354f84538cb9a5ed0b",
+      "sha256": "464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c",
+      "bytes": 11710924,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/ffmpeg/ffmpeg-8.1.2.tar.xz",
+      "sourceRule": "contrib/src/ffmpeg/rules.mak"
+    },
+    {
+      "component": "flac",
+      "file": "flac-1.4.2.tar.xz",
+      "sha512": "20bdf0990a7432ac765037764bc8733a0d5646866fe6cc6f4868152d2a051c89676e501012ae489c7f87b3aacb45a5b30265afaca164cf0cf53ac058644a74c5",
+      "sha256": "e322d58a1f48d23d9dd38f432672865f6f79e73a6f9cc5a5f57fcaa83eb5a8e4",
+      "bytes": 1013700,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/flac/flac-1.4.2.tar.xz",
+      "sourceRule": "contrib/src/flac/rules.mak"
+    },
+    {
+      "component": "fontconfig",
+      "file": "fontconfig-2.12.3.tar.gz",
+      "sha512": "b17725c028be1c5e6f76c136b0ed7db1be7694cbbf217310083512708e05cdc1a824427f89082e6ef259c10297900f26cbe899f7c5762e7662855739f3eff5ea",
+      "sha256": "ffc3cbf6dd9fcd516ee42f48306a715e66698b238933d6fa7cef02ea8b3b818e",
+      "bytes": 1903035,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/fontconfig/fontconfig-2.12.3.tar.gz",
+      "sourceRule": "contrib/src/fontconfig/rules.mak"
+    },
+    {
+      "component": "freetype2",
+      "file": "freetype-2.14.3.tar.xz",
+      "sha512": "43de86ea70b4b47f6efaae67f3440f65a24ffac29dc6d11203a9764e4f1a749ce1ba7645acd23525220b3ba12ddad8687b962b9f1254e2c0a86070854e85d5a0",
+      "sha256": "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f",
+      "bytes": 2670220,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/freetype2/freetype-2.14.3.tar.xz",
+      "sourceRule": "contrib/src/freetype2/rules.mak"
+    },
+    {
+      "component": "fribidi",
+      "file": "fribidi-1.0.12.tar.xz",
+      "sha512": "cd624f519b270303e89139ced4020115abe3b6a0d774ba57f17fa69c6036edebd76c635a42c468786e76c6ffb0c7d63b435cd2663bc2fba08dec405840dd8e49",
+      "sha256": "0cd233f97fc8c67bb3ac27ce8440def5d3ffacf516765b91c2cc654498293495",
+      "bytes": 1154912,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/fribidi/fribidi-1.0.12.tar.xz",
+      "sourceRule": "contrib/src/fribidi/rules.mak"
+    },
+    {
+      "component": "gcrypt",
+      "file": "libgcrypt-1.12.2.tar.bz2",
+      "sha512": "dc1a4a6c00a0d84d90c8d71f4bd121b968c80df74137d6e8867f1f4cc014a539efb5238c1a1429d7cb95e493a40718fc19252edc592ffe0f43057b372896591c",
+      "sha256": "7ce33c2492221a0436f96a8500215e9f3e3dcb5fd26a757cd415e7a843babd5e",
+      "bytes": 4441855,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/gcrypt/libgcrypt-1.12.2.tar.bz2",
+      "sourceRule": "contrib/src/gcrypt/rules.mak"
+    },
+    {
+      "component": "gettext",
+      "file": "gettext-0.26.tar.xz",
+      "sha512": "544e41c9390695df1c21542842e9ca027a03cb7d4045d8cd759dec1a3dfb624aae900751b458bdb31d6454b37c40c474a952059b884555a03c7c95d6d0e687b1",
+      "sha256": "d1fb86e260cfe7da6031f94d2e44c0da55903dbae0a2fa0fae78c91ae1b56f00",
+      "bytes": 10061740,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/gettext/gettext-0.26.tar.xz",
+      "sourceRule": "contrib/src/gettext/rules.mak"
+    },
+    {
+      "component": "glew",
+      "file": "glew-2.3.1.tgz",
+      "sha512": "cb4caecf32ec0f180c2691dc7769ffc99571c64f259a2663a2b80e788f1c2fd5362c59e0caaeefed6fb78a4070366d244666a657358049b09071b59fae2377e0",
+      "sha256": "b64790f94b926acd7e8f84c5d6000a86cb43967bd1e688b03089079799c9e889",
+      "bytes": 866060,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/glew/glew-2.3.1.tgz",
+      "sourceRule": "contrib/src/glew/rules.mak"
+    },
+    {
+      "component": "glib",
+      "file": "glib-2.38.2.tar.xz",
+      "sha512": "f31531060d898dbe05e71ffc4d057f5a703106674e68c28ad2346d227304ef9454736beaf653f27553ed5397caac8baf3d76d3b31b062898762e5cf4e24ff0e0",
+      "sha256": "056a9854c0966a0945e16146b3345b7a82562a5ba4d5516fd10398732aea5734",
+      "bytes": 6718296,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/glib/glib-2.38.2.tar.xz",
+      "sourceRule": "contrib/src/glib/rules.mak"
+    },
+    {
+      "component": "gme",
+      "file": "game-music-emu-0.6.5.tar.gz",
+      "sha512": "c28fc36098f5e083ef43cda3f037275d7f071868ab44abf577da3f07bd9f2ffae8a65fa842b060df42baa98ad6b5f42817001749fb3c08a4023dea7334d513e9",
+      "sha256": "8531678502451c2cf04248cda45c8b4645e19fcfb63e6a7ec2549641c47bb392",
+      "bytes": 349606,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/gme/game-music-emu-0.6.5.tar.gz",
+      "sourceRule": "contrib/src/gme/rules.mak"
+    },
+    {
+      "component": "gmp",
+      "file": "gmp-6.3.0.tar.xz",
+      "sha512": "e85a0dab5195889948a3462189f0e0598d331d3457612e2d3350799dba2e244316d256f8161df5219538eb003e4b5343f989aaa00f96321559063ed8c8f29fd2",
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "bytes": 2094196,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/gmp/gmp-6.3.0.tar.xz",
+      "sourceRule": "contrib/src/gmp/rules.mak"
+    },
+    {
+      "component": "gnutls",
+      "file": "gnutls-3.8.13.tar.xz",
+      "sha512": "71bf189a836fd18d58b9e995d4bfcecdb0aae6129dfd44247b98422b2f127dd868f9905d28fad2ca05afd919a0e6b3c8eebb6b95804067d3a8dab31ebdc72453",
+      "sha256": "ffed8ec1bf09c2426d4f14aae377de4753b53e537d685e604e99a8b16ca9c97e",
+      "bytes": 7275324,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/gnutls/gnutls-3.8.13.tar.xz",
+      "sourceRule": "contrib/src/gnutls/rules.mak"
+    },
+    {
+      "component": "goom",
+      "file": "goom-2k4-0-src.tar.gz",
+      "sha512": "790e3ab8dee122320ad8b3ae15f6a1cd2780222d5ae97979f614f16ba73b4b853960e7945ef9053ad9eddf9e29e69d0c52f0875d07c5c6c7cee41d764bf4ea5f",
+      "sha256": "d993c904c05faba87fd7f159291fa1cb7aadcff2edd28454d8e967880a8a0c85",
+      "bytes": 757058,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/goom/goom-2k4-0-src.tar.gz",
+      "sourceRule": "contrib/src/goom/rules.mak"
+    },
+    {
+      "component": "gpg-error",
+      "file": "libgpg-error-1.61.tar.bz2",
+      "sha512": "3e59eb52d061709fd8dfe56a4b36d2d5b49dd5e0c90c283899669d6a355286cb3a3f851631f8456c78c48b652bb31a4c1f8b081ccdf87e5db64b313d141a7670",
+      "sha256": "7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93",
+      "bytes": 1124751,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/gpg-error/libgpg-error-1.61.tar.bz2",
+      "sourceRule": "contrib/src/gpg-error/rules.mak"
+    },
+    {
+      "component": "gsm",
+      "file": "libgsm_1.0.13.tar.gz",
+      "sha512": "0d0cf9e1e81e64cd84f588c1e4f0cb74b849d45e41fdebf860f63588084c73c7c5198bfe73a6c976bda5735ee516661d3db00afbb5cc5886a7ee3a7b31d673aa",
+      "sha256": "52c518244d428c2e56c543b98c9135f4a76ff780c32455580b793f60a0a092ad",
+      "bytes": 65318,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/gsm/libgsm_1.0.13.tar.gz",
+      "sourceRule": "contrib/src/gsm/rules.mak"
+    },
+    {
+      "component": "harfbuzz",
+      "file": "harfbuzz-14.2.1.tar.xz",
+      "sha512": "481dca68900e57895d3671baf0595c2d3a26f4f08d0db5662e83089f0d0ff6dc0c28c64c2811eb0f812b0525ed428e90db44f091a88bef47ace2f97d8285b013",
+      "sha256": "a54a5d8e9380a41fbb762ce367bcbf7704792dfca0d93f1bbca86c5a57902e0e",
+      "bytes": 19559952,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/harfbuzz/harfbuzz-14.2.1.tar.xz",
+      "sourceRule": "contrib/src/harfbuzz/rules.mak"
+    },
+    {
+      "component": "iconv",
+      "file": "libiconv-1.17.tar.gz",
+      "sha512": "18a09de2d026da4f2d8b858517b0f26d853b21179cf4fa9a41070b2d140030ad9525637dc4f34fc7f27abca8acdc84c6751dfb1d426e78bf92af4040603ced86",
+      "sha256": "8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313",
+      "bytes": 5413283,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/iconv/libiconv-1.17.tar.gz",
+      "sourceRule": "contrib/src/iconv/rules.mak"
+    },
+    {
+      "component": "jpeg",
+      "file": "jpegsrc.v10.tar.gz",
+      "sha512": "3bdd55d805d76f35cbcd44074e27684a25b40f4811c62374ec9300dde31fa75a17ff3fccfcb8f5947311fa7b07f52dc9cba343562ae4ceb8b3cbe30fda1e4311",
+      "sha256": "8b9eaa13242690ebd03e1728ab1edf97a81a78ed6e83624d493655f31ac95ab5",
+      "bytes": 1099508,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/jpeg/jpegsrc.v10.tar.gz",
+      "sourceRule": "contrib/src/jpeg/rules.mak"
+    },
+    {
+      "component": "kate",
+      "file": "libkate-0.4.1.tar.gz",
+      "sha512": "2635237753abc0f6c43fc07bd0ecc57c2f3c893efa6c62ad08de9191045612477302ed45acd61cdfea7447efd654ebbe0ed2d6a2cbf867eb834581d7ee43377b",
+      "sha256": "c40e81d5866c3d4bf744e76ce0068d8f388f0e25f7e258ce0c8e76d7adc87b68",
+      "bytes": 906896,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/kate/libkate-0.4.1.tar.gz",
+      "sourceRule": "contrib/src/kate/rules.mak"
+    },
+    {
+      "component": "lame",
+      "file": "lame-3.100.tar.gz",
+      "sha512": "0844b9eadb4aacf8000444621451277de365041cc1d97b7f7a589da0b7a23899310afd4e4d81114b9912aa97832621d20588034715573d417b2923948c08634b",
+      "sha256": "ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e",
+      "bytes": 1524133,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/lame/lame-3.100.tar.gz",
+      "sourceRule": "contrib/src/lame/rules.mak"
+    },
+    {
+      "component": "libarchive",
+      "file": "libarchive-3.8.9.tar.xz",
+      "sha512": "f37425417a9e3fdc194a2b892137452ddba6601c69e822598692d4d776c573a90e70aac4598d47c915615facc45d0c83fc46c24856ddf04afd7494b63bb9f137",
+      "sha256": "888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde",
+      "bytes": 6617696,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/libarchive/libarchive-3.8.9.tar.xz",
+      "sourceRule": "contrib/src/libarchive/rules.mak"
+    },
+    {
+      "component": "libdsm",
+      "file": "libdsm-0.4.3.tar.xz",
+      "sha512": "4abe2318aa5d63397404ce87fc42be30d364dffef3bdf6e081a2bb3ac4f011f39fa8acb5ba06361e94795a308df321b077e7a3cf2ec10d5e1e6c9b912cbbd8ba",
+      "sha256": "d31921bd6f6a23878266b945731f7d57505472ef85d66f944c43b9f8eacc2a8a",
+      "bytes": 128284,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/libdsm/libdsm-0.4.3.tar.xz",
+      "sourceRule": "contrib/src/libdsm/rules.mak"
+    },
+    {
+      "component": "librist",
+      "file": "librist-v0.2.20.tar.gz",
+      "sha512": "3553d5db0cf67ab07ff85b55e4948958aa59251c236efa7b6605fce5c8e9552bce967cbfabdb1430cb21c1343b9eeebb582aaeb64bdb569b4cbe7493b8f3844a",
+      "sha256": "9e40eeb87f014790531ad41326cc271b930a65962e4b15231b301fc59b29fe31",
+      "bytes": 3507334,
+      "verifiedUrl": "https://code.videolan.org/rist/librist/-/archive/v0.2.20/librist-v0.2.20.tar.gz",
+      "sourceRule": "contrib/src/librist/rules.mak"
+    },
+    {
+      "component": "libtasn1",
+      "file": "libtasn1-4.21.0.tar.gz",
+      "sha512": "6a581c4c072b168bf29a0dec7e59a9329a798e392b7d1033791d0e3166a5d1164e2a7065373a84018d500a01563657900c318b1fd437c227c3174b754f9998d3",
+      "sha256": "1d8a444a223cc5464240777346e125de51d8e6abf0b8bac742ac84609167dc87",
+      "bytes": 1816537,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/libtasn1/libtasn1-4.21.0.tar.gz",
+      "sourceRule": "contrib/src/libtasn1/rules.mak"
+    },
+    {
+      "component": "libxml2",
+      "file": "libxml2-2.15.3.tar.xz",
+      "sha512": "6f7f1aabd012454553e851bd1ee548fbd14d21c576f2b2ab9eeedab3dfba51392083f74b34f060e9b538baeea212cdb462b8669c214c711771fb9a897fdc1c60",
+      "sha256": "78262a6e7ac170d6528ebfe2efccdf220191a5af6a6cd61ea4a9a9a5042c7a07",
+      "bytes": 3152452,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/libxml2/libxml2-2.15.3.tar.xz",
+      "sourceRule": "contrib/src/libxml2/rules.mak"
+    },
+    {
+      "component": "live555",
+      "file": "live.2026.06.24.tar.gz",
+      "sha512": "31b325f406c651e9008367c90937a1dc555588f76a0aaa820edb62ccfed3bb9f46d42fae4fe62f8812c7f25d0a3eeb13a8267b84130dfee7a25ab74f5d94c57a",
+      "sha256": "b22182db20fe554be886f74c453f6b900e471de9585a401b0b60228aebc27ef7",
+      "bytes": 693632,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/live555/live.2026.06.24.tar.gz",
+      "sourceRule": "contrib/src/live555/rules.mak"
+    },
+    {
+      "component": "matroska",
+      "file": "libmatroska-1.7.2.tar.xz",
+      "sha512": "86b21a0ff3e5149a2824a9f21f9460179d02aecf477f2b9f1f92ce2f991033bd0cb209d81a4aeee2c0c5ffc193dac57a84dd4f529939b12c900f2cfb881618fb",
+      "sha256": "f3e4d406daf7f1399962c43940e4a87de089474d5bcfbf2e6ca516e98bb87cfc",
+      "bytes": 63016,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/matroska/libmatroska-1.7.2.tar.xz",
+      "sourceRule": "contrib/src/matroska/rules.mak"
+    },
+    {
+      "component": "microdns",
+      "file": "microdns-0.2.0.tar.xz",
+      "sha512": "fc642d463f52409e76515897e3662b7b08ee35dc760e595980c343a4fd24f1b76cdfbd4f91ea2115a02243be8ae8908670440ead96715c8983abb2a8559702b6",
+      "sha256": "2da28e7dda4861d76f797f92ac3e6c3e048333b95f9e4fc3a6548ad8afd8c446",
+      "bytes": 50544,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/microdns/microdns-0.2.0.tar.xz",
+      "sourceRule": "contrib/src/microdns/rules.mak"
+    },
+    {
+      "component": "mingw64",
+      "file": "mingw-w64-v14.0.0.tar.bz2",
+      "sha512": "17378a0e2abbbb688468a78cb0ba261f9001a1bc6e7d0270c24c4b8b13e5c6513e8fb8e617d08102fbc772c288ad81ec3a43ca756ed28f17cc5543f717a8bb6d",
+      "sha256": "6eaf921d9eb987d3820b364ea9775bc19b965ec81490b6fdd716526c28e1995c",
+      "bytes": 11163292,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/winpthreads/mingw-w64-v14.0.0.tar.bz2",
+      "sourceRule": "contrib/src/mingw64/rules.mak"
+    },
+    {
+      "component": "modplug",
+      "file": "libmodplug-0.8.9.0.tar.gz",
+      "sha512": "880e10154fd367ee24ace53ca7e32a5c1fee7dfff1f934e6499944c12779427da63e2f55f8d6ce25db0a42a5b4424053bf64305b31dbfc4ef6a8909924d655fd",
+      "sha256": "457ca5a6c179656d66c01505c0d95fafaead4329b9dbaa0f997d00a3508ad9de",
+      "bytes": 576566,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/modplug/libmodplug-0.8.9.0.tar.gz",
+      "sourceRule": "contrib/src/modplug/rules.mak"
+    },
+    {
+      "component": "mpg123",
+      "file": "mpg123-1.33.6.tar.bz2",
+      "sha512": "83d8fca128b1fd39e336e6052837b16951360d6f1a47919e00d4b7285717ee7cd4dd56c24bd873316ba6969081fe619cda93ebb20771aed052c6e9d07657f2ab",
+      "sha256": "929a7c18ba662b8927aed4de229ad9ae8ab2b4806dd0f30b90113eb1b4e2195a",
+      "bytes": 1123797,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/mpg123/mpg123-1.33.6.tar.bz2",
+      "sourceRule": "contrib/src/mpg123/rules.mak"
+    },
+    {
+      "component": "mysofa",
+      "file": "libmysofa-1.2.1.tar.gz",
+      "sha512": "2058c94cd09aeeabe40975edd320d7447bd9e535108f32b2a5305c023c7bf89f0c2f44df182390b7e4be8f6ffc9b09c2e35817896bb5e63d3ec9f1bd5b7e972c",
+      "sha256": "94cb02e488de4dc0860c8d23b29d93d290bb0a004d4aa17e1642985bba158ee9",
+      "bytes": 200011479,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/mysofa/libmysofa-1.2.1.tar.gz",
+      "sourceRule": "contrib/src/mysofa/rules.mak"
+    },
+    {
+      "component": "nettle",
+      "file": "nettle-3.10.2.tar.gz",
+      "sha512": "bf37ddd7dca8e78488da2a5286dcf16761d527d620572b42f2ad27bb8ee8c12999d92b0272e06f53766e7155a3f4a1ab7ad9c4b1c3caec47c031878b6b1772fb",
+      "sha256": "fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5",
+      "bytes": 2644644,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/nettle/nettle-3.10.2.tar.gz",
+      "sourceRule": "contrib/src/nettle/rules.mak"
+    },
+    {
+      "component": "nfs",
+      "file": "libnfs-6.0.2.tar.gz",
+      "sha512": "539790ab98aac7b2f25755b745d1f5e016518f1adb3748b8c58df187048bc31e091915d59e6359bb95c49dd986361cbbf2536edcda02598b0fac236762b61a46",
+      "sha256": "4e5459cc3e0242447879004e9ad28286d4d27daa42cbdcde423248fad911e747",
+      "bytes": 338988,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/nfs/libnfs-6.0.2.tar.gz",
+      "sourceRule": "contrib/src/nfs/rules.mak"
+    },
+    {
+      "component": "ogg",
+      "file": "libogg-1.3.6.tar.xz",
+      "sha512": "2168548e57e23fadca4aa66351214b23d699bc3aa47f5d065f8b583a3fe85c99333014a6aa38e4021b0e3750115b88258a6c00cac1e1496cdee5f12cdc633814",
+      "sha256": "5c8253428e181840cd20d41f3ca16557a9cc04bad4a3d04cce84808677fa1061",
+      "bytes": 439952,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/ogg/libogg-1.3.6.tar.xz",
+      "sourceRule": "contrib/src/ogg/rules.mak"
+    },
+    {
+      "component": "openjpeg",
+      "file": "openjpeg-2.5.4.tar.gz",
+      "sha512": "702a10e20caaf8209684ded7c9fcf32f5ba6a972cf2d9fcf2611cdc6a446d2c3bb60324205758e6b6f92278c8cf4ef0fbae511e6ffb45ed6e8df514db0c6ab25",
+      "sha256": "a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a",
+      "bytes": 2157028,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/openjpeg/openjpeg-2.5.4.tar.gz",
+      "sourceRule": "contrib/src/openjpeg/rules.mak"
+    },
+    {
+      "component": "opus",
+      "file": "opus-1.6.1.tar.gz",
+      "sha512": "93742e86b2eb222808a5055e62627d142e6e7347b3d5aebb4d39b45df78ed7d437746c51eb24d724a7c865d064e9d16f4541a4ce6a82fcf7dcc23427d2252e16",
+      "sha256": "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1",
+      "bytes": 10472813,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/opus/opus-1.6.1.tar.gz",
+      "sourceRule": "contrib/src/opus/rules.mak"
+    },
+    {
+      "component": "png",
+      "file": "libpng-1.6.58.tar.xz",
+      "sha512": "5937d6409d7ad564c9dba7969c5d39eea8bbc01936f433bf5936c872ec290dea353783f89bded91e124b3b3b15518320097de365acd3b0bcc922a0e90c94adc8",
+      "sha256": "28eb403f51f0f7405249132cecfe82ea5c0ef97f1b32c5a65828814ae0d34775",
+      "bytes": 1070096,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/png/libpng-1.6.58.tar.xz",
+      "sourceRule": "contrib/src/png/rules.mak"
+    },
+    {
+      "component": "projectM",
+      "file": "projectM-2.0.1-Source.tar.gz",
+      "sha512": "0edbf487d45983b0004ee67009931da985f3b9909cb10eb32a2c9116eed46f9cf9c7a1c696138d16a30aedd81d43ac5533fb7666c9fba9326c9c89f4e87f88db",
+      "sha256": "c305182dfc8b7f87b82a146af6cf50a982e7c9c647877a0559dfef4b11dacb93",
+      "bytes": 865784,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/projectM/projectM-2.0.1-Source.tar.gz",
+      "sourceRule": "contrib/src/projectM/rules.mak"
+    },
+    {
+      "component": "protobuf",
+      "file": "protobuf-3.4.1-cpp.tar.gz",
+      "sha512": "6189e23c7e381f62e971bd0e35ad9c3ed8effe584755357013887c6a582cb5a9a654c39affa2a073b658854138f31bfb70f89fa1df494e9386f1d64fd73d07d2",
+      "sha256": "2bb34b4a8211a30d12ef29fd8660995023d119c99fbab2e5fe46f17528c9cc78",
+      "bytes": 4274863,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/protobuf/protobuf-3.4.1-cpp.tar.gz",
+      "sourceRule": "contrib/src/protobuf/rules.mak"
+    },
+    {
+      "component": "regex",
+      "file": "regex-0.13.tar.gz",
+      "sha512": "8a6d873c115357126db2df47886550b77d2b0f56f56f4261140a1823ba492ef86b64880ccb317a2e2a9058b6c046a06c3c6e700f6da16fc0ba60b4f568379723",
+      "sha256": "dcdf884e4b04efae979fd847716771c69fff25e852eea35d00668ffd4bf78d79",
+      "bytes": 327561,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/regex/regex-0.13.tar.gz",
+      "sourceRule": "contrib/src/regex/rules.mak"
+    },
+    {
+      "component": "shout",
+      "file": "libshout-2.4.6.tar.gz",
+      "sha512": "e8478cdbf9a27674c16a7b620d1576f2e31a47262b8e29b314d0f46d4e5be24b9a29790b7b226f48939bc34cacf5734fae0aa5686c7ed5879cdbd827ff8e0339",
+      "sha256": "39cbd4f0efdfddc9755d88217e47f8f2d7108fa767f9d58a2ba26a16d8f7c910",
+      "bytes": 571153,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/shout/libshout-2.4.6.tar.gz",
+      "sourceRule": "contrib/src/shout/rules.mak"
+    },
+    {
+      "component": "smb2",
+      "file": "libsmb2-6.1.tar.gz",
+      "sha512": "7f481b22f90b82d19c6bb29537ef10229b3ff4aff3d46dff5b11ee22c9c0410f1d58f466cf0774507d1d6f03c06dd82b223b1f4be75da239402e57749382fe5f",
+      "sha256": "cee0a62457a46b1a4d48b9b0094cf53f489e3ff5028d1344c188156aeb1c7239",
+      "bytes": 257668,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/smb2/libsmb2-6.1.tar.gz",
+      "sourceRule": "contrib/src/smb2/rules.mak"
+    },
+    {
+      "component": "spatialaudio",
+      "file": "spatialaudio-0.3.0.tar.bz2",
+      "sha512": "ef1835a94cd87c55ac9327762ae8f1143272de2463ca850299be15d6cf7f5a554e536cc18f70475c25e2c78f434b9c51de158a7246956c8c1f9de3256a67b87a",
+      "sha256": "284c1dbd8efd46c03be84ac7070bc87cae81b7125352b143a70be3e2b96988e3",
+      "bytes": 934033,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/spatialaudio/spatialaudio-0.3.0.tar.bz2",
+      "sourceRule": "contrib/src/spatialaudio/rules.mak"
+    },
+    {
+      "component": "speex",
+      "file": "speex-1.2.1.tar.gz",
+      "sha512": "52e00300df82e1c7fb527b245af02b99a1f37faef74d004b7cd981052f1aa22a412cb18f5c7a5618df4c958f727c97eb7385beec99d68548d5b02e76192d4e0a",
+      "sha256": "4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea",
+      "bytes": 1043278,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/speex/speex-1.2.1.tar.gz",
+      "sourceRule": "contrib/src/speex/rules.mak"
+    },
+    {
+      "component": "speexdsp",
+      "file": "speexdsp-1.2.1.tar.gz",
+      "sha512": "41b5f37b48db5cb8c5a0f6437a4a8266d2627a5b7c1088de8549fe0bf0bb3105b7df8024fe207eef194096e0726ea73e2b53e0a4293d8db8e133baa0f8a3bad3",
+      "sha256": "8c777343e4a6399569c72abc38a95b24db56882c83dbdb6c6424a5f4aeb54d3d",
+      "bytes": 922584,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/speexdsp/speexdsp-1.2.1.tar.gz",
+      "sourceRule": "contrib/src/speexdsp/rules.mak"
+    },
+    {
+      "component": "srt",
+      "file": "srt-1.5.6.tar.gz",
+      "sha512": "57641b35644b6bfa5998648fb808b615d11d8eab52fecb628a58414dbc87b1d781ea281c8ceef42a92f0c3796a05b41b8411bea95188ce751544f8195b7dbb66",
+      "sha256": "2c4980c2c4cfd142d21b829d939dc51db9c6628af5967fff62fd7290769569c7",
+      "bytes": 1785147,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/srt/srt-1.5.6.tar.gz",
+      "sourceRule": "contrib/src/srt/rules.mak"
+    },
+    {
+      "component": "ssh2",
+      "file": "libssh2-1.11.1.tar.xz",
+      "sha512": "8322b54a522b0cbbb07916d29ec045c08f8ed94bd8abb5e524038640e90a317667a25be46d95b62b101ed726ade0a51a90fb246cf34c045c38f927f4e439e431",
+      "sha256": "9954cb54c4f548198a7cbebad248bdc87dd64bd26185708a294b2b50771e3769",
+      "bytes": 721700,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/ssh2/libssh2-1.11.1.tar.xz",
+      "sourceRule": "contrib/src/ssh2/rules.mak"
+    },
+    {
+      "component": "taglib",
+      "file": "taglib-1.13.1.tar.gz",
+      "sha512": "986231ee62caa975afead7e94630d58acaac25a38bc33d4493d51bd635d79336e81bba60586d7355ebc0670e31f28d32da3ecceaf33292e4bc240c64bf00f35b",
+      "sha256": "c8da2b10f1bfec2cd7dbfcd33f4a2338db0765d851a50583d410bacf055cfd0b",
+      "bytes": 1372618,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/taglib/taglib-1.13.1.tar.gz",
+      "sourceRule": "contrib/src/taglib/rules.mak"
+    },
+    {
+      "component": "theora",
+      "file": "libtheora-1.1.1.tar.xz",
+      "sha512": "032fb60f10ac0074ec87d5f8c586702309edc50dc0d2842d2f9b9c46ebd1500acc399e9309f858f318fff5b8fbe953234db3afb54ed74a03d0f2c6ee8c3ed481",
+      "sha256": "f36da409947aa2b3dcc6af0a8c2e3144bc19db2ed547d64e9171c59c66561c61",
+      "bytes": 1434496,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/theora/libtheora-1.1.1.tar.xz",
+      "sourceRule": "contrib/src/theora/rules.mak"
+    },
+    {
+      "component": "tiger",
+      "file": "libtiger-0.3.4.tar.gz",
+      "sha512": "559e522b5127f32fdd08d62c40dfb493dc2db1efd1e21707d723ef27cbe03e7e38fb04d40856d824ed0c3c94a223ed1a0358fc11ecb30446b5ee5c7a3b802e6d",
+      "sha256": "7342b255fb476d75b08dd4c56d5ce580f39b1c71c42e99fb7af9d999725d4166",
+      "bytes": 383685,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/tiger/libtiger-0.3.4.tar.gz",
+      "sourceRule": "contrib/src/tiger/rules.mak"
+    },
+    {
+      "component": "twolame",
+      "file": "twolame-0.4.0.tar.gz",
+      "sha512": "cc594bc8d2322922280f915a3c0aa52540cca0350d6498bc96f3f60fd6e53f951e775ea015a44bdb29ec883b46b31a0e5483f6a5c188b02e30008289273c7d03",
+      "sha256": "cc35424f6019a88c6f52570b63e1baf50f62963a3eac52a03a800bb070d7c87d",
+      "bytes": 890908,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/twolame/twolame-0.4.0.tar.gz",
+      "sourceRule": "contrib/src/twolame/rules.mak"
+    },
+    {
+      "component": "upnp",
+      "file": "pupnp-release-1.14.31.tar.gz",
+      "sha512": "be0f876adb7a0799187531cc83a29afd5bfe8f7772e909f88faf406e344f992ccb07ef410f7511766576bde8128478926e33cebfcfa8ed1ba15fe136e0bfc8c7",
+      "sha256": "ce1dd3da7268ad61a56041af0ee80a3d067e7fbd197e2a387ae53942f70068bd",
+      "bytes": 826590,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/upnp/pupnp-release-1.14.31.tar.gz",
+      "sourceRule": "contrib/src/upnp/rules.mak"
+    },
+    {
+      "component": "utfcpp",
+      "file": "utfcpp-3.2.5.tar.gz",
+      "sha512": "1ce12c8158a2f3bcddec104ceacedaea4031b4c88fc0fa1f1fae8dfa8df81c846861df9d01e8f294d79b9e4ab8c51bd1289f404eed24d07abc760688fee13090",
+      "sha256": "14fd1b3c466814cb4c40771b7f207b61d2c7a0aa6a5e620ca05c00df27f25afd",
+      "bytes": 28865,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/utfcpp/utfcpp-3.2.5.tar.gz",
+      "sourceRule": "contrib/src/utfcpp/rules.mak"
+    },
+    {
+      "component": "vorbis",
+      "file": "libvorbis-1.3.7.tar.xz",
+      "sha512": "bbf5f11f623d959b3ba98d6b52806521b0b918b59b867f0658c153ea1013293364eead4987e9e71f8798021379310860a2e548fcf89d10caf23d45e41aba45cd",
+      "sha256": "b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b",
+      "bytes": 1203792,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/vorbis/libvorbis-1.3.7.tar.xz",
+      "sourceRule": "contrib/src/vorbis/rules.mak"
+    },
+    {
+      "component": "vpl",
+      "file": "libvpl-2.13.0.tar.gz",
+      "sha512": "22b9f409a9b8ed551847e1b5a94d0c48502b5fbf68ec28021ba36d3f851ef83896205977e6b7f52c102f747a8fbc793424181ecd7edaf6058a39dc15b78d19cd",
+      "sha256": "1c740e2b58f7853f56b618bdb7d4a7e5d37f8c1a9b30105a0b79ba80873e1cbd",
+      "bytes": 12952887,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/vpl/libvpl-2.13.0.tar.gz",
+      "sourceRule": "contrib/src/vpl/rules.mak"
+    },
+    {
+      "component": "vpx",
+      "file": "libvpx-1.16.0.tar.gz",
+      "sha512": "07f5e352411d6c0be331706d1835ac89bafbeddcbbac5542b473323766e9e974f4f68b33590f2aa50a7d8d69468a642b508cbb0a7c49a82c9933b07820f9c9d9",
+      "sha256": "7a479a3c66b9f5d5542a4c6a1b7d3768a983b1e5c14c60a9396edc9b649e015c",
+      "bytes": 5635379,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/vpx/libvpx-1.16.0.tar.gz",
+      "sourceRule": "contrib/src/vpx/rules.mak"
+    },
+    {
+      "component": "zlib",
+      "file": "zlib-1.3.2.tar.xz",
+      "sha512": "cf3d49fbabddc57cca99858feeca8f910e9de42a16014cddd406814d2d24ee33fee2af3805d7efbb1b04b05f55818092b000daf82502b675df65f2512c353f73",
+      "sha256": "d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3",
+      "bytes": 1320064,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/zlib/zlib-1.3.2.tar.xz",
+      "sourceRule": "contrib/src/zlib/rules.mak"
+    },
+    {
+      "component": "zvbi",
+      "file": "zvbi-0.2.45.tar.gz",
+      "sha512": "c627b65627446287cededd26857a7f25191adc8c42cab5a66e76f9673e06cafa52d9c3e2d31e60f949bbcaa155f61b31d775876f97f3f5c7cffe980548992a07",
+      "sha256": "e6c954fde2a5a635187f19e1ab870a88c1a982012c5f1b33b8f2513e0ab7a50e",
+      "bytes": 943158,
+      "verifiedUrl": "https://download.videolan.org/pub/contrib/zvbi/zvbi-0.2.45.tar.gz",
+      "sourceRule": "contrib/src/zvbi/rules.mak"
+    }
+  ],
+  "gitSourceArchives": [
+    {
+      "component": "fluidlite",
+      "repository": "https://github.com/divideconcept/FluidLite",
+      "revision": "b0f187b404e393ee0a495b277154d55d7d03cbeb",
+      "url": "https://codeload.github.com/divideconcept/FluidLite/tar.gz/b0f187b404e393ee0a495b277154d55d7d03cbeb",
+      "archive": "FluidLite-b0f187b404e393ee0a495b277154d55d7d03cbeb.tar.gz",
+      "sha256": "c0462c3cf3768083decb0793c19df4bc955b60cf97eae4abd78c1d5611499b59",
+      "bytes": 765025
+    },
+    {
+      "package": "LibVLCSharp",
+      "version": "3.10.0",
+      "commit": "59d70e96026229e7c232ce5074ecefbf6f8959b6",
+      "url": "https://code.videolan.org/videolan/LibVLCSharp/-/archive/59d70e96026229e7c232ce5074ecefbf6f8959b6/LibVLCSharp-59d70e96026229e7c232ce5074ecefbf6f8959b6.tar.gz",
+      "file": "LibVLCSharp-59d70e96026229e7c232ce5074ecefbf6f8959b6.tar.gz",
+      "sha256": "62849c0e28c6d6d8c428dd0f5e4d2d8ac98b12c77574cbd709bc8c0e19a80746",
+      "bytes": 4440828,
+      "licenseFiles": [
+        "LibVLCSharp-59d70e96026229e7c232ce5074ecefbf6f8959b6/LICENSE"
+      ]
+    }
+  ],
+  "requiredSourceParts": [
+    "Nawa-Native-Media-Sources.zip"
+  ],
+  "sourceDelivery": "The companion archive contains complete upstream source archives, exact VLC source (including contrib patches/build scripts), pinned C# wrapper source, receipts and instructions. They include a conservative source superset; their contents are not a list of all linked binaries."
+}

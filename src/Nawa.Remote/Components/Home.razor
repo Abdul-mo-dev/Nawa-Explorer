@@ -1,0 +1,180 @@
+@page "/"
+@attribute [Authorize]
+@implements IAsyncDisposable
+@inject RemoteSession Session
+@inject RemoteUsers Users
+@inject HostedProfiles Profiles
+@inject SharedModels SharedModels
+<PageTitle>Nawa</PageTitle>
+<div class="shell" data-theme="@theme" dir="@(language == "ar" ? "rtl" : "ltr")" lang="@language">
+    <header><span class="brand">N</span><strong>Nawa</strong><span>@user?.Name</span><form method="post" action="/logout"><AntiforgeryToken /><button>@T("Sign out", "ログアウト", "تسجيل الخروج")</button></form></header>
+    <nav aria-label="@T("Navigation", "ナビゲーション", "التنقل")">
+        @foreach (var destination in new[] { "chat", "files", "knowledge", "settings", "help" })
+        { <button class="@(view == destination ? "selected" : "")" title="@Label(destination)" @onclick="() => ChangeView(destination)">@Icon(destination)<span>@Label(destination)</span></button> }
+    </nav>
+    <aside><button @onclick="NewConversation">＋ @T("New chat", "新しいチャット", "محادثة جديدة")</button><h2>@T("History", "履歴", "السجل")</h2>
+        @foreach (var item in conversations.OfType<JsonObject>())
+        { var id = item.Text("id")!; <button class="history @(conversationId == id ? "selected" : "")" @onclick="() => OpenConversation(id)">@item.Text("title")</button> }
+    </aside>
+    <main>
+    @if (error.Length > 0) { <div class="error" role="alert">@error <button @onclick="() => error = string.Empty">×</button></div> }
+    @if (profile is null) { <p>@T("Opening workspace…", "ワークスペースを開いています…", "جارٍ فتح مساحة العمل…")</p> }
+    else if (view == "chat")
+    {
+        <div class="chat">
+            <div class="chat-heading"><h1>@(conversation?.Text("title") ?? T("How can Nawa help?", "Nawa に何を頼みますか？", "كيف يمكن لنواة مساعدتك؟"))</h1>
+                @if (conversationId.Length > 0) { <button @onclick="StarConversation">☆ @T("Star", "スター", "تمييز")</button> }
+            </div>
+            <section class="messages" aria-live="polite">
+                @foreach (var item in (conversation?["messages"] as JsonArray ?? []).OfType<JsonObject>().Where(x => x.Text("role") is "user" or "assistant"))
+                { <article class="message @item.Text("role")"><strong>@(item.Text("role") == "user" ? user?.Name : "Nawa")</strong><div class="plain-text">@item.Text("content")</div></article> }
+                @if (streamingText.Length > 0) { <article class="message assistant"><strong>Nawa</strong><div class="plain-text">@streamingText</div></article> }
+                @foreach (var pending in approvals.OfType<JsonObject>().Where(x => x.Text("status") == "pending"))
+                { <article class="approval"><h3>@T("Review action", "操作の確認", "مراجعة الإجراء") · @pending.Text("tool")</h3><p>@pending.Text("reason")</p><pre>@pending["arguments"]?.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true })</pre><button @onclick='() => Decide(pending.Text("id")!, true)'>@T("Allow", "許可", "السماح")</button><button @onclick='() => Decide(pending.Text("id")!, false)'>@T("Deny", "拒否", "رفض")</button></article> }
+            </section>
+            <section class="composer">
+                <div class="row"><select aria-label="Mode" @bind="mode"><option value="agent">@T("General agent", "汎用エージェント", "الوكيل العام")</option><option value="workspace">@T("Workspace", "ワークスペース", "مساحة العمل")</option>@if (document is not null) { <option value="file">@T("File chat", "ファイルチャット", "محادثة الملف")</option> }</select>
+                <select aria-label="Model" @bind="modelId"><option value="">@T("Choose a model", "モデルを選択", "اختر نموذجًا")</option>@foreach (var model in models.OfType<JsonObject>().Where(x => x.Flag("enabled", true))) { <option value="@model.Text("id")">@model.Text("name")</option> }</select></div>
+                @if (attachmentPaths.Count > 0) { <p>@string.Join(" · ", attachmentPaths.Select(Path.GetFileName)) <button @onclick="attachmentPaths.Clear">×</button></p> }
+                <textarea @bind="draft" @bind:event="oninput" aria-label="Message" placeholder="@T("Ask Nawa, describe a task…", "Nawa に質問、または作業を依頼…", "اسأل نواة أو صف مهمة…")"></textarea>
+                <div class="row"><button @onclick='() => ChangeView("files")'>＋ @T("Files", "ファイル", "الملفات")</button>@if (runId.Length > 0) { <button @onclick="Cancel">■ @T("Stop", "停止", "إيقاف")</button> } else { <button disabled="@(busy || modelId.Length == 0)" @onclick="Send">↑ @T("Send", "送信", "إرسال")</button> }</div>
+            </section>
+        </div>
+    }
+    else if (view == "files")
+    {
+        <h1>@Label("files")</h1>
+        <form class="row" method="post" action="/upload" enctype="multipart/form-data"><AntiforgeryToken /><input type="file" name="files" multiple required /><button>@T("Upload", "アップロード", "رفع")</button></form>
+        <div class="row"><input @bind="newName" placeholder="@T("New file name", "新しいファイル名", "اسم ملف جديد")" /><select @bind="newKind"><option value="markdown">Markdown</option><option value="docs">Word</option><option value="sheets">Sheets</option><option value="slides">Slides</option><option value="html">HTML</option></select><button @onclick="CreateDocument">＋ @T("Create", "作成", "إنشاء")</button></div>
+        @if (directory != profile.Policy.Root) { <button @onclick="ParentDirectory">← @T("Parent folder", "親フォルダー", "المجلد الأب")</button> }
+        <div class="files-grid"><section>
+        @foreach (var file in files.OfType<JsonObject>())
+        { var path = file.Text("path")!; <div class="file-row"><button @onclick="() => OpenFile(file)">@file.Text("name")</button>@if (!file.Flag("isDirectory")) { <button @onclick="() => Attach(path)" title="@T("Attach to chat", "チャットに添付", "إرفاق بالمحادثة")">＋</button><a href="@Download(path)" download>↓</a> }</div> }
+        </section><section class="document-preview">
+        @if (document is not null)
+        {
+            <h2>@document.Text("title")</h2><div class="row"><button @onclick="ChatAboutFile">@T("Chat about file", "ファイルについて質問", "مناقشة الملف")</button><a href="@Download(document.Text("path")!)" download>@T("Download", "ダウンロード", "تنزيل")</a></div>
+            @if (document.Text("kind") is "markdown" or "html" or "text") { <textarea class="source" @bind="sourceDraft" @bind:event="oninput" aria-label="Document source"></textarea><button @onclick="SaveSource">@T("Save", "保存", "حفظ")</button> }
+            else if (Nawa.Documents.NativeDocumentRenderer.CanRenderPdf(document.Text("kind")!))
+            {
+                <div class="row"><button disabled="@(page <= 1)" @onclick="() => page--">←</button><span>@T("Page", "ページ", "صفحة") @(page)</span><button @onclick="() => page++">→</button><button @onclick="ExportPdf">PDF ↓</button></div>
+                <img class="page-preview" src="@PreviewUrl()" alt="@document.Text("title")" />
+            }
+            else { <pre>@document.Text("text")</pre> }
+        }
+        </section></div>
+    }
+    else if (view == "knowledge")
+    {
+        <h1>@Label("knowledge")</h1><div class="row"><input @bind="search" placeholder="@T("Search your indexed files", "インデックス済みファイルを検索", "ابحث في ملفاتك المفهرسة")" /><button @onclick="SearchKnowledge">@T("Search", "検索", "بحث")</button><button @onclick="IndexWorkspace">@T("Index files", "ファイルを索引化", "فهرسة الملفات")</button></div>
+        <pre>@knowledgeResult</pre><h2>@T("Datasets", "データセット", "مجموعات البيانات")</h2><p>@T("Ask Nawa to import, review and analyze files in your workspace. Imports require your approval.", "ワークスペースのファイルの取り込み、確認、分析を Nawa に依頼できます。取り込みには承認が必要です。", "اطلب من نواة استيراد ملفات مساحة العمل ومراجعتها وتحليلها. يتطلب الاستيراد موافقتك.")</p>
+        @foreach (var dataset in datasets.OfType<JsonObject>()) { <p>@dataset.Text("name") · @dataset["rowCount"]</p> }
+    }
+    else if (view == "settings")
+    {
+        <h1>@Label("settings")</h1><label>@T("Language", "言語", "اللغة")<select @bind="language"><option value="en">English</option><option value="ja">日本語</option><option value="ar">العربية</option></select></label>
+        <label>@T("Theme", "テーマ", "المظهر")<select @bind="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <button @onclick="SaveSettings">@T("Save settings", "設定を保存", "حفظ الإعدادات")</button>
+        @if (user?.Administrator == true)
+        {
+            <h2>@T("Shared models", "共有モデル", "النماذج المشتركة")</h2>
+            <p>@T("These endpoints are available to accounts on this server. API keys stay protected on the server.", "このサーバーのアカウントで使用できる接続先です。API キーはサーバーで保護されます。", "تتوفر نقاط الاتصال هذه لحسابات هذا الخادم. تبقى مفاتيح API محمية على الخادم.")</p>
+            <div class="settings-form"><label>Name<input @bind="modelName" /></label><label>Endpoint<input @bind="modelUrl" /></label><label>Model<input @bind="modelCode" /></label><label>Protocol<select @bind="modelProtocol"><option value="openai">Chat Completions</option><option value="responses">Responses</option><option value="anthropic">Anthropic</option><option value="gemini">Gemini</option></select></label><label>API key<input type="password" autocomplete="new-password" @bind="modelKey" /></label><button @onclick="SaveModel">@T("Add model", "モデルを追加", "إضافة نموذج")</button></div>
+            @foreach (var model in models.OfType<JsonObject>()) { <div class="row"><span>@model.Text("name")</span><button @onclick='() => TestModel(model.Text("id")!)'>@T("Test", "テスト", "اختبار")</button><button @onclick='() => RemoveModel(model.Text("id")!)'>@T("Remove", "削除", "إزالة")</button></div> }
+            <h2>@T("Accounts", "アカウント", "الحسابات")</h2>
+            <div class="row"><input @bind="accountName" autocomplete="off" placeholder="Account name" /><input type="password" @bind="accountPassword" autocomplete="new-password" placeholder="Password (12+ characters)" /><button @onclick="AddAccount">@T("Create account", "アカウントを作成", "إنشاء حساب")</button></div>
+            @foreach (var account in accounts) { <div class="row"><span>@account.Name</span><span>@(account.Enabled ? T("Enabled", "有効", "مفعّل") : T("Disabled", "無効", "معطّل"))</span>@if (account.Id != user.Id) { <button @onclick="() => ToggleAccount(account)">@(account.Enabled ? T("Disable", "無効化", "تعطيل") : T("Enable", "有効化", "تفعيل"))</button> }</div> }
+        }
+    }
+    else if (view == "help")
+    {
+        <h1>@Label("help")</h1><select @bind="topic" @bind:after="ReadGuide">@foreach (var item in topics.OfType<JsonObject>()) { <option value="@item.Text("id")">@item.Text("title")</option> }</select><article class="guide plain-text">@guide</article>
+    }
+    </main>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "view")] public string? InitialView { get; set; }
+    private RemoteUser? user; private HostedProfile? profile; private HostedProfileLease? profileLease; private JsonObject? conversation, document;
+    private JsonArray conversations = [], models = [], approvals = [], files = [], datasets = [], topics = [];
+    private IReadOnlyList<RemoteUser> accounts = [];
+    private readonly CancellationTokenSource lifetime = new(); private Task? polling;
+    private string view = "chat", language = "en", theme = "system", error = "", draft = "", conversationId = "", modelId = "", runId = "", mode = "agent", streamingText = "", directory = "", newName = "", newKind = "markdown", sourceDraft = "", search = "", knowledgeResult = "", guide = "", topic = "getting-started";
+    private string modelName = "", modelUrl = "http://127.0.0.1:8080/v1", modelCode = "", modelProtocol = "openai", modelKey = "", accountName = "", accountPassword = "";
+    private int page = 1; private bool busy; private readonly List<string> attachmentPaths = [];
+    private string T(string en, string ja, string ar) => language switch { "ja" => ja, "ar" => ar, _ => en };
+    private string Label(string item) => item switch { "chat" => T("Chat", "チャット", "المحادثة"), "files" => T("Files", "ファイル", "الملفات"), "knowledge" => T("Knowledge", "ナレッジ", "المعرفة"), "settings" => T("Settings", "設定", "الإعدادات"), _ => T("Guide", "ガイド", "الدليل") };
+    private static string Icon(string item) => item switch { "chat" => "◷", "files" => "▣", "knowledge" => "▤", "settings" => "⚙", _ => "?" };
+    protected override async Task OnInitializedAsync() => await Action(async () =>
+    {
+        user = await Session.UserAsync(); profileLease = await Session.AcquireProfileAsync(); profile = profileLease.Profile; directory = profile.Policy.Root;
+        var settings = await Session.InvokeAsync("settings.get"); language = settings?["language"]?.GetValue<string>() ?? "en"; theme = settings?["theme"]?.GetValue<string>() ?? "system";
+        modelId = settings?["defaultModelId"]?.GetValue<string>() ?? ""; view = InitialView is "files" or "knowledge" or "settings" or "help" ? InitialView : "chat";
+        await Refresh(); await ChangeView(view); profile.Application.Event += Event; polling = Poll();
+    });
+    private async Task Action(Func<Task> action)
+    {
+        try { error = ""; busy = true; await action(); } catch (Exception ex) when (ex is not OperationCanceledException) { error = ex.Message; } finally { busy = false; }
+    }
+    private async Task Refresh()
+    {
+        conversations = await Session.InvokeAsync("conversations.list", ct: lifetime.Token) as JsonArray ?? [];
+        models = await Session.InvokeAsync("models.list", ct: lifetime.Token) as JsonArray ?? [];
+        if (conversationId.Length > 0) conversation = await Session.InvokeAsync("conversations.get", new() { ["id"] = conversationId }, lifetime.Token) as JsonObject;
+        approvals = await Session.InvokeAsync("approvals.list", ct: lifetime.Token) as JsonArray ?? [];
+    }
+    private void Event(NawaEvent item)
+    {
+        if (lifetime.IsCancellationRequested || item.ConversationId != conversationId) return;
+        _ = InvokeAsync(() => { if (item.Type == "chat.delta") streamingText += item.Data?["text"]?.GetValue<string>(); if (item.Type == "chat.message") streamingText = ""; if (item.Type == "chat.completed") { runId = ""; streamingText = ""; } StateHasChanged(); });
+    }
+    private async Task Poll()
+    {
+        try { using var timer = new PeriodicTimer(TimeSpan.FromSeconds(2)); while (await timer.WaitForNextTickAsync(lifetime.Token)) await InvokeAsync(async () => { profile?.Touch(); if (runId.Length > 0) { await Action(Refresh); StateHasChanged(); } }); }
+        catch (OperationCanceledException) { }
+    }
+    private Task ChangeView(string target) => Action(async () =>
+    {
+        view = target;
+        if (target == "files") files = await Session.InvokeAsync("files.list", new() { ["path"] = directory }) as JsonArray ?? [];
+        if (target == "knowledge") datasets = await Session.InvokeAsync("analytics.catalog") as JsonArray ?? [];
+        if (target == "help") { topics = await Session.InvokeAsync("guide.topics", new() { ["language"] = language }) as JsonArray ?? []; await ReadGuide(); }
+        if (target == "settings" && user?.Administrator == true) accounts = await Users.ListAsync();
+    });
+    private Task NewConversation() { conversationId = ""; conversation = null; streamingText = ""; draft = ""; runId = ""; view = "chat"; return Task.CompletedTask; }
+    private Task OpenConversation(string id) => Action(async () => { conversationId = id; streamingText = ""; view = "chat"; await Refresh(); var runs = await Session.InvokeAsync("chat.status", new() { ["conversationId"] = id }) as JsonArray ?? []; runId = runs.OfType<JsonObject>().FirstOrDefault(x => x.Text("status") is "running" or "awaiting-approval")?.Text("runId") ?? ""; });
+    private Task Send() => Action(async () =>
+    {
+        var args = new JsonObject { ["conversationId"] = conversationId, ["message"] = draft, ["mode"] = mode, ["modelId"] = modelId, ["workspacePath"] = profile!.Policy.Root,
+            ["attachments"] = new JsonArray(attachmentPaths.Select(x => (JsonNode?)new JsonObject { ["path"] = x }).ToArray()) };
+        if (mode == "file" && document is not null) args["documentId"] = document!["id"]!.DeepClone();
+        var result = await Session.InvokeAsync("chat.send", args); conversationId = result!["conversationId"]!.GetValue<string>(); runId = result["runId"]!.GetValue<string>(); draft = ""; attachmentPaths.Clear(); await Refresh();
+    });
+    private Task Cancel() => Action(async () => { await Session.InvokeAsync("chat.cancel", new() { ["runId"] = runId }); });
+    private Task Decide(string id, bool approved) => Action(async () => { await Session.InvokeAsync("approvals.decide", new() { ["id"] = id, ["approved"] = approved }); await Refresh(); });
+    private Task StarConversation() => Action(async () => { await Session.InvokeAsync("conversations.update", new() { ["id"] = conversationId, ["patch"] = new JsonObject { ["starred"] = !(conversation?.Flag("starred") ?? false) } }); await Refresh(); });
+    private Task Attach(string path) { if (!attachmentPaths.Contains(path) && attachmentPaths.Count < 10) attachmentPaths.Add(path); view = "chat"; return Task.CompletedTask; }
+    private Task OpenFile(JsonObject item) => Action(async () =>
+    {
+        if (item.Flag("isDirectory")) { directory = item.Text("path")!; files = await Session.InvokeAsync("files.list", new() { ["path"] = directory }) as JsonArray ?? []; return; }
+        var opened = await Session.InvokeAsync("documents.open", new() { ["path"] = item.Text("path") }); document = await Session.InvokeAsync("documents.read", new() { ["id"] = opened!["id"]!.DeepClone() }) as JsonObject;
+        sourceDraft = document?.Text("text") ?? ""; page = 1;
+    });
+    private Task ParentDirectory() { directory = Path.GetDirectoryName(directory)!; return ChangeView("files"); }
+    private Task ChatAboutFile() { mode = "file"; conversationId = ""; conversation = null; view = "chat"; return Task.CompletedTask; }
+    private Task CreateDocument() => Action(async () => { if (string.IsNullOrWhiteSpace(newName)) throw new ArgumentException("Enter a file name including its extension."); var created = await Session.InvokeAsync("documents.new", new() { ["path"] = Path.Combine(directory, newName), ["kind"] = newKind }); await Session.InvokeAsync("documents.save", new() { ["id"] = created!["id"]!.DeepClone() }); newName = ""; files = await Session.InvokeAsync("files.list", new() { ["path"] = directory }) as JsonArray ?? []; });
+    private Task SaveSource() => Action(async () => { await Session.InvokeAsync("documents.setText", new() { ["id"] = document!["id"]!.DeepClone(), ["expectedRevision"] = document!["revision"]!.DeepClone(), ["content"] = sourceDraft }); await Session.InvokeAsync("documents.save", new() { ["id"] = document!["id"]!.DeepClone() }); document = await Session.InvokeAsync("documents.read", new() { ["id"] = document!["id"]!.DeepClone() }) as JsonObject; });
+    private Task ExportPdf() => Action(async () => { var target = Path.Combine(profile!.Policy.Root, Path.GetFileNameWithoutExtension(document!.Text("path")) + "-" + Guid.NewGuid().ToString("N")[..8] + ".pdf"); await Session.InvokeAsync("documents.export", new() { ["id"] = document!["id"]!.DeepClone(), ["expectedRevision"] = document!["revision"]!.DeepClone(), ["path"] = target, ["format"] = "pdf" }); files = await Session.InvokeAsync("files.list", new() { ["path"] = directory }) as JsonArray ?? []; });
+    private string Download(string path) => "/download?path=" + Uri.EscapeDataString(path);
+    private string PreviewUrl() => "/preview?documentId=" + Uri.EscapeDataString(document!.Text("id")!) + "&page=" + page + "&revision=" + document!["revision"];
+    private Task SearchKnowledge() => Action(async () => { knowledgeResult = (await Session.InvokeAsync("knowledge.search", new() { ["query"] = search }))?.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }) ?? ""; });
+    private Task IndexWorkspace() => Action(async () => { var roots = await Session.InvokeAsync("workspaces.list") as JsonArray ?? []; knowledgeResult = (await Session.InvokeAsync("knowledge.index", new() { ["workspaceId"] = roots[0]!["id"]!.DeepClone() }))?.ToJsonString() ?? ""; });
+    private Task SaveSettings() => Action(async () => { await Session.InvokeAsync("settings.update", new() { ["patch"] = new JsonObject { ["language"] = language, ["theme"] = theme, ["defaultModelId"] = modelId } }); });
+    private Task ReadGuide() => Action(async () => { guide = (await Session.InvokeAsync("guide.get", new() { ["language"] = language, ["topic"] = topic }))?["markdown"]?.GetValue<string>() ?? ""; });
+    private Task SaveModel() => Action(async () => { await Session.AdministratorAsync(); await SharedModels.SaveAsync(new() { ["name"] = modelName, ["baseUrl"] = modelUrl, ["model"] = modelCode, ["protocol"] = modelProtocol, ["apiKey"] = modelKey }); modelKey = ""; profile!.LastModelSync = DateTimeOffset.MinValue; await Refresh(); });
+    private Task TestModel(string id) => Action(async () => { await Session.AdministratorAsync(); error = (await SharedModels.TestAsync(id)).ToJsonString(); });
+    private Task RemoveModel(string id) => Action(async () => { await Session.AdministratorAsync(); await SharedModels.DeleteAsync(id); profile!.LastModelSync = DateTimeOffset.MinValue; await Refresh(); });
+    private Task AddAccount() => Action(async () => { await Session.AdministratorAsync(); await Users.CreateAsync(accountName, accountPassword, false); accountName = accountPassword = ""; accounts = await Users.ListAsync(); });
+    private Task ToggleAccount(RemoteUser account) => Action(async () => { var admin = await Session.AdministratorAsync(); await Users.SetEnabledAsync(account.Id, !account.Enabled, admin.Id); await Profiles.SetAvailabilityAsync(account.Id, !account.Enabled); accounts = await Users.ListAsync(); });
+    public async ValueTask DisposeAsync() { if (profile is not null) profile.Application.Event -= Event; await lifetime.CancelAsync(); if (polling is not null) await polling; lifetime.Dispose(); profileLease?.Dispose(); }
+}

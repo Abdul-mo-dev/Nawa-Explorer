@@ -1,0 +1,29 @@
+Nawa — standalone .NET / Avalonia edition
+
+Original project attribution retained from GenOffice:
+Copyright 2026 Mainfunc, Inc.
+This product includes software developed at Mainfunc, Inc.
+
+The standalone edition is built from the C# projects in this directory.
+Its source license is in LICENSE. It does not use the original Electron
+packaging or notice-generation scripts.
+
+THIRD-PARTY-NOTICES.md is generated for each published Desktop and CLI
+distribution by the included Nawa.Verify .NET console tool. The accompanying
+licenses directory retains package license files, exact upstream component
+notices, copied-source attributions and the matching self-contained .NET
+runtime license and third-party notices. Keep those files with the binaries.
+
+The source licenses/manifest.json and content/licenses/manifest.json identify
+the retained upstream versions, source URLs and SHA-256 hashes. The native
+Markdown Mermaid/SVG extensions include MIT-licensed source by Nicolas Musset;
+their attribution and local changes are in content/licenses/MarkView-MIT.txt
+and content/licenses/MARKDOWN-COMPATIBILITY.md. Bundled Inter and Noto fonts
+retain their SIL Open Font License separately from the application/code
+licenses. Noto's exact file hashes and font attribution are retained in
+content/licenses/Noto and verified by the content notice manifest.
+
+Native PDF/OCR components, including Tesseract and Leptonica, have additional
+notices and platform prerequisites described in content/licenses. User-installed
+model servers, MCP servers, LibreOffice, operating-system web components and
+printer services are separate optional components; their own terms apply.

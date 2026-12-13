@@ -1,0 +1,32 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nawa.Core/Nawa.Core.csproj" />
+    <Project Path="src/Nawa.Documents/Nawa.Documents.csproj" />
+    <Project Path="src/Nawa.ProEdit.Rendering.Skia/Nawa.ProEdit.Rendering.Skia.csproj" />
+    <Project Path="src/Nawa.ProEdit.Layout/Nawa.ProEdit.Layout.csproj" />
+    <Project Path="src/Nawa.ProEdit.Editing/Nawa.ProEdit.Editing.csproj" />
+    <Project Path="src/Nawa.Presentation/Nawa.Presentation.csproj" />
+    <Project Path="src/Nawa.Platform/Nawa.Platform.csproj" />
+    <Project Path="src/Nawa.Licensing/Nawa.Licensing.csproj" />
+    <Project Path="src/Nawa.Ocr.Windows/Nawa.Ocr.Windows.csproj" />
+    <Project Path="src/Nawa.Desktop/Nawa.Desktop.csproj" />
+    <Project Path="src/Nawa.Markdown.Mermaid/Nawa.Markdown.Mermaid.csproj" />
+    <Project Path="src/Nawa.Markdown.Svg/Nawa.Markdown.Svg.csproj" />
+    <Project Path="src/Nawa.Cli/Nawa.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nawa.Core.Tests/Nawa.Core.Tests.csproj" />
+    <Project Path="tests/Nawa.Cli.Tests/Nawa.Cli.Tests.csproj" />
+    <Project Path="tests/Nawa.Documents.Tests/Nawa.Documents.Tests.csproj" />
+    <Project Path="tests/Nawa.Platform.Tests/Nawa.Platform.Tests.csproj" />
+    <Project Path="tests/Nawa.Presentation.Tests/Nawa.Presentation.Tests.csproj" />
+    <Project Path="tests/Nawa.McpFixture/Nawa.McpFixture.csproj" />
+    <Project Path="tests/Nawa.Desktop.Smoke/Nawa.Desktop.Smoke.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Nawa.Distribution/Nawa.Distribution.csproj" />
+    <Project Path="tools/Nawa.ApprovalAdmin/Nawa.ApprovalAdmin.csproj" />
+    <Project Path="tools/Nawa.Verify/Nawa.Verify.csproj" />
+    <Project Path="tools/Nawa.Verify/Tests/Nawa.Verify.Tests.csproj" />
+  </Folder>
+</Solution>

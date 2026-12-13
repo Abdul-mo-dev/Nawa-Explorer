@@ -1,0 +1,89 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Nawa.Core -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Core/bin/Release/net10.0/Nawa.Core.dll
+  Nawa.ProEdit.Rendering.Skia -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.ProEdit.Rendering.Skia/bin/Release/net10.0/ProEdit.Rendering.Skia.dll
+  Nawa.Documents -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Documents/bin/Release/net10.0/Nawa.Documents.dll
+  Nawa.Platform -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Platform/bin/Release/net10.0/Nawa.Platform.dll
+  Nawa.Licensing -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Licensing/bin/Release/net10.0/Nawa.Licensing.dll
+  Nawa.Cli -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Cli/bin/Release/net10.0/nawa.dll
+  Nawa.Markdown.Svg -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Markdown.Svg/bin/Release/net10.0/MarkView.Avalonia.Svg.dll
+  Nawa.Markdown.Mermaid -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Markdown.Mermaid/bin/Release/net10.0/MarkView.Avalonia.Mermaid.dll
+  Nawa.Presentation -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Presentation/bin/Release/net10.0/Nawa.Presentation.dll
+  Nawa.Desktop -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Desktop/bin/Release/net10.0/Nawa.dll
+  Nawa.Cli.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Cli.Tests/bin/Release/net10.0/Nawa.Cli.Tests.dll
+  Nawa.McpFixture -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.McpFixture/bin/Release/net10.0/Nawa.McpFixture.dll
+  Nawa.Core.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Core.Tests/bin/Release/net10.0/Nawa.Core.Tests.dll
+  Nawa.Desktop.Smoke -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Desktop.Smoke/bin/Release/net10.0/Nawa.Desktop.Smoke.dll
+  Nawa.Documents.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Documents.Tests/bin/Release/net10.0/Nawa.Documents.Tests.dll
+  Nawa.ApprovalAdmin -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.ApprovalAdmin/bin/Release/net10.0/nawa-approval.dll
+  Nawa.Platform.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Platform.Tests/bin/Release/net10.0/Nawa.Platform.Tests.dll
+  Nawa.Presentation.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tests/Nawa.Presentation.Tests/bin/Release/net10.0/Nawa.Presentation.Tests.dll
+  Nawa.Verify -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.Verify/bin/Release/net10.0/Nawa.Verify.dll
+  Nawa.Verify.Tests -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.Verify/Tests/bin/Release/net10.0/Nawa.Verify.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.31
+INFO OPTIONAL_OS_HTML_PREVIEW src/Nawa.Desktop/Nawa.Desktop.csproj:26: The HTML preview uses the operating-system web component on demand. The native shell, agent and Office editors do not use this control. Verify that no privileged bridge is exposed to document scripts.
+INFO OPTIONAL_LEGACY_OFFICE_CONVERTER src/Nawa.Documents/LegacyOfficeImporter.cs: Old DOC/PPT/RTF import may invoke an installed LibreOffice converter only when that import is requested. Native modern Office and managed ODF imports do not require it.
+INFO OPTIONAL_OS_PRINT_SERVICE src/Nawa.Desktop/Printing/NativePrintService.cs: User-requested Unix printing uses CUPS lp/lpstat; Windows printing uses system dialogs/GDI. No printer process is a startup dependency.
+INFO USER_REQUESTED_OS_LAUNCH src/Nawa.Desktop/Hosting/AvaloniaNativeHost.cs: The native host opens reviewed files, folders and allowed links through the operating-system handler after the corresponding user action.
+INFO OPTIONAL_MODEL_PROCESS src/Nawa.Core/Models/ModelService.cs: Local model executables are launched only through the configured model service; hosted models need no local server.
+INFO OPTIONAL_MCP_PROCESS src/Nawa.Core/Mcp/McpService.cs: Configured stdio MCP servers may require their own installed runtime; no server is required to start Nawa.
+INFO APPROVED_SHELL_TOOL src/Nawa.Core/Agents/AgentTools.cs: The approved command tool uses the operating-system shell; its requested commands may invoke optional programs.
+Audit passed: 20 projects, 28 project references, 181 source files, 0 errors, 0 warnings.
+Scope: source/build architecture checks; configurable external tools and native NuGet dependencies are not treated as mandatory legacy runtimes. This is not a complete security or feature-parity proof.
+  Determining projects to restore...
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Platform/Nawa.Platform.csproj (in 232 ms).
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Documents/Nawa.Documents.csproj (in 64 ms).
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Licensing/Nawa.Licensing.csproj (in 4 ms).
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Core/Nawa.Core.csproj (in 3 ms).
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Markdown.Mermaid/Nawa.Markdown.Mermaid.csproj (in 17 ms).
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Desktop/Nawa.Desktop.csproj (in 84 ms).
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.ProEdit.Rendering.Skia/Nawa.ProEdit.Rendering.Skia.csproj (in 9 ms).
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Presentation/Nawa.Presentation.csproj (in 7 ms).
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Markdown.Svg/Nawa.Markdown.Svg.csproj (in 7 ms).
+  Nawa.Markdown.Svg -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Markdown.Svg/bin/Release/net10.0/MarkView.Avalonia.Svg.dll
+  Nawa.Markdown.Mermaid -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Markdown.Mermaid/bin/Release/net10.0/MarkView.Avalonia.Mermaid.dll
+  Nawa.Core -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Core/bin/Release/net10.0/Nawa.Core.dll
+  Nawa.ProEdit.Rendering.Skia -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.ProEdit.Rendering.Skia/bin/Release/net10.0/ProEdit.Rendering.Skia.dll
+  Nawa.Documents -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Documents/bin/Release/net10.0/Nawa.Documents.dll
+  Nawa.Presentation -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Presentation/bin/Release/net10.0/Nawa.Presentation.dll
+  Nawa.Platform -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Platform/bin/Release/net10.0/Nawa.Platform.dll
+  Nawa.Licensing -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Licensing/bin/Release/net10.0/Nawa.Licensing.dll
+  Nawa.Desktop -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Desktop/bin/Release/net10.0/win-x64/Nawa.dll
+  Nawa.Desktop -> /workspace/scratch/f81e8e222b3f/nawa-native-release/publish/.staging-win-x64-woRAL3j2/
+  Determining projects to restore...
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Cli/Nawa.Cli.csproj (in 265 ms).
+  5 of 6 projects are up-to-date for restore.
+  Nawa.Core -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Core/bin/Release/net10.0/Nawa.Core.dll
+  Nawa.ProEdit.Rendering.Skia -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.ProEdit.Rendering.Skia/bin/Release/net10.0/ProEdit.Rendering.Skia.dll
+  Nawa.Documents -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Documents/bin/Release/net10.0/Nawa.Documents.dll
+  Nawa.Platform -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Platform/bin/Release/net10.0/Nawa.Platform.dll
+  Nawa.Licensing -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Licensing/bin/Release/net10.0/Nawa.Licensing.dll
+  Nawa.Cli -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Cli/bin/Release/net10.0/win-x64/nawa.dll
+  Nawa.Cli -> /workspace/scratch/f81e8e222b3f/nawa-native-release/publish/.staging-win-x64-woRAL3j2/cli/
+  Determining projects to restore...
+  Restored /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.ApprovalAdmin/Nawa.ApprovalAdmin.csproj (in 246 ms).
+  1 of 2 projects are up-to-date for restore.
+  Nawa.Licensing -> /workspace/scratch/f81e8e222b3f/nawa-native-release/src/Nawa.Licensing/bin/Release/net10.0/Nawa.Licensing.dll
+  Nawa.ApprovalAdmin -> /workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.ApprovalAdmin/bin/Release/net10.0/win-x64/nawa-approval.dll
+  Nawa.ApprovalAdmin -> /workspace/scratch/f81e8e222b3f/nawa-native-release/publish/.staging-win-x64-woRAL3j2/admin/
+Notices: 3 resolved NuGet packages, 3 with runtime/native assets, 0 unknown licenses.
+Wrote /workspace/scratch/f81e8e222b3f/nawa-native-release/publish/.staging-win-x64-woRAL3j2/admin/THIRD-PARTY-NOTICES.md
+Distribution passed: nawa-approval, win-x64, 208 files, 0 errors.
+Scope: static package/layout and binary-header checks; operating-system prerequisites, signing, printer jobs and real account access require target-platform validation.
+Notices: 110 resolved NuGet packages, 100 with runtime/native assets, 0 unknown licenses.
+Wrote /workspace/scratch/f81e8e222b3f/nawa-native-release/publish/.staging-win-x64-woRAL3j2/THIRD-PARTY-NOTICES.md
+Notices: 72 resolved NuGet packages, 66 with runtime/native assets, 0 unknown licenses.
+Wrote /workspace/scratch/f81e8e222b3f/nawa-native-release/publish/.staging-win-x64-woRAL3j2/cli/THIRD-PARTY-NOTICES.md
+INFO OPTIONAL_OS_HTML_PREVIEW Nawa.deps.json: HTML preview uses an optional operating-system web component; it is not a bundled browser runtime.
+WARNING OCR_VISUAL_CPP_PREREQUISITE .: Windows OCR requires the matching Microsoft Visual C++ runtime (MSVCP140/VCRUNTIME140/VCRUNTIME140_1). The portable archive does not install it; this static check cannot confirm its presence on the target machine. See Content/Licenses/PDF-OCR-NOTICES.md.
+Distribution passed: Nawa, win-x64, 666 files, 0 errors.
+Scope: static package/layout and binary-header checks; operating-system prerequisites, signing, printer jobs and real account access require target-platform validation.
+WARNING OCR_VISUAL_CPP_PREREQUISITE .: Windows OCR requires the matching Microsoft Visual C++ runtime (MSVCP140/VCRUNTIME140/VCRUNTIME140_1). The portable archive does not install it; this static check cannot confirm its presence on the target machine. See Content/Licenses/PDF-OCR-NOTICES.md.
+Distribution passed: nawa, win-x64, 572 files, 0 errors.
+Scope: static package/layout and binary-header checks; operating-system prerequisites, signing, printer jobs and real account access require target-platform validation.
+Self-contained application: /workspace/scratch/f81e8e222b3f/nawa-native-release/publish/win-x64

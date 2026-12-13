@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>nawa</AssemblyName>
+    <RootNamespace>Nawa.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nawa.Core/Nawa.Core.csproj" />
+    <ProjectReference Include="../Nawa.Documents/Nawa.Documents.csproj" />
+    <ProjectReference Include="../Nawa.Platform/Nawa.Platform.csproj" />
+    <ProjectReference Include="../Nawa.Licensing/Nawa.Licensing.csproj" />
+    <Content Include="../../content/guide/**/*.md" Link="Content/Guide/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../content/licenses/**" Link="Content/Licenses/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

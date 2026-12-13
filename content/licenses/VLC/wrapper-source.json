@@ -1,0 +1,12 @@
+{
+  "package": "LibVLCSharp",
+  "version": "3.10.0",
+  "commit": "59d70e96026229e7c232ce5074ecefbf6f8959b6",
+  "url": "https://code.videolan.org/videolan/LibVLCSharp/-/archive/59d70e96026229e7c232ce5074ecefbf6f8959b6/LibVLCSharp-59d70e96026229e7c232ce5074ecefbf6f8959b6.tar.gz",
+  "file": "LibVLCSharp-59d70e96026229e7c232ce5074ecefbf6f8959b6.tar.gz",
+  "sha256": "62849c0e28c6d6d8c428dd0f5e4d2d8ac98b12c77574cbd709bc8c0e19a80746",
+  "bytes": 4440828,
+  "licenseFiles": [
+    "LibVLCSharp-59d70e96026229e7c232ce5074ecefbf6f8959b6/LICENSE"
+  ]
+}

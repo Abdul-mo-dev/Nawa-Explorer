@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/wieslawsoltes/ProEdit",
+  "commit": "3cc576fe8f33eb60866a341f4f10cf8cd754332e",
+  "version": "0.1.0",
+  "license": "MIT",
+  "changes": [
+    "Native Nawa class/namespace and Avalonia 12 property names.",
+    "English/Japanese/Arabic labels, inherited theme, bounded equation/matrix additions and input lengths.",
+    "The host edits a cloned equation and commits once through native undo history.",
+    "Palette summation uses the actual Unicode operator rather than the upstream SUM placeholder."
+  ],
+  "files": [
+    {
+      "path": "NativeEquationEditor.axaml",
+      "upstreamPath": "src/ProEdit.Word.Avalonia/Editor/Equation/EquationEditor.axaml",
+      "upstreamSha256": "13c39afe2ab7e2d7e5348bde8b6ba2910aa9cc1e0db3842f3be67ffc6a592070",
+      "sha256": "5b791f205d52867765cc8f6c2ed9af1042e9919a1c359d2576257ed4d89fa753"
+    },
+    {
+      "path": "NativeEquationEditor.axaml.cs",
+      "upstreamPath": "src/ProEdit.Word.Avalonia/Editor/Equation/EquationEditor.axaml.cs",
+      "upstreamSha256": "6965688c8c311dcc9f503aa2084e37fd75f1113c3e9a145d0a371b11e9480657",
+      "sha256": "5c1a5767342024fd97b341b568541093bfd134951217cdbc9baf60784080860a"
+    }
+  ]
+}

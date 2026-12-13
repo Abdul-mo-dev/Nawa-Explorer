@@ -1,0 +1,120 @@
+{
+  "assetsFile": "/workspace/scratch/f81e8e222b3f/nawa-native-release/tools/Nawa.ApprovalAdmin/obj/project.assets.json",
+  "targets": [
+    "net10.0",
+    "net10.0/linux-x64",
+    "net10.0/win-x64"
+  ],
+  "packages": [
+    {
+      "id": "System.CodeDom",
+      "version": "11.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "System.Management",
+      "version": "11.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "System.Security.Cryptography.ProtectedData",
+      "version": "11.0.1",
+      "hasRuntimeAssets": true,
+      "runtimeTargets": [
+        "net10.0",
+        "net10.0/linux-x64",
+        "net10.0/win-x64"
+      ],
+      "licenseStatus": "expression",
+      "license": "MIT",
+      "licenseUrl": "https://licenses.nuget.org/MIT",
+      "projectUrl": "https://dot.net/",
+      "repositoryUrl": "https://github.com/dotnet/dotnet",
+      "authors": "Microsoft",
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "bundledNotices": [
+        {
+          "relativePath": "THIRD-PARTY-NOTICES.TXT",
+          "sha256": "51fe2cc0347f36b3a22952fc7490e7ced90a557d5ce71344c1692f027285e66d"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "projectReferences": [
+    "Nawa.Licensing/1.0.0"
+  ],
+  "supplementalComponents": [
+    {
+      "name": "Microsoft.NETCore.App.Runtime.win-x64",
+      "version": "10.0.16",
+      "sources": [
+        "https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.16"
+      ],
+      "packages": [],
+      "assets": [],
+      "files": [
+        {
+          "relativePath": "dotnet/Microsoft.NETCore.App.Runtime.win-x64/10.0.16/LICENSE.TXT",
+          "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        },
+        {
+          "relativePath": "dotnet/Microsoft.NETCore.App.Runtime.win-x64/10.0.16/THIRD-PARTY-NOTICES.TXT",
+          "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20"
+        }
+      ]
+    }
+  ],
+  "provenanceFiles": [
+    {
+      "relativePath": "upstream/manifest.json",
+      "sha256": "ffd4dcaf355a1f579ca5b317fda10c53f05500c3d35ed59faca87df882d38a3f"
+    },
+    {
+      "relativePath": "content/manifest.json",
+      "sha256": "81a5a3d7a32b71960eb632972eded19b70bae8399edb04980569255381e5e81f"
+    },
+    {
+      "relativePath": "upstream/README.md",
+      "sha256": "a11b2e00b4951751ef80b5d92481741f9b5f51e76d8950af2b4dba63da32e065"
+    }
+  ]
+}

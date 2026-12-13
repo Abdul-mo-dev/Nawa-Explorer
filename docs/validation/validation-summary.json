@@ -1,0 +1,61 @@
+{
+  "sessionDate": "2026-12-12",
+  "host": "Linux x64",
+  "sdk": "10.0.405",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "tests": [
+    {
+      "project": "nawa.cli.tests",
+      "total": 16,
+      "executed": 16,
+      "passed": 16,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    {
+      "project": "nawa.core.tests",
+      "total": 84,
+      "executed": 84,
+      "passed": 84,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    {
+      "project": "nawa.documents.tests",
+      "total": 98,
+      "executed": 98,
+      "passed": 98,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    {
+      "project": "nawa.platform.tests",
+      "total": 27,
+      "executed": 27,
+      "passed": 27,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    {
+      "project": "nawa.presentation.tests",
+      "total": 40,
+      "executed": 40,
+      "passed": 40,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    {
+      "project": "nawa.verify.tests",
+      "total": 31,
+      "executed": 31,
+      "passed": 31,
+      "failed": 0,
+      "notExecuted": 0
+    }
+  ],
+  "totalPassed": 296,
+  "nativeChecksPassed": 133,
+  "liveWindowsExecution": false,
+  "liveCloudAccountsTested": false
+}
